@@ -58,11 +58,11 @@
 ## Git ve Vercel (private repo, hafif)
 
 1. **GitHub’da** (veya GitLab) yeni repo: **Private**, boş (README ekleme).
-2. Yerelde kök dizin `ds160-service` olmalı; `.gitignore` sayesinde `node_modules`, `.next`, `.vercel`, gerçek `.env` dosyaları **gitmez**; `.env.example` gider.
+2. Yerelde kök dizin `visastep` olmalı; `.gitignore` sayesinde `node_modules`, `.next`, `.vercel`, gerçek `.env` dosyaları **gitmez**; `.env.example` gider.
 3. İlk gönderim (remote URL’yi kendi reponla değiştir):
 
 ```bash
-cd ds160-service
+cd visastep
 git add -A
 git status   # .env veya .next olmadığından emin ol
 git commit -m "VisaStep: ana site, KVKK, SEO ve dağıtım hazırlığı"
