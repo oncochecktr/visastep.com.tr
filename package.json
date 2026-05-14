@@ -1,12 +1,13 @@
 {
-  "name": "ds160-service",
+  "name": "visastep",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint app lib",
+    "check:brand": "node scripts/check-brand.mjs"
   },
   "dependencies": {
     "next": "16.2.6",

@@ -16,6 +16,11 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+### Production (VisaStep)
+
+- Public site: [https://www.visastep.com.tr](https://www.visastep.com.tr)
+- Set `NEXT_PUBLIC_SITE_URL=https://www.visastep.com.tr` in the host environment (see `.env.example`).
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

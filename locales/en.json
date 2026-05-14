@@ -1,0 +1,120 @@
+{
+  "brandSubtitle": "Online visa application platform",
+  "nav": {
+    "howItWorks": "How it works",
+    "services": "Services",
+    "pricing": "Pricing",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "apply": "Apply"
+  },
+  "a11y": {
+    "skipToContent": "Skip to content",
+    "themeLabel": "Appearance",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System",
+    "largeText": "Larger text",
+    "largeTextHint": "Increases base text size across the site."
+  },
+  "hero": {
+    "title": "VisaStep — online visa application platform",
+    "lead": "Guidance for your visa application online: completing forms, document checklists, and appointment steps end to end. The process is clear, documented, and easy to follow.",
+    "trust": "We are not a government authority; we do not issue or guarantee a visa — we provide consultancy only. Consular fees and policies change; always verify details on official sources.",
+    "ctaPrimary": "Start an application",
+    "ctaSecondary": "View services"
+  },
+  "howItWorks": {
+    "title": "How it works",
+    "intro": "Three short steps: contact form first, then WhatsApp to share documents; when the service ends, your data is erased.",
+    "contactFormCta": "Go to contact form",
+    "whatsappCta": "Message us on WhatsApp",
+    "kvkkLink": "Privacy notice (KVKK)",
+    "steps": [
+      {
+        "title": "Fill in the form",
+        "body": "Leave a short message in the contact section so we understand your request and visa type."
+      },
+      {
+        "title": "Continue on WhatsApp",
+        "body": "Use WhatsApp to share documents securely and clarify details."
+      },
+      {
+        "title": "Service completed",
+        "body": "When the consultancy is finished, your personal data are permanently deleted."
+      }
+    ]
+  },
+  "services": {
+    "title": "Services",
+    "items": [
+      {
+        "title": "Application & form guidance",
+        "body": "Understanding online forms, consistent answers, and common pitfalls. Drafting and review support."
+      },
+      {
+        "title": "Document checklist",
+        "body": "Passport, photo, and purpose-specific documents aligned with your case."
+      },
+      {
+        "title": "Appointments & official steps",
+        "body": "Step-by-step guidance through visa centre or consular scheduling, fees, and submission flows."
+      },
+      {
+        "title": "Interview preparation",
+        "body": "Short, direct answers; how to summarize your itinerary and ties to your home country."
+      }
+    ]
+  },
+  "pricing": {
+    "title": "Pricing",
+    "note": "Amounts below are starting service fees; the final quote depends on scope and case complexity. Consular and government fees are separate.",
+    "plans": [
+      {
+        "name": "Application package",
+        "price": "From 500 TRY",
+        "bullets": ["Form guidance", "Draft review", "Email follow-up"]
+      },
+      {
+        "name": "Full package",
+        "price": "From 1,500 TRY",
+        "bullets": ["Forms + document list", "Appointment & official steps", "Interview prep"]
+      }
+    ]
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "items": [
+      {
+        "q": "Do you issue the visa?",
+        "a": "No. Only the relevant consulate or authority decides. We advise on preparation, documents, and the process."
+      },
+      {
+        "q": "Do I submit the online application myself?",
+        "a": "Yes. You submit through the official system; we assist with preparation and review."
+      },
+      {
+        "q": "How long does it take?",
+        "a": "It depends on complexity. After the initial call we confirm scope and timeline in writing."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contact",
+    "body": "Send a short message for a preliminary review; we reply within one business day.",
+    "emailLabel": "Email",
+    "whatsappLabel": "WhatsApp"
+  },
+  "contactForm": {
+    "nameLabel": "Full name",
+    "messageLabel": "Message",
+    "submit": "Send",
+    "uiOnlyNote": "This form is UI-only; submission will be wired in a later step."
+  },
+  "footer": {
+    "brandLine": "VisaStep · Online visa application platform",
+    "rights": "All rights reserved.",
+    "kvkk": "Privacy notice",
+    "privacyNote": "Personal data is processed only to respond to your request and perform the contract."
+  }
+}

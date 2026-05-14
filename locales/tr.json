@@ -1,0 +1,120 @@
+{
+  "brandSubtitle": "Online vize başvuru platformu",
+  "nav": {
+    "howItWorks": "Nasıl çalışır",
+    "services": "Hizmetler",
+    "pricing": "Fiyatlar",
+    "faq": "SSS",
+    "contact": "İletişim",
+    "apply": "Başvur"
+  },
+  "a11y": {
+    "skipToContent": "İçeriğe atla",
+    "themeLabel": "Görünüm",
+    "themeLight": "Açık",
+    "themeDark": "Koyu",
+    "themeSystem": "Sistem",
+    "largeText": "Büyük yazı",
+    "largeTextHint": "Tüm sitede yazıyı büyütür; okumayı kolaylaştırır."
+  },
+  "hero": {
+    "title": "VisaStep — online vize başvuru platformu",
+    "lead": "Vize başvurunuzda çevrimiçi rehberlik: formları eksiksiz doldurma, belge kontrol listesi ve randevu adımlarında uçtan uca yanınızdayız. Süreç net, yazılı ve takip edilebilir.",
+    "trust": "Resmi bir devlet kurumu değiliz; vize vermez veya taahhüt etmeyiz — yalnızca danışmanlık sunarız. Konsolosluk ücret ve politikaları değişebilir; güncel bilgi için resmi kaynakları da kontrol edin.",
+    "ctaPrimary": "Başvuruya başla",
+    "ctaSecondary": "Hizmetleri incele"
+  },
+  "howItWorks": {
+    "title": "Nasıl çalışır",
+    "intro": "Üç kısa adımda süreç: önce iletişim formu, ardından WhatsApp ile belge paylaşımı; hizmet bitince veriler silinir.",
+    "contactFormCta": "İletişim formuna git",
+    "whatsappCta": "WhatsApp'tan yazın",
+    "kvkkLink": "KVKK aydınlatma metni",
+    "steps": [
+      {
+        "title": "Formu doldur",
+        "body": "İletişim bölümünden bize kısa bir mesaj bırakın; talebinizi ve vize türünü anlayalım."
+      },
+      {
+        "title": "WhatsApp'tan iletişim",
+        "body": "Belgelerinizi güvenli şekilde paylaşmak ve netleştirmek için WhatsApp üzerinden devam edin."
+      },
+      {
+        "title": "Hizmet tamamlanır",
+        "body": "Danışmanlık süreci bittiğinde kişisel verileriniz kalıcı olarak silinir."
+      }
+    ]
+  },
+  "services": {
+    "title": "Hizmetler",
+    "items": [
+      {
+        "title": "Başvuru ve form rehberliği",
+        "body": "Online formların anlamı, tutarlı cevaplar ve sık yapılan hataların önüne geçme. Taslak ve gözden geçirme desteği."
+      },
+      {
+        "title": "Belge kontrolü",
+        "body": "Pasaport, fotoğraf ve seyahat amacına göre beklenen belgeler için kontrol listesi."
+      },
+      {
+        "title": "Randevu ve resmi adımlar",
+        "body": "Başvuru merkezi veya konsolosluk sistemlerinde randevu, ücret ve başvuru akışında adım adım yönlendirme."
+      },
+      {
+        "title": "Görüşme hazırlığı",
+        "body": "Kısa, net cevaplar; seyahat planı ve bağlarınızı özetleme pratiği."
+      }
+    ]
+  },
+  "pricing": {
+    "title": "Fiyatlar",
+    "note": "Aşağıdaki tutarlar hizmet bedeli için başlangıç seviyesidir; kapsam ve dosya karmaşıklığına göre net fiyat teklif üzerinden netleşir. Konsolosluk ve resmi harçlar ayrıdır.",
+    "plans": [
+      {
+        "name": "Başvuru paketi",
+        "price": "500 TL'den başlayan",
+        "bullets": ["Form rehberliği", "Taslak gözden geçirme", "E-posta ile takip"]
+      },
+      {
+        "name": "Tam paket",
+        "price": "1.500 TL'den başlayan",
+        "bullets": ["Form + belge listesi", "Randevu ve resmi adımlar", "Görüşme hazırlığı"]
+      }
+    ]
+  },
+  "faq": {
+    "title": "Sık sorulanlar",
+    "items": [
+      {
+        "q": "Vizeyi siz mi veriyorsunuz?",
+        "a": "Hayır. Karar yetkisi yalnızca ilgili konsolosluk veya yetkili kurumdadır. Biz başvuru hazırlığı, belgeler ve süreçte danışmanlık sunarız."
+      },
+      {
+        "q": "Online başvuruyu ben mi göndereceğim?",
+        "a": "Evet. Başvuruyu resmi sistem üzerinden siz iletirsiniz; biz hazırlık ve kontrolde yanınızdayız."
+      },
+      {
+        "q": "Süre ne kadar?",
+        "a": "Vaka karmaşıklığına göre değişir. İlk görüşmede net bir takvim ve kapsam yazılır."
+      }
+    ]
+  },
+  "contact": {
+    "title": "İletişim",
+    "body": "Ön değerlendirme için kısa bir mesaj bırakın; en geç bir iş günü içinde dönüş yapılır.",
+    "emailLabel": "E-posta",
+    "whatsappLabel": "WhatsApp"
+  },
+  "contactForm": {
+    "nameLabel": "Ad soyad",
+    "messageLabel": "Mesaj",
+    "submit": "Gönder",
+    "uiOnlyNote": "Form şu an yalnızca arayüzdür; gönderim bir sonraki adımda bağlanacak."
+  },
+  "footer": {
+    "brandLine": "VisaStep · Online vize başvuru platformu",
+    "rights": "Tüm hakları saklıdır.",
+    "kvkk": "KVKK",
+    "privacyNote": "Kişisel veriler yalnızca talebinizi yanıtlamak ve sözleşmeyi yürütmek için işlenir."
+  }
+}
