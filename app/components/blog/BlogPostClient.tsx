@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useMemo, useSyncExternalStore } from "react";
-import { BlogArticleJsonLd } from "@/app/components/blog/BlogArticleJsonLd";
 import { BlogSections } from "@/app/components/blog/BlogSections";
 import { SiteLayout } from "@/app/components/site/SiteLayout";
 import { estimateReadingMinutes, getPostLocale, type BlogPost } from "@/lib/blog";
@@ -28,7 +27,6 @@ export function BlogPostClient({ post }: { post: BlogPost }) {
 
   return (
     <SiteLayout>
-      <BlogArticleJsonLd post={post} locale={locale} />
       <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
         <p className="text-sm">
           <Link

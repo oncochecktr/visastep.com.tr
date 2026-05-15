@@ -1,6 +1,283 @@
 {
   "posts": [
     {
+      "slug": "ds-160-formu-nasil-doldurulur",
+      "published": true,
+      "publishedAt": "2026-05-20",
+      "updatedAt": "2026-05-20",
+      "readingTimeMinutes": 12,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "DS-160 Formu Nasıl Doldurulur? Her Soru Ne Anlama Geliyor (2026 Güncel)",
+          "description": "ABD vize başvurularında en kritik adım olan DS-160 formunu adım adım, soru soru nasıl doldurmanız gerektiğini anlatıyoruz. Sık yapılan hatalar ve önemli ipuçları.",
+          "excerpt": "DS-160 formu, ABD vize başvurusunun temelidir. Her bölümde nelere dikkat etmeniz gerektiğini, hangi soruların ne anlama geldiğini ve en sık yapılan hataları bu yazıda bulacaksınız.",
+          "keywords": [
+            "DS-160",
+            "DS160 formu",
+            "ABD vize formu",
+            "DS-160 nasıl doldurulur",
+            "ABD vize başvurusu 2026"
+          ],
+          "sections": [
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "DS-160 formu nedir ve neden bu kadar önemli?"
+            },
+            {
+              "type": "paragraph",
+              "text": "DS-160, Amerika Birleşik Devletleri vize başvurularında kullanılan resmi online başvuru formudur. Konsolosluk görevlileri mülakat sırasında formda yazdığınız her şeyi referans alır. Formda çelişki veya eksik bilgi olması, vize reddi riskini ciddi oranda artırır."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Formu doldurmaya başlamadan önce yapmanız gerekenler"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Güncel pasaportunuzu yanınıza alın",
+                "Son 5 yıldaki iş/öğrenim bilgilerinizi hazır tutun",
+                "Seyahat planınızı netleştirin",
+                "Sosyal medya hesaplarınızı (son 5 yıl) listeleyin",
+                "Fotoğrafınızı yüklemek için uygun formatta hazır edin (5x5 cm, beyaz arka plan)"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Formdaki ana bölümler ve kritik sorular"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Personal Information: Ad, soyad, doğum tarihi, uyruk. Kızlık soyadı değiştiyse mutlaka güncel bilgiyi girin.",
+                "Address and Phone: Türkiye'deki ikamet adresiniz ve iletişim bilgileriniz. Gerçekçi ve güncel olmalı.",
+                "Travel Information: Seyahat amacı (Tourism, Business vb.), varış ve ayrılış tarihleri.",
+                "Previous U.S. Travel: Daha önce ABD'ye gittiniz mi? Ne kadar kaldınız?",
+                "U.S. Contact: ABD'de kalacağınız kişi/kurum (otel, arkadaş, şirket).",
+                "Family Information: Eş, çocuklar, anne-baba bilgileri.",
+                "Work/Education/Training: Son 5 yıldaki tüm iş ve eğitim geçmişiniz.",
+                "Security and Background: Güvenlik soruları (suç, sağlık vb.).",
+                "Social Media: Son 5 yıldaki tüm sosyal medya hesaplarınızı (Instagram, Facebook, Twitter/X, LinkedIn vb.) eksiksiz girmeniz zorunludur."
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Sık yapılan hatalar ve kaçınma yöntemleri"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Farklı dillerde isim yazmak (Türkçe karakter sorunu)",
+                "Eski pasaport bilgilerini atlamak",
+                "Seyahat amacını net yazmamak",
+                "Sosyal medya hesaplarını gizlemek veya eksik girmek",
+                "Formu aceleyle, tutarsız doldurmak"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "VisaStep olarak nasıl destek veriyoruz?"
+            },
+            {
+              "type": "paragraph",
+              "text": "Biz resmi bir kurum değiliz ve vize garantisi veremeyiz. Ancak DS-160 formunuzu sizinle birlikte adım adım doldurarak, tutarlı ve eksiksiz olmasını sağlıyoruz. Formu birlikte gözden geçiriyor, olası riskleri minimize ediyoruz."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Önemli uyarı"
+            },
+            {
+              "type": "paragraph",
+              "text": "Vize onayı tamamen ABD Konsolosluklarının takdirindedir. Formu doğru doldurmak onay şansınızı artırır, ancak kesin garanti vermez."
+            }
+          ]
+        },
+        "en": {
+          "title": "How to Fill Out the DS-160 Form? Step-by-Step Guide (2026)",
+          "description": "Complete guide on how to fill the DS-160 form for US visa application. Every important section explained with tips and common mistakes.",
+          "excerpt": "The DS-160 form is the foundation of your US visa application. Learn how to complete it correctly and avoid common mistakes.",
+          "keywords": ["DS-160", "DS160 form", "US visa application", "how to fill DS-160"],
+          "sections": [
+            {
+              "type": "paragraph",
+              "text": "The DS-160 is the official online application form for U.S. visa applications. Consular officers rely on what you enter during the interview. Contradictions or missing information significantly increase refusal risk."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "What is the DS-160 and why does it matter?"
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Before you start the form"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Have your current passport ready",
+                "Prepare employment and education history for the last 5 years",
+                "Clarify your travel plans",
+                "List social media accounts from the last 5 years",
+                "Prepare a compliant photo (5x5 cm, white background)"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Main sections and critical questions"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Personal Information: Name, date of birth, nationality. Update if you changed your surname.",
+                "Address and Phone: Your residence and contact details in Turkey must be accurate.",
+                "Travel Information: Purpose of travel, arrival and departure dates.",
+                "Previous U.S. Travel: Prior visits and length of stay.",
+                "U.S. Contact: Where you will stay in the U.S.",
+                "Family Information: Spouse, children, parents.",
+                "Work/Education/Training: Full history for the last 5 years.",
+                "Security and Background: Security-related questions.",
+                "Social Media: All accounts from the last 5 years must be listed."
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Common mistakes to avoid"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Inconsistent name spelling",
+                "Omitting old passport data",
+                "Vague travel purpose",
+                "Incomplete social media disclosure",
+                "Rushing the form with inconsistent answers"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "How VisaStep can help"
+            },
+            {
+              "type": "paragraph",
+              "text": "We are not a government agency and cannot guarantee a visa. We help you complete and review the DS-160 step by step for consistency and completeness."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Important notice"
+            },
+            {
+              "type": "paragraph",
+              "text": "Visa approval is at the sole discretion of U.S. consulates. A correct form improves your preparation but does not guarantee approval."
+            }
+          ]
+        },
+        "ru": {
+          "title": "Как заполнить форму DS-160? Пошаговое руководство",
+          "description": "Подробное руководство по заполнению формы DS-160 для визы в США.",
+          "excerpt": "Форма DS-160 — основа вашего заявления на визу в США.",
+          "keywords": ["DS-160", "форма DS-160", "виза США"],
+          "sections": [
+            {
+              "type": "paragraph",
+              "text": "DS-160 — официальная онлайн-анкета для получения визы в США. Сотрудники консульства опираются на данные формы на собеседовании. Противоречия или пропуски повышают риск отказа."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Что такое DS-160 и почему это важно"
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Перед заполнением формы"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Подготовьте действующий паспорт",
+                "Соберите сведения о работе и учёбе за 5 лет",
+                "Уточните планы поездки",
+                "Составьте список соцсетей за 5 лет",
+                "Подготовьте фото по требованиям (5×5 см, белый фон)"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Основные разделы формы"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Personal Information — личные данные",
+                "Address and Phone — адрес и контакты",
+                "Travel Information — цель и даты поездки",
+                "Previous U.S. Travel — предыдущие визиты в США",
+                "U.S. Contact — контакт в США",
+                "Family Information — семья",
+                "Work/Education/Training — работа и учёба за 5 лет",
+                "Security and Background — вопросы безопасности",
+                "Social Media — все аккаунты за 5 лет"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Частые ошибки"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Разное написание имени",
+                "Пропуск старых паспортов",
+                "Нечёткая цель поездки",
+                "Неполное указание соцсетей",
+                "Поспешное и противоречивое заполнение"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Как помогает VisaStep"
+            },
+            {
+              "type": "paragraph",
+              "text": "Мы не государственный орган и не гарантируем визу. Помогаем заполнить и проверить DS-160 шаг за шагом."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Важное предупреждение"
+            },
+            {
+              "type": "paragraph",
+              "text": "Решение о визе принимает консульство США. Правильная анкета улучшает подготовку, но не гарантирует одобрение."
+            }
+          ]
+        }
+      }
+    },
+    {
       "slug": "abd-vize-yenileme-mulakatsiz-2026",
       "published": true,
       "publishedAt": "2026-05-16",
@@ -229,6 +506,771 @@
               "text": "Vize onayı tamamen konsoloslukların takdirindedir. Hiçbir danışmanlık firması vize garantisi veremez. Bizim işimiz başvurunuzu en güçlü ve hatasız şekilde hazırlamanıza yardımcı olmak."
             }
           ]
+        }
+      }
+    },
+    {
+      "slug": "abd-vize-pasaport-bilgileri-eski-pasaport-onemi",
+      "published": true,
+      "publishedAt": "2026-05-22",
+      "updatedAt": "2026-05-22",
+      "readingTimeMinutes": 10,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "ABD Vizesi İçin Pasaport Bilgileri: Geçerlilik Süresi ve Eski Pasaport Önemi",
+          "description": "ABD vize başvurusunda pasaportunuzun geçerlilik süresi, eski pasaportlar ve sık yapılan pasaport hataları hakkında detaylı rehber.",
+          "excerpt": "Pasaportunuz ABD vize başvurunuzun en önemli unsurlarından biridir. Hangi süreyle geçerli olmalı, eski pasaportları neden saklamalısınız ve en sık yapılan hatalar nelerdir?",
+          "keywords": ["ABD vize pasaport", "pasaport süresi", "eski pasaport", "ABD vizesi pasaport şartı", "vize pasaport yenileme"],
+          "sections": [
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Pasaportunuz ABD Vizesi İçin Ne Kadar Geçerli Olmalı?"
+            },
+            {
+              "type": "paragraph",
+              "text": "ABD Konsolosluğu kuralı nettir: Vizeniz onaylandığı tarihten itibaren pasaportunuzun en az 6 ay daha geçerli olması gerekir. Pasaportunuzun süresi yakında dolacaksa, vize başvurusu yapmadan önce pasaportunuzu yenilemenizi şiddetle tavsiye ediyoruz."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Eski Pasaportlar Neden Bu Kadar Önemli?"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Daha önce ABD vizesi aldıysanız eski pasaportunuzu mutlaka saklayın.",
+                "Eski vizeleriniz, giriş-çıkış kaşeleriniz ve seyahat geçmişiniz konsolosluk tarafından incelenir.",
+                "DS-160 formunda eski pasaport bilgilerinizi eksiksiz girmeniz zorunludur.",
+                "Pasaportunuz çalındıysa, kaybedildiyse veya yenilendiyse bu durumu formda beyan etmelisiniz."
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Pasaportta Dikkat Edilmesi Gereken Kritik Noktalar"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Ad ve Soyad: Pasaporttaki bilgiler DS-160 formu ve diğer tüm belgelerle birebir aynı olmalıdır.",
+                "Kızlık Soyadı Değişikliği: Evlilik nedeniyle soyadınız değiştiyse, eski pasaportunuzdaki kızlık soyadınızı da formda belirtmelisiniz.",
+                "Hasarlı veya Kirli Pasaport: Pasaportunuz hasarlıysa yenilemenizi öneririz.",
+                "Çocuk Pasaportları: 18 yaş altı çocuklar için ebeveyn onayı ve ek belgeler gerekebilir."
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Sık Yapılan Pasaport Hataları"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Pasaport süresi yetmiyor diye başvuru yapmamak",
+                "Eski pasaportu evde unutmak",
+                "Ad-soyad yazımında tutarsızlık yaratmak",
+                "Pasaport fotokopisi yerine orijinalini getirmemek (gerektiği durumlarda)"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "VisaStep Olarak Nasıl Yardımcı Oluyoruz?"
+            },
+            {
+              "type": "paragraph",
+              "text": "Pasaport durumunuzu ön inceleme ile kontrol ediyor, eski pasaportlarınızın DS-160 formuna doğru şekilde işlenmesini sağlıyor ve eksik veya riskli durumları size önceden bildiriyoruz."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Önemli Uyarı"
+            },
+            {
+              "type": "paragraph",
+              "text": "Vize onayı tamamen ABD Konsolosluklarının inisiyatifindedir. Pasaportunuzun geçerli ve temiz olması, başvurunuzun sorunsuz ilerlemesi için kritik öneme sahiptir."
+            }
+          ]
+        },
+        "en": {
+          "title": "US Visa Passport Requirements: Validity Period and Old Passport Importance",
+          "description": "Complete guide about passport validity, old passports, and common mistakes for US visa applications.",
+          "excerpt": "Your passport is one of the most important elements in your US visa application.",
+          "keywords": ["US visa passport", "passport validity", "old passport US visa"],
+          "sections": []
+        },
+        "ru": {
+          "title": "Требования к паспорту для визы в США",
+          "description": "Срок действия паспорта и важность старых паспортов при подаче на визу в США.",
+          "excerpt": "Паспорт — один из ключевых документов для визы в США.",
+          "keywords": ["паспорт для визы США", "срок паспорта"],
+          "sections": []
+        }
+      }
+    },
+    {
+      "slug": "abd-vize-fotografi-kurallari-ve-sik-hatalar",
+      "published": true,
+      "publishedAt": "2026-05-25",
+      "updatedAt": "2026-05-25",
+      "readingTimeMinutes": 9,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "ABD Vizesi Fotoğrafı: Konsolosluk Kuralları ve Sık Yapılan Hatalar (2026)",
+          "description": "ABD vize başvurusu için fotoğraf nasıl olmalı? DS-160’a yüklenecek fotoğrafın ölçüleri, arka plan rengi, kıyafet kuralları ve en sık yapılan hatalar.",
+          "excerpt": "ABD vize fotoğrafı kurallarına uymamak başvurunuzun direkt reddedilmesine neden olabilir. 2026 güncel kuralları ve dikkat etmeniz gereken tüm detayları bu yazıda bulacaksınız.",
+          "keywords": ["ABD vize fotoğrafı", "DS-160 fotoğraf", "vize fotoğrafı ölçüleri", "ABD konsolosluğu fotoğraf şartları", "vize fotoğrafı hatası"],
+          "sections": [
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "ABD Vize Fotoğrafı Resmi Kuralları (2026)"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Boyut: 600x600 piksel (DS-160’a yüklenecek dijital fotoğraf)",
+                "Ölçü: 5x5 cm (2x2 inch)",
+                "Çözünürlük: En az 300 dpi",
+                "Arka plan: Düz beyaz veya çok açık gri (renkli, desenli kesinlikle kabul edilmez)",
+                "Yüz: Tam cepheden, başınızın %50–%69’unu kaplamalı",
+                "Fotoğrafın çekilme tarihi: Son 6 ay içinde çekilmiş olmalı"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Kıyafet ve Görünüm Kuralları"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Günlük iş kıyafeti tercih edin (resmi ama abartısız)",
+                "Beyaz veya çok açık renkli kıyafet arka planla karışmamalı",
+                "Şapka, gözlük, kulaklık ve büyük takılar kabul edilmez",
+                "Dini veya tıbbi gerekçelerle başörtüsü takacaksanız yüzünüz net görünmeli"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Sık Yapılan Fotoğraf Hataları"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Arka planın beyaz olmaması",
+                "Yüzün çok küçük veya çok büyük olması",
+                "Gülümsemek (nötr ifade zorunlu)",
+                "Son 6 aydan eski fotoğraf kullanmak",
+                "Fotoğrafta başka kişi veya nesne olması",
+                "Düşük kaliteli veya bulanık fotoğraf",
+                "Selfie fotoğraf kullanmak"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Fotoğrafı DS-160’a Yüklerken Dikkat Edilecekler"
+            },
+            {
+              "type": "paragraph",
+              "text": "Fotoğrafı JPEG formatında, 240 KB’tan küçük olmalıdır. Yükleme sırasında sistem kabul etmezse boyut ve arka plan kurallarını tekrar kontrol edin. Fotoğraf yükleyemiyorsanız profesyonel bir fotoğrafçıdan standartlara uygun fotoğraf çektirmenizi öneriyoruz."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "VisaStep Olarak Nasıl Destek Veriyoruz?"
+            },
+            {
+              "type": "paragraph",
+              "text": "Fotoğrafınızın kurallara uygun olup olmadığını kontrol ediyor, gerekirse fotoğrafınızın yeniden çektirilmesi için yönlendirme yapıyoruz. DS-160 formuna yükleme aşamasında da size eşlik ediyoruz."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Önemli Uyarı"
+            },
+            {
+              "type": "paragraph",
+              "text": "Fotoğraf kurallarına uymamak, başvurunuzun sistem tarafından otomatik reddedilmesine yol açabilir. Bu nedenle fotoğrafı çok ciddiye almanızı tavsiye ediyoruz."
+            }
+          ]
+        },
+        "en": {
+          "title": "US Visa Photo Requirements: Rules and Common Mistakes (2026)",
+          "description": "Official US visa photo specifications, size, background, and frequent errors to avoid.",
+          "excerpt": "Correct photo is mandatory for DS-160. Learn the exact requirements and common mistakes.",
+          "keywords": ["US visa photo", "DS-160 photo requirements", "visa photo rules"],
+          "sections": []
+        },
+        "ru": {
+          "title": "Требования к фото на визу в США",
+          "description": "Официальные требования к фотографии для визы в США и частые ошибки.",
+          "excerpt": "Правильное фото — обязательное условие для формы DS-160.",
+          "keywords": ["фото на визу США", "требования к фото DS-160"],
+          "sections": []
+        }
+      }
+    },
+    {
+      "slug": "abd-vize-basvurusu-is-adres-medeni-durum-nasil-anlatilir",
+      "published": true,
+      "publishedAt": "2026-05-28",
+      "updatedAt": "2026-05-28",
+      "readingTimeMinutes": 11,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "ABD Vize Başvurusunda Mevcut Hayatınız: İş, Adres ve Medeni Durum Nasıl Anlatılır?",
+          "description": "DS-160 formunda iş bilgilerinizi, adresinizi ve medeni durumunuzu nasıl doğru ve tutarlı şekilde doldurmanız gerektiğini adım adım anlatıyoruz.",
+          "excerpt": "Konsolosluk görevlileri sizin Türkiye’deki hayatınızı ve dönüş niyetinizi anlamak ister. İş, adres ve medeni durum bölümlerini nasıl güçlü ve gerçekçi dolduracağınızı bu yazıda öğrenin.",
+          "keywords": ["ABD vize iş bilgileri", "DS-160 adres", "medeni durum vize", "ABD vizesi çalışma durumu", "vize başvuru tutarlılık"],
+          "sections": [
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Neden Mevcut Hayatınız Bu Kadar Önemli?"
+            },
+            {
+              "type": "paragraph",
+              "text": "ABD Konsolosluğu vize verirken en çok “Bu kişi Türkiye’ye dönecek mi?” sorusuna cevap arar. İşiniz, adresiniz, aileniz ve sosyal bağlarınız bu sorunun cevabını oluşturur. Bu nedenle bu bölümler tutarlı, detaylı ve gerçekçi olmalıdır."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "İş ve Çalışma Bilgileri Nasıl Doldurulur?"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Mevcut işinizin unvanı, şirket adı, adresi ve telefonunu eksiksiz yazın.",
+                "Ne kadar süredir bu işte çalıştığınızı belirtin.",
+                "Maaşınız veya maaş aralığı (isteğe bağlı ancak gerçekçi olmalı).",
+                "Görev ve sorumluluklarınızı kısa ve net özetleyin.",
+                "Son 5 yıldaki iş değişikliklerinizi de ayrıca belirtmelisiniz."
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Adres Bilgileri"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Türkiye’deki ikamet adresinizi (il, ilçe, sokak) tam olarak girin.",
+                "5 yıldır yaşadığınız adresleri listeleyin.",
+                "İş adresi ve ikamet adresi farklıysa her ikisini de belirtin.",
+                "Adres bilgileriniz pasaportunuzdaki ve diğer belgelerdeki adreslerle uyumlu olmalıdır."
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Medeni Durum ve Aile Bilgileri"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Evliyseniz eşinizin adı, soyadı, doğum tarihi ve mesleğini girin.",
+                "Çocuklarınızın bilgilerini eksiksiz doldurun.",
+                "Anne-baba ve kardeşlerinizi de formda belirtmeniz istenebilir.",
+                "Boşanmış veya dul iseniz bunu doğru şekilde beyan edin.",
+                "Aile üyelerinin Türkiye’de kalıyor olması, dönüş bağlarınızı güçlendirir."
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Sık Yapılan Hatalar"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "İş yerini eksik veya eski bilgiyle yazmak",
+                "Adreslerde tutarsızlık yaratmak",
+                "Aile bilgilerini atlamak",
+                "Gerçek dışı veya abartılı bilgi vermek",
+                "İş değiştirme sebeplerini mantıksız açıklamak"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "VisaStep Olarak Nasıl Destek Veriyoruz?"
+            },
+            {
+              "type": "paragraph",
+              "text": "Durumunuzu (çalışan, işveren, serbest meslek, öğrenci vb.) özel olarak inceleyip, DS-160 formunda bu bölümleri en güçlü ve tutarlı şekilde doldurmanıza yardımcı oluyoruz. Belgelerinizle form bilgilerinizin uyumunu kontrol ediyoruz."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Önemli Uyarı"
+            },
+            {
+              "type": "paragraph",
+              "text": "Vize onayı tamamen ABD Konsolosluklarının takdirindedir. Formda verdiğiniz tüm bilgiler gerçek ve belgelerinizle desteklenebilir olmalıdır. Yanlış veya çelişkili beyan ciddi sonuçlar doğurabilir."
+            }
+          ]
+        },
+        "en": {
+          "title": "Explaining Your Current Life in US Visa Application: Job, Address, Marital Status",
+          "description": "How to correctly fill work experience, address and marital status sections in DS-160 form.",
+          "excerpt": "Your ties to Turkey are very important for US visa approval.",
+          "keywords": ["US visa job information", "DS-160 address", "marital status US visa"],
+          "sections": []
+        },
+        "ru": {
+          "title": "Как описать текущую жизнь в заявке на визу в США",
+          "description": "Работа, адрес и семейное положение в форме DS-160.",
+          "excerpt": "Ваши связи с Турцией имеют большое значение для одобрения визы.",
+          "keywords": ["виза США работа", "DS-160 адрес"],
+          "sections": []
+        }
+      }
+    },
+    {
+      "slug": "abd-vize-basvurusu-sosyal-medya-hesaplari",
+      "published": true,
+      "publishedAt": "2026-05-30",
+      "updatedAt": "2026-05-30",
+      "readingTimeMinutes": 10,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "ABD Vize Başvurusunda Sosyal Medya Hesapları: Neden Soruluyor, Ne Yazmalısınız?",
+          "description": "DS-160 formunda sosyal medya hesaplarınızı nasıl bildirmelisiniz? Konsolosluk neden soruyor, hangi hesapları eklemeli ve nelere dikkat etmelisiniz?",
+          "excerpt": "ABD vize başvurularında sosyal medya bilgisi zorunlu hale geldi. Hangi hesapları eklemeniz gerektiğini, neden sorulduğunu ve profilinizin nasıl görünmesi gerektiğini bu yazıda detaylı anlatıyoruz.",
+          "keywords": ["ABD vize sosyal medya", "DS-160 sosyal medya", "vize sosyal hesap", "Instagram vize", "ABD vizesi sosyal medya"],
+          "sections": [
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Konsolosluk Neden Sosyal Medya Hesaplarınızı Soruyor?"
+            },
+            {
+              "type": "paragraph",
+              "text": "ABD yetkilileri, başvuru sahibinin gerçek kimliğini, seyahat amacını ve Türkiye’ye dönüş niyetini daha iyi anlamak için sosyal medya profillerinizi inceliyor. Paylaşımlarınızla formda verdiğiniz bilgiler arasında çelişki olup olmadığını kontrol ediyorlar."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Hangi Hesapları Bildirmelisiniz?"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Son 5 yıl içinde kullandığınız tüm sosyal medya hesaplarınızı eksiksiz girmeniz zorunludur.",
+                "Instagram, Facebook, Twitter/X, LinkedIn, TikTok, YouTube, Pinterest vb.",
+                "Hesabınız yoksa “None” veya “I do not have any” seçeneğini işaretleyin.",
+                "Gizli hesaplarınızı da (private) bildirmeniz gerekiyor."
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Profilinizde Dikkat Etmeniz Gerekenler"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Paylaşımlarınızla DS-160 formunda yazdığınız iş, seyahat amacı ve hayatınız uyumlu olsun.",
+                "Aşırı siyasi, şiddet içeren veya tartışmalı paylaşımlara dikkat edin.",
+                "ABD aleyhine veya yasadışı görünebilecek içerikleri gözden geçirin.",
+                "Profil fotoğraflarınız ve bio bilgileriniz gerçekçi olsun."
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Sık Yapılan Sosyal Medya Hataları"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Hesapları gizlemek veya eksik bildirmek",
+                "Formda yazmayan eski hesapları aktif kullanmak",
+                "Form doldurduktan sonra profilini tamamen silmek",
+                "Gerçek dışı bir imaj yaratmaya çalışmak"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "VisaStep Olarak Nasıl Destek Veriyoruz?"
+            },
+            {
+              "type": "paragraph",
+              "text": "Sosyal medya stratejinizi birlikte gözden geçiriyor, DS-160 formuna hangi hesapların ekleneceğini netleştiriyor ve olası riskli durumları önceden tespit ediyoruz. Hesaplarınızın formla tutarlı görünmesini sağlıyoruz."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Önemli Uyarı"
+            },
+            {
+              "type": "paragraph",
+              "text": "Sosyal medya bilgilerini eksik veya yanlış beyan etmek vize reddi nedenlerinden biridir. Dürüst ve şeffaf olmak her zaman en güvenli yoldur."
+            }
+          ]
+        },
+        "en": {
+          "title": "Social Media Accounts in US Visa Application: What to Declare?",
+          "description": "Complete guide on how to fill social media information in DS-160 form and what consular officers look for.",
+          "excerpt": "Social media disclosure is mandatory in US visa applications. Learn what to do and what to avoid.",
+          "keywords": ["US visa social media", "DS-160 social media", "visa social accounts"],
+          "sections": []
+        },
+        "ru": {
+          "title": "Социальные сети в заявке на визу в США",
+          "description": "Какие аккаунты нужно указывать в форме DS-160.",
+          "excerpt": "Раскрытие информации о социальных сетях обязательно при подаче на визу в США.",
+          "keywords": ["виза США социальные сети", "DS-160 социальные сети"],
+          "sections": []
+        }
+      }
+    },
+    {
+      "slug": "abd-vize-seyahat-plani-otel-bilet-guzergah",
+      "published": true,
+      "publishedAt": "2026-06-02",
+      "updatedAt": "2026-06-02",
+      "readingTimeMinutes": 10,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "ABD Vize Başvurusunda Seyahat Planı: Otel, Uçak Bileti ve Güzergah Nasıl Sunulur?",
+          "description": "DS-160 formunda ve mülakatta seyahat planınızı nasıl detaylı ve inandırıcı şekilde sunacağınızı öğrenin. Otel rezervasyonu, uçak bileti ve seyahat programı ipuçları.",
+          "excerpt": "Seyahat planınız ABD vizesinde çok önemli. Konsolosluğa inandırıcı ve gerçekçi bir plan sunmak onay şansınızı artırır. Detaylı rehber burada.",
+          "keywords": ["ABD vize seyahat planı", "DS-160 seyahat amacı", "vize otel rezervasyonu", "ABD vizesi uçak bileti", "vize itinerary"],
+          "sections": [
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Seyahat Planı Neden Bu Kadar Önemli?"
+            },
+            {
+              "type": "paragraph",
+              "text": "Konsolosluk görevlileri, planınızın mantıklı, gerçekçi ve geçici olduğunu görmek ister. İyi hazırlanmış bir seyahat programı, dönüş niyetinizi de destekler."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "DS-160 Formunda Seyahat Bilgileri Nasıl Doldurulur?"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Seyahat amacı: Tourism, Business, Medical vb. net seçilmeli.",
+                "Varış ve ayrılış tarihleri gerçekçi olmalı.",
+                "ABD’de kalacağınız şehirler ve süreler belirtilmeli.",
+                "Konaklama yeri (otel, arkadaş evi, Airbnb) adresiyle birlikte yazılmalı."
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Otel, Bilet ve Güzergah Sunumu"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Uçak bileti: Gidiş-dönüş rezervasyonu (kesin bilet şart değil, rezervasyon yeterli)",
+                "Otel rezervasyonları: Seyahat sürenizi kapsayacak şekilde",
+                "Günlük program: Hangi şehirlerde ne yapacağınızı özetleyin (turistik geziler, iş toplantıları vb.)",
+                "Esnek ama mantıklı bir plan hazırlayın"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Sık Yapılan Seyahat Planı Hataları"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Çok uzun süreli ve belirsiz planlar",
+                "Sadece tek yön bilet göstermek",
+                "Rezervasyonları hiç yüklememek veya tamamen uydurma plan sunmak",
+                "Seyahat amacına uymayan program hazırlamak"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Mülakatta Seyahat Planı Soruları"
+            },
+            {
+              "type": "paragraph",
+              "text": "Görevli genellikle şu soruları sorar: Ne kadar kalacaksınız? Nerede kalacaksınız? ABD’de kimi ziyaret edeceksiniz? Seyahat masraflarını kim karşılayacak?"
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "VisaStep Olarak Nasıl Destek Veriyoruz?"
+            },
+            {
+              "type": "paragraph",
+              "text": "Size durumunuza uygun, gerçekçi ve profesyonel bir seyahat planı hazırlamada yardımcı oluyoruz. DS-160 formuna bu bilgileri tutarlı şekilde girmenizi sağlıyor ve mülakat için olası soruları çalışıyoruz."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Önemli Uyarı"
+            },
+            {
+              "type": "paragraph",
+              "text": "Sahte rezervasyon veya tamamen uydurma plan kullanmak vize reddi ve gelecekteki başvurularınızı riske atar. Her zaman gerçekçi ve desteklenebilir plan sunun."
+            }
+          ]
+        },
+        "en": {
+          "title": "Travel Itinerary for US Visa: Hotels, Flights, and Route Planning",
+          "description": "How to present your travel plans, hotel bookings, and itinerary in DS-160 and visa interview.",
+          "excerpt": "A clear and realistic travel plan significantly strengthens your US visa application.",
+          "keywords": ["US visa travel itinerary", "DS-160 travel plan", "visa hotel booking"],
+          "sections": []
+        },
+        "ru": {
+          "title": "План поездки для визы в США",
+          "description": "Как представить отели, билеты и маршрут в заявке на визу.",
+          "excerpt": "Четкий план поездки повышает шансы на одобрение визы в США.",
+          "keywords": ["план поездки виза США", "DS-160 itinerary"],
+          "sections": []
+        }
+      }
+    },
+    {
+      "slug": "abd-vize-basvurusu-tutarlilik-form-ve-mulakat",
+      "published": true,
+      "publishedAt": "2026-06-04",
+      "updatedAt": "2026-06-04",
+      "readingTimeMinutes": 11,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "ABD Vize Başvurusunda Tutarlılık: Formda Ne Yazdıysan Mülakatta Aynısını Söyle",
+          "description": "DS-160 formu ile mülakat arasında tutarlılık neden bu kadar önemli? Çelişki yaratmadan nasıl cevap vermelisiniz, en kritik ipuçları.",
+          "excerpt": "Form ile mülakat arasında çelişki, vize reddinin en yaygın nedenlerinden biridir. Tutarlılık nasıl sağlanır, nelere dikkat etmelisiniz?",
+          "keywords": ["ABD vize tutarlılık", "DS-160 mülakat tutarlılık", "vize mülakat cevapları", "ABD vizesi çelişki", "vize reddi nedenleri"],
+          "sections": [
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Tutarlılık Neden Hayati Önem Taşıyor?"
+            },
+            {
+              "type": "paragraph",
+              "text": "Konsolosluk görevlileri DS-160 formunuzu ekranlarında açık tutarak mülakat yapar. Formda yazdığınız herhangi bir bilgi ile mülakattaki cevabınız arasında çelişki tespit ederse vize reddi olasılığı çok yüksek olur."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "En Çok Çelişki Yaşanan Konular"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Seyahat amacı ve süresi",
+                "İş ve maaş bilgileri",
+                "ABD’de kalacağınız yer ve kişiler",
+                "Daha önceki ABD seyahatleri",
+                "Aile ve Türkiye’deki bağlar",
+                "Sosyal medya ve iletişim bilgileri"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Mülakatta Tutarlı ve Güvenilir Cevap Verme İpuçları"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Formu doldurduktan sonra mutlaka bir kopyasını indirin ve inceleyin.",
+                "Mülakattan önce formunuzu tekrar okuyun.",
+                "Kısa, net ve sakin cevaplar verin.",
+                "Bilmediğiniz veya emin olmadığınız bir soruya “Hatırlamıyorum” diyebilirsiniz ama çok sık kullanmamalısınız.",
+                "Asla yalan söylemeyin veya abartmayın."
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Sık Yapılan Tutarlılık Hataları"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Formda yazdığından farklı tarih vermek",
+                "İş unvanını veya maaşını mülakatta değiştirmek",
+                "Seyahat planında çelişki yaratmak",
+                "Sinirlenip aceleyle farklı cevaplar vermek",
+                "Formda yazmayan ekstra detaylar anlatmak"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "VisaStep Olarak Nasıl Destek Veriyoruz?"
+            },
+            {
+              "type": "paragraph",
+              "text": "Formunuzu doldurduktan sonra sizinle birlikte detaylı bir inceleme yapıyor, olası çelişki noktalarını tespit ediyoruz ve mülakat için olası soruları + en doğru cevap stratejilerini birlikte çalışıyoruz."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Önemli Uyarı"
+            },
+            {
+              "type": "paragraph",
+              "text": "Form ile mülakat arasındaki tutarsızlıklar, vize reddinin en kolay önlenebilir nedenlerinden biridir. Dürüst, hazırlıklı ve tutarlı olmak en güçlü stratejidir."
+            }
+          ]
+        },
+        "en": {
+          "title": "Consistency in US Visa Application: What You Wrote in the Form, Say the Same in the Interview",
+          "description": "Why consistency between DS-160 and visa interview is critical and how to maintain it.",
+          "excerpt": "Any inconsistency between your form and interview can lead to visa refusal.",
+          "keywords": ["US visa consistency", "DS-160 interview consistency", "visa interview tips"],
+          "sections": []
+        },
+        "ru": {
+          "title": "Согласованность в заявке на визу в США",
+          "description": "Почему важно соответствие между формой DS-160 и собеседованием.",
+          "excerpt": "Несоответствия между формой и собеседованием — частая причина отказа.",
+          "keywords": ["виза США согласованность", "DS-160 собеседование"],
+          "sections": []
+        }
+      }
+    },
+    {
+      "slug": "abd-vize-turkiyeye-donus-baglarini-kanitlama",
+      "published": true,
+      "publishedAt": "2026-06-06",
+      "updatedAt": "2026-06-06",
+      "readingTimeMinutes": 12,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "ABD Vizesinde Türkiye'ye Dönüş Bağlarınızı Nasıl Kanıtlayacaksınız?",
+          "description": "ABD vize başvurusunda en kritik konu: Türkiye’deki güçlü bağlarınızı nasıl gösterirsiniz? Aile, iş, mal varlığı ve sosyal bağlarınızı DS-160 ve mülakatta nasıl kanıtlarsınız?",
+          "excerpt": "Konsolosluk “Bu kişi Türkiye’ye dönecek mi?” sorusuna cevap arar. Dönüş bağlarınızı en etkili şekilde nasıl kanıtlayacağınızı bu yazıda detaylı anlatıyoruz.",
+          "keywords": ["ABD vize dönüş bağları", "vize ties to home country", "ABD vizesi Türkiye bağları", "vize ret nedenleri", "DS-160 bağlar"],
+          "sections": [
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Neden Dönüş Bağları Bu Kadar Önemli?"
+            },
+            {
+              "type": "paragraph",
+              "text": "ABD vize sistemi “göçmen niyeti” (immigrant intent) varsayımı üzerine kuruludur. Konsolosluk, sizin Amerika’ya yerleşmek yerine geçici olarak gittiğinizi ve Türkiye’ye döneceğinizi ikna edici şekilde görmek ister."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "En Güçlü Dönüş Bağları ve Kanıtları"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Aile bağları: Eş, çocuk, anne-baba gibi yakınlarınızın Türkiye’de yaşadığını nüfus kayıt örneği ile gösterin.",
+                "İş ve kariyer: İşveren mektubu, SGK hizmet dökümü, vergi levhası, şirket belgeleri.",
+                "Maddi bağlar: Tapu, araç ruhsatı, banka hesap özetleri, düzenli gelir kanıtları.",
+                "Eğitim: Öğrenciyseniz okul kaydı ve mezuniyet planı.",
+                "Sosyal bağlar: Dernek üyeliği, uzun yıllardır yaşadığınız çevre, Türkiye'deki yaşam düzeni."
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "DS-160 Formunda ve Mülakatta Nasıl Sunmalısınız?"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Formda iş, adres, aile ve seyahat planı bölümlerini bu bağları destekleyecek şekilde doldurun.",
+                "Mülakatta kısa ve net cevaplar verin.",
+                "Belgeleri abartmadan, gerçekçi şekilde sunun.",
+                "“Neden Türkiye’ye döneceksiniz?” sorusuna hazır cevap hazırlayın."
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Sık Yapılan Hatalar"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Hiç bağ göstermemek veya çok zayıf kanıt sunmak",
+                "Belgeleri abartılı veya uydurma hazırlamak",
+                "Aile ve iş bağlarını formda eksik bırakmak",
+                "Mülakatta “Orada iş bulursam kalabilirim” gibi riskli ifadeler kullanmak"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "VisaStep Olarak Nasıl Destek Veriyoruz?"
+            },
+            {
+              "type": "paragraph",
+              "text": "Durumunuzu (çalışan, şirket sahibi, serbest meslek, öğrenci, emekli vb.) analiz edip size özel en güçlü bağlarınızı belirtiyoruz. DS-160 formuna bu bilgileri tutarlı şekilde yerleştiriyor, destekleyici evrak listesi hazırlıyor ve mülakat simülasyonu ile pratik yapmanızı sağlıyoruz."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Önemli Uyarı"
+            },
+            {
+              "type": "paragraph",
+              "text": "Vize onayı tamamen ABD Konsolosluklarının takdirindedir. Hiçbir danışmanlık firması vize garantisi veremez. Amacımız başvurunuzu en güçlü ve hatasız şekilde hazırlamanıza yardımcı olmaktır."
+            }
+          ]
+        },
+        "en": {
+          "title": "Proving Your Ties to Turkey for US Visa Application",
+          "description": "How to demonstrate strong ties to your home country for a successful US visa.",
+          "excerpt": "Strong ties to Turkey are one of the most important factors in US visa approval.",
+          "keywords": ["US visa ties to home", "ties to Turkey US visa", "visa home country ties"],
+          "sections": []
+        },
+        "ru": {
+          "title": "Как доказать связи с Турцией для визы в США",
+          "description": "Семья, работа и имущество — как доказать связи с родиной.",
+          "excerpt": "Сильные связи с Турцией — ключевой фактор одобрения визы в США.",
+          "keywords": ["связи с Турцией виза США", "ties to home country"],
+          "sections": []
         }
       }
     },

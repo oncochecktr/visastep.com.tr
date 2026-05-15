@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import Script from "next/script";
 import { SiteJsonLd } from "@/app/components/SiteJsonLd";
 import { VisaStepChrome } from "@/app/components/VisaStepChrome";
 import { visastepBlockingPrefsScript } from "@/lib/visastep-prefs";
@@ -65,12 +64,11 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
-        <SiteJsonLd />
-        <Script
+        <script
           id="visastep-blocking-prefs"
-          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: visastepBlockingPrefsScript }}
         />
+        <SiteJsonLd />
         <VisaStepChrome>{children}</VisaStepChrome>
       </body>
     </html>

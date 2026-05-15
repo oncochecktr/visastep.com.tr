@@ -27,6 +27,9 @@ export function BlogSections({ sections }: { sections: BlogSection[] }) {
             </Tag>
           );
         }
+        if (section.type !== "list" || !section.items?.length) {
+          return null;
+        }
         const ListTag = section.ordered ? "ol" : "ul";
         return (
           <ListTag
