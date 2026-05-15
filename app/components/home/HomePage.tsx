@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { Locale } from "@/lib/locales/home";
 import { homeCopy, locales } from "@/lib/locales/home";
 import { SiteLogo } from "@/app/components/SiteLogo";
@@ -125,6 +125,47 @@ export function HomePage() {
     persistLargeText(!largeText);
   }, [largeText]);
 
+  const [contactStatus, setContactStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+
+  const handleContactSubmit = useCallback(
+    async (event: React.FormEvent<HTMLFormElement>) => {
+      event.preventDefault();
+      if (contactStatus === "sending") return;
+
+      const form = event.currentTarget;
+      const data = new FormData(form);
+      const name = String(data.get("name") ?? "").trim();
+      const email = String(data.get("email") ?? "").trim();
+      const message = String(data.get("message") ?? "").trim();
+
+      if (!name || !email || !message) {
+        setContactStatus("error");
+        return;
+      }
+
+      setContactStatus("sending");
+
+      try {
+        const res = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, message }),
+        });
+
+        if (!res.ok) {
+          setContactStatus("error");
+          return;
+        }
+
+        form.reset();
+        setContactStatus("success");
+      } catch {
+        setContactStatus("error");
+      }
+    },
+    [contactStatus],
+  );
+
   const t = useMemo(() => homeCopy[locale], [locale]);
 
   return (
@@ -168,19 +209,6 @@ export function HomePage() {
           </nav>
 
           <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-3">
-            <button
-              type="button"
-              aria-pressed={largeText}
-              title={t.a11y.largeTextHint}
-              onClick={toggleLargeText}
-              className={`touch-manipulation rounded-md border px-2.5 py-2 text-xs font-semibold transition sm:px-3 ${
-                largeText
-                  ? "border-navy-900 bg-navy-900 text-white dark:border-sky-500 dark:bg-sky-600"
-                  : "border-slate-200 bg-slate-50 text-navy-900 hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
-              }`}
-            >
-              {t.a11y.largeText}
-            </button>
             <LanguageToggle locale={locale} persist={persistLocaleCb} buttonClassName="px-2.5 py-2 sm:px-3" />
             <a
               href="#iletisim"
@@ -402,7 +430,11 @@ export function HomePage() {
                   </a>
                 </p>
               </div>
-              <form className="space-y-4 rounded-lg border border-white/15 bg-white/5 p-6 backdrop-blur" noValidate>
+              <form
+                className="space-y-4 rounded-lg border border-white/15 bg-white/5 p-6 backdrop-blur"
+                noValidate
+                onSubmit={handleContactSubmit}
+              >
                 <div>
                   <label
                     htmlFor="contact-name"
@@ -415,6 +447,8 @@ export function HomePage() {
                     name="name"
                     type="text"
                     autoComplete="name"
+                    required
+                    disabled={contactStatus === "sending"}
                     className="mt-1.5 w-full rounded border border-white/20 bg-navy-950/50 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-white/40 focus:outline-none focus:ring-1 focus:ring-white/30"
                     placeholder=""
                   />
@@ -431,6 +465,8 @@ export function HomePage() {
                     name="email"
                     type="email"
                     autoComplete="email"
+                    required
+                    disabled={contactStatus === "sending"}
                     className="mt-1.5 w-full rounded border border-white/20 bg-navy-950/50 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-white/40 focus:outline-none focus:ring-1 focus:ring-white/30"
                     placeholder=""
                   />
@@ -446,16 +482,29 @@ export function HomePage() {
                     id="contact-msg"
                     name="message"
                     rows={4}
+                    required
+                    disabled={contactStatus === "sending"}
                     className="mt-1.5 w-full resize-y rounded border border-white/20 bg-navy-950/50 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-white/40 focus:outline-none focus:ring-1 focus:ring-white/30"
                   />
                 </div>
                 <button
-                  type="button"
-                  className="w-full rounded-md bg-white px-4 py-2.5 text-sm font-semibold text-navy-900 transition hover:bg-slate-100 sm:w-auto dark:bg-slate-100 dark:text-slate-900"
+                  type="submit"
+                  disabled={contactStatus === "sending"}
+                  className="w-full rounded-md bg-white px-4 py-2.5 text-sm font-semibold text-navy-900 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto dark:bg-slate-100 dark:text-slate-900"
                 >
-                  {t.contactForm.submit}
+                  {contactStatus === "sending" ? t.contactForm.sending : t.contactForm.submit}
                 </button>
-                <p className="text-xs text-slate-400">{t.contactForm.uiOnlyNote}</p>
+                {contactStatus === "success" ? (
+                  <p className="text-sm text-emerald-300" role="status">
+                    {t.contactForm.success}
+                  </p>
+                ) : contactStatus === "error" ? (
+                  <p className="text-sm text-red-300" role="alert">
+                    {t.contactForm.error}
+                  </p>
+                ) : (
+                  <p className="text-xs text-slate-400">{t.contactForm.requiredNote}</p>
+                )}
               </form>
             </div>
           </div>
@@ -479,18 +528,38 @@ export function HomePage() {
               </p>
             </div>
           </div>
-          <div className="mt-8 flex flex-col gap-3 border-t border-slate-200 pt-8 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">
-            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">{t.a11y.themeLabel}</span>
-            <ThemeToggle
-              mode={themeMode}
-              persist={persistThemeCb}
-              labels={{
-                group: t.a11y.themeLabel,
-                light: t.a11y.themeLight,
-                dark: t.a11y.themeDark,
-                system: t.a11y.themeSystem,
-              }}
-            />
+          <div className="mt-8 grid gap-6 border-t border-slate-200 pt-8 dark:border-slate-800 sm:grid-cols-2 sm:items-end sm:gap-8">
+            <div className="flex min-w-0 flex-col gap-2">
+              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">{t.a11y.themeLabel}</span>
+              <ThemeToggle
+                mode={themeMode}
+                persist={persistThemeCb}
+                labels={{
+                  group: t.a11y.themeLabel,
+                  light: t.a11y.themeLight,
+                  dark: t.a11y.themeDark,
+                  system: t.a11y.themeSystem,
+                }}
+              />
+            </div>
+            <div className="flex min-w-0 flex-col gap-2 sm:items-end">
+              <button
+                type="button"
+                aria-pressed={largeText}
+                title={t.a11y.largeTextHint}
+                onClick={toggleLargeText}
+                className={`touch-manipulation w-fit rounded-md border px-3 py-2 text-xs font-semibold transition ${
+                  largeText
+                    ? "border-navy-900 bg-navy-900 text-white dark:border-sky-500 dark:bg-sky-600"
+                    : "border-slate-200 bg-slate-50 text-navy-900 hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+                }`}
+              >
+                {t.a11y.largeText}
+              </button>
+              <p className="max-w-sm text-xs leading-relaxed text-slate-500 sm:text-right dark:text-slate-500">
+                {t.a11y.largeTextHint}
+              </p>
+            </div>
           </div>
         </div>
       </footer>

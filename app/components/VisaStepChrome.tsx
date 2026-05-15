@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useLayoutEffect, useSyncExternalStore } from "react";
 import { homeCopy, type Locale } from "@/lib/locales/home";
 import {
@@ -11,6 +12,11 @@ import {
   subscribeLocale,
   subscribeTheme,
 } from "@/lib/visastep-prefs";
+
+const WhatsAppFloat = dynamic(
+  () => import("@/app/components/WhatsAppFloat").then((m) => ({ default: m.WhatsAppFloat })),
+  { ssr: false },
+);
 
 export function VisaStepChrome({ children }: { children: React.ReactNode }) {
   const locale = useSyncExternalStore(subscribeLocale, readLocale, () => "tr") as Locale;
@@ -44,6 +50,7 @@ export function VisaStepChrome({ children }: { children: React.ReactNode }) {
         {t.skipToContent}
       </a>
       {children}
+      <WhatsAppFloat />
     </>
   );
 }

@@ -15,7 +15,10 @@
     "themeDark": "Тёмная",
     "themeSystem": "Как в системе",
     "largeText": "Крупный шрифт",
-    "largeTextHint": "Увеличивает базовый размер текста на всём сайте."
+    "largeTextHint": "Увеличивает базовый размер текста на всём сайте.",
+    "whatsappFloatLink": "Написать в WhatsApp",
+    "whatsappFloatHide": "Скрыть кнопку WhatsApp",
+    "whatsappFloatShow": "Показать кнопку WhatsApp"
   },
   "hero": {
     "title": "VisaStep — онлайн-платформа подачи на визу",
@@ -109,7 +112,10 @@
     "nameLabel": "ФИО",
     "messageLabel": "Сообщение",
     "submit": "Отправить",
-    "uiOnlyNote": "Форма пока только интерфейс; отправка будет подключена позже."
+    "sending": "Отправка…",
+    "success": "Сообщение получено. Ответим в течение одного рабочего дня.",
+    "error": "Не удалось отправить. Напишите нам по e-mail или в WhatsApp.",
+    "requiredNote": "Обязательны имя, e-mail и сообщение."
   },
   "footer": {
     "brandLine": "VisaStep · Онлайн-платформа подачи на визу",

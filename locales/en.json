@@ -15,7 +15,10 @@
     "themeDark": "Dark",
     "themeSystem": "System",
     "largeText": "Larger text",
-    "largeTextHint": "Increases base text size across the site."
+    "largeTextHint": "Increases base text size across the site.",
+    "whatsappFloatLink": "Chat on WhatsApp",
+    "whatsappFloatHide": "Hide WhatsApp button",
+    "whatsappFloatShow": "Show WhatsApp button"
   },
   "hero": {
     "title": "VisaStep — online visa application platform",
@@ -109,7 +112,10 @@
     "nameLabel": "Full name",
     "messageLabel": "Message",
     "submit": "Send",
-    "uiOnlyNote": "This form is UI-only; submission will be wired in a later step."
+    "sending": "Sending…",
+    "success": "We received your message. We will reply within one business day.",
+    "error": "Could not send. Please email or message us on WhatsApp instead.",
+    "requiredNote": "Name, email, and message are required."
   },
   "footer": {
     "brandLine": "VisaStep · Online visa application platform",

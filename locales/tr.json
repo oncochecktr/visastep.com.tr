@@ -15,7 +15,10 @@
     "themeDark": "Koyu",
     "themeSystem": "Sistem",
     "largeText": "Büyük yazı",
-    "largeTextHint": "Tüm sitede yazıyı büyütür; okumayı kolaylaştırır."
+    "largeTextHint": "Tüm sitede yazıyı büyütür; okumayı kolaylaştırır.",
+    "whatsappFloatLink": "WhatsApp üzerinden yazın",
+    "whatsappFloatHide": "WhatsApp düğmesini gizle",
+    "whatsappFloatShow": "WhatsApp düğmesini göster"
   },
   "hero": {
     "title": "VisaStep — online vize başvuru platformu",
@@ -109,7 +112,10 @@
     "nameLabel": "Ad soyad",
     "messageLabel": "Mesaj",
     "submit": "Gönder",
-    "uiOnlyNote": "Form şu an yalnızca arayüzdür; gönderim bir sonraki adımda bağlanacak."
+    "sending": "Gönderiliyor…",
+    "success": "Mesajınız alındı. En geç bir iş günü içinde dönüş yapılır.",
+    "error": "Gönderilemedi. Lütfen doğrudan e-posta veya WhatsApp ile yazın.",
+    "requiredNote": "Ad, e-posta ve mesaj zorunludur."
   },
   "footer": {
     "brandLine": "VisaStep · Online vize başvuru platformu",
