@@ -44,3 +44,31 @@ body {
   background: var(--background);
   color: var(--foreground);
 }
+
+@keyframes divider-beam-flow {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(calc(100vw + 100%));
+  }
+}
+
+.divider-beam-track {
+  animation: divider-beam-flow 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .divider-beam-track {
+    animation: none;
+    opacity: 0.35;
+    width: 100%;
+    transform: none;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--foreground) 25%, transparent),
+      transparent
+    );
+  }
+}

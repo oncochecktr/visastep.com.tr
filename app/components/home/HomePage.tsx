@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
+import { DividerBeam } from "@/app/components/site/DividerBeam";
 import { SiteLayout } from "@/app/components/site/SiteLayout";
 import { SiteLogo } from "@/app/components/SiteLogo";
 import { homeCopy } from "@/lib/locales/home";
@@ -56,7 +57,8 @@ export function HomePage() {
 
   return (
     <SiteLayout>
-      <section className="border-b border-slate-100 bg-gradient-to-b from-slate-50 to-white dark:border-slate-800 dark:from-slate-900 dark:to-slate-950">
+      <section className="relative border-b border-slate-100 bg-gradient-to-b from-slate-50 to-white dark:border-slate-800 dark:from-slate-900 dark:to-slate-950">
+        <DividerBeam />
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
           <div className="max-w-3xl">
             <h1 className="text-3xl font-semibold tracking-tight text-navy-900 sm:text-4xl lg:text-[2.5rem] lg:leading-tight dark:text-slate-50">

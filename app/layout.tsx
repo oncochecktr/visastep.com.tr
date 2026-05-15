@@ -13,9 +13,13 @@ const inter = Inter({
 });
 
 const site = getSiteUrl();
+const googleSiteVerification = process.env.GOOGLE_SITE_VERIFICATION;
 
 export const metadata: Metadata = {
   metadataBase: site,
+  ...(googleSiteVerification
+    ? { verification: { google: googleSiteVerification } }
+    : {}),
   title: {
     default: siteTitle,
     template: `%s | ${siteBrand}`,
