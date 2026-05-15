@@ -34,4 +34,6 @@ export const siteKeywords = [
   "vize randevu",
   "DS-160",
   "Schengen vizesi",
+  "vize blog",
+  "vize rehberi",
 ] as const;

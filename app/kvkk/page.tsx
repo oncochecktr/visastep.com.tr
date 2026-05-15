@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import Link from "next/link";
+import { SiteLayout } from "@/app/components/site/SiteLayout";
 import { getSiteUrl } from "@/lib/site";
 import { contactEmail, siteBrand, siteOgImage } from "@/lib/seo";
 
@@ -53,15 +53,8 @@ function Body({ children }: { children: ReactNode }) {
 
 export default function KvkkPage() {
   return (
-    <div className="min-h-full bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-      <header className="border-b border-slate-200 dark:border-slate-800">
-        <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-4 sm:px-6">
-          <Link href="/" className="text-sm font-semibold text-navy-900 dark:text-sky-400">
-            Ana sayfa
-          </Link>
-        </div>
-      </header>
-      <main id="icerik" className="mx-auto max-w-3xl px-4 py-12 sm:px-6" tabIndex={-1}>
+    <SiteLayout>
+      <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
         <h1 className="text-2xl font-semibold text-navy-900 dark:text-slate-50">
           Kişisel verilerin işlenmesine ilişkin aydınlatma metni
         </h1>
@@ -236,7 +229,7 @@ export default function KvkkPage() {
           Mevzuattaki değişikliklere bağlı olarak bu metin güncellenebilir. Uyuşmazlıklarda yürürlükteki mevzuat hükümleri
           geçerlidir.
         </p>
-      </main>
-    </div>
+      </div>
+    </SiteLayout>
   );
 }
