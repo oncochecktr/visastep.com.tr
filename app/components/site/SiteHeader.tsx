@@ -80,8 +80,8 @@ export function SiteHeader() {
           aria-label="Primary"
         >
           <div className="flex max-w-full flex-nowrap items-center justify-center gap-x-4 text-sm font-medium text-slate-700 dark:text-slate-200 xl:gap-x-6">
-            {navLink(sectionHref("nasil-calisir"), t.nav.howItWorks)}
-            {navLink(sectionHref("hizmetler"), t.nav.services)}
+            {navLink(sectionHref("basvurular"), t.nav.applications)}
+            {navLink(sectionHref("surec"), t.nav.process)}
             {navLink(sectionHref("fiyatlar"), t.nav.pricing)}
             {navLink("/blog", t.nav.blog, onBlog)}
             {navLink(sectionHref("iletisim"), t.nav.contact)}
@@ -91,12 +91,12 @@ export function SiteHeader() {
 
         <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-3">
           <LanguageToggle locale={locale} persist={persistLocaleCb} buttonClassName="px-2.5 py-2 sm:px-3" />
-          <a
-            href={sectionHref("iletisim")}
+          <Link
+            href="/basvuru"
             className="hidden rounded-md bg-navy-900 px-3 py-2 text-sm font-semibold text-white transition hover:bg-navy-800 dark:bg-sky-600 dark:hover:bg-sky-500 sm:inline-flex"
           >
             {t.nav.apply}
-          </a>
+          </Link>
         </div>
       </div>
 
@@ -105,17 +105,17 @@ export function SiteHeader() {
         aria-label="Mobile"
       >
         <div className="mx-auto flex max-w-6xl flex-wrap justify-center gap-x-5 gap-y-2">
-          <a href={sectionHref("nasil-calisir")}>{t.nav.howItWorks}</a>
-          <a href={sectionHref("hizmetler")}>{t.nav.services}</a>
+          <a href={sectionHref("basvurular")}>{t.nav.applications}</a>
+          <a href={sectionHref("surec")}>{t.nav.process}</a>
           <a href={sectionHref("fiyatlar")}>{t.nav.pricing}</a>
           <Link href="/blog" className={onBlog ? "font-semibold text-navy-900 dark:text-sky-400" : undefined}>
             {t.nav.blog}
           </Link>
           <a href={sectionHref("iletisim")}>{t.nav.contact}</a>
           <a href={sectionHref("sss")}>{t.nav.faq}</a>
-          <a href={sectionHref("iletisim")} className="font-semibold text-navy-900 dark:text-sky-400">
+          <Link href="/basvuru" className="font-semibold text-navy-900 dark:text-sky-400">
             {t.nav.apply}
-          </a>
+          </Link>
         </div>
       </nav>
     </header>

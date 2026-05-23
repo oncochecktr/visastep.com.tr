@@ -82,6 +82,15 @@ git push -u origin main
 - `npm run start`
 - `npm run lint`
 - `npm run check:brand` — eski marka adlarının koda sızmasını engellemek için tarama
+- `npm run test:form` — US export + validation pipeline smoke test
+
+## Başvuru verisi → DS-160
+
+- [`EXTENSION-DS160.md`](./EXTENSION-DS160.md) — **ana yol:** JSON → tarayıcı uzantısı → CEAC alanları (eşleme, tarih, checklist)
+- [`GEMINI-DS160.md`](./GEMINI-DS160.md) — opsiyonel LLM notları (yapılandırılmış JSON akışında zorunlu değil)
+- Kod: `lib/application-form/export.ts`, `sanitize-export.ts`, `export-validation.ts`
+- ABD formu: `/basvuru/abd` — JSON export çalışır (`exportSchema: 2`)
+- **Sırada:** Schengen form tasarımı (`/basvuru/schengen`), sonra `EXTENSION-SCHENGEN.md`
 
 ## Henüz bağlı olmayanlar
 

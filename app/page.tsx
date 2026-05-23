@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
 import { HomePage } from "./components/home/HomePage";
 import { getSiteUrl } from "@/lib/site";
-import { siteBrand, siteDescription, siteOgImage, siteTitle } from "@/lib/seo";
+import { siteBrand, siteOgImage } from "@/lib/seo";
+
+const homeTitle = "VisaStep — online vize başvuru ve randevu süreci desteği";
+const homeDescription =
+  "Online vize operasyon platformu: ABD, Schengen, öğrenci ve daha fazlası. Rehberli form, belge listesi, WhatsApp ve adım adım süreç.";
 
 export async function generateMetadata(): Promise<Metadata> {
   const base = getSiteUrl();
 
   return {
-    title: siteTitle,
-    description: siteDescription,
+    title: homeTitle,
+    description: homeDescription,
     alternates: {
       canonical: new URL("/", base).toString(),
     },
@@ -17,14 +21,14 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: "tr_TR",
       url: base,
       siteName: siteBrand,
-      title: siteTitle,
-      description: siteDescription,
+      title: homeTitle,
+      description: homeDescription,
       images: [siteOgImage],
     },
     twitter: {
       card: "summary_large_image",
-      title: siteTitle,
-      description: siteDescription,
+      title: homeTitle,
+      description: homeDescription,
       images: [siteOgImage.url],
     },
   };

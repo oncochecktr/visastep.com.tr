@@ -1,6 +1,8 @@
 {
-  "brandSubtitle": "Online vize başvuru platformu",
+  "brandSubtitle": "Online vize operasyon platformu",
   "nav": {
+    "applications": "Başvurular",
+    "process": "Süreç",
     "howItWorks": "Nasıl çalışır",
     "services": "Hizmetler",
     "pricing": "Fiyatlar",
@@ -22,30 +24,275 @@
     "whatsappFloatShow": "WhatsApp düğmesini göster"
   },
   "hero": {
-    "title": "VisaStep — online vize başvuru platformu",
-    "lead": "Vize başvurunuzda çevrimiçi rehberlik: formları eksiksiz doldurma, belge kontrol listesi ve randevu adımlarında uçtan uca yanınızdayız. Süreç net, yazılı ve takip edilebilir.",
-    "trust": "Resmi bir devlet kurumu değiliz; vize vermez veya taahhüt etmeyiz — yalnızca danışmanlık sunarız. Konsolosluk ücret ve politikaları değişebilir; güncel bilgi için resmi kaynakları da kontrol edin.",
-    "ctaPrimary": "Başvuruya başla",
-    "ctaSecondary": "Hizmetleri incele"
+    "title": "Vize başvurunuzu online ve kontrollü şekilde hazırlayın",
+    "lead": "Online vize başvuru ve randevu süreci desteği — tüm ülkeler, tek operasyon akışı.",
+    "tags": ["ABD", "Schengen"],
+    "highlights": [
+      "Form hazırlama desteği",
+      "Randevu süreci",
+      "WhatsApp iletişim",
+      "Adım adım ilerleme",
+      "Online süreç yönetimi"
+    ],
+    "disclaimer": "Vizeyi biz vermiyoruz. Konsolosluk ücreti sizden.",
+    "ctaPrimary": "Online formu başlat",
+    "ctaSecondary": "Başvuru türlerini gör"
+  },
+  "applicationTypes": {
+    "title": "Hangi başvurular için?",
+    "subtitle": "Önce amacınızı seçin — sizi doğru akışa yönlendiririz.",
+    "purposeLabel": "Seyahat / başvuru amacı",
+    "purposePlaceholder": "— Lütfen seçiniz —",
+    "purposeParam": "amac",
+    "cta": "Başla",
+    "selectFirst": "Önce amaç seçin",
+    "us": {
+      "badge": "Amerika Birleşik Devletleri",
+      "title": "ABD",
+      "desc": "DS-160, mülakat ve vize türüne göre ek sorular.",
+      "baseHref": "/basvuru/abd",
+      "purposes": [
+        { "value": "B1/B2", "label": "B1/B2 – İş + turistik" },
+        { "value": "F1", "label": "F1 – Öğrenci" },
+        { "value": "M1", "label": "M1 – Mesleki eğitim" },
+        { "value": "J1", "label": "J1 – Değişim programı" },
+        { "value": "C1/D", "label": "C1/D – Mürettebat (gemi / uçuş)" },
+        { "value": "H1B", "label": "H1B – Uzmanlık / iş vizesi" },
+        { "value": "L1", "label": "L1 – Şirket içi transfer" },
+        { "value": "O1", "label": "O1 – Olağanüstü yetenek" },
+        { "value": "R1", "label": "R1 – Dini görevli" },
+        { "value": "OTHER", "label": "Diğer" }
+      ]
+    },
+    "schengen": {
+      "badge": "Schengen bölgesi",
+      "title": "Schengen",
+      "desc": "Turistik, ticari veya aile ziyareti — ülkeye göre form ve belgeler.",
+      "baseHref": "/basvuru/schengen",
+      "purposes": [
+        { "value": "turistik", "label": "Turistik" },
+        { "value": "ticari", "label": "Ticari" },
+        { "value": "aile", "label": "Aile / arkadaş ziyareti" },
+        { "value": "ogrenci", "label": "Öğrenci (90 günden az)" }
+      ]
+    }
+  },
+  "processFlow": {
+    "title": "Süreç akışı",
+    "subtitle": "Formdan randevuya beş adım",
+    "steps": [
+      { "title": "Bilgi Gir", "desc": "Form ve belgelerinizi paylaşın" },
+      { "title": "Kontrol", "desc": "Eksik ve tutarsızlıkları buluruz" },
+      { "title": "Onay", "desc": "Son halini birlikte onaylarız" },
+      { "title": "Randevu", "desc": "Kayıt ve başvuru adımları" },
+      { "title": "Süreç Takibi", "desc": "Randevuya kadar yazılı takip" }
+    ]
+  },
+  "checklist": {
+    "title": "Belge hazırlık rehberi",
+    "subtitle": "Hangi evrakların neden hazırlanması gerektiğini anlamanıza yardımcı olur — genellikle talep edilen belgeler için bilgilendirme amaçlı hazırlık rehberidir.",
+    "typeLabel": "Başvuru türünü seçin",
+    "countryLabel": "Ülke seçin",
+    "viewAll": "Tam listeyi gör",
+    "modalClose": "Kapat",
+    "commonSection": "Ortak hazırlık (çoğu ABD başvurusu)",
+    "extraSection": "Bu başvuru türü için sık hazırlananlar",
+    "jsonInfo": "VisaStep sürecinde bize genelde doldurduğunuz form bilgileri (JSON) iletilir; belgeleri bu aşamada yüklemeniz gerekmez. Liste, mülakat ve başvuru merkezi öncesi hazırlık içindir.",
+    "disclaimer": "Belgeler başvuru türüne ve kişisel duruma göre değişebilir. Son kontrol sırasında eksik veya ek evrak ihtiyacı bildirilebilir.",
+    "us": {
+      "baseNote": "Başvuru türüne göre ek belgeler istenebilir.",
+      "basePreview": [
+        "Geçerli pasaport",
+        "ABD vize fotoğrafı (5×5)",
+        "DS-160 onay sayfası",
+        "Eski pasaportlar ve vizeler",
+        "Seyahat planı",
+        "Finansal durum göstergesi",
+        "Mülakat randevu onayı"
+      ],
+      "base": [
+        "Geçerli pasaport",
+        "ABD vize fotoğrafı (5×5)",
+        "DS-160 onay sayfası",
+        "Eski pasaportlar ve eski vizeler",
+        "Seyahat planı",
+        "Finansal durum göstergesi",
+        "Mülakat randevu onayı"
+      ],
+      "types": {
+        "b1b2": {
+          "label": "B1/B2 — Turistik / İş",
+          "modalTitle": "B1/B2 — hazırlık listesi",
+          "preview": ["Çalışma / şirket evrakı", "Banka hareketleri", "Geri dönüş bağları"],
+          "extra": [
+            "Çalışma belgesi veya şirket evrakı",
+            "Maaş bordrosu veya gelir göstergesi",
+            "Banka hesap hareketleri",
+            "Otel veya davetiye bilgileri",
+            "Seyahat planı",
+            "Türkiye'ye geri dönüş bağlarını gösteren belgeler"
+          ],
+          "note": "Turistik ve iş ziyaretlerinde Türkiye'deki iş, aile ve ekonomik bağlarınız mülakatta sık değerlendirilir."
+        },
+        "f1": {
+          "label": "F1 — Öğrenci",
+          "modalTitle": "F1 — hazırlık listesi",
+          "preview": ["I-20", "SEVIS dekontu", "Kabul mektubu"],
+          "extra": [
+            "I-20 formu",
+            "SEVIS ödeme dekontu",
+            "Kabul mektubu",
+            "Eğitim geçmişi",
+            "Sponsor veya aile finansal belgeleri",
+            "Banka hesap özeti",
+            "Diploma ve transkript",
+            "İngilizce yeterlilik belgesi (varsa)",
+            "Eğitim planı"
+          ],
+          "note": "Finansal destek ve eğitim planı F1 başvurularında önemli hazırlık konularıdır."
+        },
+        "m1": {
+          "label": "M1 — Mesleki eğitim",
+          "modalTitle": "M1 — hazırlık listesi",
+          "preview": ["Okul kabul belgeleri", "I-20", "Kurs planı"],
+          "extra": [
+            "Okul kabul belgeleri",
+            "I-20",
+            "Finansal destek belgeleri",
+            "Eğitim veya kurs planı",
+            "Önceki eğitim bilgileri"
+          ]
+        },
+        "j1": {
+          "label": "J1 — Değişim programı",
+          "modalTitle": "J1 — hazırlık listesi",
+          "preview": ["DS-2019", "Sponsor kurum", "Program detayı"],
+          "extra": [
+            "DS-2019 formu",
+            "Sponsor kurum bilgileri",
+            "Program detayları",
+            "Finansal destek bilgileri",
+            "Eğitim veya iş geçmişi"
+          ]
+        },
+        "c1d": {
+          "label": "C1/D — Mürettebat",
+          "modalTitle": "C1/D — hazırlık listesi",
+          "preview": ["Crew belgeleri", "Şirket yazısı", "İş sözleşmesi"],
+          "extra": [
+            "Denizci cüzdanı veya crew belgeleri",
+            "Şirket yazısı",
+            "İş sözleşmesi",
+            "Gemici veya havacılık belgeleri",
+            "Önceki görev bilgileri"
+          ]
+        },
+        "h1b": {
+          "label": "H1B — Çalışma",
+          "modalTitle": "H1B — hazırlık listesi",
+          "preview": ["İşveren sponsor", "Petition evrakı", "Diploma"],
+          "extra": [
+            "İşveren sponsor belgeleri",
+            "USCIS veya petition belgeleri",
+            "İş sözleşmesi",
+            "Diploma ve mesleki belgeler",
+            "CV",
+            "Çalışma geçmişi"
+          ],
+          "note": "İşveren sponsorluğu ve mesleki belgeler bu kategoride öne çıkar."
+        },
+        "l1": {
+          "label": "L1 — Şirket içi transfer",
+          "modalTitle": "L1 — hazırlık listesi",
+          "preview": ["Şirket yazısı", "Transfer açıklaması", "Organizasyon bağı"],
+          "extra": [
+            "Şirket yazısı",
+            "Görev transfer açıklaması",
+            "Mevcut şirket pozisyonu",
+            "Organizasyon bağlantısı",
+            "Maaş veya görev belgeleri"
+          ]
+        },
+        "o1": {
+          "label": "O1 — Olağanüstü yetenek",
+          "modalTitle": "O1 — hazırlık listesi",
+          "preview": ["Ödüller", "Basın içerikleri", "Referans mektupları"],
+          "extra": [
+            "Ödül ve başarı belgeleri",
+            "Basın veya medya içerikleri",
+            "Referans mektupları",
+            "Portfolyo",
+            "Mesleki başarı kanıtları",
+            "Sponsorluk belgeleri"
+          ]
+        },
+        "r1": {
+          "label": "R1 — Dini görevli",
+          "modalTitle": "R1 — hazırlık listesi",
+          "preview": ["Kurum yazısı", "Organizasyon bilgisi", "Görev açıklaması"],
+          "extra": [
+            "Kurum yazısı",
+            "Dini organizasyon bilgileri",
+            "Görev açıklaması",
+            "Destekleyici belgeler"
+          ]
+        },
+        "other": {
+          "label": "Diğer",
+          "modalTitle": "Diğer başvuru türü — hazırlık",
+          "preview": ["Duruma özel evrak", "Süreç yönlendirmesi"],
+          "extra": [
+            "Başvuru türüne göre ek belgeler değişebilir",
+            "Süreç sırasında gerekli yönlendirme yapılır"
+          ]
+        }
+      }
+    },
+    "countries": {
+      "us": { "label": "ABD", "preview": [], "modalTitle": "", "full": [] },
+      "schengen": { "label": "Schengen", "preview": [], "modalTitle": "", "full": [] },
+      "general": { "label": "Genel", "preview": [], "modalTitle": "", "full": [] }
+    }
+  },
+  "commonMistakes": {
+    "title": "En sık yapılan hatalar",
+    "subtitle": "Yanlış doldurmak en büyük korku — bunlara dikkat",
+    "items": [
+      { "title": "Tarih formatı karışıyor", "body": "Gün/ay/yıl pasaportla aynı olsun; formda tek format kullanın." },
+      { "title": "İş bilgisi belgelerle uyuşmuyor", "body": "Mülakat ve iş yazısındaki unvan, tarih ve adres tutarlı olsun." },
+      { "title": "Eski vizeler eksik", "body": "Daha önce vize aldıysanız mutlaka belirtin ve eski pasaportu ekleyin." },
+      { "title": "Seyahat planı belirsiz", "body": "Gidiş-dönüş tarihi ve konaklama net yazılsın; belirsiz plan red riskini artırır." }
+    ]
+  },
+  "whatsappCta": {
+    "label": "Form sürecini başlat",
+    "message": "Merhaba, vize form süreci için yardım almak istiyorum."
+  },
+  "landingDs160": {
+    "title": "ABD DS-160 formu",
+    "lead": "Formu birlikte dolduruyoruz — hata yapmadan, adım adım.",
+    "cta": "DS-160 yardımı al",
+    "startForm": "Formu doldurmaya başla",
+    "message": "Merhaba, DS-160 formu için yardım almak istiyorum.",
+    "backHome": "Ana sayfa"
   },
   "howItWorks": {
     "title": "Nasıl çalışır",
-    "intro": "Üç kısa adımda süreç: önce iletişim formu, ardından WhatsApp ile belge paylaşımı; hizmet bitince veriler silinir.",
     "contactFormCta": "İletişim formuna git",
     "whatsappCta": "WhatsApp'tan yazın",
     "kvkkLink": "KVKK aydınlatma metni",
     "steps": [
       {
-        "title": "Formu doldur",
-        "body": "İletişim bölümünden bize kısa bir mesaj bırakın; talebinizi ve vize türünü anlayalım."
+        "title": "Bize yazın",
+        "points": ["İletişim formundan mesaj atın", "Hangi vize olduğunu söyleyin"]
       },
       {
-        "title": "WhatsApp'tan iletişim",
-        "body": "Belgelerinizi güvenli şekilde paylaşmak ve netleştirmek için WhatsApp üzerinden devam edin."
+        "title": "WhatsApp",
+        "points": ["Belgeleri gönderin", "Eksik varsa birlikte tamamlayalım"]
       },
       {
-        "title": "Hizmet tamamlanır",
-        "body": "Danışmanlık süreci bittiğinde kişisel verileriniz kalıcı olarak silinir."
+        "title": "Bitti",
+        "points": ["İşimiz tamam", "Verilerinizi siliyoruz"]
       }
     ]
   },
@@ -53,59 +300,136 @@
     "title": "Hizmetler",
     "items": [
       {
-        "title": "Başvuru ve form rehberliği",
-        "body": "Online formların anlamı, tutarlı cevaplar ve sık yapılan hataların önüne geçme. Taslak ve gözden geçirme desteği."
+        "title": "Form",
+        "points": ["Birlikte dolduruyoruz", "Taslağı kontrol ediyoruz"]
       },
       {
-        "title": "Belge kontrolü",
-        "body": "Pasaport, fotoğraf ve seyahat amacına göre beklenen belgeler için kontrol listesi."
+        "title": "Belgeler",
+        "points": ["Ne lazım söylüyoruz", "Pasaport ve fotoğraf"]
       },
       {
-        "title": "Randevu ve resmi adımlar",
-        "body": "Başvuru merkezi veya konsolosluk sistemlerinde randevu, ücret ve başvuru akışında adım adım yönlendirme."
+        "title": "Randevu",
+        "points": ["Kayıt adımları", "Ücret ve başvuru"]
       },
       {
-        "title": "Görüşme hazırlığı",
-        "body": "Kısa, net cevaplar; seyahat planı ve bağlarınızı özetleme pratiği."
+        "title": "Görüşme",
+        "points": ["Kısa net cevaplar", "Seyahat planını netleştiriyoruz"]
       }
     ]
   },
   "pricing": {
     "title": "Fiyatlar",
-    "note": "Aşağıdaki tutarlar hizmet bedeli için başlangıç seviyesidir; kapsam ve dosya karmaşıklığına göre net fiyat teklif üzerinden netleşir. Konsolosluk ve resmi harçlar ayrıdır.",
+    "note": "Başlangıç fiyatı; net tutarı konuşuruz. Konsolosluk harcı ayrı.",
     "plans": [
       {
-        "name": "Başvuru paketi",
-        "price": "500 TL'den başlayan",
-        "bullets": ["Form rehberliği", "Taslak gözden geçirme", "E-posta ile takip"]
+        "name": "Form paketi",
+        "price": "500 TL'den",
+        "bullets": ["Formu birlikte hazırlıyoruz", "Taslağı kontrol ediyoruz", "E-postadan yazışıyoruz"]
       },
       {
         "name": "Tam paket",
-        "price": "1.500 TL'den başlayan",
-        "bullets": ["Form + belge listesi", "Randevu ve resmi adımlar", "Görüşme hazırlığı"]
+        "price": "1.500 TL'den",
+        "bullets": ["Form + belgeler", "Randevu adımları", "Görüşmeye hazırlık"]
       }
     ]
   },
   "faq": {
     "title": "Sık sorulanlar",
+    "subtitle": "Form, belge ve randevu hazırlığında en çok karşılaşılan konular — ülkeye göre değişebilir; güncel listeyi başvuru merkezinden doğrulayın.",
     "items": [
       {
-        "q": "Vizeyi siz mi veriyorsunuz?",
-        "a": "Hayır. Karar yetkisi yalnızca ilgili konsolosluk veya yetkili kurumdadır. Biz başvuru hazırlığı, belgeler ve süreçte danışmanlık sunarız."
+        "q": "Biyometrik fotoğraf kaç aylık olmalı?",
+        "a": "ABD ve Schengen başvurularında fotoğrafın genellikle son 6 ay içinde çekilmiş olması beklenir. 6 aydan eski, yanlış ölçülü veya arka planı uygun olmayan fotoğraflar dosyanın yeniden hazırlanmasına yol açabilir."
       },
       {
-        "q": "Online başvuruyu ben mi göndereceğim?",
-        "a": "Evet. Başvuruyu resmi sistem üzerinden siz iletirsiniz; biz hazırlık ve kontrolde yanınızdayız."
+        "q": "Fotoğraf ölçüsü ülkeden ülkeye değişir mi?",
+        "a": "Evet. ABD başvurularında çoğunlukla 5×5 cm (2×2 in), Schengen’de ise 3,5×4,5 cm biyometrik ölçü kullanılır. Yüz oranı ve arka plan kuralları da ülkeye göre farklılaşabilir."
       },
       {
-        "q": "Süre ne kadar?",
-        "a": "Vaka karmaşıklığına göre değişir. İlk görüşmede net bir takvim ve kapsam yazılır."
+        "q": "Online form Türkçe mi doldurulur?",
+        "a": "Ülkeye göre değişir. Bazı Schengen formlarının ilk sayfaları Türkçe açılırken devamı İngilizce istenebilir. ABD DS-160 tamamen İngilizce doldurulur. Resmî sistemde hangi dilin kabul edildiğini seçtiğiniz ülkenin formundan kontrol edin."
+      },
+      {
+        "q": "Formda Türkçe karakter ve büyük harf kullanabilir miyim?",
+        "a": "Birçok online sistem Türkçe karakter (ğ, ü, ş, ı, ö, ç) veya küçük harfi kabul etmez; isim ve adres pasaporttaki Latin yazımıyla, çoğu alanda BÜYÜK HARF ve İngilizce karakterlerle yazılmalıdır. Özel karakterler (/, \\, @ vb.) bazı alanlarda hataya neden olur."
+      },
+      {
+        "q": "Form bilgileri pasaportla birebir aynı mı olmalı?",
+        "a": "Evet. Ad, soyad, doğum tarihi, pasaport numarası ve veriliş/geçerlilik tarihleri pasaporttaki kırmızı alan ve MRZ satırıyla uyumlu olmalıdır. Küçük farklar bile tutarsızlık uyarısı veya ek belge talebine yol açabilir."
+      },
+      {
+        "q": "Banka hesap dökümü kaç aylık istenir?",
+        "a": "Ülkeye göre değişir. Bazı Schengen başvurularında son 3 ay, bazılarında 6 aylık hesap hareketleri talep edilir. Dökümün banka kaşeli/imzalı veya e-devlet/onaylı çıktı formatında olması sık istenir."
+      },
+      {
+        "q": "Hesapta ne kadar bakiye göstermeliyim?",
+        "a": "Sabit bir tutar yoktur; seyahat süresi, konaklama, uçuş ve günlük harcama planına göre değerlendirilir. Bazı ülkeler günlük asgari harcama mantığı kullanır. Sponsor varsa sponsorun belgeleri de dosyaya eklenir."
+      },
+      {
+        "q": "Nüfus kayıt örneği nasıl ve hangi türde alınmalı?",
+        "a": "Sık talep edilen tür tam vukuatlı nüfus kayıt örneğidir; aile bireylerini ve medeni hâli gösterir. Sadece “standart” örnek bazı dosyalarda yetersiz kalabilir. e-Devlet veya nüfus müdürlüğünden güncel tarihli çıktı alın; barkodlu/onaylı format ülkeye göre istenebilir."
+      },
+      {
+        "q": "Evli kadın yolcular neden kızlık soyadı belgesi sunar?",
+        "a": "Eski pasaport, diploma, evlilik öncesi vizeler veya banka kayıtlarında farklı soyadı geçiyorsa konsolosluk soyadı bağlantısını görmek isteyebilir. Tam vukuatlı nüfus kayıt örneği ve evlilik cüzdanı fotokopisi bu bağlantıyı kurmaya yardımcı olur."
+      },
+      {
+        "q": "Çalışan başvurularında şirket / işveren yazısında neler olmalı?",
+        "a": "Yazıda genellikle görev unvanı, işe başlama tarihi, maaş veya pozisyon, seyahat tarihleri, izin onayı, işverenin adı-soyadı ve imzası ile şirket kaşesi bulunur. Seyahat amacı ve dönüş planı net yazılmalıdır; eksik iyi niyet yazıları dosyayı zayıflatır."
+      },
+      {
+        "q": "Şirket evrakları (faaliyet belgesi, vergi levhası vb.) gerekli mi?",
+        "a": "Ticari ve çalışan başvurularında sık istenir: faaliyet belgesi, vergi levhası, imza sirküleri, ticaret sicil gazetesi, SGK hizmet dökümü. Ülke ve başvuru merkezine göre liste değişir; güncel checklist’e bakın."
+      },
+      {
+        "q": "Otel rezervasyonu gerçek mi olmalı?",
+        "a": "Bazı ülkeler yalnızca rezervasyon yeterli sayarken, bazıları doğrulanabilir konaklama kaydı ister. Booking vb. platformlarda gerçek kartla yapılmış, iptal koşulları görünen rezervasyonlar genelde kabul edilir; sahte veya süresi dolmuş rezervasyonlar sorun çıkarır."
+      },
+      {
+        "q": "Uçak bileti satın almak zorunlu mu?",
+        "a": "Ülkeye göre değişir. Çoğu Schengen dosyasında gidiş-dönüş rezervasyonu yeterli olabilir; bazı başvuru merkezleri veya ülkeler satın alınmış bileti görmek isteyebilir. Rezervasyonun aktif ve doğrulanabilir olması önemlidir."
+      },
+      {
+        "q": "Uçak rezervasyonunda PNR neden önemli?",
+        "a": "PNR (rezervasyon kodu) havayolu sisteminde kaydı doğrular. Geçersiz, iptal edilmiş veya uçuşla eşleşmeyen PNR’ler dosyada tutarsızlık yaratır. Bilet veya rezervasyon çıktısında isim, tarih ve PNR’nin okunaklı olması gerekir."
+      },
+      {
+        "q": "Hangi Schengen ülkesinden başvurmalıyım?",
+        "a": "Schengen kuralına göre başvuru çoğunlukla en uzun süre kalacağınız ülkeye yapılır. Kalış süreleri eşitse ilk giriş yapacağınız ülke dikkate alınabilir. Tur programınızda hangi ülkede kaç gün kalacağınız net yazılmalıdır."
+      },
+      {
+        "q": "Tur programında ülkeler ayrı ayrı yazılmalı mı?",
+        "a": "Evet. Turistik başvurularda günlük program veya özet planda ziyaret edilecek ülkeler, şehirler ve konaklama günleri belirtilmelidir. Bu bilgi hem hangi konsolosluğa başvuracağınızı hem de seyahat tutarlılığını gösterir."
+      },
+      {
+        "q": "Seyahat sağlık sigortası zorunlu mu?",
+        "a": "Çoğu Schengen başvurusunda tüm seyahat süresini kapsayan, Schengen bölgesinde geçerli ve asgari teminat şartlarını (çoğunlukla en az 30.000 €) karşılayan sağlık sigortası istenir. Poliçe tarihleri pasaport ve uçuşla uyumlu olmalıdır."
+      },
+      {
+        "q": "Yerleşim yeri belgesi normal mi, tarihçeli mi olmalı?",
+        "a": "Ülkeye göre değişir. Bazı başvurular standart yerleşim yeri belgesini kabul eder; bazıları son dönem adres değişikliklerini görmek için tarihçeli belge ister. e-Devletten güncel çıktı alın."
+      },
+      {
+        "q": "Dosya neden yeniden düzenlenir veya ek belge istenir?",
+        "a": "Eksik belge, pasaportla uyuşmayan form alanı, süresi dolmuş rezervasyon, yanlış fotoğraf veya yanlış konsolosluk seçimi en sık nedenlerdir. Ülke kuralları değiştiğinde liste güncellenebilir; son kontrolü başvuru merkezinden yapın."
+      },
+      {
+        "q": "VisaStep vize verir mi, ne iş yapar?",
+        "a": "Hayır — vize kararını konsolosluk veya başvuru merkezi verir. VisaStep form hazırlığı, belge checklist’i ve randevu sürecinde rehberlik sunan bir operasyon platformudur."
+      },
+      {
+        "q": "Verilerim nereye gidiyor?",
+        "a": "Form önce tarayıcınızda taslak olarak saklanır; gönderimde JSON çıktısı ve WhatsApp iletişimi kullanılır. Toplu veritabanında uzun süreli saklama yapılmaz; ayrıntılar KVKK metninde."
+      },
+      {
+        "q": "Resmî başvuruyu ben mi gönderirim?",
+        "a": "Evet. DS-160, Schengen formu ve randevu kayıtları resmî sistemler üzerinden sizin adınıza tamamlanır; konsolosluk harçları ve biyometri randevusuna da siz katılırsınız."
       }
     ]
   },
   "contact": {
     "title": "İletişim",
-    "body": "Ön değerlendirme için kısa bir mesaj bırakın; en geç bir iş günü içinde dönüş yapılır.",
+    "body": "Yazın — bir iş günü içinde döneriz.",
     "emailLabel": "E-posta",
     "whatsappLabel": "WhatsApp"
   },
@@ -114,12 +438,12 @@
     "messageLabel": "Mesaj",
     "submit": "Gönder",
     "sending": "Gönderiliyor…",
-    "success": "Mesajınız alındı. En geç bir iş günü içinde dönüş yapılır.",
+    "success": "Aldık — en geç bir iş günü içinde yazarız.",
     "error": "Gönderilemedi. Lütfen doğrudan e-posta veya WhatsApp ile yazın.",
     "requiredNote": "Ad, e-posta ve mesaj zorunludur."
   },
   "footer": {
-    "brandLine": "VisaStep · Online vize başvuru platformu",
+    "brandLine": "VisaStep · Online vize operasyon platformu",
     "rights": "Tüm hakları saklıdır.",
     "kvkk": "KVKK",
     "privacyNote": "Kişisel veriler yalnızca talebinizi yanıtlamak ve sözleşmeyi yürütmek için işlenir."

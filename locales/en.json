@@ -1,6 +1,8 @@
 {
-  "brandSubtitle": "Online visa application platform",
+  "brandSubtitle": "Online visa operations platform",
   "nav": {
+    "applications": "Applications",
+    "process": "Process",
     "howItWorks": "How it works",
     "services": "Services",
     "pricing": "Pricing",
@@ -22,30 +24,196 @@
     "whatsappFloatShow": "Show WhatsApp button"
   },
   "hero": {
-    "title": "VisaStep — online visa application platform",
-    "lead": "Guidance for your visa application online: completing forms, document checklists, and appointment steps end to end. The process is clear, documented, and easy to follow.",
-    "trust": "We are not a government authority; we do not issue or guarantee a visa — we provide consultancy only. Consular fees and policies change; always verify details on official sources.",
-    "ctaPrimary": "Start an application",
-    "ctaSecondary": "View services"
+    "title": "Prepare your visa application online, with control",
+    "lead": "Online visa application and appointment support — all countries, one operations flow.",
+    "tags": ["US", "Schengen"],
+    "highlights": [
+      "Form preparation support",
+      "Appointment process",
+      "WhatsApp communication",
+      "Step-by-step progress",
+      "Online case management"
+    ],
+    "disclaimer": "We don't issue visas. You pay consular fees.",
+    "ctaPrimary": "Start online form",
+    "ctaSecondary": "See application types"
+  },
+  "applicationTypes": {
+    "title": "Which applications?",
+    "subtitle": "Choose your purpose first — we'll guide you to the right flow.",
+    "purposeLabel": "Travel / application purpose",
+    "purposePlaceholder": "— Please select —",
+    "purposeParam": "amac",
+    "cta": "Start",
+    "selectFirst": "Select a purpose first",
+    "us": {
+      "badge": "United States",
+      "title": "US",
+      "desc": "DS-160, interview, and extra questions by visa type.",
+      "baseHref": "/basvuru/abd",
+      "purposes": [
+        { "value": "B1/B2", "label": "B1/B2 – Business + tourist" },
+        { "value": "F1", "label": "F1 – Student" },
+        { "value": "M1", "label": "M1 – Vocational" },
+        { "value": "J1", "label": "J1 – Exchange" },
+        { "value": "C1/D", "label": "C1/D – Crew (ship / flight)" },
+        { "value": "H1B", "label": "H1B – Specialty occupation" },
+        { "value": "L1", "label": "L1 – Intracompany transfer" },
+        { "value": "O1", "label": "O1 – Extraordinary ability" },
+        { "value": "R1", "label": "R1 – Religious worker" },
+        { "value": "OTHER", "label": "Other" }
+      ]
+    },
+    "schengen": {
+      "badge": "Schengen area",
+      "title": "Schengen",
+      "desc": "Tourist, business, or family visit — forms vary by country.",
+      "baseHref": "/basvuru/schengen",
+      "purposes": [
+        { "value": "turistik", "label": "Tourist" },
+        { "value": "ticari", "label": "Business" },
+        { "value": "aile", "label": "Family / friends visit" },
+        { "value": "ogrenci", "label": "Student (under 90 days)" }
+      ]
+    }
+  },
+  "processFlow": {
+    "title": "Process flow",
+    "subtitle": "Five steps from form to appointment",
+    "steps": [
+      { "title": "Enter info", "desc": "Share your form and documents" },
+      { "title": "Review", "desc": "We spot gaps and inconsistencies" },
+      { "title": "Approve", "desc": "You sign off the final version" },
+      { "title": "Appointment", "desc": "Booking and submission steps" },
+      { "title": "Tracking", "desc": "Written follow-up until your appointment" }
+    ]
+  },
+  "checklist": {
+    "title": "Document preparation guide",
+    "subtitle": "Helps you understand which papers are commonly prepared and why — informational only.",
+    "typeLabel": "Select application type",
+    "countryLabel": "Select country",
+    "viewAll": "View full list",
+    "modalClose": "Close",
+    "commonSection": "Common preparation (most US applications)",
+    "extraSection": "Often prepared for this visa type",
+    "jsonInfo": "In the VisaStep process you usually send completed form data (JSON), not uploads at this stage. This list is for interview and appointment-center preparation.",
+    "disclaimer": "Documents may vary by visa type and personal situation. We may flag missing or additional items during final review.",
+    "us": {
+      "baseNote": "Additional documents may apply depending on visa type.",
+      "basePreview": ["Valid passport", "US visa photo (5×5)", "DS-160 confirmation", "Old passports and visas", "Travel plan", "Financial overview", "Interview appointment"],
+      "base": ["Valid passport", "US visa photo (5×5)", "DS-160 confirmation page", "Old passports and prior visas", "Travel plan", "Financial overview", "Interview appointment confirmation"],
+      "types": {
+        "b1b2": {
+          "label": "B1/B2 — Tourism / Business",
+          "modalTitle": "B1/B2 — preparation list",
+          "preview": ["Employment / company papers", "Bank statements", "Ties to home country"],
+          "extra": ["Employment letter or company documents", "Pay slips or income proof", "Bank account statements", "Hotel or invitation details", "Travel plan", "Evidence of ties to your home country"],
+          "note": "Ties to Turkey (work, family, finances) are often discussed at the interview."
+        },
+        "f1": {
+          "label": "F1 — Student",
+          "modalTitle": "F1 — preparation list",
+          "preview": ["I-20", "SEVIS receipt", "Admission letter"],
+          "extra": ["Form I-20", "SEVIS fee receipt", "Admission letter", "Education history", "Sponsor or family financial documents", "Bank statements", "Diploma and transcripts", "English test results (if any)", "Study plan"],
+          "note": "Financial support and study plans are important preparation topics for F1."
+        },
+        "m1": {
+          "label": "M1 — Vocational",
+          "modalTitle": "M1 — preparation list",
+          "preview": ["School admission", "I-20", "Course plan"],
+          "extra": ["School admission documents", "I-20", "Financial support documents", "Training or course plan", "Prior education records"]
+        },
+        "j1": {
+          "label": "J1 — Exchange",
+          "modalTitle": "J1 — preparation list",
+          "preview": ["DS-2019", "Sponsor", "Program details"],
+          "extra": ["Form DS-2019", "Sponsor organization details", "Program information", "Financial support details", "Education or work history"]
+        },
+        "c1d": {
+          "label": "C1/D — Crew",
+          "modalTitle": "C1/D — preparation list",
+          "preview": ["Crew documents", "Company letter", "Contract"],
+          "extra": ["Seaman's book or crew documents", "Company letter", "Employment contract", "Maritime or aviation credentials", "Prior assignment records"]
+        },
+        "h1b": {
+          "label": "H1B — Work",
+          "modalTitle": "H1B — preparation list",
+          "preview": ["Employer sponsor", "Petition papers", "Degree"],
+          "extra": ["Employer sponsorship documents", "USCIS / petition documents", "Employment contract", "Degree and professional credentials", "CV", "Work history"],
+          "note": "Employer sponsorship and professional credentials are central for H1B."
+        },
+        "l1": {
+          "label": "L1 — Intracompany",
+          "modalTitle": "L1 — preparation list",
+          "preview": ["Company letter", "Transfer role", "Org link"],
+          "extra": ["Company letter", "Transfer explanation", "Current position abroad", "Organizational relationship", "Salary or role documents"]
+        },
+        "o1": {
+          "label": "O1 — Extraordinary ability",
+          "modalTitle": "O1 — preparation list",
+          "preview": ["Awards", "Press coverage", "Reference letters"],
+          "extra": ["Awards and achievements", "Press or media coverage", "Reference letters", "Portfolio", "Evidence of professional distinction", "Sponsorship documents"]
+        },
+        "r1": {
+          "label": "R1 — Religious worker",
+          "modalTitle": "R1 — preparation list",
+          "preview": ["Organization letter", "Role description", "Supporting docs"],
+          "extra": ["Organization letter", "Religious organization details", "Role description", "Supporting documents"]
+        },
+        "other": {
+          "label": "Other",
+          "modalTitle": "Other visa type — preparation",
+          "preview": ["Case-specific documents", "Process guidance"],
+          "extra": ["Additional documents depend on visa type", "We guide you as the process unfolds"]
+        }
+      }
+    },
+    "countries": {
+      "us": { "label": "US", "preview": [], "modalTitle": "", "full": [] },
+      "schengen": { "label": "Schengen", "preview": [], "modalTitle": "", "full": [] },
+      "general": { "label": "General", "preview": [], "modalTitle": "", "full": [] }
+    }
+  },
+  "commonMistakes": {
+    "title": "Most common mistakes",
+    "subtitle": "Getting the form wrong is the biggest fear — watch these",
+    "items": [
+      { "title": "Date format mix-up", "body": "Use one format throughout; match your passport." },
+      { "title": "Work info doesn't match papers", "body": "Job title, dates, and address must match your documents and interview." },
+      { "title": "Old visas missing", "body": "If you had a visa before, declare it and include old passports." },
+      { "title": "Vague travel plan", "body": "Clear return date and accommodation — vague plans raise refusal risk." }
+    ]
+  },
+  "whatsappCta": {
+    "label": "Start the form process",
+    "message": "Hi, I'd like help with my visa form process."
+  },
+  "landingDs160": {
+    "title": "US DS-160 form",
+    "lead": "We fill it in together — step by step, fewer mistakes.",
+    "cta": "Get DS-160 help",
+    "startForm": "Start the form",
+    "message": "Hi, I'd like help with my DS-160 form.",
+    "backHome": "Home"
   },
   "howItWorks": {
     "title": "How it works",
-    "intro": "Three short steps: contact form first, then WhatsApp to share documents; when the service ends, your data is erased.",
     "contactFormCta": "Go to contact form",
     "whatsappCta": "Message us on WhatsApp",
     "kvkkLink": "Privacy notice (KVKK)",
     "steps": [
       {
-        "title": "Fill in the form",
-        "body": "Leave a short message in the contact section so we understand your request and visa type."
+        "title": "Write to us",
+        "points": ["Send a message via the contact form", "Tell us which visa you need"]
       },
       {
-        "title": "Continue on WhatsApp",
-        "body": "Use WhatsApp to share documents securely and clarify details."
+        "title": "WhatsApp",
+        "points": ["Send your documents", "We fill any gaps together"]
       },
       {
-        "title": "Service completed",
-        "body": "When the consultancy is finished, your personal data are permanently deleted."
+        "title": "Done",
+        "points": ["We're finished", "We delete your data"]
       }
     ]
   },
@@ -53,59 +221,136 @@
     "title": "Services",
     "items": [
       {
-        "title": "Application & form guidance",
-        "body": "Understanding online forms, consistent answers, and common pitfalls. Drafting and review support."
+        "title": "Form",
+        "points": ["We fill it in together", "We check your draft"]
       },
       {
-        "title": "Document checklist",
-        "body": "Passport, photo, and purpose-specific documents aligned with your case."
+        "title": "Documents",
+        "points": ["We tell you what's needed", "Passport and photo"]
       },
       {
-        "title": "Appointments & official steps",
-        "body": "Step-by-step guidance through visa centre or consular scheduling, fees, and submission flows."
+        "title": "Appointment",
+        "points": ["Booking steps", "Fees and submission"]
       },
       {
-        "title": "Interview preparation",
-        "body": "Short, direct answers; how to summarize your itinerary and ties to your home country."
+        "title": "Interview",
+        "points": ["Short clear answers", "We nail down your travel plan"]
       }
     ]
   },
   "pricing": {
     "title": "Pricing",
-    "note": "Amounts below are starting service fees; the final quote depends on scope and case complexity. Consular and government fees are separate.",
+    "note": "Starting price; we'll agree the final amount. Consular fee is separate.",
     "plans": [
       {
-        "name": "Application package",
+        "name": "Form package",
         "price": "From 500 TRY",
-        "bullets": ["Form guidance", "Draft review", "Email follow-up"]
+        "bullets": ["We prepare your form together", "We check your draft", "Email back and forth"]
       },
       {
         "name": "Full package",
         "price": "From 1,500 TRY",
-        "bullets": ["Forms + document list", "Appointment & official steps", "Interview prep"]
+        "bullets": ["Form + documents", "Appointment steps", "Interview prep"]
       }
     ]
   },
   "faq": {
     "title": "Frequently asked questions",
+    "subtitle": "Common form and document pitfalls — rules vary by country; confirm the latest checklist with your application centre.",
     "items": [
       {
-        "q": "Do you issue the visa?",
-        "a": "No. Only the relevant consulate or authority decides. We advise on preparation, documents, and the process."
+        "q": "How recent must my biometric photo be?",
+        "a": "For US and Schengen applications, photos are usually expected within the last 6 months. Older photos, wrong size, or incorrect background often mean the file must be redone."
       },
       {
-        "q": "Do I submit the online application myself?",
-        "a": "Yes. You submit through the official system; we assist with preparation and review."
+        "q": "Do photo sizes differ by country?",
+        "a": "Yes. The US typically uses 5×5 cm (2×2 in); Schengen usually 3.5×4.5 cm. Face ratio and background rules can also differ."
       },
       {
-        "q": "How long does it take?",
-        "a": "It depends on complexity. After the initial call we confirm scope and timeline in writing."
+        "q": "Should I fill the form in Turkish?",
+        "a": "It depends. Some Schengen forms start in Turkish but later sections require English. The US DS-160 is entirely in English. Check the official form for your destination."
+      },
+      {
+        "q": "Can I use Turkish characters and lowercase letters?",
+        "a": "Many online systems reject Turkish characters (ğ, ü, ş, ı, ö, ç) and lowercase. Names and addresses should match the passport’s Latin spelling, often in UPPERCASE. Special characters in some fields can cause errors."
+      },
+      {
+        "q": "Must form data match the passport exactly?",
+        "a": "Yes. Name, date of birth, passport number, and issue/expiry dates should match the red zone and MRZ line. Small mismatches can trigger extra checks or document requests."
+      },
+      {
+        "q": "How many months of bank statements are required?",
+        "a": "Varies by country. Some Schengen applications ask for 3 months, others 6. Stamped/signed bank printouts or approved e-government exports are often required."
+      },
+      {
+        "q": "How much balance should I show?",
+        "a": "There is no fixed amount. It depends on trip length, accommodation, flights, and daily spending. Some countries use a daily minimum logic. Sponsors may need their own financial proof."
+      },
+      {
+        "q": "Which type of civil registry extract do I need?",
+        "a": "A full (“vukuatlı”) extract showing family members and marital status is often requested. A basic extract may not be enough. Use a current dated print from e-government or the civil registry."
+      },
+      {
+        "q": "Why do married women submit maiden-name proof?",
+        "a": "If old passports, diplomas, or prior visas show a different surname, consulates may ask for a link. A full civil registry extract and marriage certificate copy help establish this."
+      },
+      {
+        "q": "What should an employer / company letter include?",
+        "a": "Usually job title, start date, salary or role, travel dates, approved leave, signatory name and signature, and company stamp. Travel purpose and return plan should be clear; vague letters weaken the file."
+      },
+      {
+        "q": "Are company documents (trade registry, tax plate, etc.) required?",
+        "a": "Often for business and employee applications: activity certificate, tax plate, signature circular, trade registry, social security record. Lists vary by country and centre."
+      },
+      {
+        "q": "Must hotel bookings be “real”?",
+        "a": "Some countries accept reservations only; others want verifiable accommodation. Bookings made with a real card on major platforms, with visible cancellation terms, are commonly accepted; fake or expired bookings cause problems."
+      },
+      {
+        "q": "Must I buy flights before applying?",
+        "a": "Varies. Many Schengen files accept round-trip reservations; some centres or countries want purchased tickets. Reservations should be active and verifiable."
+      },
+      {
+        "q": "Why does the flight PNR matter?",
+        "a": "The PNR confirms the booking in the airline system. Invalid, cancelled, or mismatched PNRs create inconsistencies. Name, dates, and PNR should be readable on the printout."
+      },
+      {
+        "q": "Which Schengen country should I apply to?",
+        "a": "Under Schengen rules, apply mainly to the country where you stay longest. If stays are equal, the first entry country may apply. Your itinerary should state days per country clearly."
+      },
+      {
+        "q": "Should my tour itinerary list each country?",
+        "a": "Yes. For tourism, daily or summary plans should list countries, cities, and nights. This supports both consulate choice and travel consistency."
+      },
+      {
+        "q": "Is travel health insurance mandatory?",
+        "a": "Most Schengen applications require insurance covering the full trip, valid in Schengen, and meeting minimum coverage (often at least €30,000). Policy dates must align with passport and flights."
+      },
+      {
+        "q": "Standard or historical proof of address?",
+        "a": "Varies. Some accept a standard residence certificate; others want a historical record of address changes. Use a current e-government export where possible."
+      },
+      {
+        "q": "Why is a file revised or extra documents requested?",
+        "a": "Missing documents, passport mismatches, expired reservations, wrong photos, or wrong consulate choice are common causes. Rules change — recheck with your application centre."
+      },
+      {
+        "q": "Does VisaStep issue visas?",
+        "a": "No — consulates or application centres decide. VisaStep helps with form preparation, document checklists, and guided appointment workflow."
+      },
+      {
+        "q": "Where does my data go?",
+        "a": "Drafts save in your browser; submission uses JSON output and WhatsApp. We do not store bulk data long-term; see our privacy notice."
+      },
+      {
+        "q": "Do I submit the official application myself?",
+        "a": "Yes. DS-160, Schengen forms, and appointments are completed through official systems; you attend biometrics and pay consular fees."
       }
     ]
   },
   "contact": {
     "title": "Contact",
-    "body": "Send a short message for a preliminary review; we reply within one business day.",
+    "body": "Write to us — we reply within one business day.",
     "emailLabel": "Email",
     "whatsappLabel": "WhatsApp"
   },
@@ -114,12 +359,12 @@
     "messageLabel": "Message",
     "submit": "Send",
     "sending": "Sending…",
-    "success": "We received your message. We will reply within one business day.",
+    "success": "Got it — we'll write back within one business day.",
     "error": "Could not send. Please email or message us on WhatsApp instead.",
     "requiredNote": "Name, email, and message are required."
   },
   "footer": {
-    "brandLine": "VisaStep · Online visa application platform",
+    "brandLine": "VisaStep · Online visa operations platform",
     "rights": "All rights reserved.",
     "kvkk": "Privacy notice",
     "privacyNote": "Personal data is processed only to respond to your request and perform the contract."

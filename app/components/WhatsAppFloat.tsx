@@ -1,11 +1,14 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
 import { homeCopy, type Locale } from "@/lib/locales/home";
-import { contactWhatsappE164 } from "@/lib/seo";
+import { whatsappHref } from "@/lib/whatsapp";
 import { readLocale, subscribeLocale } from "@/lib/visastep-prefs";
 
 const WA_FLOAT_COLLAPSED_KEY = "visastep-wa-float-collapsed";
+const DS160_PATH = "/abd-ds160-formu";
+const BASVURU_PREFIX = "/basvuru";
 
 function readCollapsed(): boolean {
   if (typeof window === "undefined") return false;
@@ -36,12 +39,24 @@ function WhatsAppGlyph({ className }: { className?: string }) {
 }
 
 export function WhatsAppFloat() {
+  const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(readCollapsed);
 
   const locale = useSyncExternalStore(subscribeLocale, readLocale, () => "tr" as Locale);
-  const t = useMemo(() => homeCopy[locale].a11y, [locale]);
+  const t = useMemo(() => homeCopy[locale], [locale]);
+  const a11y = t.a11y;
 
-  const waHref = `https://wa.me/${contactWhatsappE164}`;
+  const onDs160 = pathname === DS160_PATH;
+  const onBasvuru =
+    pathname === BASVURU_PREFIX ||
+    pathname.startsWith(`${BASVURU_PREFIX}/`);
+  const label = onBasvuru
+    ? t.whatsappCta.label
+    : onDs160
+      ? t.landingDs160.cta
+      : t.whatsappCta.label;
+  const message = onDs160 ? t.landingDs160.message : t.whatsappCta.message;
+  const waHref = whatsappHref(message);
 
   const expand = useCallback(() => {
     setCollapsed(false);
@@ -58,8 +73,8 @@ export function WhatsAppFloat() {
       <button
         type="button"
         onClick={expand}
-        title={t.whatsappFloatShow}
-        aria-label={t.whatsappFloatShow}
+        title={a11y.whatsappFloatShow}
+        aria-label={`${a11y.whatsappFloatShow}: ${label}`}
         className="touch-manipulation fixed right-0 top-[38%] z-[60] -translate-y-1/2 rounded-l-xl border border-r-0 border-emerald-600/30 bg-[#25D366] py-3 pl-2.5 pr-1.5 text-white shadow-lg transition hover:bg-[#20bd5a] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#25D366] dark:border-emerald-500/40"
       >
         <WhatsAppGlyph className="h-7 w-7" />
@@ -68,13 +83,13 @@ export function WhatsAppFloat() {
   }
 
   return (
-    <div className="pointer-events-none fixed bottom-6 right-4 z-[60] flex flex-col items-end gap-2 sm:bottom-8 sm:right-6">
+    <div className="wa-float-safe pointer-events-none fixed z-[60] flex flex-col items-end gap-2">
       <div className="pointer-events-auto flex flex-col items-end gap-2">
         <button
           type="button"
           onClick={collapse}
-          title={t.whatsappFloatHide}
-          aria-label={t.whatsappFloatHide}
+          title={a11y.whatsappFloatHide}
+          aria-label={a11y.whatsappFloatHide}
           className="touch-manipulation flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-md transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-navy-900 focus-visible:ring-offset-2 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white dark:focus-visible:ring-sky-500"
         >
           <svg className="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
@@ -85,11 +100,12 @@ export function WhatsAppFloat() {
           href={waHref}
           target="_blank"
           rel="noopener noreferrer"
-          title={t.whatsappFloatLink}
-          aria-label={t.whatsappFloatLink}
-          className="touch-manipulation flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg ring-4 ring-white/40 transition hover:bg-[#20bd5a] hover:ring-white/60 focus:outline-none focus-visible:ring-4 focus-visible:ring-navy-900 focus-visible:ring-offset-2 dark:ring-slate-900/50 dark:focus-visible:ring-sky-400"
+          title={label}
+          aria-label={label}
+          className="touch-manipulation flex max-w-[min(100vw-2rem,18rem)] items-center gap-2.5 rounded-full bg-[#25D366] py-3 pl-4 pr-5 text-white shadow-lg ring-4 ring-white/40 transition hover:bg-[#20bd5a] hover:ring-white/60 focus:outline-none focus-visible:ring-4 focus-visible:ring-navy-900 focus-visible:ring-offset-2 dark:ring-slate-900/50 dark:focus-visible:ring-sky-400"
         >
-          <WhatsAppGlyph className="h-8 w-8" />
+          <WhatsAppGlyph className="h-7 w-7 shrink-0" />
+          <span className="text-sm font-semibold leading-tight">{label}</span>
         </a>
       </div>
     </div>

@@ -8,7 +8,13 @@ import { SiteLogo } from "@/app/components/SiteLogo";
 import { homeCopy } from "@/lib/locales/home";
 import type { Locale } from "@/lib/locales/home";
 import { contactEmail, contactPhoneDisplay, contactWhatsappE164 } from "@/lib/seo";
+import { whatsappHref } from "@/lib/whatsapp";
 import { readLocale, subscribeLocale } from "@/lib/visastep-prefs";
+import { ApplicationTypeCards } from "./ApplicationTypeCards";
+import { BulletList } from "./BulletList";
+import { CommonMistakes } from "./CommonMistakes";
+import { DocumentChecklist } from "./DocumentChecklist";
+import { ProcessFlow } from "./ProcessFlow";
 
 export function HomePage() {
   const locale = useSyncExternalStore(subscribeLocale, readLocale, () => "tr" as Locale);
@@ -54,6 +60,7 @@ export function HomePage() {
   );
 
   const t = useMemo(() => homeCopy[locale], [locale]);
+  const waStartHref = whatsappHref(t.whatsappCta.message);
 
   return (
     <SiteLayout>
@@ -61,23 +68,43 @@ export function HomePage() {
         <DividerBeam />
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
           <div className="max-w-3xl">
-            <h1 className="text-3xl font-semibold tracking-tight text-navy-900 sm:text-4xl lg:text-[2.5rem] lg:leading-tight dark:text-slate-50">
+            <p className="text-sm font-medium uppercase tracking-wide text-sky-600 dark:text-sky-400">
+              {t.brandSubtitle}
+            </p>
+            <h1 className="mt-3 text-3xl font-semibold tracking-tight text-navy-900 sm:text-4xl lg:text-[2.5rem] lg:leading-tight dark:text-slate-50">
               {t.hero.title}
             </h1>
-            <p className="mt-5 text-lg leading-relaxed text-slate-700 sm:text-xl dark:text-slate-300">{t.hero.lead}</p>
-            <p className="mt-4 border-l-4 border-navy-900 pl-4 text-sm leading-relaxed text-slate-600 sm:text-base dark:border-sky-500 dark:text-slate-400">
-              {t.hero.trust}
-            </p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <a
-                href="#iletisim"
-                className="inline-flex items-center justify-center rounded-md bg-navy-900 px-6 py-3 text-center text-sm font-semibold text-white transition hover:bg-navy-800 dark:bg-sky-600 dark:hover:bg-sky-500"
+            <p className="mt-4 text-lg text-slate-700 dark:text-slate-300">{t.hero.lead}</p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {t.hero.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-400"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+            <BulletList items={t.hero.highlights} />
+            <p className="mt-5 text-xs text-slate-500 dark:text-slate-500">{t.hero.disclaimer}</p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-stretch">
+              <Link
+                href="/basvuru"
+                className="touch-manipulation inline-flex min-h-[48px] items-center justify-center rounded-md bg-navy-900 px-6 py-3 text-center text-sm font-semibold text-white transition hover:bg-navy-800 dark:bg-sky-600 dark:hover:bg-sky-500"
               >
                 {t.hero.ctaPrimary}
+              </Link>
+              <a
+                href={waStartHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="touch-manipulation inline-flex min-h-[48px] items-center justify-center rounded-md bg-[#25D366] px-6 py-3 text-center text-sm font-semibold text-white transition hover:bg-[#20bd5a]"
+              >
+                {t.whatsappCta.label}
               </a>
               <a
-                href="#hizmetler"
-                className="inline-flex items-center justify-center rounded-md border border-slate-300 bg-white px-6 py-3 text-center text-sm font-semibold text-navy-900 transition hover:border-navy-900 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-slate-500 dark:hover:bg-slate-800"
+                href="#basvurular"
+                className="touch-manipulation inline-flex min-h-[48px] items-center justify-center rounded-md border border-slate-300 bg-white px-6 py-3 text-center text-sm font-semibold text-navy-900 transition hover:border-navy-900 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-slate-500 dark:hover:bg-slate-800"
               >
                 {t.hero.ctaSecondary}
               </a>
@@ -86,106 +113,64 @@ export function HomePage() {
         </div>
       </section>
 
-      <section
-        id="nasil-calisir"
-        className="scroll-mt-20 border-b border-slate-100 bg-white py-14 dark:border-slate-800 dark:bg-slate-950 sm:py-16"
-      >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-semibold text-navy-900 dark:text-slate-50">{t.howItWorks.title}</h2>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">{t.howItWorks.intro}</p>
-          <ol className="mt-10 grid list-none gap-8 md:grid-cols-3" role="list">
-            {t.howItWorks.steps.map((step, index) => (
-              <li key={step.title} className="flex gap-4">
-                <span
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy-900 text-sm font-bold text-white dark:bg-sky-600"
-                  aria-hidden
-                >
-                  {index + 1}
-                </span>
-                <div className="min-w-0">
-                  <h3 className="font-semibold text-navy-900 dark:text-slate-100">{step.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{step.body}</p>
-                  {index === 0 ? (
-                    <a
-                      href="#iletisim"
-                      className="mt-3 inline-flex text-sm font-semibold text-sky-600 underline decoration-sky-600/40 underline-offset-2 hover:text-sky-500 dark:text-sky-400 dark:decoration-sky-400/40 dark:hover:text-sky-300"
-                    >
-                      {t.howItWorks.contactFormCta}
-                    </a>
-                  ) : null}
-                  {index === 1 ? (
-                    <a
-                      href={`https://wa.me/${contactWhatsappE164}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-3 inline-flex text-sm font-semibold text-sky-600 underline decoration-sky-600/40 underline-offset-2 hover:text-sky-500 dark:text-sky-400 dark:decoration-sky-400/40 dark:hover:text-sky-300"
-                    >
-                      {t.howItWorks.whatsappCta}
-                    </a>
-                  ) : null}
-                  {index === 2 ? (
-                    <p className="mt-3">
-                      <Link
-                        href="/kvkk"
-                        className="text-sm font-semibold text-sky-600 underline decoration-sky-600/40 underline-offset-2 hover:text-sky-500 dark:text-sky-400 dark:decoration-sky-400/40 dark:hover:text-sky-300"
-                      >
-                        {t.howItWorks.kvkkLink}
-                      </Link>
-                    </p>
-                  ) : null}
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section id="hizmetler" className="scroll-mt-20 py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-semibold text-navy-900 dark:text-slate-50">{t.services.title}</h2>
-          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {t.services.items.map((item) => (
-              <li
-                key={item.title}
-                className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm transition hover:border-slate-300 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-slate-600"
-              >
-                <h3 className="font-semibold text-navy-900 dark:text-slate-100">{item.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{item.body}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <ApplicationTypeCards copy={t.applicationTypes} />
+      <ProcessFlow copy={t.processFlow} />
+      <CommonMistakes copy={t.commonMistakes} />
+      <DocumentChecklist copy={t.checklist} />
 
       <section
         id="fiyatlar"
-        className="scroll-mt-20 border-y border-slate-100 bg-slate-50 py-16 sm:py-20 dark:border-slate-800 dark:bg-slate-900/50"
+        className="scroll-mt-20 border-b border-slate-100 bg-white py-14 dark:border-slate-800 dark:bg-slate-950 sm:py-16"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-semibold text-navy-900 dark:text-slate-50">{t.pricing.title}</h2>
-          <p className="mt-3 max-w-2xl text-sm text-slate-600 dark:text-slate-400">{t.pricing.note}</p>
-          <div className="mt-10 grid gap-6 lg:grid-cols-2">
+          <p className="mt-2 max-w-xl text-sm text-slate-600 dark:text-slate-400">{t.pricing.note}</p>
+          <div className="mt-8 grid gap-6 lg:grid-cols-2">
             {t.pricing.plans.map((plan) => (
               <div
                 key={plan.name}
-                className="rounded-lg border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-700 dark:bg-slate-900"
+                className="rounded-lg border border-slate-200 bg-slate-50/80 p-6 dark:border-slate-700 dark:bg-slate-900/50"
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="text-lg font-semibold text-navy-900 dark:text-slate-100">{plan.name}</h3>
                   <p className="text-sm font-medium text-slate-700 dark:text-slate-300">{plan.price}</p>
                 </div>
-                <ul className="mt-6 space-y-2 text-sm text-slate-600 dark:text-slate-400">
-                  {plan.bullets.map((b) => (
-                    <li key={b} className="flex gap-2">
-                      <span
-                        className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-900 dark:bg-sky-500"
-                        aria-hidden
-                      />
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </ul>
+                <BulletList items={plan.bullets} />
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="sss"
+        className="scroll-mt-20 border-b border-slate-200 bg-slate-50 py-16 sm:py-20 dark:border-slate-800 dark:bg-slate-900/50"
+      >
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl font-semibold text-navy-900 dark:text-slate-50">{t.faq.title}</h2>
+          {t.faq.subtitle ? (
+            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{t.faq.subtitle}</p>
+          ) : null}
+          <div className="mt-8 divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white dark:divide-slate-700 dark:border-slate-700 dark:bg-slate-900">
+            {t.faq.items.map((item) => (
+              <details key={item.q} className="group px-5 py-4">
+                <summary className="cursor-pointer list-none font-medium text-navy-900 marker:content-none dark:text-slate-100 [&::-webkit-details-marker]:hidden">
+                  <span className="flex items-start justify-between gap-3">
+                    <span>{item.q}</span>
+                    <svg
+                      className="mt-1 h-4 w-4 shrink-0 text-slate-400 transition group-open:rotate-180 dark:text-slate-500"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      aria-hidden
+                    >
+                      <path d="M4 6l4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                </summary>
+                <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{item.a}</p>
+              </details>
             ))}
           </div>
         </div>
@@ -201,7 +186,7 @@ export function HomePage() {
                 </span>
                 <h2 className="text-2xl font-semibold">{t.contact.title}</h2>
               </div>
-              <p className="mt-4 text-sm leading-relaxed text-slate-200">{t.contact.body}</p>
+              <p className="mt-4 text-sm text-slate-300">{t.contact.body}</p>
               <p className="mt-6 text-sm text-slate-300">
                 <span className="font-medium text-white">{t.contact.emailLabel}:</span>{" "}
                 <a
@@ -297,37 +282,6 @@ export function HomePage() {
                 <p className="text-xs text-slate-400">{t.contactForm.requiredNote}</p>
               )}
             </form>
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="sss"
-        className="scroll-mt-20 border-t border-slate-200 bg-slate-50 py-16 sm:py-20 dark:border-slate-800 dark:bg-slate-900/50"
-      >
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-semibold text-navy-900 dark:text-slate-50">{t.faq.title}</h2>
-          <div className="mt-8 divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white dark:divide-slate-700 dark:border-slate-700 dark:bg-slate-900">
-            {t.faq.items.map((item) => (
-              <details key={item.q} className="group px-5 py-4">
-                <summary className="cursor-pointer list-none font-medium text-navy-900 marker:content-none dark:text-slate-100 [&::-webkit-details-marker]:hidden">
-                  <span className="flex items-start justify-between gap-3">
-                    <span>{item.q}</span>
-                    <svg
-                      className="mt-1 h-4 w-4 shrink-0 text-slate-400 transition group-open:rotate-180 dark:text-slate-500"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      aria-hidden
-                    >
-                      <path d="M4 6l4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </span>
-                </summary>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{item.a}</p>
-              </details>
-            ))}
           </div>
         </div>
       </section>
