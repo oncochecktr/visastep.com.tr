@@ -9,5 +9,10 @@
   "home": "Home",
   "minRead": "min read",
   "updated": "Updated",
-  "published": "Published"
+  "published": "Published",
+  "relatedTitle": "Related articles",
+  "allPosts": "All blog articles",
+  "ds160ServiceLink": "DS-160 form support — VisaStep",
+  "ds160GuidesTitle": "DS-160 and US visa guides",
+  "ds160GuidesLead": "Step-by-step articles on the form, documents, and interview."
 }

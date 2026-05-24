@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Ds160LandingPage } from "@/app/components/landing/Ds160LandingPage";
+import { getPublishedPosts } from "@/lib/blog";
 import { getSiteUrl } from "@/lib/site";
 import { siteBrand, siteOgImage } from "@/lib/seo";
 
@@ -34,5 +35,6 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function AbdDs160FormPage() {
-  return <Ds160LandingPage />;
+  const guidePosts = getPublishedPosts().slice(0, 5);
+  return <Ds160LandingPage guidePosts={guidePosts} />;
 }

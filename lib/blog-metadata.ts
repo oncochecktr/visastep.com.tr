@@ -18,6 +18,7 @@ export function buildBlogIndexMetadata(meta: { title: string; description: strin
   return {
     title: meta.title,
     description: meta.description,
+    robots: { index: true, follow: true },
     alternates: { canonical: url.toString() },
     openGraph: {
       type: "website",
@@ -57,6 +58,7 @@ export function buildBlogPostMetadata(post: BlogPost, primaryLocale: Locale = "t
     title: content.title,
     description: content.description,
     keywords: content.keywords,
+    robots: { index: true, follow: true },
     alternates: {
       canonical: url.toString(),
       languages,

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { HomePage } from "./components/home/HomePage";
+import { getPublishedPosts } from "@/lib/blog";
 import { getSiteUrl } from "@/lib/site";
 import { siteBrand, siteOgImage } from "@/lib/seo";
 
@@ -35,5 +36,6 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function Home() {
-  return <HomePage />;
+  const latestPosts = getPublishedPosts().slice(0, 4);
+  return <HomePage latestPosts={latestPosts} />;
 }

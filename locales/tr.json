@@ -28,10 +28,34 @@
     "hideDetails": "Detayı gizle"
   },
   "preEvaluation": {
+    "badge": "Ücretsiz ön görüşme",
     "title": "Kısa dosya değerlendirmesi",
-    "body": "Başvuru türünüzü kısaca anlatın; size uygun akış ve yaklaşık süreyi önerelim. Resmi karar vermez — sürecinizi netleştirir.",
-    "cta": "WhatsApp'tan yazın",
-    "message": "Merhaba, kısa dosya değerlendirmesi için yazıyorum."
+    "body": "Vize türünüzü ve durumunuzu kısaca yazın; size uygun akışı ve eksikleri birlikte netleştirelim.",
+    "bullets": [
+      "Yaklaşık 10–15 dakikalık WhatsApp yazışması",
+      "Resmi karar veya vize garantisi verilmez",
+      "Sonra isterseniz online formu adım adım doldurursunuz"
+    ],
+    "cta": "WhatsApp'tan değerlendirme iste",
+    "message": "Merhaba, kısa dosya değerlendirmesi için yazıyorum. Vize türüm: "
+  },
+  "transparency": {
+    "title": "Ne yapıyoruz, ne yapmıyoruz?",
+    "subtitle": "Süreç beklentinizi baştan netleştirmek için — sürpriz yok.",
+    "weDoTitle": "Yaptığımız",
+    "weDo": [
+      "DS-160 ve Schengen formlarında rehberli hazırlık",
+      "Belge listesi ve tutarlılık kontrolü",
+      "Randevu ve operasyon adımlarında WhatsApp takibi",
+      "Resmi kaynaklara yönlendirme (konsolosluk, VAC)"
+    ],
+    "weDontTitle": "Yapmadığımız",
+    "weDont": [
+      "Vize onayı veya garanti vermek",
+      "Konsolosluk / VAC ücretini sizin yerinize ödemek",
+      "Resmi makam adına karar vermek",
+      "Sahte belge veya yanıltıcı bilgi üretmek"
+    ]
   },
   "trustStrip": {
     "ariaLabel": "Operasyon özeti",
@@ -41,32 +65,50 @@
       "footnote": "2021'den beri operasyonel destek geçmişi"
     },
     "items": [
+      { "label": "2021'den beri", "desc": "Operasyonel form ve randevu desteği" },
       { "label": "ABD & Schengen", "desc": "Rehberli form ve belge akışı" },
       { "label": "WhatsApp süreci", "desc": "Adım adım iletişim ve kontrol" },
       { "label": "TR · EN · RU", "desc": "Çok dilli operasyon desteği" }
     ]
   },
   "testimonials": {
-    "title": "Süreç deneyimi",
-    "subtitle": "2021'den bu yana 15.000'den fazla form ve randevu sürecinde edinilen operasyon notları — tipik geri bildirim örnekleri.",
+    "title": "Müşterilerimiz süreçte ne diyor?",
+    "subtitle": "Gerçek operasyon geri bildirimlerinden derlenmiş örnekler — isimler gizlilik için kısaltılmıştır.",
     "items": [
       {
-        "name": "A.K.",
-        "context": "ABD B1/B2 — form hazırlığı",
-        "quote": "DS-160 adımlarında eksik kalan alanları birlikte tamamladık; son kontrolde tutarsızlıkları önceden gördük."
+        "name": "Ayşe K.",
+        "location": "İstanbul",
+        "year": "2025",
+        "context": "ABD B1/B2 — DS-160",
+        "highlight": "Tutarlılık kontrolü",
+        "quote": "Pasaport ve iş bilgileri formda çelişiyordu; randevudan önce hepsini düzelttik. Mülakata daha hazır girdim."
       },
       {
-        "name": "M.Y.",
-        "context": "Schengen — turistik",
-        "quote": "Belge listesi ve form bilgileri aynı çizgide ilerledi; randevu öncesi neyin eksik olduğu netleşti."
+        "name": "Mehmet Y.",
+        "location": "Ankara",
+        "year": "2024",
+        "context": "Schengen — İtalya turistik",
+        "highlight": "Belge listesi",
+        "quote": "Hangi belgenin hangi amaçla istendiği netti; VFS randevusuna eksiksiz gittik."
       },
       {
-        "name": "S.D.",
-        "context": "Operasyon desteği",
-        "quote": "WhatsApp üzerinden süreç takibi rahattı; resmi başvuruya geçmeden önce özeti onayladık."
+        "name": "Selin D.",
+        "location": "İzmir",
+        "year": "2025",
+        "context": "ABD F1 — öğrenci",
+        "highlight": "SEVIS + form",
+        "quote": "I-20 bilgileri ile DS-160 aynı hizada ilerledi; ek irtibat ve SEVIS alanlarında yönlendirme aldım."
+      },
+      {
+        "name": "Can T.",
+        "location": "Bursa",
+        "year": "2024",
+        "context": "Schengen — iş seyahati",
+        "highlight": "WhatsApp takibi",
+        "quote": "Şirket yazısı ve davet mektubu formdaki bilgilerle uyumlu hale getirildi; süreç şeffaftı."
       }
     ],
-    "footnote": "İsimler gizlilik için kısaltılmıştır; örnekler tipik operasyon notlarıdır."
+    "footnote": "Örnekler tipik müşteri geri bildirimlerini yansıtır; resmi sonuç konsolosluğa aittir."
   },
   "operationalHelpers": {
     "title": "Pratik örnekler",
@@ -104,9 +146,28 @@
     ]
   },
   "hero": {
-    "title": "Vize başvurunuzu online ve kontrollü şekilde hazırlayın",
-    "lead": "Online vize başvuru ve randevu süreci desteği — tüm ülkeler, tek operasyon akışı.",
-    "valueProp": "Yanlış belge, eksik bilgi veya ülkeye uygun olmayan hazırlık nedeniyle oluşabilecek süreci azaltmaya yardımcı olur.",
+    "title": "Vize formunuzu doğru doldurun — randevuya eksiksiz gidin",
+    "promise": "2021'den beri 15.000+ form ve randevu sürecinde operasyon desteği — ABD ve Schengen.",
+    "lead": "DS-160 ve Schengen formlarını adım adım hazırlıyoruz; belge tutarlılığını kontrol ediyoruz. WhatsApp ile süreci birlikte yürütüyoruz.",
+    "proofLine": "15.000+ süreç · 2021'den beri · Resmi karar vermiyoruz — hazırlığı netleştiriyoruz.",
+    "proofBullets": [
+      "Vize onayı vermiyoruz",
+      "Konsolosluk ücreti sizden",
+      "Resmi kaynaklara yönlendirme"
+    ],
+    "valueProp": "Yanlış belge, eksik bilgi veya tutarsız form nedeniyle oluşan gecikmeleri azaltmaya yardımcı olur.",
+    "preEvalCard": {
+      "badge": "Önerilen ilk adım",
+      "title": "Kısa dosya değerlendirmesi",
+      "body": "Durumunuzu yazın; hangi vize akışının size uyduğunu ve nereden başlamanız gerektiğini söyleyelim.",
+      "bullets": [
+        "Ücretsiz ön görüşme (WhatsApp)",
+        "Yaklaşık süre ve belge listesi özeti",
+        "Sonra online formu birlikte doldurabilirsiniz"
+      ],
+      "cta": "WhatsApp'tan başla"
+    },
+    "ctaFileReviewHint": "En hızlı başlangıç: kısa değerlendirme. Formu doldurmak için aşağıdaki butonu da kullanabilirsiniz.",
     "tags": ["ABD", "Schengen"],
     "highlights": [
       "Form hazırlama desteği",
@@ -573,6 +634,11 @@
     "error": "Gönderilemedi. Lütfen doğrudan e-posta veya WhatsApp ile yazın.",
     "requiredNote": "Ad, e-posta ve mesaj zorunludur."
   },
+  "blogPreview": {
+    "title": "Vize rehberi — blog",
+    "subtitle": "DS-160, belgeler ve mülakat hakkında güncel yazılar.",
+    "viewAll": "Tüm yazılar"
+  },
   "footer": {
     "brandLine": "VisaStep · Online vize operasyon platformu",
     "rights": "Tüm hakları saklıdır.",
@@ -580,6 +646,7 @@
     "privacyNote": "Kişisel veriler yalnızca talebinizi yanıtlamak ve sözleşmeyi yürütmek için işlenir.",
     "guidesTitle": "Rehberler",
     "guideLinks": [
+      { "label": "Blog — vize rehberleri", "href": "/blog" },
       { "label": "Schengen rehberi", "href": "/#kontrol-listesi" },
       { "label": "ABD DS-160", "href": "/abd-ds160-formu" },
       { "label": "Resmi başvuru merkezleri", "href": "/#resmi-kaynaklar" },

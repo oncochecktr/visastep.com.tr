@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BlogArticleJsonLd } from "@/app/components/blog/BlogArticleJsonLd";
 import { BlogPostClient } from "@/app/components/blog/BlogPostClient";
-import { getPublishedPostBySlug, getPublishedPosts } from "@/lib/blog";
+import { getPublishedPostBySlug, getPublishedPosts, getRelatedPosts } from "@/lib/blog";
 import { buildBlogPostMetadata } from "@/lib/blog-metadata";
 
 type PageProps = {
@@ -31,7 +31,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   return (
     <>
       <BlogArticleJsonLd post={post} locale="tr" />
-      <BlogPostClient post={post} />
+      <BlogPostClient post={post} relatedPosts={getRelatedPosts(slug)} />
     </>
   );
 }

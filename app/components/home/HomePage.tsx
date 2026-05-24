@@ -8,7 +8,9 @@ import type { Locale } from "@/lib/locales/home";
 import { contactEmail, contactPhoneDisplay, contactWhatsappE164 } from "@/lib/seo";
 import { whatsappHref } from "@/lib/whatsapp";
 import { readLocale, subscribeLocale } from "@/lib/visastep-prefs";
+import type { BlogPost } from "@/lib/blog";
 import { ApplicationTypeCards } from "./ApplicationTypeCards";
+import { BlogPreviewSection } from "./BlogPreviewSection";
 import { CommonMistakes } from "./CommonMistakes";
 import { DocumentChecklist } from "./DocumentChecklist";
 import { HeroSection } from "./HeroSection";
@@ -18,9 +20,10 @@ import { PreEvaluationCta } from "./PreEvaluationCta";
 import { PricingSection } from "./PricingSection";
 import { ProcessFlow } from "./ProcessFlow";
 import { TestimonialsStrip } from "./TestimonialsStrip";
+import { TransparencyStrip } from "./TransparencyStrip";
 import { homeHeadingClass, homeSectionClass, homeSectionInnerClass, homeSubheadingClass } from "./home-styles";
 
-export function HomePage() {
+export function HomePage({ latestPosts = [] }: { latestPosts?: BlogPost[] }) {
   const locale = useSyncExternalStore(subscribeLocale, readLocale, () => "tr" as Locale);
   const [contactStatus, setContactStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
@@ -71,10 +74,12 @@ export function HomePage() {
       <HeroSection brandSubtitle={t.brandSubtitle} copy={t.hero} fileReviewHref={fileReviewHref} />
 
       <HeroTrustStrip copy={t.trustStrip} />
+      <TransparencyStrip copy={t.transparency} />
       <TestimonialsStrip copy={t.testimonials} />
+      <PreEvaluationCta copy={t.preEvaluation} />
+      <BlogPreviewSection posts={latestPosts} copy={t.blogPreview} />
 
       <ApplicationTypeCards copy={t.applicationTypes} />
-      <PreEvaluationCta copy={t.preEvaluation} />
       <OperationalHelpers copy={t.operationalHelpers} />
       <ProcessFlow copy={t.processFlow} />
       <CommonMistakes copy={t.commonMistakes} />

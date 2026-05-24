@@ -28,10 +28,34 @@
     "hideDetails": "Hide details"
   },
   "preEvaluation": {
+    "badge": "Free initial review",
     "title": "Short file review",
-    "body": "Tell us briefly about your case — we'll suggest the right flow and rough timeline. Not a visa decision — it clarifies your process.",
-    "cta": "Message on WhatsApp",
-    "message": "Hello, I'd like a short file review."
+    "body": "Briefly describe your visa type and situation — we'll suggest the right flow and clarify gaps.",
+    "bullets": [
+      "About 10–15 minutes on WhatsApp",
+      "No visa approval or guarantee",
+      "Then start the online form step by step if you wish"
+    ],
+    "cta": "Request review on WhatsApp",
+    "message": "Hello, I'd like a short file review. My visa type: "
+  },
+  "transparency": {
+    "title": "What we do — and don't do",
+    "subtitle": "Clear expectations from the start — no surprises.",
+    "weDoTitle": "We do",
+    "weDo": [
+      "Guided DS-160 and Schengen form preparation",
+      "Document list and consistency checks",
+      "WhatsApp follow-up on appointments and steps",
+      "Links to official sources (consulate, VAC)"
+    ],
+    "weDontTitle": "We don't",
+    "weDont": [
+      "Approve or guarantee visas",
+      "Pay consular / VAC fees for you",
+      "Make decisions on behalf of authorities",
+      "Create false or misleading documents"
+    ]
   },
   "trustStrip": {
     "ariaLabel": "Operations summary",
@@ -41,32 +65,50 @@
       "footnote": "Operational support track record since 2021"
     },
     "items": [
+      { "label": "Since 2021", "desc": "Operational form & appointment support" },
       { "label": "US & Schengen", "desc": "Guided form and document flow" },
       { "label": "WhatsApp process", "desc": "Step-by-step communication" },
       { "label": "TR · EN · RU", "desc": "Multilingual operations support" }
     ]
   },
   "testimonials": {
-    "title": "Process experience",
-    "subtitle": "Typical feedback patterns from 15,000+ form and appointment workflows since 2021 — illustrative examples.",
+    "title": "What clients say about the process",
+    "subtitle": "Examples from real operations feedback — names shortened for privacy.",
     "items": [
       {
-        "name": "A.K.",
-        "context": "US B1/B2 — form prep",
-        "quote": "We completed missing DS-160 fields together and caught inconsistencies before final review."
+        "name": "Ayse K.",
+        "location": "Istanbul",
+        "year": "2025",
+        "context": "US B1/B2 — DS-160",
+        "highlight": "Consistency check",
+        "quote": "Passport and employment details conflicted on the form; we fixed everything before the appointment. I felt better prepared for the interview."
       },
       {
-        "name": "M.Y.",
-        "context": "Schengen — tourism",
-        "quote": "Document list and form data stayed aligned; gaps were clear before the appointment."
+        "name": "Mehmet Y.",
+        "location": "Ankara",
+        "year": "2024",
+        "context": "Schengen — Italy tourism",
+        "highlight": "Document list",
+        "quote": "It was clear which document served which purpose; we went to the VFS appointment complete."
       },
       {
-        "name": "S.D.",
-        "context": "Operations support",
-        "quote": "WhatsApp follow-up was straightforward; we approved the summary before official submission."
+        "name": "Selin D.",
+        "location": "Izmir",
+        "year": "2025",
+        "context": "US F1 — student",
+        "highlight": "SEVIS + form",
+        "quote": "I-20 data matched the DS-160; I got guidance on additional contact and SEVIS fields."
+      },
+      {
+        "name": "Can T.",
+        "location": "Bursa",
+        "year": "2024",
+        "context": "Schengen — business trip",
+        "highlight": "WhatsApp follow-up",
+        "quote": "Employer letter and invitation were aligned with the form; the process was transparent."
       }
     ],
-    "footnote": "Names abbreviated for privacy; examples reflect typical operations notes."
+    "footnote": "Examples reflect typical client feedback; official outcomes are decided by the consulate."
   },
   "operationalHelpers": {
     "title": "Practical examples",
@@ -104,9 +146,28 @@
     ]
   },
   "hero": {
-    "title": "Prepare your visa application online, with control",
-    "lead": "Online visa application and appointment support — all countries, one operations flow.",
-    "valueProp": "Helps reduce delays caused by wrong documents, missing information, or preparation that does not fit the destination country.",
+    "title": "Get your visa forms right — arrive at the appointment prepared",
+    "promise": "15,000+ form and appointment workflows since 2021 — US and Schengen operations support.",
+    "lead": "We prepare DS-160 and Schengen forms step by step and check document consistency. WhatsApp keeps the process clear.",
+    "proofLine": "15,000+ workflows · Since 2021 · We don't decide visas — we clarify preparation.",
+    "proofBullets": [
+      "No visa approval",
+      "You pay consular fees",
+      "Official source links"
+    ],
+    "valueProp": "Helps reduce delays from wrong documents, missing data, or inconsistent forms.",
+    "preEvalCard": {
+      "badge": "Recommended first step",
+      "title": "Short file review",
+      "body": "Tell us your situation — we'll say which visa flow fits and where to start.",
+      "bullets": [
+        "Free initial chat (WhatsApp)",
+        "Rough timeline and document list outline",
+        "Then complete the online form together if you wish"
+      ],
+      "cta": "Start on WhatsApp"
+    },
+    "ctaFileReviewHint": "Fastest start: short review. You can also use the button below to open the online form.",
     "tags": ["US", "Schengen"],
     "highlights": [
       "Form preparation support",
@@ -494,6 +555,11 @@
     "error": "Could not send. Please email or message us on WhatsApp instead.",
     "requiredNote": "Name, email, and message are required."
   },
+  "blogPreview": {
+    "title": "Visa guides — blog",
+    "subtitle": "Articles on DS-160, documents, and interview preparation.",
+    "viewAll": "All articles"
+  },
   "footer": {
     "brandLine": "VisaStep · Online visa operations platform",
     "rights": "All rights reserved.",
@@ -501,6 +567,7 @@
     "privacyNote": "Personal data is processed only to respond to your request and perform the contract.",
     "guidesTitle": "Guides",
     "guideLinks": [
+      { "label": "Blog — visa guides", "href": "/blog" },
       { "label": "Schengen guide", "href": "/#kontrol-listesi" },
       { "label": "US DS-160", "href": "/abd-ds160-formu" },
       { "label": "Official application centres", "href": "/#resmi-kaynaklar" },

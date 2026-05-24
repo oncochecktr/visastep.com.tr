@@ -5,12 +5,14 @@ import { useMemo, useSyncExternalStore } from "react";
 import { CommonMistakes } from "@/app/components/home/CommonMistakes";
 import { DocumentChecklist } from "@/app/components/home/DocumentChecklist";
 import { ProcessFlow } from "@/app/components/home/ProcessFlow";
+import { Ds160BlogLinks } from "@/app/components/landing/Ds160BlogLinks";
+import type { BlogPost } from "@/lib/blog";
 import { SiteLayout } from "@/app/components/site/SiteLayout";
 import { homeCopy, type Locale } from "@/lib/locales/home";
 import { readLocale, subscribeLocale } from "@/lib/visastep-prefs";
 import { whatsappHref } from "@/lib/whatsapp";
 
-export function Ds160LandingPage() {
+export function Ds160LandingPage({ guidePosts = [] }: { guidePosts?: BlogPost[] }) {
   const locale = useSyncExternalStore(subscribeLocale, readLocale, () => "tr" as Locale);
   const t = useMemo(() => homeCopy[locale], [locale]);
   const waHref = whatsappHref(t.landingDs160.message);
@@ -54,6 +56,7 @@ export function Ds160LandingPage() {
       <ProcessFlow copy={t.processFlow} />
       <DocumentChecklist copy={t.checklist} />
       <CommonMistakes copy={t.commonMistakes} />
+      <Ds160BlogLinks posts={guidePosts} />
 
       <section className="border-t border-slate-200 bg-navy-900 py-12 text-center text-white dark:border-slate-800 dark:bg-slate-950">
         <div className="mx-auto max-w-lg px-4 sm:px-6">

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useSyncExternalStore } from "react";
+import { BlogRelatedPosts } from "@/app/components/blog/BlogRelatedPosts";
 import { BlogSections } from "@/app/components/blog/BlogSections";
 import { SiteLayout } from "@/app/components/site/SiteLayout";
 import { estimateReadingMinutes, getPostLocale, type BlogPost } from "@/lib/blog";
@@ -14,7 +15,7 @@ function formatDate(iso: string, locale: Locale) {
   return new Intl.DateTimeFormat(tag, { dateStyle: "long" }).format(new Date(iso));
 }
 
-export function BlogPostClient({ post }: { post: BlogPost }) {
+export function BlogPostClient({ post, relatedPosts = [] }: { post: BlogPost; relatedPosts?: BlogPost[] }) {
   const locale = useSyncExternalStore(subscribeLocale, readLocale, () => "tr" as Locale);
   const t = useMemo(() => blogCopy[locale], [locale]);
   const content = useMemo(() => getPostLocale(post, locale), [post, locale]);
@@ -61,6 +62,7 @@ export function BlogPostClient({ post }: { post: BlogPost }) {
           <div className="mt-10">
             <BlogSections sections={content.sections} />
           </div>
+          <BlogRelatedPosts posts={relatedPosts} />
         </article>
       </div>
     </SiteLayout>

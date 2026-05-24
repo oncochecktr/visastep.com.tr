@@ -55,6 +55,11 @@ export function getPostPath(slug: string): string {
   return `/blog/${slug}`;
 }
 
+/** Other published posts for internal linking (newest first, excludes current). */
+export function getRelatedPosts(slug: string, limit = 3): BlogPost[] {
+  return getPublishedPosts().filter((p) => p.slug !== slug).slice(0, limit);
+}
+
 export function estimateReadingMinutes(post: BlogPost, locale: Locale): number {
   if (post.readingTimeMinutes) return post.readingTimeMinutes;
   const content = getPostLocale(post, locale);

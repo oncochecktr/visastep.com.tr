@@ -30,18 +30,47 @@ export function HeroSection({ brandSubtitle, copy, fileReviewHref }: HeroSection
       : "Platform detayları";
   const fileReviewCta =
     "ctaFileReview" in copy && copy.ctaFileReview ? copy.ctaFileReview : "WhatsApp";
+  const proofLine = "proofLine" in copy && copy.proofLine ? copy.proofLine : null;
+  const proofBullets = "proofBullets" in copy && copy.proofBullets ? copy.proofBullets : [];
 
   return (
     <section className="relative overflow-hidden border-b border-slate-100 bg-gradient-to-b from-slate-50 via-white to-white dark:border-slate-800 dark:from-slate-900 dark:via-slate-950 dark:to-slate-950">
       <DividerBeam />
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-        <div className="lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-start lg:gap-12 xl:gap-16">
+        <div className="lg:grid lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] lg:items-start lg:gap-10 xl:gap-14">
           <div className="max-w-2xl">
-            <p className="text-sm font-medium uppercase tracking-wide text-sky-600 dark:text-sky-400">{brandSubtitle}</p>
-            <h1 className="mt-3 text-[1.75rem] font-semibold leading-[1.15] tracking-tight text-navy-900 sm:text-4xl lg:text-[2.75rem] dark:text-slate-50">
+            <p className="text-sm font-medium uppercase tracking-wide text-sky-600 dark:text-sky-400">
+              {brandSubtitle}
+            </p>
+            <h1 className="mt-3 text-[1.75rem] font-semibold leading-[1.12] tracking-tight text-navy-900 sm:text-4xl lg:text-[2.65rem] dark:text-slate-50">
               {copy.title}
             </h1>
-            <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">{copy.lead}</p>
+            <p className="mt-4 text-base font-medium leading-relaxed text-navy-800 sm:text-lg dark:text-slate-200">
+              {copy.promise}
+            </p>
+            <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">{copy.lead}</p>
+
+            {proofLine ? (
+              <p className="mt-4 rounded-lg border border-sky-200/70 bg-sky-50/80 px-3.5 py-2.5 text-sm font-medium text-sky-950 dark:border-sky-900/50 dark:bg-sky-950/30 dark:text-sky-100">
+                {proofLine}
+              </p>
+            ) : null}
+
+            {proofBullets.length > 0 ? (
+              <ul className="mt-4 flex list-none flex-col gap-2 sm:flex-row sm:flex-wrap">
+                {proofBullets.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-center gap-2 rounded-full border border-slate-200/90 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm dark:border-slate-600 dark:bg-slate-900 dark:text-slate-300"
+                  >
+                    <span className="text-emerald-600 dark:text-emerald-400" aria-hidden>
+                      ✓
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
 
             <div className="mt-5 flex flex-wrap gap-2">
               {copy.tags.map((tag) => (
@@ -54,25 +83,58 @@ export function HeroSection({ brandSubtitle, copy, fileReviewHref }: HeroSection
               ))}
             </div>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Link href="/basvuru" className={`${homeBtnPrimaryClass} w-full sm:w-auto`}>
-                {copy.ctaPrimary}
-              </Link>
+            <div className="mt-8 flex flex-col gap-3">
               <a
                 href={fileReviewHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${homeBtnWhatsAppClass} w-full sm:w-auto`}
+                className={`${homeBtnWhatsAppClass} w-full text-base sm:w-auto sm:px-8`}
               >
                 {fileReviewCta}
               </a>
-              <a href="#basvurular" className={`${homeBtnOutlineClass} w-full sm:w-auto`}>
-                {copy.ctaSecondary}
-              </a>
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <Link href="/basvuru" className={`${homeBtnPrimaryClass} w-full sm:w-auto`}>
+                  {copy.ctaPrimary}
+                </Link>
+                <a href="#basvurular" className={`${homeBtnOutlineClass} w-full sm:w-auto`}>
+                  {copy.ctaSecondary}
+                </a>
+              </div>
+              {"ctaFileReviewHint" in copy && copy.ctaFileReviewHint ? (
+                <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-500">{copy.ctaFileReviewHint}</p>
+              ) : null}
             </div>
           </div>
 
-          <div className="mt-10 lg:mt-2">
+          <div className="mt-10 space-y-4 lg:mt-0">
+            {"preEvalCard" in copy && copy.preEvalCard ? (
+              <div className="rounded-2xl border-2 border-[#25D366]/40 bg-gradient-to-br from-emerald-50/90 via-white to-sky-50/50 p-5 shadow-md shadow-emerald-900/[0.06] dark:border-emerald-800/50 dark:from-emerald-950/25 dark:via-slate-950 dark:to-sky-950/20 sm:p-6">
+                <p className="text-xs font-semibold uppercase tracking-wide text-emerald-800 dark:text-emerald-300">
+                  {copy.preEvalCard.badge}
+                </p>
+                <h2 className="mt-2 text-lg font-semibold text-navy-900 dark:text-slate-50">{copy.preEvalCard.title}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{copy.preEvalCard.body}</p>
+                <ul className="mt-3 list-none space-y-1.5">
+                  {copy.preEvalCard.bullets.map((b) => (
+                    <li key={b} className="flex gap-2 text-xs text-slate-600 dark:text-slate-400">
+                      <span className="text-sky-600 dark:text-sky-400" aria-hidden>
+                        •
+                      </span>
+                      {b}
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href={fileReviewHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${homeBtnWhatsAppClass} mt-5 w-full`}
+                >
+                  {copy.preEvalCard.cta}
+                </a>
+              </div>
+            ) : null}
+
             <DisclosureGroup className="max-w-xl lg:ml-auto">
               <DisclosureItem summary={detailsTitle} defaultOpen={false}>
                 <div className="space-y-4">
