@@ -109,7 +109,7 @@
     "modalClose": "Kapat",
     "commonSection": "Ortak hazırlık (çoğu ABD başvurusu)",
     "extraSection": "Bu başvuru türü için sık hazırlananlar",
-    "jsonInfo": "VisaStep sürecinde bize genelde doldurduğunuz form bilgileri (JSON) iletilir; belgeleri bu aşamada yüklemeniz gerekmez. Liste, mülakat ve başvuru merkezi öncesi hazırlık içindir.",
+    "jsonInfo": "VisaStep sürecinde form bilgilerinizi WhatsApp üzerinden iletirsiniz; belgeleri bu aşamada yüklemeniz gerekmez. Liste, mülakat ve başvuru merkezi öncesi hazırlık içindir.",
     "helper": "Ülkeye ve başvuru türüne göre ek belge istenebilir. Belgeler kişisel duruma göre değişebilir.",
     "disclaimer": "Belgeler başvuru türüne ve kişisel duruma göre değişebilir. Son kontrol sırasında eksik veya ek evrak ihtiyacı bildirilebilir.",
     "officialSources": {
@@ -460,7 +460,7 @@
       },
       {
         "q": "Verilerim nereye gidiyor?",
-        "a": "Form önce tarayıcınızda taslak olarak saklanır; gönderimde JSON çıktısı ve WhatsApp iletişimi kullanılır. Toplu veritabanında uzun süreli saklama yapılmaz; ayrıntılar KVKK metninde."
+        "a": "Form önce tarayıcınızda taslak olarak saklanır; gönderimde özet dosyası indirilir ve WhatsApp ile iletişim kurulur. Toplu veritabanında uzun süreli saklama yapılmaz; ayrıntılar KVKK metninde."
       },
       {
         "q": "Resmî başvuruyu ben mi gönderirim?",

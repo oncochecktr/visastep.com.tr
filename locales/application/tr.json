@@ -11,6 +11,24 @@
   "chooserSchengenBadge": "Schengen",
   "chooserSchengenTitle": "Schengen vizesi",
   "chooserSchengenDesc": "Turistik, ticari veya aile ziyareti — DS-160 alanı yok.",
+  "chooserGuide": {
+    "beforeTitle": "Başlamadan önce",
+    "beforeBullets": [
+      "ABD ve Schengen formları farklı yapıdadır.",
+      "Bilgiler daha sonra tekrar düzenlenebilir.",
+      "Form tek oturumda bitmek zorunda değildir.",
+      "Eksik veya karışık alanlar son kontrolde yeniden değerlendirilir.",
+      "Pasaport ve tarih bilgilerini mümkün olduğunca birebir girin."
+    ],
+    "whyManyQuestions": "Birçok ülke; kimlik, seyahat planı, finans ve meslek bilgilerini farklı formatlarda isteyebilir. Bu nedenle form adım adım ilerler.",
+    "reassurance": "Bilgileriniz ilk girişte mükemmel olmak zorunda değildir. Son kontrol aşamasında gerekli düzeltmeler yeniden değerlendirilebilir.",
+    "selectHint": "Başvuru türünü seçtikten sonra size uygun form akışı açılır.",
+    "abdNote": "DS-160, sosyal medya ve detaylı geçmiş bilgileri içerebilir.",
+    "schengenNote": "Başvuru merkezi ve belge yapısı ülkeye göre değişebilir.",
+    "duration": "Form süresi genellikle 10–20 dakika arasında değişir.",
+    "officialNote": "Resmi kaynaklar ayrıca doğrulanmalıdır.",
+    "platformNote": "VisaStep resmi başvuru merkezi değildir. Başvuru hazırlık ve operasyon sürecini sadeleştirmeye yardımcı olur."
+  },
   "savedHint": "Otomatik kaydedildi",
   "clearDraft": "Taslağı sil",
   "backHome": "Ana sayfa",
@@ -63,7 +81,7 @@
   "nav": {
     "back": "Geri",
     "next": "İleri",
-    "submit": "JSON oluştur ve WhatsApp'a gönder"
+    "submit": "Özeti oluştur ve WhatsApp'a gönder"
   },
   "fields": {
     "firstName": "Ad",
@@ -650,7 +668,7 @@
     "completion": "{{percent}}% tamamlandı ({{done}}/{{total}} adım)",
     "missing": "Eksik zorunlu alanlar",
     "warnings": "Kontrol edin",
-    "ready": "Zorunlu adımlar tamam — JSON gönderebilirsiniz."
+    "ready": "Zorunlu adımlar tamam — gönderebilirsiniz."
   },
   "consistency": {
     "formerSpouseWhileSingle": "Medeni durum «Bekar» görünüyor ama eski eş bilgisi var — DS-160 ile uyumlu mu kontrol edin.",
@@ -716,16 +734,16 @@
     "family": "Ebeveyn veya eş bilgilerinde «Bilmiyorum» seçenekleri DS-160 ile uyumludur; sonradan tamamlanabilir.",
     "security": "Çoğu başvuruda tüm güvenlik sorularına «Hayır» yanıtı verilir. Emin değilseniz veya geçmişte bir olay varsa kısa not yazın; son kontrolde birlikte netleştiririz.",
     "submitTitle": "Son adım — kontrol ve onay",
-    "submitBody": "JSON dosyası indirilir ve WhatsApp üzerinden bize iletilir. Bilgileriniz gönderildikten sonra kontrol edilir; gerekli durumlarda eksik veya tutarsız alanlar için sizinle tekrar iletişime geçilir. Resmi başvuruya geçmeden önce özet sizin onayınıza sunulur.",
-    "submitTechnical": "Not: Bu JSON, DS-160 eşlemesi için veri işleme sürecinizde kullanılır — web sitesinde otomatik resmi gönderim yapılmaz."
+    "submitBody": "Başvuru özetiniz indirilir ve WhatsApp üzerinden bize iletilir. Bilgileriniz gönderildikten sonra kontrol edilir; gerekli durumlarda eksik veya tutarsız alanlar için sizinle tekrar iletişime geçilir. Resmi başvuruya geçmeden önce özet sizin onayınıza sunulur.",
+    "submitTechnical": "Not: Bu özet, DS-160 hazırlığında kullanılır — web sitesinde otomatik resmi gönderim yapılmaz."
   },
   "submit": {
     "title": "Gönderime hazır",
-    "body": "JSON dosyası indirilir, panoya kopyalanır ve WhatsApp açılır. Dosyayı sohbete ekleyebilirsiniz.",
-    "pipelineNote": "Not: İleride bu JSON, sizin veri işleme sürecinizde (ör. harici araçlarla) DS-160 eşlemesi için kullanılabilir — web sitesinde otomatik Gemini işlemi yoktur.",
-    "pipelineNoteSchengen": "Not: JSON dosyasını WhatsApp sohbetine eklemeniz yeterlidir. Bilgileriniz kontrol edildikten sonra resmi Schengen başvuru formuna aktarılır — web sitesinde otomatik resmi gönderim yapılmaz.",
-    "success": "JSON hazır. WhatsApp açılıyor…",
-    "copyOk": "JSON panoya kopyalandı.",
+    "body": "Başvuru özeti indirilir, panoya kopyalanır ve WhatsApp açılır. Dosyayı sohbete ekleyebilirsiniz.",
+    "pipelineNote": "Not: Bu özet, DS-160 hazırlığında kullanılabilir — web sitesinde otomatik resmi gönderim yapılmaz.",
+    "pipelineNoteSchengen": "Not: İndirilen dosyayı WhatsApp sohbetine eklemeniz yeterlidir. Bilgileriniz kontrol edildikten sonra resmi Schengen başvuru formuna aktarılır — web sitesinde otomatik resmi gönderim yapılmaz.",
+    "success": "Özet hazır. WhatsApp açılıyor…",
+    "copyOk": "Özet panoya kopyalandı.",
     "copyFail": "Panoya kopyalanamadı — dosyayı indirip ekleyin."
   },
   "whatsapp": {
@@ -734,7 +752,8 @@
     "passport": "Pasaport",
     "destination": "Ülke",
     "dates": "Tarihler",
-    "jsonAttached": "Tam JSON dosyası indirildi — lütfen bu sohbete dosyayı ekleyin.",
-    "jsonClipboard": "Tam JSON panoya da kopyalandı (veya aşağıda özet)."
+    "jsonAttached": "Başvuru özeti indirildi — lütfen bu sohbete dosyayı ekleyin.",
+    "jsonClipboard": "Özet panoya da kopyalandı (veya aşağıda kısa özet).",
+    "dataBlockHeader": "Başvuru özeti"
   }
 }

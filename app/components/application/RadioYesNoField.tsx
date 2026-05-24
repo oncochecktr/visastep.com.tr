@@ -1,4 +1,5 @@
 import { RadioGroup } from "./RadioControl";
+import { formHintClassName } from "./form-control-styles";
 
 type RadioYesNoFieldProps = {
   id: string;
@@ -35,7 +36,7 @@ export function RadioYesNoField({
         {label}
         {required ? <span className="text-red-500"> *</span> : null}
       </legend>
-      {hint ? <p className="mt-1 text-xs text-slate-500 dark:text-slate-500">{hint}</p> : null}
+      {hint ? <p className={formHintClassName}>{hint}</p> : null}
       <RadioGroup
         name={id}
         value={value}

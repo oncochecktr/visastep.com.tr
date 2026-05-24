@@ -5,6 +5,7 @@ import { US_STATES } from "@/lib/application-form/us-states";
 import type { UsContactInfo } from "@/lib/application-form/types";
 import type { ApplicationFormCopy } from "@/lib/locales/application";
 import { FormField } from "./FormField";
+import { formCheckboxClassName, formPanelClassName } from "./form-control-styles";
 
 type Props = {
   data: UsContactInfo;
@@ -58,7 +59,7 @@ export function UsContactStep({ data, onChange, t }: Props) {
         </ul>
       </div>
 
-      <div className="sm:col-span-2 space-y-3 rounded-md border border-slate-200 bg-slate-50/80 p-4 dark:border-slate-600 dark:bg-slate-800/40">
+      <div className={`sm:col-span-2 ${formPanelClassName}`}>
         <p className="text-sm font-semibold text-navy-900 dark:text-slate-100">
           {t.fields.usContactPersonSection}
         </p>
@@ -92,13 +93,13 @@ export function UsContactStep({ data, onChange, t }: Props) {
                 onChange("organizationDoesNotKnow", "");
               }
             }}
-            className="h-4 w-4 rounded border-slate-300 text-navy-900 focus:ring-navy-900 dark:border-slate-600"
+            className={formCheckboxClassName}
           />
           {t.fields.contactPersonDoesNotKnow}
         </label>
       </div>
 
-      <div className="sm:col-span-2 space-y-3 rounded-md border border-slate-200 bg-slate-50/80 p-4 dark:border-slate-600 dark:bg-slate-800/40">
+      <div className={`sm:col-span-2 ${formPanelClassName}`}>
         <p className="text-sm font-semibold text-navy-900 dark:text-slate-100">
           {t.fields.usContactOrganizationSection}
         </p>
@@ -123,7 +124,7 @@ export function UsContactStep({ data, onChange, t }: Props) {
                 onChange("organizationDoesNotKnow", e.target.checked ? "yes" : "no");
                 if (e.target.checked) onChange("organizationName", "");
               }}
-              className="h-4 w-4 rounded border-slate-300 text-navy-900 focus:ring-navy-900 dark:border-slate-600"
+              className={formCheckboxClassName}
             />
             {t.fields.organizationDoesNotKnow}
           </label>
@@ -222,7 +223,7 @@ export function UsContactStep({ data, onChange, t }: Props) {
               onChange("emailDoesNotApply", e.target.checked ? "yes" : "no");
               if (e.target.checked) onChange("email", "");
             }}
-            className="h-4 w-4 rounded border-slate-300 text-navy-900 focus:ring-navy-900 dark:border-slate-600"
+            className={formCheckboxClassName}
           />
           {t.fields.usContactEmailDoesNotApply}
         </label>

@@ -11,6 +11,24 @@
   "chooserSchengenBadge": "Schengen",
   "chooserSchengenTitle": "Schengen visa",
   "chooserSchengenDesc": "Tourist, business, or family visit — no DS-160 fields.",
+  "chooserGuide": {
+    "beforeTitle": "Before you start",
+    "beforeBullets": [
+      "US and Schengen forms have different structures.",
+      "You can edit your answers later.",
+      "You do not need to finish the form in one sitting.",
+      "Missing or unclear fields are reviewed again at the final check.",
+      "Enter passport and date details as closely as possible to the document."
+    ],
+    "whyManyQuestions": "Many countries ask for identity, travel plans, finances, and employment in different formats. That is why the form moves step by step.",
+    "reassurance": "Your first draft does not need to be perfect. Necessary corrections can be reviewed again at the final check stage.",
+    "selectHint": "After you choose an application type, the matching form flow opens.",
+    "abdNote": "May include DS-160 fields, social media, and detailed history.",
+    "schengenNote": "Appointment centres and document requirements may vary by country.",
+    "duration": "The form usually takes about 10–20 minutes.",
+    "officialNote": "Official sources should be verified separately.",
+    "platformNote": "VisaStep is not an official application centre. It helps simplify preparation and the operations process."
+  },
   "savedHint": "Auto-saved",
   "clearDraft": "Clear draft",
   "backHome": "Home",
@@ -63,7 +81,7 @@
   "nav": {
     "back": "Back",
     "next": "Next",
-    "submit": "Create JSON & open WhatsApp"
+    "submit": "Create summary & open WhatsApp"
   },
   "fields": {
     "firstName": "First name",
@@ -651,7 +669,7 @@
     "completion": "{{percent}}% complete ({{done}}/{{total}} steps)",
     "missing": "Missing required fields",
     "warnings": "Please review",
-    "ready": "Required steps are complete — you can export JSON."
+    "ready": "Required steps are complete — you can submit."
   },
   "consistency": {
     "formerSpouseWhileSingle": "Marital status is Single but former spouse information is present — check DS-160 consistency.",
@@ -717,16 +735,16 @@
     "family": "“Do not know” options on DS-160 are normal for parents or spouse details and can be updated later.",
     "security": "Most applicants answer No to all security questions. If you are unsure or have a past incident, add a short note—we can clarify during final review.",
     "submitTitle": "Final step — review and confirmation",
-    "submitBody": "A JSON file downloads and is sent via WhatsApp. After submission, your information is reviewed; if anything needs clarification, we will contact you. You approve the summary before official filing.",
-    "submitTechnical": "Note: This JSON is used in your DS-160 mapping workflow — this site does not submit to the government automatically."
+    "submitBody": "Your application summary downloads and is sent via WhatsApp. After submission, your information is reviewed; if anything needs clarification, we will contact you. You approve the summary before official filing.",
+    "submitTechnical": "Note: This summary is used for DS-160 preparation — this site does not submit to the government automatically."
   },
   "submit": {
     "title": "Ready to send",
-    "body": "A JSON file downloads, copies to clipboard, and WhatsApp opens. You can attach the file in chat.",
-    "pipelineNote": "Note: Later this JSON may feed your own data pipeline (e.g. external tools) for DS-160 mapping — no automatic Gemini processing on this website.",
-    "pipelineNoteSchengen": "Note: Attach the JSON file in the WhatsApp chat. After review, your details are transferred to the official Schengen application — this site does not submit to authorities automatically.",
-    "success": "JSON ready. Opening WhatsApp…",
-    "copyOk": "JSON copied to clipboard.",
+    "body": "Your application summary downloads, copies to clipboard, and WhatsApp opens. You can attach the file in chat.",
+    "pipelineNote": "Note: This summary may be used for DS-160 preparation — this site does not submit to authorities automatically.",
+    "pipelineNoteSchengen": "Note: Attach the downloaded file in the WhatsApp chat. After review, your details are transferred to the official Schengen application — this site does not submit to authorities automatically.",
+    "success": "Summary ready. Opening WhatsApp…",
+    "copyOk": "Summary copied to clipboard.",
     "copyFail": "Could not copy — attach the downloaded file."
   },
   "whatsapp": {
@@ -735,7 +753,8 @@
     "passport": "Passport",
     "destination": "Country",
     "dates": "Dates",
-    "jsonAttached": "Full JSON file downloaded — please attach it in this chat.",
-    "jsonClipboard": "Full JSON also copied (or see summary below)."
+    "jsonAttached": "Application summary downloaded — please attach it in this chat.",
+    "jsonClipboard": "Summary also copied to clipboard (or see below).",
+    "dataBlockHeader": "Application summary"
   }
 }

@@ -10,6 +10,12 @@ import { FormField } from "./FormField";
 import { FormReassuranceBanner } from "./FormReassuranceBanner";
 import { RadioYesNoField } from "./RadioYesNoField";
 import { UsFamilySpouseSections } from "./UsFamilySpouseSections";
+import {
+  formCheckboxClassName,
+  formDashedButtonClassName,
+  formPanelClassName,
+  formPanelSpaciousClassName,
+} from "./form-control-styles";
 
 type Props = {
   maritalStatus: string;
@@ -69,7 +75,7 @@ function ParentSection({
   );
 
   return (
-    <div className="sm:col-span-2 space-y-4 rounded-md border border-slate-200 bg-slate-50/80 p-4 dark:border-slate-600 dark:bg-slate-800/40">
+    <div className={`sm:col-span-2 ${formPanelSpaciousClassName}`}>
       <p className="text-sm font-semibold text-navy-900 dark:text-slate-100">{title}</p>
 
       <div className="space-y-2">
@@ -184,7 +190,7 @@ function DnkCheckbox({
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="h-4 w-4 rounded border-slate-300 text-navy-900 focus:ring-navy-900 dark:border-slate-600"
+        className={formCheckboxClassName}
       />
       {label}
     </label>
@@ -290,7 +296,7 @@ export function UsFamilyStep({
           {data.immediateRelatives.map((rel, index) => (
             <div
               key={index}
-              className="space-y-3 rounded-md border border-slate-200 bg-slate-50/80 p-4 dark:border-slate-600 dark:bg-slate-800/40"
+              className={formPanelClassName}
             >
               <div className="flex items-center justify-between gap-2">
                 <p className="text-sm font-semibold text-navy-900 dark:text-slate-100">
@@ -369,7 +375,7 @@ export function UsFamilyStep({
                 { surname: "", givenNames: "", relationship: "", statusInUs: "" },
               ])
             }
-            className="touch-manipulation w-full rounded-md border border-dashed border-slate-300 px-4 py-2.5 text-sm font-semibold text-navy-900 transition hover:border-navy-900 dark:border-slate-600 dark:text-slate-100"
+            className={formDashedButtonClassName}
           >
             + {t.fields.immediateRelativeAdd}
           </button>

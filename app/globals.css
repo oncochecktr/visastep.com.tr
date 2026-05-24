@@ -53,12 +53,8 @@ button {
   font-family: inherit;
 }
 
-/* Schengen guided form — hide official field numbers, soften section labels */
-.schengen-guided-form .field-number {
-  display: none;
-}
-
-.schengen-guided-form .form-section-label {
+/* Application guided form — soften section labels */
+.application-guided-form .form-section-label {
   font-size: 0.875rem;
   font-weight: 500;
   letter-spacing: normal;
@@ -66,8 +62,13 @@ button {
   color: color-mix(in srgb, var(--foreground) 65%, transparent);
 }
 
-.dark .schengen-guided-form .form-section-label {
+.dark .application-guided-form .form-section-label {
   color: rgb(148 163 184 / 0.85);
+}
+
+/* Schengen only — hide official field numbers in guided UX */
+.schengen-guided-form .field-number {
+  display: none;
 }
 
 /* WhatsApp sabit CTA + mobil güvenli alan */

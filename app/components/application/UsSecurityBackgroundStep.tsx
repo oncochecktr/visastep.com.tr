@@ -12,6 +12,8 @@ import type { ApplicationFormCopy } from "@/lib/locales/application";
 import { FormField } from "./FormField";
 import { FormReassuranceBanner } from "./FormReassuranceBanner";
 import { RadioYesNoField } from "./RadioYesNoField";
+import { formCheckboxFieldClassName, formPanelClassName, formPanelSpaciousClassName } from "./form-control-styles";
+import { formButtonPrimaryClassName } from "./form-button-styles";
 
 type Props = {
   data: SecurityBackgroundInfo;
@@ -50,13 +52,13 @@ export function UsSecurityBackgroundStep({ data, onChange, onReplace, t }: Props
 
       <p className="sm:col-span-2 text-sm text-slate-600 dark:text-slate-400">{t.security.introNote}</p>
 
-      <div className="sm:col-span-2 space-y-3 rounded-md border border-slate-200 bg-slate-50/80 p-4 dark:border-slate-600 dark:bg-slate-800/40">
+      <div className={`sm:col-span-2 ${formPanelClassName}`}>
         <label className="flex cursor-pointer items-start gap-3 text-sm text-slate-700 dark:text-slate-300">
           <input
             type="checkbox"
             checked={readConfirm}
             onChange={(e) => setReadConfirm(e.target.checked)}
-            className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-navy-900 focus:ring-navy-900 dark:border-slate-600"
+            className={formCheckboxFieldClassName}
           />
           <span>{t.security.readConfirm}</span>
         </label>
@@ -64,7 +66,7 @@ export function UsSecurityBackgroundStep({ data, onChange, onReplace, t }: Props
           type="button"
           disabled={!readConfirm}
           onClick={applyAllNo}
-          className="touch-manipulation w-full rounded-md bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40 dark:bg-sky-600 dark:disabled:opacity-30"
+          className={formButtonPrimaryClassName}
         >
           {t.security.markAllNo}
         </button>
@@ -72,7 +74,7 @@ export function UsSecurityBackgroundStep({ data, onChange, onReplace, t }: Props
       </div>
 
       {US_SECURITY_PARTS.map(({ part, keys }) => (
-        <section key={part} className="sm:col-span-2 space-y-4 rounded-md border border-slate-200 p-4 dark:border-slate-600">
+        <section key={part} className={`sm:col-span-2 ${formPanelSpaciousClassName}`}>
           <div>
             <h3 className="text-sm font-semibold text-navy-900 dark:text-slate-100">{partTitle(t, part)}</h3>
             <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">{partNote(t)}</p>

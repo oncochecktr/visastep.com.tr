@@ -13,6 +13,7 @@ import type { ProfessionInfo } from "@/lib/application-form/types";
 import type { ApplicationFormCopy } from "@/lib/locales/application";
 import { DateMaskField } from "./DateMaskField";
 import { FormField } from "./FormField";
+import { formCheckboxClassName, formPanelClassName, formPanelSpaciousClassName } from "./form-control-styles";
 import { FormReassuranceBanner } from "./FormReassuranceBanner";
 import { UsWorkEducationPreviousSection } from "./UsWorkEducationPreviousSection";
 import type { InstitutionAttendanceEntry } from "@/lib/application-form/institution-attendance";
@@ -54,7 +55,7 @@ function DnaCheckbox({
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="h-4 w-4 rounded border-slate-300 text-navy-900 focus:ring-navy-900 dark:border-slate-600"
+        className={formCheckboxClassName}
       />
       {label}
     </label>
@@ -126,7 +127,7 @@ export function UsWorkEducationStep({
       ) : null}
 
       {showExplain ? (
-        <div className="sm:col-span-2 space-y-3 rounded-md border border-slate-200 bg-slate-50/80 p-4 dark:border-slate-600 dark:bg-slate-800/40">
+        <div className={`sm:col-span-2 ${formPanelClassName}`}>
           <p className="text-sm font-semibold text-navy-900 dark:text-slate-100">
             {t.fields.notEmployedSection}
           </p>
@@ -143,7 +144,7 @@ export function UsWorkEducationStep({
       ) : null}
 
       {showEmployer ? (
-        <div className="sm:col-span-2 space-y-4 rounded-md border border-slate-200 bg-slate-50/80 p-4 dark:border-slate-600 dark:bg-slate-800/40">
+        <div className={`sm:col-span-2 ${formPanelSpaciousClassName}`}>
           <p className="text-sm font-semibold text-navy-900 dark:text-slate-100">
             {isStudent ? t.fields.presentSchoolSection : t.fields.presentEmployerSection}
           </p>

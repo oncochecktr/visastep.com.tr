@@ -41,6 +41,7 @@ import {
   formButtonSecondaryClassName,
   formButtonSuccessClassName,
 } from "./form-button-styles";
+import { FORM_CARD_SCHENGEN_CLASS, formStepNavButtonClass, FORM_CARD_CLASS } from "./form-shell-styles";
 import { FormField } from "./FormField";
 import { FormGuidedProgress, getGuidedStepIntro } from "./FormGuidedProgress";
 import { RadioYesNoField } from "./RadioYesNoField";
@@ -622,6 +623,7 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
       dates: t.whatsapp.dates,
       jsonAttached: t.whatsapp.jsonAttached,
       jsonClipboard: t.whatsapp.jsonClipboard,
+      dataBlockHeader: t.whatsapp.dataBlockHeader,
     });
 
     window.open(whatsappHref(message), "_blank", "noopener,noreferrer");
@@ -699,19 +701,7 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
                     type="button"
                     onClick={() => goStep(index)}
                     title={stepLabel(id)}
-                    className={`touch-manipulation flex min-h-[3.25rem] w-full min-w-0 flex-col items-center justify-center px-2 py-2.5 text-center transition sm:min-h-[3.75rem] sm:px-3 sm:py-3 lg:min-h-[4rem] ${
-                      isSchengenFlow
-                        ? active
-                          ? "rounded-xl border border-navy-900/15 bg-navy-900/[0.06] text-navy-900 ring-2 ring-navy-900/10 dark:border-sky-500/25 dark:bg-sky-500/10 dark:text-slate-50 dark:ring-sky-500/20"
-                          : done
-                            ? "rounded-xl border border-emerald-200/70 bg-emerald-50/70 text-emerald-900 dark:border-emerald-900/35 dark:bg-emerald-950/25 dark:text-emerald-100"
-                            : "rounded-xl border border-transparent bg-slate-50 text-slate-500 dark:bg-slate-800/50 dark:text-slate-400"
-                        : active
-                          ? "rounded-md bg-navy-900 text-white dark:bg-sky-600"
-                          : done
-                            ? "rounded-md bg-slate-200 text-navy-900 dark:bg-slate-700 dark:text-slate-100"
-                            : "rounded-md bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400"
-                    }`}
+                    className={formStepNavButtonClass(active, done)}
                     aria-current={active ? "step" : undefined}
                   >
                     <span className="text-sm font-bold tabular-nums leading-none sm:text-base">
@@ -730,12 +720,10 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
 
         <div
           className={`mt-8 min-w-0 overflow-x-hidden lg:mt-10 ${FORM_CARD_PADDING} ${
-            isSchengenFlow
-              ? "schengen-guided-form rounded-2xl border border-slate-200/80 bg-white shadow-sm shadow-slate-900/[0.04] dark:border-slate-700/80 dark:bg-slate-900 dark:shadow-none"
-              : "rounded-lg border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900"
+            isSchengenFlow ? FORM_CARD_SCHENGEN_CLASS : FORM_CARD_CLASS
           }`}
         >
-          {isSchengenFlow ? (
+          {isUsFlow || isSchengenFlow ? (
             <FormGuidedProgress
               step={step}
               totalSteps={stepIds.length}
@@ -750,7 +738,7 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
           )}
 
           {isUsFlow && step === 0 ? (
-            <FormReassuranceBanner className="mb-4">{t.reassurance.formStart}</FormReassuranceBanner>
+            <FormReassuranceBanner className="mb-5">{t.reassurance.formStart}</FormReassuranceBanner>
           ) : null}
           {isSchengenFlow && step === 0 ? (
             <FormReassuranceBanner className="mb-5">{t.guided.formStart}</FormReassuranceBanner>

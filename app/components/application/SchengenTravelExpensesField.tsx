@@ -7,7 +7,7 @@ import {
 } from "@/lib/application-form/schengen-subsistence-means";
 import type { ApplicationFormCopy } from "@/lib/locales/application";
 import { FormField } from "./FormField";
-import { formHintClassName } from "./form-control-styles";
+import { formHintClassName, formCheckboxFieldClassName } from "./form-control-styles";
 import { RadioGroup } from "./RadioControl";
 
 type Props = {
@@ -93,7 +93,7 @@ export function SchengenTravelExpensesField({
                 type="checkbox"
                 checked={hasSubsistenceMean(subsistenceMeans, key)}
                 onChange={(e) => onToggleSubsistenceMean(key, e.target.checked)}
-                className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-navy-900 focus:ring-navy-900 dark:border-slate-600 dark:bg-slate-900"
+                className={formCheckboxFieldClassName}
               />
               <span>{t.options[SUBSISTENCE_LABEL_KEY[key]]}</span>
             </label>

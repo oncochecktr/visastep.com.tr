@@ -11,6 +11,7 @@ import type { ApplicationFormCopy } from "@/lib/locales/application";
 import { DateMaskField } from "./DateMaskField";
 import { FormField } from "./FormField";
 import { RadioYesNoField } from "./RadioYesNoField";
+import { formDashedButtonClassName, formPanelClassName } from "./form-control-styles";
 
 type Props = {
   data: ProfessionInfo;
@@ -65,7 +66,7 @@ export function UsWorkEducationAdditionalSection({
         </div>
       ) : null}
 
-      <div className="sm:col-span-2 space-y-3 rounded-md border border-slate-200 bg-slate-50/80 p-4 dark:border-slate-600 dark:bg-slate-800/40">
+      <div className={`sm:col-span-2 ${formPanelClassName}`}>
         <p className="text-sm font-semibold text-navy-900 dark:text-slate-100">
           {t.fields.languagesSection}
         </p>
@@ -99,7 +100,7 @@ export function UsWorkEducationAdditionalSection({
           <button
             type="button"
             onClick={() => onLanguagesChange([...data.languages, emptyLanguage()])}
-            className="touch-manipulation w-full rounded-md border border-dashed border-slate-300 px-4 py-2 text-sm font-semibold text-navy-900 dark:border-slate-600 dark:text-slate-100"
+            className={formDashedButtonClassName}
           >
             + {t.fields.languageAdd}
           </button>
@@ -155,7 +156,7 @@ export function UsWorkEducationAdditionalSection({
               onClick={() =>
                 onTravelCountriesChange([...data.travelCountries, emptyTravelCountry()])
               }
-              className="touch-manipulation w-full rounded-md border border-dashed border-slate-300 px-4 py-2 text-sm font-semibold"
+              className={`${formDashedButtonClassName} py-2`}
             >
               + {t.fields.travelCountryAdd}
             </button>
@@ -210,7 +211,7 @@ export function UsWorkEducationAdditionalSection({
             <button
               type="button"
               onClick={() => onOrganizationsChange([...data.organizations, emptyOrganization()])}
-              className="touch-manipulation w-full rounded-md border border-dashed border-slate-300 px-4 py-2 text-sm font-semibold"
+              className={`${formDashedButtonClassName} py-2`}
             >
               + {t.fields.organizationAdd}
             </button>

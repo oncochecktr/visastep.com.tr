@@ -109,7 +109,7 @@
     "modalClose": "Close",
     "commonSection": "Common preparation (most US applications)",
     "extraSection": "Often prepared for this visa type",
-    "jsonInfo": "In the VisaStep process you usually send completed form data (JSON), not uploads at this stage. This list is for interview and appointment-center preparation.",
+    "jsonInfo": "In the VisaStep process you share your form details via WhatsApp — no document uploads at this stage. This list is for interview and appointment-centre preparation.",
     "helper": "Additional documents may be required by country and application type. Requirements vary with your personal situation.",
     "disclaimer": "Documents may vary by visa type and personal situation. We may flag missing or additional items during final review.",
     "officialSources": {
@@ -381,7 +381,7 @@
       },
       {
         "q": "Where does my data go?",
-        "a": "Drafts save in your browser; submission uses JSON output and WhatsApp. We do not store bulk data long-term; see our privacy notice."
+        "a": "Drafts save in your browser; on submit a summary file downloads and you continue via WhatsApp. We do not store bulk data long-term; see our privacy notice."
       },
       {
         "q": "Do I submit the official application myself?",

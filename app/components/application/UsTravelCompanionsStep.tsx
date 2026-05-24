@@ -6,6 +6,7 @@ import type { TravelCompanionEntry } from "@/lib/application-form/travel-compani
 import type { ApplicationFormCopy } from "@/lib/locales/application";
 import { FormField } from "./FormField";
 import { RadioYesNoField } from "./RadioYesNoField";
+import { formDashedButtonClassName, formPanelClassName } from "./form-control-styles";
 
 type Props = {
   data: TravelCompanionsInfo;
@@ -56,7 +57,7 @@ export function UsTravelCompanionsStep({ data, onChange, onCompanionsChange, t }
           {data.companions.map((person, index) => (
             <div
               key={index}
-              className="space-y-3 rounded-md border border-slate-200 bg-slate-50/80 p-4 dark:border-slate-600 dark:bg-slate-800/40"
+              className={formPanelClassName}
             >
               <div className="flex items-center justify-between gap-2">
                 <p className="text-sm font-semibold text-navy-900 dark:text-slate-100">
@@ -118,7 +119,7 @@ export function UsTravelCompanionsStep({ data, onChange, onCompanionsChange, t }
                 { surname: "", givenNames: "", relationship: "" },
               ])
             }
-            className="touch-manipulation w-full rounded-md border border-dashed border-slate-300 px-4 py-2.5 text-sm font-semibold text-navy-900 transition hover:border-navy-900 dark:border-slate-600 dark:text-slate-100"
+            className={formDashedButtonClassName}
           >
             + {t.fields.companionAdd}
           </button>

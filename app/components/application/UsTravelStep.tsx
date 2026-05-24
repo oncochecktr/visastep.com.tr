@@ -8,6 +8,11 @@ import { DateMaskField } from "./DateMaskField";
 import { FormField } from "./FormField";
 import { FormReassuranceBanner } from "./FormReassuranceBanner";
 import { RadioYesNoField } from "./RadioYesNoField";
+import {
+  formCheckboxClassName,
+  formDashedButtonClassName,
+  formPanelInsetClassName,
+} from "./form-control-styles";
 
 type Props = {
   travel: TravelInfo;
@@ -171,7 +176,7 @@ export function UsTravelStep({ travel, onChange, onVisitLocationsChange, t }: Pr
           {travel.visitLocations.map((loc, index) => (
             <div
               key={index}
-              className="flex flex-col gap-2 rounded-md border border-slate-200 bg-white p-3 dark:border-slate-600 dark:bg-slate-900"
+              className={`flex flex-col gap-2 ${formPanelInsetClassName}`}
             >
               <FormField
                 id={`visitLocation-${index}`}
@@ -200,7 +205,7 @@ export function UsTravelStep({ travel, onChange, onVisitLocationsChange, t }: Pr
           <button
             type="button"
             onClick={() => onVisitLocationsChange([...travel.visitLocations, ""])}
-            className="touch-manipulation w-full rounded-md border border-dashed border-slate-300 px-4 py-2.5 text-sm font-semibold text-navy-900 transition hover:border-navy-900 dark:border-slate-600 dark:text-slate-100"
+            className={formDashedButtonClassName}
           >
             + {t.fields.visitLocationAdd}
           </button>
@@ -345,7 +350,7 @@ export function UsTravelStep({ travel, onChange, onVisitLocationsChange, t }: Pr
                       onChange("tripPayerOtherEmailDoesNotApply", e.target.checked ? "yes" : "no");
                       if (e.target.checked) onChange("tripPayerOtherEmail", "");
                     }}
-                    className="h-4 w-4 rounded border-slate-300 text-navy-900 focus:ring-navy-900 dark:border-slate-600 dark:bg-slate-900"
+                    className={formCheckboxClassName}
                   />
                   {t.fields.tripPayerOtherEmailDoesNotApply}
                 </label>

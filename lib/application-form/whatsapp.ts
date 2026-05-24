@@ -11,6 +11,7 @@ type SummaryLabels = {
   dates: string;
   jsonAttached: string;
   jsonClipboard: string;
+  dataBlockHeader: string;
 };
 
 function sectionString(
@@ -58,7 +59,7 @@ export function buildWhatsAppApplicationMessage(
   ];
 
   const compactJson = exportToJsonString(payload, false);
-  const block = `\n--- JSON ---\n${compactJson}`;
+  const block = `\n--- ${labels.dataBlockHeader} ---\n${compactJson}`;
 
   if (lines.join("\n").length + block.length <= WA_TEXT_LIMIT) {
     return lines.join("\n") + block;

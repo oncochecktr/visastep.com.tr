@@ -12,6 +12,7 @@ import { DateMaskField } from "./DateMaskField";
 import { FormField } from "./FormField";
 import { FormReassuranceBanner } from "./FormReassuranceBanner";
 import { RadioYesNoField } from "./RadioYesNoField";
+import { formCheckboxClassName, formDashedButtonClassName, formPanelClassName } from "./form-control-styles";
 
 type Props = {
   data: ProfessionInfo;
@@ -42,7 +43,7 @@ function DnaCheckbox({
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="h-4 w-4 rounded border-slate-300 text-navy-900 focus:ring-navy-900 dark:border-slate-600"
+        className={formCheckboxClassName}
       />
       {label}
     </label>
@@ -101,7 +102,7 @@ export function UsWorkEducationPreviousSection({
           {data.previousEmployers.map((emp, index) => (
             <div
               key={index}
-              className="space-y-3 rounded-md border border-slate-200 bg-slate-50/80 p-4 dark:border-slate-600 dark:bg-slate-800/40"
+              className={formPanelClassName}
             >
               <div className="flex items-center justify-between gap-2">
                 <p className="text-sm font-semibold text-navy-900 dark:text-slate-100">
@@ -289,7 +290,7 @@ export function UsWorkEducationPreviousSection({
               onClick={() =>
                 onPreviousEmployersChange([...data.previousEmployers, emptyPreviousEmployer()])
               }
-              className="touch-manipulation w-full rounded-md border border-dashed border-slate-300 px-4 py-2.5 text-sm font-semibold text-navy-900 dark:border-slate-600 dark:text-slate-100"
+              className={formDashedButtonClassName}
             >
               + {t.fields.previousEmployerAdd}
             </button>
@@ -321,7 +322,7 @@ export function UsWorkEducationPreviousSection({
           {data.institutions.map((inst, index) => (
             <div
               key={index}
-              className="space-y-3 rounded-md border border-slate-200 bg-slate-50/80 p-4 dark:border-slate-600 dark:bg-slate-800/40"
+              className={formPanelClassName}
             >
               <div className="flex items-center justify-between gap-2">
                 <p className="text-sm font-semibold text-navy-900 dark:text-slate-100">
@@ -449,7 +450,7 @@ export function UsWorkEducationPreviousSection({
               onClick={() =>
                 onInstitutionsChange([...data.institutions, emptyInstitutionAttendance()])
               }
-              className="touch-manipulation w-full rounded-md border border-dashed border-slate-300 px-4 py-2.5 text-sm font-semibold text-navy-900 dark:border-slate-600 dark:text-slate-100"
+              className={formDashedButtonClassName}
             >
               + {t.fields.institutionAdd}
             </button>

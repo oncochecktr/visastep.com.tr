@@ -14,6 +14,7 @@ import type { FamilyInfo } from "@/lib/application-form/types";
 import type { ApplicationFormCopy } from "@/lib/locales/application";
 import { DateMaskField } from "./DateMaskField";
 import { FormField } from "./FormField";
+import { formCheckboxClassName } from "./form-control-styles";
 
 type FamilyOnChange = <K extends keyof FamilyInfo>(key: K, value: FamilyInfo[K]) => void;
 
@@ -48,7 +49,7 @@ function DnkCheckbox({
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="h-4 w-4 rounded border-slate-300 text-navy-900 focus:ring-navy-900 dark:border-slate-600"
+        className={formCheckboxClassName}
       />
       {label}
     </label>
