@@ -23,6 +23,16 @@
     "whatsappFloatHide": "WhatsApp düğmesini gizle",
     "whatsappFloatShow": "WhatsApp düğmesini göster"
   },
+  "ui": {
+    "showDetails": "Detayı göster",
+    "hideDetails": "Detayı gizle"
+  },
+  "preEvaluation": {
+    "title": "Ücretsiz ön değerlendirme",
+    "body": "Başvuru türünüzü kısaca anlatın; size uygun akış ve yaklaşık süreyi önerelim. Resmi karar vermez — sürecinizi netleştirir.",
+    "cta": "WhatsApp'tan yazın",
+    "message": "Merhaba, ücretsiz ön değerlendirme için yazıyorum."
+  },
   "hero": {
     "title": "Vize başvurunuzu online ve kontrollü şekilde hazırlayın",
     "lead": "Online vize başvuru ve randevu süreci desteği — tüm ülkeler, tek operasyon akışı.",
@@ -48,7 +58,9 @@
       "body": "Başvuru merkezleri ve belge talepleri dönemsel olarak değişebilir. Rehberler düzenli olarak güncellenir."
     },
     "ctaPrimary": "Online formu başlat",
-    "ctaSecondary": "Başvuru türlerini gör"
+    "ctaSecondary": "Başvuru türlerini gör",
+    "valuePropDisclosureTitle": "Bu süreç size nasıl yardımcı olur?",
+    "highlightsLabel": "Neler dahil"
   },
   "applicationTypes": {
     "title": "Hangi başvurular için?",
@@ -110,7 +122,9 @@
     "commonSection": "Ortak hazırlık (çoğu ABD başvurusu)",
     "extraSection": "Bu başvuru türü için sık hazırlananlar",
     "jsonInfo": "VisaStep sürecinde form bilgilerinizi WhatsApp üzerinden iletirsiniz; belgeleri bu aşamada yüklemeniz gerekmez. Liste, mülakat ve başvuru merkezi öncesi hazırlık içindir.",
+    "jsonInfoDisclosureTitle": "VisaStep süreci — belgeler ve form",
     "helper": "Ülkeye ve başvuru türüne göre ek belge istenebilir. Belgeler kişisel duruma göre değişebilir.",
+    "helperDisclosureTitle": "Ek belge ve kişisel durum",
     "disclaimer": "Belgeler başvuru türüne ve kişisel duruma göre değişebilir. Son kontrol sırasında eksik veya ek evrak ihtiyacı bildirilebilir.",
     "officialSources": {
       "title": "Resmi kaynaklar",
@@ -283,6 +297,7 @@
     "title": "En sık yapılan hatalar",
     "subtitle": "Yanlış doldurmak en büyük korku — bunlara dikkat",
     "intro": "Birçok başvuruda süreç; küçük belge veya form hataları nedeniyle yeniden düzenlenebilir.",
+    "introDisclosureTitle": "Genel not",
     "items": [
       { "title": "Tarih formatı karışıyor", "body": "Gün/ay/yıl pasaportla aynı olsun; formda tek format kullanın." },
       { "title": "İş bilgisi belgelerle uyuşmuyor", "body": "Mülakat ve iş yazısındaki unvan, tarih ve adres tutarlı olsun." },
@@ -349,6 +364,11 @@
     "feeNote": "Konsolosluk ve başvuru merkezi ücretleri resmi kuruma ödenir.",
     "sensitiveDocsNote": "Hassas veri veya belge talep etmeyiz — süreci sizinle birlikte yürütür, formu birlikte hazırlarız. Eksik veya tutarsız bir bilgi fark edersek, resmi kaynaklardaki güncel bilgiye göre doğru yönlendirme yaparız.",
     "evaluationNote": "Her başvuru yapısı farklı olabilir; net süreç ve ihtiyaçlar kısa ön değerlendirme sonrası belirlenir.",
+    "disclosureTitles": {
+      "feeNote": "Konsolosluk ve başvuru merkezi ücretleri",
+      "sensitiveDocsNote": "Veri ve belge yaklaşımımız",
+      "evaluationNote": "Ön değerlendirme notu"
+    },
     "plans": [
       {
         "name": "Form desteği",

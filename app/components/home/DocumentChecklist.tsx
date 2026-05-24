@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { HomeCopy } from "@/lib/locales/home";
+import { ChecklistContextNote } from "./ChecklistContextNote";
 import { ChecklistOfficialSources } from "./ChecklistOfficialSources";
 import { IconCheck } from "./HomeIcons";
 
@@ -29,13 +30,15 @@ function ChecklistOfficialSourcesBlock({ copy }: { copy: ChecklistCopy }) {
   );
 }
 
-function ChecklistHelperNote({ text }: { text?: string }) {
+function ChecklistHelperNote({ text, title }: { text?: string; title?: string }) {
   if (!text) return null;
 
   return (
-    <p className="mt-4 max-w-2xl border-l-2 border-sky-300 pl-3 text-sm leading-relaxed text-slate-600 dark:border-sky-600 dark:text-slate-400">
-      {text}
-    </p>
+    <ChecklistContextNote
+      title={title ?? "Note"}
+      body={text}
+      className="mt-4 max-w-2xl"
+    />
   );
 }
 
@@ -80,9 +83,14 @@ function DualRegionDocumentChecklist({ copy }: { copy: ChecklistCopy }) {
         <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">{copy.subtitle}</p>
 
         {copy.jsonInfo ? (
-          <p className="mt-4 max-w-2xl rounded-md border border-sky-100 bg-sky-50/80 px-4 py-3 text-sm text-slate-700 dark:border-sky-900/50 dark:bg-sky-950/30 dark:text-slate-300">
-            {copy.jsonInfo}
-          </p>
+          <ChecklistContextNote
+            title={
+              "jsonInfoDisclosureTitle" in copy && copy.jsonInfoDisclosureTitle
+                ? copy.jsonInfoDisclosureTitle
+                : copy.title
+            }
+            body={copy.jsonInfo}
+          />
         ) : null}
 
         <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label={copy.regionLabel}>
@@ -142,9 +150,14 @@ function UsDocumentChecklist({ copy }: { copy: ChecklistCopy }) {
         <h2 className="text-2xl font-semibold text-navy-900 dark:text-slate-50">{copy.title}</h2>
         <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">{copy.subtitle}</p>
         {copy.jsonInfo ? (
-          <p className="mt-4 max-w-2xl rounded-md border border-sky-100 bg-sky-50/80 px-4 py-3 text-sm text-slate-700 dark:border-sky-900/50 dark:bg-sky-950/30 dark:text-slate-300">
-            {copy.jsonInfo}
-          </p>
+          <ChecklistContextNote
+            title={
+              "jsonInfoDisclosureTitle" in copy && copy.jsonInfoDisclosureTitle
+                ? copy.jsonInfoDisclosureTitle
+                : copy.title
+            }
+            body={copy.jsonInfo}
+          />
         ) : null}
         <UsChecklistPanel copy={copy} />
         <ChecklistOfficialSourcesBlock copy={copy} />
@@ -286,7 +299,10 @@ function SchengenChecklistPanel({ copy }: { copy: ChecklistCopy }) {
 
       <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">{schengen.baseNote}</p>
 
-      <ChecklistHelperNote text={copy.helper} />
+      <ChecklistHelperNote
+        text={copy.helper}
+        title={"helperDisclosureTitle" in copy ? copy.helperDisclosureTitle : undefined}
+      />
 
       <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {previewItems.map((item) => (
@@ -415,7 +431,10 @@ function UsChecklistPanel({ copy }: { copy: ChecklistCopy }) {
 
         <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">{us.baseNote}</p>
 
-        <ChecklistHelperNote text={copy.helper} />
+        <ChecklistHelperNote
+        text={copy.helper}
+        title={"helperDisclosureTitle" in copy ? copy.helperDisclosureTitle : undefined}
+      />
 
         <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {previewItems.map((item) => (
@@ -546,7 +565,10 @@ function LegacyCountryChecklist({ copy }: { copy: ChecklistCopy }) {
           ))}
         </div>
 
-        <ChecklistHelperNote text={copy.helper} />
+        <ChecklistHelperNote
+        text={copy.helper}
+        title={"helperDisclosureTitle" in copy ? copy.helperDisclosureTitle : undefined}
+      />
 
         <ul className="mt-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {active.preview.map((item) => (

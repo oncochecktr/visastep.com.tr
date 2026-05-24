@@ -23,6 +23,16 @@
     "whatsappFloatHide": "Hide WhatsApp button",
     "whatsappFloatShow": "Show WhatsApp button"
   },
+  "ui": {
+    "showDetails": "Show details",
+    "hideDetails": "Hide details"
+  },
+  "preEvaluation": {
+    "title": "Free initial assessment",
+    "body": "Tell us briefly about your case — we'll suggest the right flow and rough timeline. Not a visa decision — it clarifies your process.",
+    "cta": "Message on WhatsApp",
+    "message": "Hello, I'd like a free initial assessment."
+  },
   "hero": {
     "title": "Prepare your visa application online, with control",
     "lead": "Online visa application and appointment support — all countries, one operations flow.",
@@ -48,7 +58,9 @@
       "body": "Application centers and document requirements can change over time. Our guides are updated regularly."
     },
     "ctaPrimary": "Start online form",
-    "ctaSecondary": "See application types"
+    "ctaSecondary": "See application types",
+    "valuePropDisclosureTitle": "How this process helps you",
+    "highlightsLabel": "What's included"
   },
   "applicationTypes": {
     "title": "Which applications?",
@@ -110,7 +122,9 @@
     "commonSection": "Common preparation (most US applications)",
     "extraSection": "Often prepared for this visa type",
     "jsonInfo": "In the VisaStep process you share your form details via WhatsApp — no document uploads at this stage. This list is for interview and appointment-centre preparation.",
+    "jsonInfoDisclosureTitle": "VisaStep process — forms and documents",
     "helper": "Additional documents may be required by country and application type. Requirements vary with your personal situation.",
+    "helperDisclosureTitle": "Extra documents and personal cases",
     "disclaimer": "Documents may vary by visa type and personal situation. We may flag missing or additional items during final review.",
     "officialSources": {
       "title": "Official sources",
@@ -204,6 +218,7 @@
     "title": "Most common mistakes",
     "subtitle": "Getting the form wrong is the biggest fear — watch these",
     "intro": "In many applications, the process can be reworked because of small document or form errors.",
+    "introDisclosureTitle": "General note",
     "items": [
       { "title": "Date format mix-up", "body": "Use one format throughout; match your passport." },
       { "title": "Work info doesn't match papers", "body": "Job title, dates, and address must match your documents and interview." },
@@ -270,6 +285,11 @@
     "feeNote": "Consular and application centre fees are paid directly to the official authority.",
     "sensitiveDocsNote": "We do not ask for sensitive data or documents — we run the process with you and prepare the form together. If we spot a gap or inconsistency, we guide you based on current information from official sources.",
     "evaluationNote": "Every application is different; the exact process and needs are confirmed after a short initial review.",
+    "disclosureTitles": {
+      "feeNote": "Consular and centre fees",
+      "sensitiveDocsNote": "Our approach to data and documents",
+      "evaluationNote": "Initial review note"
+    },
     "plans": [
       {
         "name": "Form support",

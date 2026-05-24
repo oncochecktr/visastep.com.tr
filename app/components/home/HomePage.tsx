@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
-import { DividerBeam } from "@/app/components/site/DividerBeam";
 import { SiteLayout } from "@/app/components/site/SiteLayout";
 import { SiteLogo } from "@/app/components/SiteLogo";
 import { homeCopy } from "@/lib/locales/home";
@@ -11,10 +10,11 @@ import { contactEmail, contactPhoneDisplay, contactWhatsappE164 } from "@/lib/se
 import { whatsappHref } from "@/lib/whatsapp";
 import { readLocale, subscribeLocale } from "@/lib/visastep-prefs";
 import { ApplicationTypeCards } from "./ApplicationTypeCards";
-import { BulletList } from "./BulletList";
 import { CommonMistakes } from "./CommonMistakes";
 import { DocumentChecklist } from "./DocumentChecklist";
-import { HeroTrustRow } from "./HeroTrustRow";
+import { HeroSection } from "./HeroSection";
+import { PreEvaluationCta } from "./PreEvaluationCta";
+import { PricingSection } from "./PricingSection";
 import { ProcessFlow } from "./ProcessFlow";
 
 export function HomePage() {
@@ -65,111 +65,20 @@ export function HomePage() {
 
   return (
     <SiteLayout>
-      <section className="relative border-b border-slate-100 bg-gradient-to-b from-slate-50 to-white dark:border-slate-800 dark:from-slate-900 dark:to-slate-950">
-        <DividerBeam />
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-          <div className="max-w-3xl">
-            <p className="text-sm font-medium uppercase tracking-wide text-sky-600 dark:text-sky-400">
-              {t.brandSubtitle}
-            </p>
-            <h1 className="mt-3 text-3xl font-semibold tracking-tight text-navy-900 sm:text-4xl lg:text-[2.5rem] lg:leading-tight dark:text-slate-50">
-              {t.hero.title}
-            </h1>
-            <p className="mt-4 text-lg text-slate-700 dark:text-slate-300">{t.hero.lead}</p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {t.hero.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-400"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-            <BulletList items={t.hero.highlights} />
-            <p className="mt-5 text-xs text-slate-500 dark:text-slate-500">{t.hero.disclaimer}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-stretch">
-              <Link
-                href="/basvuru"
-                className="touch-manipulation inline-flex min-h-[48px] items-center justify-center rounded-md bg-navy-900 px-6 py-3 text-center text-sm font-semibold text-white transition hover:bg-navy-800 dark:bg-sky-600 dark:hover:bg-sky-500"
-              >
-                {t.hero.ctaPrimary}
-              </Link>
-              <a
-                href={waStartHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="touch-manipulation inline-flex min-h-[48px] items-center justify-center rounded-md bg-[#25D366] px-6 py-3 text-center text-sm font-semibold text-white transition hover:bg-[#20bd5a]"
-              >
-                {t.whatsappCta.label}
-              </a>
-              <a
-                href="#basvurular"
-                className="touch-manipulation inline-flex min-h-[48px] items-center justify-center rounded-md border border-slate-300 bg-white px-6 py-3 text-center text-sm font-semibold text-navy-900 transition hover:border-navy-900 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-slate-500 dark:hover:bg-slate-800"
-              >
-                {t.hero.ctaSecondary}
-              </a>
-            </div>
-          </div>
-          {t.hero.valueProp ? (
-            <p className="mt-10 max-w-3xl text-base leading-relaxed text-slate-700 dark:text-slate-300 sm:text-[1.05rem]">
-              {t.hero.valueProp}
-            </p>
-          ) : null}
-          <HeroTrustRow
-            badges={t.hero.trustBadges}
-            badgesLabel={t.hero.trustBadgesLabel}
-            freshNote={t.hero.freshNote}
-          />
-        </div>
-      </section>
+      <HeroSection
+        brandSubtitle={t.brandSubtitle}
+        copy={t.hero}
+        waStartHref={waStartHref}
+        whatsappLabel={t.whatsappCta.label}
+      />
 
       <ApplicationTypeCards copy={t.applicationTypes} />
+      <PreEvaluationCta copy={t.preEvaluation} />
       <ProcessFlow copy={t.processFlow} />
       <CommonMistakes copy={t.commonMistakes} />
       <DocumentChecklist copy={t.checklist} />
 
-      <section
-        id="fiyatlar"
-        className="scroll-mt-20 border-b border-slate-100 bg-white py-14 dark:border-slate-800 dark:bg-slate-950 sm:py-16"
-      >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-semibold text-navy-900 dark:text-slate-50">{t.pricing.title}</h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">{t.pricing.note}</p>
-          {t.pricing.feeNote ? (
-            <p className="mt-4 max-w-2xl border-l-2 border-slate-300 pl-3 text-sm leading-relaxed text-slate-700 dark:border-slate-600 dark:text-slate-300">
-              {t.pricing.feeNote}
-            </p>
-          ) : null}
-          {"sensitiveDocsNote" in t.pricing && t.pricing.sensitiveDocsNote ? (
-            <p className="mt-4 max-w-2xl rounded-lg border border-emerald-100/90 bg-emerald-50/50 px-4 py-3 text-sm leading-relaxed text-slate-700 dark:border-emerald-900/35 dark:bg-emerald-950/20 dark:text-slate-300">
-              {t.pricing.sensitiveDocsNote}
-            </p>
-          ) : null}
-          <div className="mt-8 grid gap-6 lg:grid-cols-2">
-            {t.pricing.plans.map((plan) => (
-              <div
-                key={plan.name}
-                className="rounded-lg border border-slate-200 bg-slate-50/80 p-6 dark:border-slate-700 dark:bg-slate-900/50"
-              >
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="text-lg font-semibold text-navy-900 dark:text-slate-100">{plan.name}</h3>
-                  <p className="text-sm font-medium text-slate-700 dark:text-slate-300">{plan.price}</p>
-                </div>
-                {"tagline" in plan && plan.tagline ? (
-                  <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">{plan.tagline}</p>
-                ) : null}
-                <BulletList items={plan.bullets} />
-              </div>
-            ))}
-          </div>
-          {"evaluationNote" in t.pricing && t.pricing.evaluationNote ? (
-            <p className="mt-6 max-w-2xl text-xs leading-relaxed text-slate-500 dark:text-slate-500">
-              {t.pricing.evaluationNote}
-            </p>
-          ) : null}
-        </div>
-      </section>
+      <PricingSection copy={t.pricing} />
 
       <section
         id="sss"
@@ -180,7 +89,7 @@ export function HomePage() {
           {t.faq.subtitle ? (
             <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{t.faq.subtitle}</p>
           ) : null}
-          <div className="mt-8 divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white dark:divide-slate-700 dark:border-slate-700 dark:bg-slate-900">
+          <div className="mt-8 divide-y divide-slate-200 rounded-xl border border-slate-200/90 bg-white shadow-sm shadow-slate-900/[0.03] dark:divide-slate-700 dark:border-slate-700 dark:bg-slate-900">
             {t.faq.items.map((item) => (
               <details key={item.q} className="group px-5 py-4">
                 <summary className="cursor-pointer list-none font-medium text-navy-900 marker:content-none dark:text-slate-100 [&::-webkit-details-marker]:hidden">
