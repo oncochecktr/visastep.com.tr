@@ -18,8 +18,10 @@ export function buildFormValidationMeta(
   data: ApplicationFormData,
   flow: FormFlow,
 ): ExportValidationMeta {
-  const steps = getFormStepIds(flow);
-  const missingByStep = validateAll(data, flow);
+  const usPurpose =
+    flow === "us" ? data.travel.usVisaPurposeKey.trim() || undefined : undefined;
+  const steps = getFormStepIds(flow, { usVisaPurposeKey: usPurpose });
+  const missingByStep = validateAll(data, flow, { usVisaPurposeKey: usPurpose });
   const missingFields: string[] = [];
 
   for (const stepId of steps) {

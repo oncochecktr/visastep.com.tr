@@ -16,6 +16,7 @@ import { SOCIAL_MEDIA_PLATFORMS } from "@/lib/application-form/social-media-plat
 import { clearDraft, draftStorageKey, loadDraft, saveDraft } from "@/lib/application-form/storage";
 import { getStayPurposeDetailsPlaceholder } from "@/lib/application-form/stay-purpose-placeholder";
 import { getFormStepIds } from "@/lib/application-form/step-ids";
+import { isUsStudentVisaPurpose } from "@/lib/locales/us-visa-purposes";
 import type { ApplicationFormData, FormStepId } from "@/lib/application-form/types";
 import { validateAll, validateStepForFlow } from "@/lib/application-form/validate";
 import { buildWhatsAppApplicationMessage } from "@/lib/application-form/whatsapp";
@@ -28,6 +29,11 @@ import {
   schengenPurposesRu,
   schengenPurposesTr,
 } from "@/lib/locales/schengen-purposes";
+import {
+  getUsVisaPurposeLabel,
+  getUsVisaPurposeOptions,
+  normalizeUsVisaPurpose,
+} from "@/lib/locales/us-visa-purposes";
 import {
   getSchengenMemberStateLabel,
   getSchengenMemberStateOptions,
@@ -54,6 +60,9 @@ import { UsFamilyStep } from "./UsFamilyStep";
 import { UsWorkEducationStep } from "./UsWorkEducationStep";
 import { UsPreviousUsTravelStep } from "./UsPreviousUsTravelStep";
 import { UsTravelCompanionsStep } from "./UsTravelCompanionsStep";
+import { UsAdditionalPointOfContactStep } from "./UsAdditionalPointOfContactStep";
+import { UsCrewVisaStep } from "./UsCrewVisaStep";
+import { UsSevisStep } from "./UsSevisStep";
 import { UsTravelStep } from "./UsTravelStep";
 import { FormReassuranceBanner } from "./FormReassuranceBanner";
 import { FormValidationSummary } from "./FormValidationSummary";
@@ -78,12 +87,15 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
   const storageKey = draftStorageKey(formFlow);
   const isUsFlow = formFlow === "us";
   const isSchengenFlow = formFlow === "schengen";
-  const stepIds = useMemo(() => getFormStepIds(formFlow), [formFlow]);
 
   const locale = useSyncExternalStore(subscribeLocale, readLocale, () => "tr" as Locale);
   const urlSchengenPurposeKey = useMemo(
     () => (isSchengenFlow ? normalizeSchengenPurpose(visaPurpose) : null),
     [isSchengenFlow, visaPurpose],
+  );
+  const urlUsVisaPurposeKey = useMemo(
+    () => (isUsFlow ? normalizeUsVisaPurpose(visaPurpose) : null),
+    [isUsFlow, visaPurpose],
   );
   const t = useMemo(() => applicationCopy[locale], [locale]);
   const gh = t.guided.fieldHints;
@@ -183,6 +195,8 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
     ];
   }, [locale, t]);
 
+  const usVisaPurposeOptions = useMemo(() => getUsVisaPurposeOptions(locale), [locale]);
+
   const schengenMemberStateOptions = useMemo(
     () => [{ value: "", label: t.options.select }, ...getSchengenMemberStateOptions(locale)],
     [locale, t],
@@ -258,6 +272,31 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
   const [submitStatus, setSubmitStatus] = useState<string | null>(null);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  const activeUsVisaPurposeKey = useMemo(() => {
+    const fromForm = data.travel.usVisaPurposeKey.trim();
+    if (fromForm) return fromForm;
+    return urlUsVisaPurposeKey ?? "";
+  }, [data.travel.usVisaPurposeKey, urlUsVisaPurposeKey]);
+
+  const stepIds = useMemo(
+    () =>
+      getFormStepIds(formFlow, {
+        usVisaPurposeKey: isUsFlow ? activeUsVisaPurposeKey || undefined : undefined,
+      }),
+    [formFlow, isUsFlow, activeUsVisaPurposeKey],
+  );
+
+  useEffect(() => {
+    if (!hydrated) return;
+    const max = stepIds.length - 1;
+    if (step > max) setStep(max);
+  }, [hydrated, stepIds.length, step]);
+
+  const displayUsVisaPurposeLabel = useMemo(() => {
+    if (!activeUsVisaPurposeKey) return "";
+    return getUsVisaPurposeLabel(activeUsVisaPurposeKey, locale);
+  }, [activeUsVisaPurposeKey, data.travel.usVisaPurposeOther, locale]);
+
   const activeSchengenPurposeKey = useMemo(() => {
     const fromForm = data.travel.schengenPurposeKey.trim();
     if (fromForm) return fromForm;
@@ -272,17 +311,18 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
     return getSchengenPurposeLabel(activeSchengenPurposeKey, locale);
   }, [activeSchengenPurposeKey, data.travel.schengenPurposeOther, locale]);
 
+  // Load draft once per storage key. Do NOT depend on stepIds: changing visa purpose
+  // updates stepIds and would reload a stale draft before debounced save — wiping the selection.
   useEffect(() => {
     /* eslint-disable react-hooks/set-state-in-effect */
     const draft = loadDraft(storageKey);
-    const maxStep = stepIds.length - 1;
     if (draft) {
       setData(draft.data);
-      setStep(Math.min(draft.currentStep, maxStep));
+      setStep(draft.currentStep);
     }
     setHydrated(true);
     /* eslint-enable react-hooks/set-state-in-effect */
-  }, [storageKey, stepIds]);
+  }, [storageKey]);
 
   useEffect(() => {
     if (!hydrated || !isSchengenFlow || !urlSchengenPurposeKey) return;
@@ -304,6 +344,24 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
     });
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [hydrated, isSchengenFlow, urlSchengenPurposeKey, locale]);
+
+  useEffect(() => {
+    if (!hydrated || !isUsFlow || !urlUsVisaPurposeKey) return;
+    /* eslint-disable react-hooks/set-state-in-effect */
+    setData((prev) => {
+      if (prev.travel.usVisaPurposeKey.trim()) return prev;
+      const label = getUsVisaPurposeLabel(urlUsVisaPurposeKey, locale);
+      return {
+        ...prev,
+        travel: {
+          ...prev.travel,
+          usVisaPurposeKey: urlUsVisaPurposeKey,
+          purpose: prev.travel.purpose.trim() || label,
+        },
+      };
+    });
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, [hydrated, isUsFlow, urlUsVisaPurposeKey, locale]);
 
   const persist = useCallback(
     (nextData: ApplicationFormData, nextStep: number) => {
@@ -345,15 +403,42 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
 
   const syncPurposeToUrl = useCallback(
     (purposeKey: string) => {
-      if (!isSchengenFlow || !purposeKey) return;
-      const normalized = normalizeSchengenPurpose(purposeKey) ?? purposeKey;
-      if (searchParams.get("amac") === normalized) return;
+      if (!purposeKey) return;
+      const normalized = isSchengenFlow
+        ? normalizeSchengenPurpose(purposeKey) ?? purposeKey
+        : isUsFlow
+          ? normalizeUsVisaPurpose(purposeKey) ?? purposeKey
+          : null;
+      if (!normalized || searchParams.get("amac") === normalized) return;
       const params = new URLSearchParams(searchParams.toString());
       params.set("amac", normalized);
       const qs = params.toString();
       router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
     },
-    [isSchengenFlow, pathname, router, searchParams],
+    [isSchengenFlow, isUsFlow, pathname, router, searchParams],
+  );
+
+  const updateUsVisaPurposeKey = useCallback(
+    (value: string) => {
+      setData((prev) => {
+        const next = {
+          ...prev,
+          travel: {
+            ...prev.travel,
+            usVisaPurposeKey: value,
+            purpose: value ? getUsVisaPurposeLabel(value, locale) : prev.travel.purpose,
+            usVisaPurposeOther: "",
+          },
+        };
+        if (saveTimer.current) clearTimeout(saveTimer.current);
+        saveTimer.current = null;
+        persist(next, step);
+        return next;
+      });
+      setStepError(null);
+      if (value) syncPurposeToUrl(value);
+    },
+    [locale, persist, step, syncPurposeToUrl],
   );
 
   const updateSchengenPurposeKey = useCallback(
@@ -600,7 +685,9 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
   };
 
   const handleSubmit = async () => {
-    const allErrors = validateAll(data, formFlow);
+    const allErrors = validateAll(data, formFlow, {
+      usVisaPurposeKey: isUsFlow ? activeUsVisaPurposeKey || undefined : undefined,
+    });
     if (Object.keys(allErrors).length > 0) {
       const first = stepIds.find((id) => allErrors[id]?.length);
       if (first) {
@@ -611,7 +698,23 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
       return;
     }
 
-    const payload = buildApplicationExport(data, locale, visaPurpose, formFlow);
+    const exportPurposeKey = isUsFlow
+      ? activeUsVisaPurposeKey || visaPurpose
+      : isSchengenFlow
+        ? activeSchengenPurposeKey || visaPurpose
+        : visaPurpose;
+    const exportPurposeLabel = isUsFlow
+      ? displayUsVisaPurposeLabel || undefined
+      : isSchengenFlow
+        ? displaySchengenPurposeLabel || undefined
+        : undefined;
+    const payload = buildApplicationExport(
+      data,
+      locale,
+      exportPurposeKey,
+      formFlow,
+      exportPurposeLabel,
+    );
     const json = exportToJsonString(payload, true);
     downloadJsonFile(json);
     const copied = await copyJsonToClipboard(json);
@@ -661,9 +764,9 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
             <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
               {isSchengenFlow ? t.guided.subtitle : t.subtitle}
             </p>
-            {isUsFlow && visaPurpose ? (
+            {isUsFlow && displayUsVisaPurposeLabel ? (
               <p className="mt-2 inline-flex rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-800 dark:bg-sky-950 dark:text-sky-300">
-                {t.fields.usFlowBadge}: {visaPurpose}
+                {t.fields.usFlowBadge}: {displayUsVisaPurposeLabel}
               </p>
             ) : null}
             {isSchengenFlow && hydrated && displaySchengenPurposeLabel ? (
@@ -1886,6 +1989,8 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
               travel={data.travel}
               onChange={(key, value) => updateField("travel", key, value)}
               onVisitLocationsChange={(locations) => updateField("travel", "visitLocations", locations)}
+              onUsVisaPurposeKeyChange={updateUsVisaPurposeKey}
+              usVisaPurposeOptions={usVisaPurposeOptions}
               t={t}
             />
           ) : null}
@@ -2443,6 +2548,33 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
                 updateField("profession", "travelCountries", rows)
               }
               onOrganizationsChange={(rows) => updateField("profession", "organizations", rows)}
+              t={t}
+            />
+          ) : null}
+
+          {isUsFlow && currentStepId === "additionalPointOfContact" ? (
+            <UsAdditionalPointOfContactStep
+              contacts={data.additionalPointOfContact.contacts}
+              onContactsChange={(contacts) =>
+                updateField("additionalPointOfContact", "contacts", contacts)
+              }
+              t={t}
+            />
+          ) : null}
+
+          {isUsFlow && currentStepId === "sevis" ? (
+            <UsSevisStep
+              data={data.sevis}
+              visaPurposeKey={activeUsVisaPurposeKey}
+              onChange={(key, value) => updateField("sevis", key, value)}
+              t={t}
+            />
+          ) : null}
+
+          {isUsFlow && currentStepId === "crewVisa" ? (
+            <UsCrewVisaStep
+              data={data.crewVisa}
+              onChange={(key, value) => updateField("crewVisa", key, value)}
               t={t}
             />
           ) : null}

@@ -10,6 +10,8 @@ export function validateUsTravelStep(data: ApplicationFormData): string[] {
   const t = data.travel;
   const missing: string[] = [];
 
+  if (blank(t.usVisaPurposeKey)) missing.push("usVisaPurposeKey");
+
   if (blank(t.specificTravelPlans)) {
     missing.push("specificTravelPlans");
     return missing;
@@ -26,6 +28,17 @@ export function validateUsTravelStep(data: ApplicationFormData): string[] {
     }
     if (blank(t.tripPayerOtherRelationship)) missing.push("tripPayerOtherRelationship");
     if (blank(t.tripPayerAddressSameAsHome)) missing.push("tripPayerAddressSameAsHome");
+    if (t.tripPayerAddressSameAsHome === "no") {
+      if (blank(t.tripPayerAddressStreet1)) missing.push("tripPayerAddressStreet1");
+      if (blank(t.tripPayerAddressCity)) missing.push("tripPayerAddressCity");
+      if (blank(t.tripPayerAddressCountry)) missing.push("tripPayerAddressCountry");
+      if (t.tripPayerAddressStateDoesNotApply !== "yes" && blank(t.tripPayerAddressState)) {
+        missing.push("tripPayerAddressState");
+      }
+      if (t.tripPayerAddressPostalDoesNotApply !== "yes" && blank(t.tripPayerAddressPostalCode)) {
+        missing.push("tripPayerAddressPostalCode");
+      }
+    }
   }
 
   if (t.specificTravelPlans === "yes") {

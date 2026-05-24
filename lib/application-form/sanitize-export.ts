@@ -1,4 +1,10 @@
 import type { FormFlow } from "./flow";
+import {
+  isUsCrewVisaPurpose,
+  isUsFmVisaPurpose,
+  isUsSevisVisaPurpose,
+  isUsStudentVisaPurpose,
+} from "@/lib/locales/us-visa-purposes";
 import type { ApplicationFormData } from "./types";
 
 function isBlankValue(value: unknown): boolean {
@@ -76,6 +82,94 @@ function applyUsConditionalRules(applicant: Record<string, unknown>): void {
     if (profession.paramilitaryInvolvement === "no") delete profession.paramilitaryExplain;
   }
 
+  const travel = applicant.travel as Record<string, unknown> | undefined;
+  const purposeKey = typeof travel?.usVisaPurposeKey === "string" ? travel.usVisaPurposeKey : "";
+  if (!isUsStudentVisaPurpose(purposeKey)) {
+    delete applicant.additionalPointOfContact;
+  }
+  if (!isUsSevisVisaPurpose(purposeKey)) {
+    delete applicant.sevis;
+  } else {
+    const sevis = applicant.sevis as Record<string, unknown> | undefined;
+    if (sevis) {
+      if (isUsFmVisaPurpose(purposeKey)) {
+        delete sevis.programNumber;
+        delete sevis.intendToStudyInUs;
+      } else if (purposeKey === "J1") {
+        if (sevis.intendToStudyInUs === "no") {
+          delete sevis.schoolName;
+          delete sevis.courseOfStudy;
+          delete sevis.schoolStreet1;
+          delete sevis.schoolStreet2;
+          delete sevis.schoolCity;
+          delete sevis.schoolState;
+          delete sevis.schoolZip;
+        }
+      }
+    }
+  }
+
+  if (!isUsCrewVisaPurpose(purposeKey)) {
+    delete applicant.crewVisa;
+  } else {
+    const crew = applicant.crewVisa as Record<string, unknown> | undefined;
+    if (crew) {
+      if (crew.usedRecruitingAgency === "no") {
+        delete crew.agencyName;
+        delete crew.agencyContactSurname;
+        delete crew.agencyContactGivenNames;
+        delete crew.agencyStreet1;
+        delete crew.agencyStreet2;
+        delete crew.agencyCity;
+        delete crew.agencyState;
+        delete crew.agencyStateDoesNotApply;
+        delete crew.agencyPostalCode;
+        delete crew.agencyPostalDoesNotApply;
+        delete crew.agencyCountry;
+        delete crew.agencyPhone;
+      } else {
+        if (crew.agencyStateDoesNotApply === "yes") delete crew.agencyState;
+        if (crew.agencyPostalDoesNotApply === "yes") delete crew.agencyPostalCode;
+      }
+      if (crew.servingSeagoingVessel === "no") {
+        delete crew.vesselName;
+        delete crew.vesselIdentificationNumber;
+      }
+    }
+  }
+
+  if (travel) {
+    if (travel.tripPayer !== "O") {
+      delete travel.tripPayerOtherSurname;
+      delete travel.tripPayerOtherGivenNames;
+      delete travel.tripPayerOtherPhone;
+      delete travel.tripPayerOtherEmail;
+      delete travel.tripPayerOtherEmailDoesNotApply;
+      delete travel.tripPayerOtherRelationship;
+      delete travel.tripPayerAddressSameAsHome;
+      delete travel.tripPayerAddressStreet1;
+      delete travel.tripPayerAddressStreet2;
+      delete travel.tripPayerAddressCity;
+      delete travel.tripPayerAddressState;
+      delete travel.tripPayerAddressStateDoesNotApply;
+      delete travel.tripPayerAddressPostalCode;
+      delete travel.tripPayerAddressPostalDoesNotApply;
+      delete travel.tripPayerAddressCountry;
+    } else if (travel.tripPayerAddressSameAsHome === "yes") {
+      delete travel.tripPayerAddressStreet1;
+      delete travel.tripPayerAddressStreet2;
+      delete travel.tripPayerAddressCity;
+      delete travel.tripPayerAddressState;
+      delete travel.tripPayerAddressStateDoesNotApply;
+      delete travel.tripPayerAddressPostalCode;
+      delete travel.tripPayerAddressPostalDoesNotApply;
+      delete travel.tripPayerAddressCountry;
+    } else if (travel.tripPayerAddressSameAsHome === "no") {
+      if (travel.tripPayerAddressStateDoesNotApply === "yes") delete travel.tripPayerAddressState;
+      if (travel.tripPayerAddressPostalDoesNotApply === "yes") delete travel.tripPayerAddressPostalCode;
+    }
+  }
+
   const travelCompanions = applicant.travelCompanions as Record<string, unknown> | undefined;
   if (travelCompanions) {
     if (travelCompanions.othersTraveling === "no") {
@@ -97,6 +191,20 @@ function applyUsConditionalRules(applicant: Record<string, unknown>): void {
     }
   }
 
+  const additionalPointOfContact = applicant.additionalPointOfContact as
+    | Record<string, unknown>
+    | undefined;
+  if (additionalPointOfContact?.contacts && Array.isArray(additionalPointOfContact.contacts)) {
+    for (const item of additionalPointOfContact.contacts) {
+      if (!item || typeof item !== "object") continue;
+      const c = item as Record<string, unknown>;
+      if (c.stateDoesNotApply === "yes") delete c.state;
+      if (c.postalDoesNotApply === "yes") delete c.postalCode;
+      if (c.phoneDoesNotApply === "yes") delete c.phone;
+      if (c.emailDoesNotApply === "yes") delete c.email;
+    }
+  }
+
   const address = applicant.address as Record<string, unknown> | undefined;
   if (address?.socialMediaAccounts && Array.isArray(address.socialMediaAccounts)) {
     if ((address.socialMediaAccounts as unknown[]).length > 0) {
@@ -115,6 +223,9 @@ const US_EXPORT_SECTIONS = [
   "previousUsTravel",
   "usContact",
   "family",
+  "additionalPointOfContact",
+  "sevis",
+  "crewVisa",
   "securityBackground",
 ] as const;
 

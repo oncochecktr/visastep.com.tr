@@ -152,12 +152,7 @@
         { "value": "F1", "label": "F1 – Студент" },
         { "value": "M1", "label": "M1 – Профобразование" },
         { "value": "J1", "label": "J1 – Обмен" },
-        { "value": "C1/D", "label": "C1/D – Экипаж" },
-        { "value": "H1B", "label": "H1B – Работа" },
-        { "value": "L1", "label": "L1 – Внутрикорпоративный перевод" },
-        { "value": "O1", "label": "O1 – Выдающиеся способности" },
-        { "value": "R1", "label": "R1 – Религиозный работник" },
-        { "value": "OTHER", "label": "Другое" }
+        { "value": "C1/D", "label": "C1/D – Экипаж" }
       ]
     },
     "schengen": {

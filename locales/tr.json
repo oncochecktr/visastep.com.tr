@@ -152,12 +152,7 @@
         { "value": "F1", "label": "F1 – Öğrenci" },
         { "value": "M1", "label": "M1 – Mesleki eğitim" },
         { "value": "J1", "label": "J1 – Değişim programı" },
-        { "value": "C1/D", "label": "C1/D – Mürettebat (gemi / uçuş)" },
-        { "value": "H1B", "label": "H1B – Uzmanlık / iş vizesi" },
-        { "value": "L1", "label": "L1 – Şirket içi transfer" },
-        { "value": "O1", "label": "O1 – Olağanüstü yetenek" },
-        { "value": "R1", "label": "R1 – Dini görevli" },
-        { "value": "OTHER", "label": "Diğer" }
+        { "value": "C1/D", "label": "C1/D – Mürettebat (gemi / uçuş)" }
       ]
     },
     "schengen": {

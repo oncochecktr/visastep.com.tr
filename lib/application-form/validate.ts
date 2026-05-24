@@ -1,9 +1,12 @@
 import type { FormFlow } from "./flow";
-import { getFormStepIds } from "./step-ids";
+import { getFormStepIds, type GetFormStepIdsOptions } from "./step-ids";
 import type { ApplicationFormData, FormStepId } from "./types";
 import { validateUsAddressStep } from "./validate-us-address";
 import { validateUsContactStep } from "./validate-us-contact";
 import { validateUsFamilyStep } from "./validate-us-family";
+import { validateUsAdditionalPointOfContactStep } from "./validate-us-additional-point-of-contact";
+import { validateUsCrewVisaStep } from "./validate-us-crew-visa";
+import { validateUsSevisStep } from "./validate-us-sevis";
 import { validateUsWorkEducationStep } from "./validate-us-work-education";
 import { validateUsPreviousTravelStep } from "./validate-us-previous-travel";
 import { validateUsTravelCompanionsStep } from "./validate-us-travel-companions";
@@ -98,6 +101,15 @@ export function validateStepForFlow(
   if (flow === "us" && stepId === "workEducation") {
     return validateUsWorkEducationStep(data);
   }
+  if (flow === "us" && stepId === "additionalPointOfContact") {
+    return validateUsAdditionalPointOfContactStep(data);
+  }
+  if (flow === "us" && stepId === "sevis") {
+    return validateUsSevisStep(data);
+  }
+  if (flow === "us" && stepId === "crewVisa") {
+    return validateUsCrewVisaStep(data);
+  }
   if (flow === "us" && stepId === "securityBackground") {
     return validateUsSecurityBackgroundStep(data);
   }
@@ -110,8 +122,9 @@ export function validateStepForFlow(
 export function validateAll(
   data: ApplicationFormData,
   flow: FormFlow = "general",
+  options?: GetFormStepIdsOptions,
 ): Partial<Record<FormStepId, string[]>> {
-  const steps = getFormStepIds(flow);
+  const steps = getFormStepIds(flow, options);
   const errors: Partial<Record<FormStepId, string[]>> = {};
   for (const step of steps) {
     const miss = validateStepForFlow(step, data, flow);

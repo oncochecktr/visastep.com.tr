@@ -1,4 +1,7 @@
 import type { SocialMediaAccount } from "./social-media-account";
+import type { AdditionalPointOfContactEntry } from "./additional-point-of-contact";
+import type { CrewVisaInfo } from "./crew-visa-info";
+import type { SevisInfo } from "./sevis-info";
 import type { TravelCompanionEntry } from "./travel-companion";
 import type { FormerSpouseEntry } from "./former-spouse";
 import type { InstitutionAttendanceEntry } from "./institution-attendance";
@@ -10,6 +13,7 @@ import type { ImmediateRelativeEntry } from "./immediate-relative";
 import type { UsVisitEntry } from "./us-visit";
 
 export type {
+  AdditionalPointOfContactEntry,
   FormerSpouseEntry,
   ImmediateRelativeEntry,
   InstitutionAttendanceEntry,
@@ -186,6 +190,10 @@ export type ProfessionInfo = {
 
 export type TravelInfo = {
   purpose: string;
+  /** ABD: DS-160 vize türü anahtarı (B1/B2, F1, …) */
+  usVisaPurposeKey: string;
+  /** ABD: «Diğer» seçildiğinde açıklama */
+  usVisaPurposeOther: string;
   /** Schengen 23: seyahat amacı anahtarı (turistik, ticari, …) */
   schengenPurposeKey: string;
   /** Schengen 24: kalış sebebi ek bilgi */
@@ -274,6 +282,14 @@ export type TravelInfo = {
   tripPayerOtherEmailDoesNotApply: string;
   tripPayerOtherRelationship: string;
   tripPayerAddressSameAsHome: string;
+  tripPayerAddressStreet1: string;
+  tripPayerAddressStreet2: string;
+  tripPayerAddressCity: string;
+  tripPayerAddressState: string;
+  tripPayerAddressStateDoesNotApply: string;
+  tripPayerAddressPostalCode: string;
+  tripPayerAddressPostalDoesNotApply: string;
+  tripPayerAddressCountry: string;
   itineraryArrivalDate: string;
   itineraryArrivalFlight: string;
   itineraryArrivalCity: string;
@@ -371,6 +387,10 @@ export type FamilyInfo = {
   formerSpouses: FormerSpouseEntry[];
 };
 
+export type AdditionalPointOfContactInfo = {
+  contacts: AdditionalPointOfContactEntry[];
+};
+
 export type ApplicationFormData = {
   personal: PersonalInfo;
   passport: PassportInfo;
@@ -382,6 +402,9 @@ export type ApplicationFormData = {
   previousUsTravel: PreviousUsTravelInfo;
   usContact: UsContactInfo;
   family: FamilyInfo;
+  additionalPointOfContact: AdditionalPointOfContactInfo;
+  sevis: SevisInfo;
+  crewVisa: CrewVisaInfo;
   securityBackground: SecurityBackgroundInfo;
 };
 
@@ -401,6 +424,7 @@ export type ApplicationExport = {
     locale: string;
     formFlow?: "general" | "us" | "schengen";
     visaPurpose?: string;
+    visaPurposeLabel?: string;
     validation?: {
       completionPercent: number;
       stepsComplete: number;

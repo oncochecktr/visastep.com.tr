@@ -8,6 +8,9 @@ import { emptyTravelCountry } from "./travel-country-entry";
 import { emptyPreviousEmployer } from "./previous-employer";
 import { emptyUsEmployerDetails } from "./us-occupations";
 import { emptyImmediateRelative } from "./immediate-relative";
+import { defaultAdditionalPointsOfContact } from "./additional-point-of-contact";
+import { emptyCrewVisaInfo } from "./crew-visa-info";
+import { emptySevisInfo } from "./sevis-info";
 import { emptySecurityBackground } from "./security-background-questions";
 import { emptyUsVisit } from "./us-visit";
 import type { ApplicationFormData } from "./types";
@@ -131,6 +134,8 @@ export function emptyApplicationForm(): ApplicationFormData {
     },
     travel: {
       purpose: "",
+      usVisaPurposeKey: "",
+      usVisaPurposeOther: "",
       schengenPurposeKey: "",
       stayPurposeDetails: "",
       schengenPurposeOther: "",
@@ -186,6 +191,14 @@ export function emptyApplicationForm(): ApplicationFormData {
       tripPayerOtherEmailDoesNotApply: "",
       tripPayerOtherRelationship: "",
       tripPayerAddressSameAsHome: "",
+      tripPayerAddressStreet1: "",
+      tripPayerAddressStreet2: "",
+      tripPayerAddressCity: "",
+      tripPayerAddressState: "",
+      tripPayerAddressStateDoesNotApply: "",
+      tripPayerAddressPostalCode: "",
+      tripPayerAddressPostalDoesNotApply: "",
+      tripPayerAddressCountry: "",
       itineraryArrivalDate: "",
       itineraryArrivalFlight: "",
       itineraryArrivalCity: "",
@@ -265,6 +278,11 @@ export function emptyApplicationForm(): ApplicationFormData {
       ...emptyCurrentSpouseFields(),
       ...emptyFormerSpouseFields(),
     },
+    additionalPointOfContact: {
+      contacts: defaultAdditionalPointsOfContact(),
+    },
+    sevis: emptySevisInfo(),
+    crewVisa: emptyCrewVisaInfo(),
     securityBackground: emptySecurityBackground(),
   };
 }

@@ -4,6 +4,11 @@ import { useMemo } from "react";
 import { US_STATES } from "@/lib/application-form/us-states";
 import type { TravelInfo } from "@/lib/application-form/types";
 import type { ApplicationFormCopy } from "@/lib/locales/application";
+import {
+  isUsCrewVisaPurpose,
+  isUsFmVisaPurpose,
+  isUsStudentVisaPurpose,
+} from "@/lib/locales/us-visa-purposes";
 import { DateMaskField } from "./DateMaskField";
 import { FormField } from "./FormField";
 import { FormReassuranceBanner } from "./FormReassuranceBanner";
@@ -14,14 +19,25 @@ import {
   formPanelInsetClassName,
 } from "./form-control-styles";
 
+type PurposeOption = { value: string; label: string };
+
 type Props = {
   travel: TravelInfo;
   onChange: <K extends keyof TravelInfo>(key: K, value: TravelInfo[K]) => void;
   onVisitLocationsChange: (locations: string[]) => void;
+  onUsVisaPurposeKeyChange: (value: string) => void;
+  usVisaPurposeOptions: PurposeOption[];
   t: ApplicationFormCopy;
 };
 
-export function UsTravelStep({ travel, onChange, onVisitLocationsChange, t }: Props) {
+export function UsTravelStep({
+  travel,
+  onChange,
+  onVisitLocationsChange,
+  onUsVisaPurposeKeyChange,
+  usVisaPurposeOptions,
+  t,
+}: Props) {
   const hasPlans = travel.specificTravelPlans === "yes";
   const noPlans = travel.specificTravelPlans === "no";
   const dateHint = t.fields.dateFormatHint;
@@ -70,6 +86,17 @@ export function UsTravelStep({ travel, onChange, onVisitLocationsChange, t }: Pr
     [t],
   );
 
+  const clearTripPayerAddress = () => {
+    onChange("tripPayerAddressStreet1", "");
+    onChange("tripPayerAddressStreet2", "");
+    onChange("tripPayerAddressCity", "");
+    onChange("tripPayerAddressState", "");
+    onChange("tripPayerAddressStateDoesNotApply", "");
+    onChange("tripPayerAddressPostalCode", "");
+    onChange("tripPayerAddressPostalDoesNotApply", "");
+    onChange("tripPayerAddressCountry", "");
+  };
+
   const clearTripPayerOther = () => {
     onChange("tripPayerOtherSurname", "");
     onChange("tripPayerOtherGivenNames", "");
@@ -78,6 +105,12 @@ export function UsTravelStep({ travel, onChange, onVisitLocationsChange, t }: Pr
     onChange("tripPayerOtherEmailDoesNotApply", "");
     onChange("tripPayerOtherRelationship", "");
     onChange("tripPayerAddressSameAsHome", "");
+    clearTripPayerAddress();
+  };
+
+  const handleTripPayerAddressSameAsHomeChange = (value: string) => {
+    onChange("tripPayerAddressSameAsHome", value);
+    if (value === "yes") clearTripPayerAddress();
   };
 
   const handleTripPayerChange = (value: string) => {
@@ -106,9 +139,39 @@ export function UsTravelStep({ travel, onChange, onVisitLocationsChange, t }: Pr
     }
   };
 
+  const purposeSelectOptions = useMemo(
+    () => [{ value: "", label: t.options.select }, ...usVisaPurposeOptions],
+    [t.options.select, usVisaPurposeOptions],
+  );
+
   return (
     <div className="grid min-w-0 gap-4 sm:grid-cols-2">
       <FormReassuranceBanner className="sm:col-span-2">{t.reassurance.travel}</FormReassuranceBanner>
+
+      <div className="sm:col-span-2">
+        <FormField
+          id="usVisaPurposeKey"
+          label={t.fields.usVisaTravelPurpose}
+          value={travel.usVisaPurposeKey}
+          onChange={onUsVisaPurposeKeyChange}
+          as="select"
+          options={purposeSelectOptions}
+          hint={t.fields.usVisaPurposeChangeHint}
+          required
+        />
+      </div>
+      {isUsCrewVisaPurpose(travel.usVisaPurposeKey) ? (
+        <p className="sm:col-span-2 text-sm text-amber-800 dark:text-amber-200">
+          {t.fields.usVisaPurposeCrewStepHint}
+        </p>
+      ) : null}
+      {isUsStudentVisaPurpose(travel.usVisaPurposeKey) ? (
+        <p className="sm:col-span-2 text-sm text-sky-800 dark:text-sky-200">
+          {travel.usVisaPurposeKey === "J1"
+            ? t.fields.usVisaPurposeJ1StepHint
+            : t.fields.usVisaPurposeFmStepHint}
+        </p>
+      ) : null}
 
       <RadioYesNoField
         id="specificTravelPlans"
@@ -368,11 +431,90 @@ export function UsTravelStep({ travel, onChange, onVisitLocationsChange, t }: Pr
                 id="tripPayerAddressSameAsHome"
                 label={t.fields.tripPayerAddressSameAsHome}
                 value={travel.tripPayerAddressSameAsHome}
-                onChange={(v) => onChange("tripPayerAddressSameAsHome", v)}
+                onChange={handleTripPayerAddressSameAsHomeChange}
                 yesLabel={t.options.yes}
                 noLabel={t.options.no}
                 required
               />
+              {travel.tripPayerAddressSameAsHome === "no" ? (
+                <div className={`space-y-4 ${formPanelInsetClassName}`}>
+                  <p className="text-sm font-medium text-navy-900 dark:text-slate-100">
+                    {t.fields.tripPayerAddressSection}
+                  </p>
+                  <FormField
+                    id="tripPayerAddressStreet1"
+                    label={t.fields.tripPayerAddressStreet1}
+                    value={travel.tripPayerAddressStreet1}
+                    onChange={(v) => onChange("tripPayerAddressStreet1", v)}
+                    required
+                  />
+                  <FormField
+                    id="tripPayerAddressStreet2"
+                    label={t.fields.tripPayerAddressStreet2}
+                    value={travel.tripPayerAddressStreet2}
+                    onChange={(v) => onChange("tripPayerAddressStreet2", v)}
+                    hint={t.fields.tripPayerAddressStreet2Hint}
+                  />
+                  <FormField
+                    id="tripPayerAddressCity"
+                    label={t.fields.tripPayerAddressCity}
+                    value={travel.tripPayerAddressCity}
+                    onChange={(v) => onChange("tripPayerAddressCity", v)}
+                    required
+                  />
+                  <div className="space-y-2">
+                    <FormField
+                      id="tripPayerAddressState"
+                      label={t.fields.tripPayerAddressState}
+                      value={travel.tripPayerAddressState}
+                      onChange={(v) => onChange("tripPayerAddressState", v)}
+                      required={travel.tripPayerAddressStateDoesNotApply !== "yes"}
+                      disabled={travel.tripPayerAddressStateDoesNotApply === "yes"}
+                    />
+                    <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
+                      <input
+                        type="checkbox"
+                        checked={travel.tripPayerAddressStateDoesNotApply === "yes"}
+                        onChange={(e) => {
+                          onChange("tripPayerAddressStateDoesNotApply", e.target.checked ? "yes" : "no");
+                          if (e.target.checked) onChange("tripPayerAddressState", "");
+                        }}
+                        className={formCheckboxClassName}
+                      />
+                      {t.fields.tripPayerAddressStateDoesNotApply}
+                    </label>
+                  </div>
+                  <div className="space-y-2">
+                    <FormField
+                      id="tripPayerAddressPostalCode"
+                      label={t.fields.tripPayerAddressPostalCode}
+                      value={travel.tripPayerAddressPostalCode}
+                      onChange={(v) => onChange("tripPayerAddressPostalCode", v)}
+                      required={travel.tripPayerAddressPostalDoesNotApply !== "yes"}
+                      disabled={travel.tripPayerAddressPostalDoesNotApply === "yes"}
+                    />
+                    <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
+                      <input
+                        type="checkbox"
+                        checked={travel.tripPayerAddressPostalDoesNotApply === "yes"}
+                        onChange={(e) => {
+                          onChange("tripPayerAddressPostalDoesNotApply", e.target.checked ? "yes" : "no");
+                          if (e.target.checked) onChange("tripPayerAddressPostalCode", "");
+                        }}
+                        className={formCheckboxClassName}
+                      />
+                      {t.fields.tripPayerAddressPostalDoesNotApply}
+                    </label>
+                  </div>
+                  <FormField
+                    id="tripPayerAddressCountry"
+                    label={t.fields.tripPayerAddressCountry}
+                    value={travel.tripPayerAddressCountry}
+                    onChange={(v) => onChange("tripPayerAddressCountry", v)}
+                    required
+                  />
+                </div>
+              ) : null}
             </div>
           ) : null}
         </div>

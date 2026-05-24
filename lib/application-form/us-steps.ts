@@ -9,6 +9,9 @@ export const US_FORM_STEP_IDS = [
   "usContact",
   "family",
   "workEducation",
+  "additionalPointOfContact",
+  "sevis",
+  "crewVisa",
   "securityBackground",
 ] as const;
 

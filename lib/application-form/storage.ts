@@ -6,6 +6,8 @@ import {
   normalizeSocialMediaAccounts,
   type SocialMediaAccount,
 } from "./social-media-account";
+import { normalizeAdditionalPointsOfContact } from "./additional-point-of-contact";
+import { normalizeUsVisaPurpose } from "@/lib/locales/us-visa-purposes";
 import { normalizeCompanions } from "./travel-companion";
 import { formerSpouseFromLegacy, normalizeFormerSpouses } from "./former-spouse";
 import { normalizeInstitutionAttendances } from "./institution-attendance";
@@ -202,6 +204,12 @@ function mergeTravel(defaults: TravelInfo, saved: unknown): TravelInfo {
   next.departureDate = normalizeStoredDate(next.departureDate);
   next.itineraryArrivalDate = normalizeStoredDate(next.itineraryArrivalDate);
   next.itineraryDepartureDate = normalizeStoredDate(next.itineraryDepartureDate);
+
+  if (next.usVisaPurposeKey.trim() && !normalizeUsVisaPurpose(next.usVisaPurposeKey)) {
+    next.usVisaPurposeKey = "";
+    next.usVisaPurposeOther = "";
+  }
+
   return next;
 }
 
@@ -252,6 +260,16 @@ function mergeData(saved: unknown): ApplicationFormData {
     previousUsTravel: mergePreviousUsTravel(base.previousUsTravel, saved.previousUsTravel),
     usContact: mergeSection(base.usContact, saved.usContact),
     family: mergeFamily(base.family, saved.family),
+    additionalPointOfContact: {
+      contacts: normalizeAdditionalPointsOfContact(
+        isRecord(saved.additionalPointOfContact) &&
+          Array.isArray((saved.additionalPointOfContact as Record<string, unknown>).contacts)
+          ? (saved.additionalPointOfContact as Record<string, unknown>).contacts
+          : undefined,
+      ),
+    },
+    sevis: mergeSection(base.sevis, saved.sevis),
+    crewVisa: mergeSection(base.crewVisa, saved.crewVisa),
     securityBackground: mergeSection(base.securityBackground, saved.securityBackground),
   };
 }
@@ -266,7 +284,7 @@ export function loadDraft(storageKey = APPLICATION_STORAGE_KEY): ApplicationForm
     const currentStep = typeof parsed.currentStep === "number" ? parsed.currentStep : 0;
     return {
       version: APPLICATION_FORM_VERSION,
-      currentStep: Math.min(Math.max(0, currentStep), 9),
+      currentStep: Math.min(Math.max(0, currentStep), 20),
       updatedAt: typeof parsed.updatedAt === "string" ? parsed.updatedAt : new Date().toISOString(),
       data: mergeData(parsed.data),
     };

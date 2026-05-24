@@ -9,6 +9,7 @@ export function buildApplicationExport(
   locale: string,
   visaPurpose?: string | null,
   formFlow: FormFlow = "general",
+  visaPurposeLabel?: string | null,
 ): ApplicationExport {
   const validation = buildFormValidationMeta(data, formFlow);
 
@@ -21,6 +22,7 @@ export function buildApplicationExport(
       locale,
       ...(formFlow !== "general" ? { formFlow } : {}),
       ...(visaPurpose ? { visaPurpose } : {}),
+      ...(visaPurposeLabel ? { visaPurposeLabel } : {}),
       validation: {
         completionPercent: validation.completionPercent,
         stepsComplete: validation.stepsComplete,

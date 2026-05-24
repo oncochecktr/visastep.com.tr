@@ -152,12 +152,7 @@
         { "value": "F1", "label": "F1 – Student" },
         { "value": "M1", "label": "M1 – Vocational" },
         { "value": "J1", "label": "J1 – Exchange" },
-        { "value": "C1/D", "label": "C1/D – Crew (ship / flight)" },
-        { "value": "H1B", "label": "H1B – Specialty occupation" },
-        { "value": "L1", "label": "L1 – Intracompany transfer" },
-        { "value": "O1", "label": "O1 – Extraordinary ability" },
-        { "value": "R1", "label": "R1 – Religious worker" },
-        { "value": "OTHER", "label": "Other" }
+        { "value": "C1/D", "label": "C1/D – Crew (ship / flight)" }
       ]
     },
     "schengen": {
