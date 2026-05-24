@@ -147,16 +147,11 @@
     ]
   },
   "heroTicker": {
-    "ariaLabel": "Operasyon özeti — akan bilgi şeridi",
-    "highlight": "15.000+",
-    "items": [
-      "form ve randevu süreci",
-      "2021'den beri operasyon desteği",
-      "ABD & Schengen rehberli form",
-      "WhatsApp ile adım adım süreç",
-      "Resmi kaynaklara yönlendirme",
-      "TR · EN · RU çok dilli destek"
-    ]
+    "ariaLabel": "Güncel vize harçları — resmi kaynaklardan",
+    "badge": "HARÇ",
+    "viewAll": "Tüm harçlar →",
+    "viewAllHref": "/guncel-harclar",
+    "fallbackItems": ["Güncel harç verisi yükleniyor…"]
   },
   "hero": {
     "title": "Vize formunuzu doğru doldurun — randevuya eksiksiz gidin",

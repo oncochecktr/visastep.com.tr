@@ -3,6 +3,7 @@ import { HomePage } from "./components/home/HomePage";
 import { getPublishedPosts } from "@/lib/blog";
 import { getSiteUrl } from "@/lib/site";
 import { siteBrand, siteOgImage } from "@/lib/seo";
+import { getFees } from "@/visa-intelligence";
 
 const homeTitle = "VisaStep — online vize başvuru ve randevu süreci desteği";
 const homeDescription =
@@ -35,7 +36,11 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function Home() {
-  const latestPosts = getPublishedPosts().slice(0, 4);
-  return <HomePage latestPosts={latestPosts} />;
+export default async function Home() {
+  const [latestPosts, fees] = await Promise.all([
+    Promise.resolve(getPublishedPosts().slice(0, 4)),
+    getFees(),
+  ]);
+
+  return <HomePage latestPosts={latestPosts} feeRecords={fees.records} />;
 }

@@ -147,16 +147,11 @@
     ]
   },
   "heroTicker": {
-    "ariaLabel": "Operations summary ticker",
-    "highlight": "15,000+",
-    "items": [
-      "forms and appointment processes",
-      "operational support since 2021",
-      "USA & Schengen guided forms",
-      "step-by-step WhatsApp process",
-      "official source guidance",
-      "TR · EN · RU multilingual support"
-    ]
+    "ariaLabel": "Current visa fees from official sources",
+    "badge": "FEE",
+    "viewAll": "All fees →",
+    "viewAllHref": "/guncel-harclar",
+    "fallbackItems": ["Loading current fee data…"]
   },
   "hero": {
     "title": "Get your visa forms right — arrive at the appointment prepared",
