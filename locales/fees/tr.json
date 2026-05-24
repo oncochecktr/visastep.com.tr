@@ -1,0 +1,55 @@
+{
+  "title": "Güncel vize harçları",
+  "subtitle": "Resmi başvuru merkezlerinden çekilen konsolosluk ve hizmet ücretleri. Kurlar TCMB günlük satış kuru ile TRY karşılığına çevrilir.",
+  "refresh": "Yenile",
+  "refreshing": "Güncelleniyor…",
+  "lastUpdated": "Son güncelleme",
+  "cacheFresh": "Güncel cache",
+  "cacheStale": "Eski cache — arka planda yenileniyor",
+  "cacheEmpty": "Henüz kaynak yapılandırılmadı",
+  "emptyTitle": "Kaynak bekleniyor",
+  "emptyBody": "Harç verisi henüz bağlanmadı. Resmi başvuru merkezi URL'si eklendiğinde tablo otomatik dolacak.",
+  "countriesTitle": "Ülkeler",
+  "regionUs": "ABD",
+  "regionSchengen": "Schengen",
+  "selectCountryHint": "Sol listeden ülke seçin — harç tablosu sağda görünür.",
+  "selectCountryHintMobile": "Ülke seçin — harç tablosu hemen altında görünür.",
+  "noFeesForCountry": "Bu ülke için harç verisi henüz bağlanmadı. Kaynak eklendiğinde otomatik görünecek.",
+  "applicationCenter": "Başvuru merkezi",
+  "table": {
+    "country": "Ülke",
+    "visaType": "Vize türü / amaç",
+    "amount": "Harç",
+    "amountTry": "TRY karşılığı",
+    "source": "Resmi kaynak",
+    "status": "Durum"
+  },
+  "status": {
+    "success": "Doğrulandı",
+    "stale": "Eski veri",
+    "failed": "Alınamadı"
+  },
+  "health": {
+    "healthy": "Sağlıklı",
+    "degraded": "Kısıtlı",
+    "offline": "Çevrimdışı"
+  },
+  "disclaimer": "Ücretler bilgilendirme amaçlıdır. Ödeme ve resmi tutarlar için ilgili başvuru merkezini kontrol edin.",
+  "officialLink": "Resmi harçları gör",
+  "rateSource": "Kur kaynağı",
+  "rateTcmb": "TCMB günlük satış",
+  "rateFallback": "Yedek kur (TCMB erişilemedi)",
+  "converter": {
+    "title": "Hızlı kur çevirici",
+    "amountLabel": "Tutar",
+    "currencyLabel": "Para birimi",
+    "tryHint": "TL girin — USD, EUR ve GBP karşılığını anında görün.",
+    "foreignHint": "Döviz girin — TRY karşılığını anında görün.",
+    "equals": "≈",
+    "invalidAmount": "Geçerli bir tutar girin",
+    "rateUpdated": "kur",
+    "rateTcmb": "TCMB satış",
+    "rateFallback": "Yedek kur",
+    "rateLine": "1 {currency} = {rate}"
+  }
+}

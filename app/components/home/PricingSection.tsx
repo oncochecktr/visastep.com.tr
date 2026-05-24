@@ -1,7 +1,8 @@
+import Link from "next/link";
 import type { HomeCopy } from "@/lib/locales/home";
 import { DisclosureGroup, DisclosureItem } from "@/app/components/ui/Disclosure";
 import { BulletList } from "./BulletList";
-import { homeCardClass, homeHeadingClass, homeSectionClass, homeSectionInnerClass, homeSubheadingClass } from "./home-styles";
+import { homeBtnPrimaryClass, homeCardClass, homeHeadingClass, homeSectionClass, homeSectionInnerClass, homeSubheadingClass } from "./home-styles";
 
 type PricingCopy = HomeCopy["pricing"];
 
@@ -26,6 +27,17 @@ export function PricingSection({ copy }: { copy: PricingCopy }) {
       <div className={homeSectionInnerClass}>
         <h2 className={homeHeadingClass}>{copy.title}</h2>
         <p className={homeSubheadingClass}>{copy.note}</p>
+
+        {"currentFeesCta" in copy && copy.currentFeesCta ? (
+          <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-sky-200/80 bg-sky-50/60 p-5 sm:flex-row sm:items-center sm:justify-between dark:border-sky-900/40 dark:bg-sky-950/20">
+            <p className="text-sm text-slate-700 dark:text-slate-300">
+              {"currentFeesNote" in copy && copy.currentFeesNote ? copy.currentFeesNote : copy.feeNote}
+            </p>
+            <Link href="/guncel-harclar" className={`${homeBtnPrimaryClass} shrink-0 text-center`}>
+              {copy.currentFeesCta}
+            </Link>
+          </div>
+        ) : null}
 
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
           {copy.plans.map((plan) => (

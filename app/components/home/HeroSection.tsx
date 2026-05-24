@@ -99,6 +99,11 @@ export function HeroSection({ brandSubtitle, copy, fileReviewHref }: HeroSection
                 <a href="#basvurular" className={`${homeBtnOutlineClass} w-full sm:w-auto`}>
                   {copy.ctaSecondary}
                 </a>
+                {"ctaCurrentFees" in copy && copy.ctaCurrentFees ? (
+                  <Link href="/guncel-harclar" className={`${homeBtnOutlineClass} w-full border-sky-300 text-sky-900 hover:border-sky-500 hover:bg-sky-50 sm:w-auto dark:border-sky-700 dark:text-sky-200 dark:hover:border-sky-500 dark:hover:bg-sky-950/40`}>
+                    {copy.ctaCurrentFees}
+                  </Link>
+                ) : null}
               </div>
               {"ctaFileReviewHint" in copy && copy.ctaFileReviewHint ? (
                 <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-500">{copy.ctaFileReviewHint}</p>

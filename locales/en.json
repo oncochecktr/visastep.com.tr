@@ -6,6 +6,7 @@
     "howItWorks": "How it works",
     "services": "Services",
     "pricing": "Pricing",
+    "currentFees": "Current fees",
     "faq": "FAQ",
     "blog": "Blog",
     "contact": "Contact",
@@ -145,6 +146,18 @@
       }
     ]
   },
+  "heroTicker": {
+    "ariaLabel": "Operations summary ticker",
+    "highlight": "15,000+",
+    "items": [
+      "forms and appointment processes",
+      "operational support since 2021",
+      "USA & Schengen guided forms",
+      "step-by-step WhatsApp process",
+      "official source guidance",
+      "TR · EN · RU multilingual support"
+    ]
+  },
   "hero": {
     "title": "Get your visa forms right — arrive at the appointment prepared",
     "promise": "15,000+ form and appointment workflows since 2021 — US and Schengen operations support.",
@@ -190,6 +203,7 @@
     },
     "ctaPrimary": "Start online form",
     "ctaSecondary": "See application types",
+    "ctaCurrentFees": "Current fees",
     "ctaFileReview": "Short file review",
     "valuePropDisclosureTitle": "How this process helps you",
     "highlightsLabel": "What's included",
@@ -414,6 +428,8 @@
     "title": "Pricing",
     "note": "Operations guidance — not an agency or document-collection service. Starting prices; the final amount is set after a short initial review.",
     "feeNote": "Consular and application centre fees are paid directly to the official authority.",
+    "currentFeesCta": "View current fees",
+    "currentFeesNote": "Consular fees from official centres — TRY equivalent via TCMB rates.",
     "sensitiveDocsNote": "We do not ask for sensitive data or documents — we run the process with you and prepare the form together. If we spot a gap or inconsistency, we guide you based on current information from official sources.",
     "evaluationNote": "Every application is different; the exact process and needs are confirmed after a short initial review.",
     "disclosureTitles": {
@@ -571,7 +587,7 @@
       { "label": "Schengen guide", "href": "/#kontrol-listesi" },
       { "label": "US DS-160", "href": "/abd-ds160-formu" },
       { "label": "Official application centres", "href": "/#resmi-kaynaklar" },
-      { "label": "Fee information", "href": "/#fiyatlar" }
+      { "label": "Fee information", "href": "/guncel-harclar" }
     ]
   }
 }

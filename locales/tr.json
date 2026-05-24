@@ -6,6 +6,7 @@
     "howItWorks": "Nasıl çalışır",
     "services": "Hizmetler",
     "pricing": "Fiyatlar",
+    "currentFees": "Güncel harçlar",
     "faq": "SSS",
     "blog": "Blog",
     "contact": "İletişim",
@@ -145,6 +146,18 @@
       }
     ]
   },
+  "heroTicker": {
+    "ariaLabel": "Operasyon özeti — akan bilgi şeridi",
+    "highlight": "15.000+",
+    "items": [
+      "form ve randevu süreci",
+      "2021'den beri operasyon desteği",
+      "ABD & Schengen rehberli form",
+      "WhatsApp ile adım adım süreç",
+      "Resmi kaynaklara yönlendirme",
+      "TR · EN · RU çok dilli destek"
+    ]
+  },
   "hero": {
     "title": "Vize formunuzu doğru doldurun — randevuya eksiksiz gidin",
     "promise": "2021'den beri 15.000+ form ve randevu sürecinde operasyon desteği — ABD ve Schengen.",
@@ -190,6 +203,7 @@
     },
     "ctaPrimary": "Online formu başlat",
     "ctaSecondary": "Başvuru türlerini gör",
+    "ctaCurrentFees": "Güncel harçlar",
     "ctaFileReview": "Kısa dosya değerlendirmesi",
     "valuePropDisclosureTitle": "Bu süreç size nasıl yardımcı olur?",
     "highlightsLabel": "Neler dahil",
@@ -493,6 +507,8 @@
     "title": "Fiyatlar",
     "note": "Operasyon rehberliği — ajans veya evrak toplama hizmeti değil. Başlangıç fiyatları; net tutar kısa ön değerlendirme sonrası belirlenir.",
     "feeNote": "Konsolosluk ve başvuru merkezi ücretleri resmi kuruma ödenir.",
+    "currentFeesCta": "Güncel harçları gör",
+    "currentFeesNote": "Resmi başvuru merkezlerinden çekilen konsolosluk ücretleri — TCMB kuru ile TRY karşılığı.",
     "sensitiveDocsNote": "Hassas veri veya belge talep etmeyiz — süreci sizinle birlikte yürütür, formu birlikte hazırlarız. Eksik veya tutarsız bir bilgi fark edersek, resmi kaynaklardaki güncel bilgiye göre doğru yönlendirme yaparız.",
     "evaluationNote": "Her başvuru yapısı farklı olabilir; net süreç ve ihtiyaçlar kısa ön değerlendirme sonrası belirlenir.",
     "disclosureTitles": {
@@ -650,7 +666,7 @@
       { "label": "Schengen rehberi", "href": "/#kontrol-listesi" },
       { "label": "ABD DS-160", "href": "/abd-ds160-formu" },
       { "label": "Resmi başvuru merkezleri", "href": "/#resmi-kaynaklar" },
-      { "label": "Harç bilgileri", "href": "/#fiyatlar" }
+      { "label": "Harç bilgileri", "href": "/guncel-harclar" }
     ]
   }
 }

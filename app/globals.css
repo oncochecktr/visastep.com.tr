@@ -83,6 +83,31 @@ button {
   }
 }
 
+@keyframes hero-ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.hero-ticker-track {
+  animation: hero-ticker-scroll 45s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-ticker-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
+    white-space: normal;
+    gap: 0.5rem 1.5rem;
+    padding-block: 0.25rem;
+  }
+}
+
 @keyframes divider-beam-flow {
   0% {
     transform: translateX(-100%);

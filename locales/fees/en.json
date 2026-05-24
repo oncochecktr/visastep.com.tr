@@ -1,0 +1,55 @@
+{
+  "title": "Current visa fees",
+  "subtitle": "Consular and service fees from official application centres. TRY equivalents use TCMB daily selling rates.",
+  "refresh": "Refresh",
+  "refreshing": "Updating…",
+  "lastUpdated": "Last updated",
+  "cacheFresh": "Fresh cache",
+  "cacheStale": "Stale cache — refreshing in background",
+  "cacheEmpty": "No sources configured yet",
+  "emptyTitle": "Awaiting sources",
+  "emptyBody": "Fee data is not connected yet. The table will populate automatically once official centre URLs are added.",
+  "countriesTitle": "Countries",
+  "regionUs": "USA",
+  "regionSchengen": "Schengen",
+  "selectCountryHint": "Select a country on the left — fees appear on the right.",
+  "selectCountryHintMobile": "Select a country — fees appear right below.",
+  "noFeesForCountry": "No fee data for this country yet. It will appear when a source is connected.",
+  "applicationCenter": "Application centre",
+  "table": {
+    "country": "Country",
+    "visaType": "Visa type / purpose",
+    "amount": "Fee",
+    "amountTry": "TRY equivalent",
+    "source": "Official source",
+    "status": "Status"
+  },
+  "status": {
+    "success": "Verified",
+    "stale": "Stale",
+    "failed": "Unavailable"
+  },
+  "health": {
+    "healthy": "Healthy",
+    "degraded": "Degraded",
+    "offline": "Offline"
+  },
+  "disclaimer": "Fees are for information only. Confirm amounts with the relevant application centre before payment.",
+  "officialLink": "View official fees",
+  "rateSource": "Rate source",
+  "rateTcmb": "TCMB daily selling",
+  "rateFallback": "Fallback rates (TCMB unavailable)",
+  "converter": {
+    "title": "Quick currency converter",
+    "amountLabel": "Amount",
+    "currencyLabel": "Currency",
+    "tryHint": "Enter TRY — see USD, EUR and GBP equivalents instantly.",
+    "foreignHint": "Enter foreign currency — see TRY equivalent instantly.",
+    "equals": "≈",
+    "invalidAmount": "Enter a valid amount",
+    "rateUpdated": "rates",
+    "rateTcmb": "TCMB selling",
+    "rateFallback": "Fallback rates",
+    "rateLine": "1 {currency} = {rate}"
+  }
+}

@@ -13,6 +13,7 @@ import { ApplicationTypeCards } from "./ApplicationTypeCards";
 import { BlogPreviewSection } from "./BlogPreviewSection";
 import { CommonMistakes } from "./CommonMistakes";
 import { DocumentChecklist } from "./DocumentChecklist";
+import { HeroTicker } from "./HeroTicker";
 import { HeroSection } from "./HeroSection";
 import { HeroTrustStrip } from "./HeroTrustStrip";
 import { OperationalHelpers } from "./OperationalHelpers";
@@ -73,6 +74,7 @@ export function HomePage({ latestPosts = [] }: { latestPosts?: BlogPost[] }) {
     <SiteLayout>
       <HeroSection brandSubtitle={t.brandSubtitle} copy={t.hero} fileReviewHref={fileReviewHref} />
 
+      <HeroTicker copy={t.heroTicker} />
       <HeroTrustStrip copy={t.trustStrip} />
       <TransparencyStrip copy={t.transparency} />
       <TestimonialsStrip copy={t.testimonials} />

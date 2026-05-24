@@ -160,6 +160,7 @@ export const schengenChecklistTr: SchengenChecklistData = {
     greece: {
       label: "Yunanistan",
       center: "Kosmos",
+      centerUrl: "https://kosmosvize.com.tr/tr-tr/ucretler",
       note: "Başvuru süreci Kosmos üzerinden ilerler; konaklama ve seyahat tarihleri tutarlı olsun.",
     },
     france: {
@@ -170,16 +171,19 @@ export const schengenChecklistTr: SchengenChecklistData = {
     netherlands: {
       label: "Hollanda",
       center: "VFS Global",
+      centerUrl: "https://www.netherlandsworldwide.nl/consular-fees/turkiye",
       note: "Başvuru merkezi genelde VFS Global üzerinden yürütülür.",
     },
     belgium: {
       label: "Belçika",
       center: "VFS Global",
+      centerUrl: "https://visa.vfsglobal.com/tur/tr/bel/visa-type/#turistik(visac)",
       note: "Başvuru merkezi genelde VFS Global üzerinden yürütülür.",
     },
     switzerland: {
       label: "İsviçre",
       center: "VFS Global",
+      centerUrl: "https://visa.vfsglobal.com/one-pager/switzerland/turkey/turkish/",
       note: "Başvuru merkezi genelde VFS Global üzerinden yürütülür.",
     },
     sweden: {
@@ -190,51 +194,67 @@ export const schengenChecklistTr: SchengenChecklistData = {
     norway: {
       label: "Norveç",
       center: "VFS Global",
+      centerUrl: "https://visa.vfsglobal.com/tur/tr/nor/visa-type#turistik",
       note: "Başvuru merkezi genelde VFS Global üzerinden yürütülür.",
     },
     denmark: {
       label: "Danimarka",
       center: "VFS Global",
+      centerUrl: "https://visa.vfsglobal.com/tur/tr/dnk/visa-type/#turistziyareti",
       note: "Başvuru merkezi genelde VFS Global üzerinden yürütülür.",
     },
     finland: {
       label: "Finlandiya",
       center: "VFS Global",
+      centerUrl: "https://visa.vfsglobal.com/tur/tr/fin/visa-type#schengenvizesi",
       note: "Başvuru merkezi genelde VFS Global üzerinden yürütülür.",
     },
     austria: {
       label: "Avusturya",
       center: "VFS Global",
+      centerUrl: "https://visa.vfsglobal.com/tur/tr/aut/visa-type/#turizm",
       note: "Başvuru merkezi genelde VFS Global üzerinden yürütülür.",
     },
     poland: {
       label: "Polonya",
       center: "VFS Global",
+      centerUrl: "https://visa.vfsglobal.com/tur/tr/pol/visa-type#turistik",
       note: "Başvuru merkezi genelde VFS Global üzerinden yürütülür.",
     },
     czechia: {
       label: "Çekya",
       center: "VFS Global",
+      centerUrl: "https://visa.vfsglobal.com/tur/tr/cze/visa-type/#turizm",
       note: "Başvuru merkezi genelde VFS Global üzerinden yürütülür.",
+    },
+    hungary: {
+      label: "Macaristan",
+      center: "AS Visa",
+      centerUrl: "https://www.as-visa.com/DynamicPage.aspx?ID=389",
+      note: "Kısa süreli Schengen başvuruları AS Visa üzerinden yürütülür.",
     },
     slovakia: {
       label: "Slovakya",
-      center: "VFS Global",
-      note: "Başvuru merkezi genelde VFS Global üzerinden yürütülür.",
+      center: "BLS International",
+      centerUrl: "https://blsslovakiavisa.com/turkey/istanbul/schengen_tourism.php",
+      note: "Kısa süreli Schengen başvuruları BLS International üzerinden yürütülür.",
     },
     estonia: {
       label: "Estonya",
       center: "VFS Global",
+      centerUrl: "https://visa.vfsglobal.com/tur/en/est/visa-type#tourist",
       note: "Başvuru merkezi genelde VFS Global üzerinden yürütülür.",
     },
     latvia: {
       label: "Letonya",
       center: "VFS Global",
+      centerUrl: "https://visa.vfsglobal.com/tur/tr/lva/visa-type/#turistik",
       note: "Başvuru merkezi genelde VFS Global üzerinden yürütülür.",
     },
     lithuania: {
       label: "Litvanya",
       center: "VFS Global",
+      centerUrl: "https://visa.vfsglobal.com/tur/en/ltu/visa-type/#tourism/otherprivatevisits",
       note: "Başvuru merkezi genelde VFS Global üzerinden yürütülür.",
     },
     iceland: {
@@ -245,28 +265,31 @@ export const schengenChecklistTr: SchengenChecklistData = {
     malta: {
       label: "Malta",
       center: "VFS Global",
+      centerUrl: "https://visa.vfsglobal.com/tur/tr/mlt/visa-type#turist",
       note: "Başvuru merkezi genelde VFS Global üzerinden yürütülür.",
     },
     luxembourg: {
       label: "Lüksemburg",
       center: "VFS Global",
+      centerUrl: "https://visa.vfsglobal.com/tur/en/lux/visa-type#tourist",
       note: "Başvuru merkezi genelde VFS Global üzerinden yürütülür.",
     },
     croatia: {
       label: "Hırvatistan",
       center: "VFS Global",
+      centerUrl: "https://visa.vfsglobal.com/tur/tr/hrv/visa-type/#turistik",
       note: "Başvuru merkezi genelde VFS Global üzerinden yürütülür.",
     },
     slovenia: {
       label: "Slovenya",
       center: "AS Visa",
-      centerUrl: "https://www.as-visa.com/",
+      centerUrl: "https://www.as-visa.com/DynamicPage.aspx?ID=389",
       note: "Başvuru süreci AS Visa üzerinden yürütülebilir; güncel adımları operatörden doğrulayın.",
     },
     portugal: {
       label: "Portekiz",
       center: "AS Visa",
-      centerUrl: "https://www.as-visa.com/",
+      centerUrl: "https://www.as-visa.com/DynamicPage.aspx?ID=389",
       note: "Başvuru süreci AS Visa üzerinden yürütülebilir; güncel evrak listesini kontrol edin.",
     },
     northMacedonia: {
@@ -290,6 +313,7 @@ export const schengenCountryOrderTr = [
   "switzerland",
   "poland",
   "czechia",
+  "hungary",
   "portugal",
   "croatia",
   "sweden",

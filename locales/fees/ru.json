@@ -1,0 +1,55 @@
+{
+  "title": "Актуальные консульские сборы",
+  "subtitle": "Сборы официальных визовых центров. Эквивалент в TRY — по дневному курсу продажи TCMB.",
+  "refresh": "Обновить",
+  "refreshing": "Обновление…",
+  "lastUpdated": "Последнее обновление",
+  "cacheFresh": "Актуальный кэш",
+  "cacheStale": "Устаревший кэш — фоновое обновление",
+  "cacheEmpty": "Источники ещё не настроены",
+  "emptyTitle": "Ожидание источников",
+  "emptyBody": "Данные о сборах пока не подключены. Таблица заполнится после добавления официальных URL.",
+  "countriesTitle": "Страны",
+  "regionUs": "США",
+  "regionSchengen": "Шенген",
+  "selectCountryHint": "Выберите страну слева — сборы отобразятся справа.",
+  "selectCountryHintMobile": "Выберите страну — сборы сразу ниже.",
+  "noFeesForCountry": "Для этой страны данные о сборах пока не подключены.",
+  "applicationCenter": "Визовый центр",
+  "table": {
+    "country": "Страна",
+    "visaType": "Тип / цель визы",
+    "amount": "Сбор",
+    "amountTry": "Эквивалент TRY",
+    "source": "Официальный источник",
+    "status": "Статус"
+  },
+  "status": {
+    "success": "Проверено",
+    "stale": "Устарело",
+    "failed": "Недоступно"
+  },
+  "health": {
+    "healthy": "Норма",
+    "degraded": "Ограничено",
+    "offline": "Офлайн"
+  },
+  "disclaimer": "Сборы носят справочный характер. Перед оплатой уточняйте сумму в визовом центре.",
+  "officialLink": "Официальные пошлины",
+  "rateSource": "Источник курса",
+  "rateTcmb": "TCMB продажа",
+  "rateFallback": "Резервный курс (TCMB недоступен)",
+  "converter": {
+    "title": "Быстрый конвертер",
+    "amountLabel": "Сумма",
+    "currencyLabel": "Валюта",
+    "tryHint": "Введите TRY — сразу USD, EUR и GBP.",
+    "foreignHint": "Введите валюту — сразу эквивалент в TRY.",
+    "equals": "≈",
+    "invalidAmount": "Введите корректную сумму",
+    "rateUpdated": "курс",
+    "rateTcmb": "TCMB продажа",
+    "rateFallback": "Резервный курс",
+    "rateLine": "1 {currency} = {rate}"
+  }
+}
