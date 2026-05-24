@@ -28,10 +28,80 @@
     "hideDetails": "Detayı gizle"
   },
   "preEvaluation": {
-    "title": "Ücretsiz ön değerlendirme",
+    "title": "Kısa dosya değerlendirmesi",
     "body": "Başvuru türünüzü kısaca anlatın; size uygun akış ve yaklaşık süreyi önerelim. Resmi karar vermez — sürecinizi netleştirir.",
     "cta": "WhatsApp'tan yazın",
-    "message": "Merhaba, ücretsiz ön değerlendirme için yazıyorum."
+    "message": "Merhaba, kısa dosya değerlendirmesi için yazıyorum."
+  },
+  "trustStrip": {
+    "ariaLabel": "Operasyon özeti",
+    "experienceStat": {
+      "value": "15.000+",
+      "label": "Form ve randevu süreci",
+      "footnote": "2021'den beri operasyonel destek geçmişi"
+    },
+    "items": [
+      { "label": "ABD & Schengen", "desc": "Rehberli form ve belge akışı" },
+      { "label": "WhatsApp süreci", "desc": "Adım adım iletişim ve kontrol" },
+      { "label": "TR · EN · RU", "desc": "Çok dilli operasyon desteği" }
+    ]
+  },
+  "testimonials": {
+    "title": "Süreç deneyimi",
+    "subtitle": "2021'den bu yana 15.000'den fazla form ve randevu sürecinde edinilen operasyon notları — tipik geri bildirim örnekleri.",
+    "items": [
+      {
+        "name": "A.K.",
+        "context": "ABD B1/B2 — form hazırlığı",
+        "quote": "DS-160 adımlarında eksik kalan alanları birlikte tamamladık; son kontrolde tutarsızlıkları önceden gördük."
+      },
+      {
+        "name": "M.Y.",
+        "context": "Schengen — turistik",
+        "quote": "Belge listesi ve form bilgileri aynı çizgide ilerledi; randevu öncesi neyin eksik olduğu netleşti."
+      },
+      {
+        "name": "S.D.",
+        "context": "Operasyon desteği",
+        "quote": "WhatsApp üzerinden süreç takibi rahattı; resmi başvuruya geçmeden önce özeti onayladık."
+      }
+    ],
+    "footnote": "İsimler gizlilik için kısaltılmıştır; örnekler tipik operasyon notlarıdır."
+  },
+  "operationalHelpers": {
+    "title": "Pratik örnekler",
+    "subtitle": "Sık sorulan belge ve form konuları — detayları açarak okuyun.",
+    "items": [
+      {
+        "title": "Şirket yazısı nasıl olmalı?",
+        "bullets": [
+          "Antetli kağıt veya şirket logosu",
+          "İmza ve mühür (varsa)",
+          "Seyahat amacı ve tarih aralığı",
+          "Görev/unvan ile DS-160 veya iş yazısındaki bilgi uyumu"
+        ],
+        "note": "Ülkeye ve başvuru türüne göre ek satırlar istenebilir."
+      },
+      {
+        "title": "Biyometrik fotoğraf kontrol listesi",
+        "bullets": [
+          "Son 6 ay içinde çekilmiş olması (çoğu başvuru)",
+          "ABD: 5×5 cm · Schengen: 3,5×4,5 cm",
+          "Arka plan ve yüz oranı ülke kuralına uygun",
+          "Gözlük/refleksiyon kurallarına dikkat"
+        ]
+      },
+      {
+        "title": "Schengen — ek belge örnekleri",
+        "bullets": [
+          "Otel veya konaklama rezervasyonu",
+          "Gidiş-dönüş uçuş planı / PNR",
+          "Davetiye veya sponsor yazısı (varsa)",
+          "Banka hareketleri ve gelir belgesi"
+        ],
+        "note": "Ülke ve seyahat amacına göre liste değişir; rehberdeki tam listeyi kontrol edin."
+      }
+    ]
   },
   "hero": {
     "title": "Vize başvurunuzu online ve kontrollü şekilde hazırlayın",
@@ -59,8 +129,10 @@
     },
     "ctaPrimary": "Online formu başlat",
     "ctaSecondary": "Başvuru türlerini gör",
+    "ctaFileReview": "Kısa dosya değerlendirmesi",
     "valuePropDisclosureTitle": "Bu süreç size nasıl yardımcı olur?",
-    "highlightsLabel": "Neler dahil"
+    "highlightsLabel": "Neler dahil",
+    "detailsDisclosureTitle": "Platform detayları ve güncel notlar"
   },
   "applicationTypes": {
     "title": "Hangi başvurular için?",
@@ -132,9 +204,12 @@
       "disclaimer": "Resmi ücret ve güncel süreç bilgileri ilgili başvuru merkezi üzerinden doğrulanmalıdır.",
       "links": [
         { "label": "VFS Global", "href": "https://www.vfsglobal.com/" },
-        { "label": "BLS", "href": "https://www.blsinternational.com/" },
-        { "label": "iDATA", "href": "https://www.i-data.com.tr/" },
+        { "label": "BLS İspanya (Türkiye)", "href": "https://turkey.blsspainvisa.com/" },
+        { "label": "iDATA", "href": "https://www.idata.com.tr/" },
+        { "label": "AS Visa", "href": "https://www.as-visa.com/" },
         { "label": "Kosmos", "href": "https://www.kosmosvize.com.tr/" },
+        { "label": "DS-160 (resmi form)", "href": "https://ceac.state.gov/GenNIV/Default.aspx" },
+        { "label": "ABD randevu (resmi)", "href": "https://www.usvisascheduling.com/" },
         { "label": "travel.state.gov", "href": "https://travel.state.gov/" }
       ]
     },

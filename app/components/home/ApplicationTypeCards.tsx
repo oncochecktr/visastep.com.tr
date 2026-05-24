@@ -3,6 +3,14 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { HomeCopy } from "@/lib/locales/home";
+import {
+  homeBtnPrimaryClass,
+  homeCardMutedClass,
+  homeHeadingClass,
+  homeSectionClass,
+  homeSectionInnerClass,
+  homeSubheadingClass,
+} from "./home-styles";
 
 type Props = {
   copy: HomeCopy["applicationTypes"];
@@ -25,13 +33,13 @@ export function ApplicationTypeCards({ copy }: Props) {
   const selectedSchengenPurpose = copy.schengen.purposes.find((p) => p.value === schengenPurpose);
 
   return (
-    <section id="basvurular" className="scroll-mt-20 border-b border-slate-100 bg-white py-14 dark:border-slate-800 dark:bg-slate-950 sm:py-16">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <h2 className="text-2xl font-semibold text-navy-900 dark:text-slate-50">{copy.title}</h2>
-        <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">{copy.subtitle}</p>
+    <section id="basvurular" className={`${homeSectionClass} bg-white dark:bg-slate-950`}>
+      <div className={homeSectionInnerClass}>
+        <h2 className={homeHeadingClass}>{copy.title}</h2>
+        <p className={homeSubheadingClass}>{copy.subtitle}</p>
 
         <ul className="mt-8 grid list-none gap-6 lg:grid-cols-2">
-          <li className="flex flex-col rounded-xl border border-slate-200 bg-gradient-to-b from-slate-50 to-white p-6 shadow-sm dark:border-slate-700 dark:from-slate-900/80 dark:to-slate-950 sm:p-8">
+          <li className={`flex flex-col ${homeCardMutedClass}`}>
             <div className="flex items-start justify-between gap-3">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wide text-sky-600 dark:text-sky-400">
@@ -71,7 +79,7 @@ export function ApplicationTypeCards({ copy }: Props) {
             {usReady ? (
               <Link
                 href={buildHref(copy.us.baseHref, copy.purposeParam, usPurpose)}
-                className="touch-manipulation mt-6 inline-flex min-h-[48px] w-full items-center justify-center rounded-md bg-navy-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-navy-800 dark:bg-sky-600 dark:hover:bg-sky-500"
+                className={`${homeBtnPrimaryClass} mt-6 w-full`}
               >
                 {copy.cta}
               </Link>
@@ -82,7 +90,7 @@ export function ApplicationTypeCards({ copy }: Props) {
             )}
           </li>
 
-          <li className="flex flex-col rounded-xl border border-slate-200 bg-gradient-to-b from-slate-50 to-white p-6 shadow-sm dark:border-slate-700 dark:from-slate-900/80 dark:to-slate-950 sm:p-8">
+          <li className={`flex flex-col ${homeCardMutedClass}`}>
             <div className="flex items-start justify-between gap-3">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wide text-sky-600 dark:text-sky-400">
@@ -130,7 +138,7 @@ export function ApplicationTypeCards({ copy }: Props) {
             {schengenReady ? (
               <Link
                 href={buildHref(copy.schengen.baseHref, copy.purposeParam, schengenPurpose)}
-                className="touch-manipulation mt-6 inline-flex min-h-[48px] w-full items-center justify-center rounded-md bg-navy-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-navy-800 dark:bg-sky-600 dark:hover:bg-sky-500"
+                className={`${homeBtnPrimaryClass} mt-6 w-full`}
               >
                 {copy.cta}
               </Link>

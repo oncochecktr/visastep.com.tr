@@ -105,12 +105,19 @@ export const schengenChecklistEn: SchengenChecklistData = {
     spain: {
       label: "Spain",
       center: "BLS International",
+      centerUrl: "https://turkey.blsspainvisa.com/",
       note: "Bank statements are often prepared for the last 6 months. Check BLS for the latest list.",
     },
-    germany: { label: "Germany", center: "iDATA", note: "Applications are handled via iDATA. Verify current steps on their portal." },
+    germany: {
+      label: "Germany",
+      center: "iDATA",
+      centerUrl: "https://www.idata.com.tr/",
+      note: "Applications are handled via iDATA. Verify current steps on their portal.",
+    },
     italy: {
       label: "Italy",
       center: "iDATA",
+      centerUrl: "https://www.idata.com.tr/",
       note: "Employer letters may need signature and stamp. Check iDATA for updates.",
     },
     greece: { label: "Greece", center: "Kosmos", note: "Process via Kosmos; keep accommodation and travel dates consistent." },
@@ -137,9 +144,24 @@ export const schengenChecklistEn: SchengenChecklistData = {
     malta: { label: "Malta", center: "VFS Global", note: "Usually processed via VFS Global." },
     luxembourg: { label: "Luxembourg", center: "VFS Global", note: "Usually processed via VFS Global." },
     croatia: { label: "Croatia", center: "VFS Global", note: "Usually processed via VFS Global." },
-    slovenia: { label: "Slovenia", center: "AS Visa", note: "May be processed via AS Visa — confirm current steps." },
-    portugal: { label: "Portugal", center: "AS Visa", note: "May be processed via AS Visa — check the latest list." },
-    northMacedonia: { label: "North Macedonia", center: "AS Visa", note: "May be processed via AS Visa." },
+    slovenia: {
+      label: "Slovenia",
+      center: "AS Visa",
+      centerUrl: "https://www.as-visa.com/",
+      note: "May be processed via AS Visa — confirm current steps.",
+    },
+    portugal: {
+      label: "Portugal",
+      center: "AS Visa",
+      centerUrl: "https://www.as-visa.com/",
+      note: "May be processed via AS Visa — check the latest list.",
+    },
+    northMacedonia: {
+      label: "North Macedonia",
+      center: "AS Visa",
+      centerUrl: "https://www.as-visa.com/",
+      note: "May be processed via AS Visa.",
+    },
   },
 } as const;
 

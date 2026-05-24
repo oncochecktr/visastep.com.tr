@@ -28,10 +28,80 @@
     "hideDetails": "Hide details"
   },
   "preEvaluation": {
-    "title": "Free initial assessment",
+    "title": "Short file review",
     "body": "Tell us briefly about your case — we'll suggest the right flow and rough timeline. Not a visa decision — it clarifies your process.",
     "cta": "Message on WhatsApp",
-    "message": "Hello, I'd like a free initial assessment."
+    "message": "Hello, I'd like a short file review."
+  },
+  "trustStrip": {
+    "ariaLabel": "Operations summary",
+    "experienceStat": {
+      "value": "15,000+",
+      "label": "Form and appointment workflows",
+      "footnote": "Operational support track record since 2021"
+    },
+    "items": [
+      { "label": "US & Schengen", "desc": "Guided form and document flow" },
+      { "label": "WhatsApp process", "desc": "Step-by-step communication" },
+      { "label": "TR · EN · RU", "desc": "Multilingual operations support" }
+    ]
+  },
+  "testimonials": {
+    "title": "Process experience",
+    "subtitle": "Typical feedback patterns from 15,000+ form and appointment workflows since 2021 — illustrative examples.",
+    "items": [
+      {
+        "name": "A.K.",
+        "context": "US B1/B2 — form prep",
+        "quote": "We completed missing DS-160 fields together and caught inconsistencies before final review."
+      },
+      {
+        "name": "M.Y.",
+        "context": "Schengen — tourism",
+        "quote": "Document list and form data stayed aligned; gaps were clear before the appointment."
+      },
+      {
+        "name": "S.D.",
+        "context": "Operations support",
+        "quote": "WhatsApp follow-up was straightforward; we approved the summary before official submission."
+      }
+    ],
+    "footnote": "Names abbreviated for privacy; examples reflect typical operations notes."
+  },
+  "operationalHelpers": {
+    "title": "Practical examples",
+    "subtitle": "Common document and form topics — open for details.",
+    "items": [
+      {
+        "title": "What should an employer letter include?",
+        "bullets": [
+          "Letterhead or company logo",
+          "Signature and stamp (if applicable)",
+          "Travel purpose and date range",
+          "Role/title consistent with DS-160 or employment papers"
+        ],
+        "note": "Extra lines may be required by country and visa type."
+      },
+      {
+        "title": "Biometric photo checklist",
+        "bullets": [
+          "Usually taken within the last 6 months",
+          "US: 5×5 cm · Schengen: 3.5×4.5 cm",
+          "Background and face ratio per country rules",
+          "Glasses/reflection rules"
+        ]
+      },
+      {
+        "title": "Schengen — extra document examples",
+        "bullets": [
+          "Hotel or accommodation booking",
+          "Return flight plan / PNR",
+          "Invitation or sponsor letter (if any)",
+          "Bank statements and income proof"
+        ],
+        "note": "Lists vary by country and purpose — see the full guide in the checklist."
+      }
+    ]
   },
   "hero": {
     "title": "Prepare your visa application online, with control",
@@ -59,8 +129,10 @@
     },
     "ctaPrimary": "Start online form",
     "ctaSecondary": "See application types",
+    "ctaFileReview": "Short file review",
     "valuePropDisclosureTitle": "How this process helps you",
-    "highlightsLabel": "What's included"
+    "highlightsLabel": "What's included",
+    "detailsDisclosureTitle": "Platform details & current notes"
   },
   "applicationTypes": {
     "title": "Which applications?",
@@ -132,9 +204,12 @@
       "disclaimer": "Official fees and current process details should be verified with the relevant application center.",
       "links": [
         { "label": "VFS Global", "href": "https://www.vfsglobal.com/" },
-        { "label": "BLS", "href": "https://www.blsinternational.com/" },
-        { "label": "iDATA", "href": "https://www.i-data.com.tr/" },
+        { "label": "BLS Spain (Turkey)", "href": "https://turkey.blsspainvisa.com/" },
+        { "label": "iDATA", "href": "https://www.idata.com.tr/" },
+        { "label": "AS Visa", "href": "https://www.as-visa.com/" },
         { "label": "Kosmos", "href": "https://www.kosmosvize.com.tr/" },
+        { "label": "DS-160 (official form)", "href": "https://ceac.state.gov/GenNIV/Default.aspx" },
+        { "label": "US appointment (official)", "href": "https://www.usvisascheduling.com/" },
         { "label": "travel.state.gov", "href": "https://travel.state.gov/" }
       ]
     },

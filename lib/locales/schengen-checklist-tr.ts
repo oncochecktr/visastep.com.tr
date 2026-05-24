@@ -13,7 +13,7 @@ export type SchengenChecklistData = {
       note?: string;
     }
   >;
-  countries: Record<string, { label: string; center: string; note: string }>;
+  countries: Record<string, { label: string; center: string; note: string; centerUrl?: string }>;
 };
 
 /** Schengen belge hazırlık rehberi — TR (manuel curated). */
@@ -142,16 +142,19 @@ export const schengenChecklistTr: SchengenChecklistData = {
     spain: {
       label: "İspanya",
       center: "BLS International",
+      centerUrl: "https://turkey.blsspainvisa.com/",
       note: "Banka hesap hareketleri genellikle son 6 ay olarak hazırlanır. Güncel evrak listesi için BLS randevu sistemini kontrol edin.",
     },
     germany: {
       label: "Almanya",
       center: "iDATA",
+      centerUrl: "https://www.idata.com.tr/",
       note: "Başvuru merkezi iDATA üzerinden yürütülür. Form ve randevu adımlarını güncel sistemden doğrulayın.",
     },
     italy: {
       label: "İtalya",
       center: "iDATA",
+      centerUrl: "https://www.idata.com.tr/",
       note: "İşveren belgelerinde imza ve kaşe istenebilir. iDATA üzerinden güncel listeyi kontrol edin.",
     },
     greece: {
@@ -257,16 +260,19 @@ export const schengenChecklistTr: SchengenChecklistData = {
     slovenia: {
       label: "Slovenya",
       center: "AS Visa",
+      centerUrl: "https://www.as-visa.com/",
       note: "Başvuru süreci AS Visa üzerinden yürütülebilir; güncel adımları operatörden doğrulayın.",
     },
     portugal: {
       label: "Portekiz",
       center: "AS Visa",
+      centerUrl: "https://www.as-visa.com/",
       note: "Başvuru süreci AS Visa üzerinden yürütülebilir; güncel evrak listesini kontrol edin.",
     },
     northMacedonia: {
       label: "Kuzey Makedonya",
       center: "AS Visa",
+      centerUrl: "https://www.as-visa.com/",
       note: "Başvuru süreci AS Visa üzerinden yürütülebilir.",
     },
   },

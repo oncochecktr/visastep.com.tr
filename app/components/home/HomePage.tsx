@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
 import { SiteLayout } from "@/app/components/site/SiteLayout";
 import { SiteLogo } from "@/app/components/SiteLogo";
@@ -13,9 +12,13 @@ import { ApplicationTypeCards } from "./ApplicationTypeCards";
 import { CommonMistakes } from "./CommonMistakes";
 import { DocumentChecklist } from "./DocumentChecklist";
 import { HeroSection } from "./HeroSection";
+import { HeroTrustStrip } from "./HeroTrustStrip";
+import { OperationalHelpers } from "./OperationalHelpers";
 import { PreEvaluationCta } from "./PreEvaluationCta";
 import { PricingSection } from "./PricingSection";
 import { ProcessFlow } from "./ProcessFlow";
+import { TestimonialsStrip } from "./TestimonialsStrip";
+import { homeHeadingClass, homeSectionClass, homeSectionInnerClass, homeSubheadingClass } from "./home-styles";
 
 export function HomePage() {
   const locale = useSyncExternalStore(subscribeLocale, readLocale, () => "tr" as Locale);
@@ -61,34 +64,28 @@ export function HomePage() {
   );
 
   const t = useMemo(() => homeCopy[locale], [locale]);
-  const waStartHref = whatsappHref(t.whatsappCta.message);
+  const fileReviewHref = whatsappHref(t.preEvaluation.message);
 
   return (
     <SiteLayout>
-      <HeroSection
-        brandSubtitle={t.brandSubtitle}
-        copy={t.hero}
-        waStartHref={waStartHref}
-        whatsappLabel={t.whatsappCta.label}
-      />
+      <HeroSection brandSubtitle={t.brandSubtitle} copy={t.hero} fileReviewHref={fileReviewHref} />
+
+      <HeroTrustStrip copy={t.trustStrip} />
+      <TestimonialsStrip copy={t.testimonials} />
 
       <ApplicationTypeCards copy={t.applicationTypes} />
       <PreEvaluationCta copy={t.preEvaluation} />
+      <OperationalHelpers copy={t.operationalHelpers} />
       <ProcessFlow copy={t.processFlow} />
       <CommonMistakes copy={t.commonMistakes} />
       <DocumentChecklist copy={t.checklist} />
 
       <PricingSection copy={t.pricing} />
 
-      <section
-        id="sss"
-        className="scroll-mt-20 border-b border-slate-200 bg-slate-50 py-16 sm:py-20 dark:border-slate-800 dark:bg-slate-900/50"
-      >
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-semibold text-navy-900 dark:text-slate-50">{t.faq.title}</h2>
-          {t.faq.subtitle ? (
-            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{t.faq.subtitle}</p>
-          ) : null}
+      <section id="sss" className={`${homeSectionClass} border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/50`}>
+        <div className={`${homeSectionInnerClass} max-w-3xl`}>
+          <h2 className={homeHeadingClass}>{t.faq.title}</h2>
+          {t.faq.subtitle ? <p className={homeSubheadingClass}>{t.faq.subtitle}</p> : null}
           <div className="mt-8 divide-y divide-slate-200 rounded-xl border border-slate-200/90 bg-white shadow-sm shadow-slate-900/[0.03] dark:divide-slate-700 dark:border-slate-700 dark:bg-slate-900">
             {t.faq.items.map((item) => (
               <details key={item.q} className="group px-5 py-4">

@@ -105,12 +105,19 @@ export const schengenChecklistRu: SchengenChecklistData = {
     spain: {
       label: "Испания",
       center: "BLS International",
+      centerUrl: "https://turkey.blsspainvisa.com/",
       note: "Выписки часто за 6 месяцев. Проверьте актуальный список на BLS.",
     },
-    germany: { label: "Германия", center: "iDATA", note: "Через iDATA. Уточняйте шаги на портале." },
+    germany: {
+      label: "Германия",
+      center: "iDATA",
+      centerUrl: "https://www.idata.com.tr/",
+      note: "Через iDATA. Уточняйте шаги на портале.",
+    },
     italy: {
       label: "Италия",
       center: "iDATA",
+      centerUrl: "https://www.idata.com.tr/",
       note: "Справки с работы могут требовать печать и подпись. iDATA.",
     },
     greece: { label: "Греция", center: "Kosmos", note: "Через Kosmos; даты и жильё должны совпадать." },
@@ -137,9 +144,24 @@ export const schengenChecklistRu: SchengenChecklistData = {
     malta: { label: "Мальта", center: "VFS Global", note: "Обычно через VFS Global." },
     luxembourg: { label: "Люксембург", center: "VFS Global", note: "Обычно через VFS Global." },
     croatia: { label: "Хорватия", center: "VFS Global", note: "Обычно через VFS Global." },
-    slovenia: { label: "Словения", center: "AS Visa", note: "Возможно через AS Visa." },
-    portugal: { label: "Португалия", center: "AS Visa", note: "Возможно через AS Visa." },
-    northMacedonia: { label: "Северная Македония", center: "AS Visa", note: "Возможно через AS Visa." },
+    slovenia: {
+      label: "Словения",
+      center: "AS Visa",
+      centerUrl: "https://www.as-visa.com/",
+      note: "Возможно через AS Visa.",
+    },
+    portugal: {
+      label: "Португалия",
+      center: "AS Visa",
+      centerUrl: "https://www.as-visa.com/",
+      note: "Возможно через AS Visa.",
+    },
+    northMacedonia: {
+      label: "Северная Македония",
+      center: "AS Visa",
+      centerUrl: "https://www.as-visa.com/",
+      note: "Возможно через AS Visa.",
+    },
   },
 } as const;
 

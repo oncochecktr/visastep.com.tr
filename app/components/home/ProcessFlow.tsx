@@ -1,4 +1,5 @@
 import type { HomeCopy } from "@/lib/locales/home";
+import { homeHeadingClass, homeSectionClass, homeSectionInnerClass, homeSubheadingClass } from "./home-styles";
 
 type ProcessFlowCopy = HomeCopy["processFlow"];
 
@@ -6,7 +7,7 @@ type Step = ProcessFlowCopy["steps"][number];
 
 function ProcessStepCard({ step, index }: { step: Step; index: number }) {
   return (
-    <div className="flex h-full w-full min-w-0 flex-col rounded-xl border border-slate-200 bg-slate-50/90 p-4 dark:border-slate-700 dark:bg-slate-900/60 sm:p-5 md:flex-1">
+    <div className="flex h-full w-full min-w-0 flex-col rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm shadow-slate-900/[0.03] transition duration-200 hover:border-slate-300/90 hover:shadow-md dark:border-slate-700/80 dark:bg-slate-900/60 dark:hover:border-slate-600 sm:p-5 md:flex-1">
       <span
         className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy-900 text-xs font-bold text-white dark:bg-sky-600"
         aria-hidden
@@ -29,10 +30,10 @@ function FlowArrow({ vertical, className }: { vertical?: boolean; className?: st
 
 export function ProcessFlow({ copy }: { copy: ProcessFlowCopy }) {
   return (
-    <section id="surec" className="scroll-mt-20 border-b border-slate-100 bg-white py-14 dark:border-slate-800 dark:bg-slate-950 sm:py-16">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <h2 className="text-2xl font-semibold text-navy-900 dark:text-slate-50">{copy.title}</h2>
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{copy.subtitle}</p>
+    <section id="surec" className={`${homeSectionClass} bg-slate-50/50 dark:bg-slate-900/20`}>
+      <div className={homeSectionInnerClass}>
+        <h2 className={homeHeadingClass}>{copy.title}</h2>
+        <p className={homeSubheadingClass}>{copy.subtitle}</p>
 
         {/* Mobil: dikey tam genişlik kartlar */}
         <ol className="mt-8 flex list-none flex-col md:hidden" role="list">

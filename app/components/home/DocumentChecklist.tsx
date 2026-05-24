@@ -30,6 +30,34 @@ function ChecklistOfficialSourcesBlock({ copy }: { copy: ChecklistCopy }) {
   );
 }
 
+function ChecklistCenterLine({
+  prefix,
+  center,
+  centerUrl,
+}: {
+  prefix: string;
+  center: string;
+  centerUrl?: string;
+}) {
+  return (
+    <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+      {prefix}:{" "}
+      {centerUrl ? (
+        <a
+          href={centerUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-sky-700 underline decoration-sky-600/40 underline-offset-2 hover:text-sky-900 dark:text-sky-400 dark:hover:text-sky-300"
+        >
+          {center}
+        </a>
+      ) : (
+        <span className="font-medium text-slate-700 dark:text-slate-300">{center}</span>
+      )}
+    </p>
+  );
+}
+
 function ChecklistHelperNote({ text, title }: { text?: string; title?: string }) {
   if (!text) return null;
 
@@ -266,10 +294,11 @@ function SchengenChecklistPanel({ copy }: { copy: ChecklistCopy }) {
               </option>
             ))}
           </select>
-          <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-            {copy.centerPrefix}:{" "}
-            <span className="font-medium text-slate-700 dark:text-slate-300">{activeCountry.center}</span>
-          </p>
+          <ChecklistCenterLine
+            prefix={copy.centerPrefix}
+            center={activeCountry.center}
+            centerUrl={"centerUrl" in activeCountry ? activeCountry.centerUrl : undefined}
+          />
         </div>
 
         <div>
@@ -372,7 +401,19 @@ function SchengenChecklistPanel({ copy }: { copy: ChecklistCopy }) {
           <div className="mt-6 rounded-md border border-slate-200 bg-slate-50/80 px-3 py-3 dark:border-slate-600 dark:bg-slate-800/50">
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{copy.schengenCountryNoteTitle}</p>
             <p className="mt-1 text-sm font-medium text-navy-900 dark:text-slate-100">
-              {activeCountry.label} — {copy.centerPrefix}: {activeCountry.center}
+              {activeCountry.label} — {copy.centerPrefix}:{" "}
+              {"centerUrl" in activeCountry && activeCountry.centerUrl ? (
+                <a
+                  href={activeCountry.centerUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sky-700 underline decoration-sky-600/40 underline-offset-2 dark:text-sky-400"
+                >
+                  {activeCountry.center}
+                </a>
+              ) : (
+                activeCountry.center
+              )}
             </p>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{activeCountry.note}</p>
           </div>
