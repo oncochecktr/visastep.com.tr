@@ -25,15 +25,15 @@ export type SchengenPurposeValue = (typeof SCHENGEN_PURPOSE_VALUES)[number];
 
 export const schengenPurposesTr: SchengenPurposeOption[] = [
   { value: "turistik", label: "Turistik", description: "Gezi / kısa seyahat" },
-  { value: "ticari", label: "Ticari", description: "İş toplantısı / fuar / şirket" },
-  { value: "aile", label: "Aile ziyareti", description: "Akraba / arkadaş ziyareti" },
-  { value: "ogrenci", label: "Öğrenci", description: "Eğitim / kısa kurs" },
+  { value: "ticari", label: "İş", description: "İş toplantısı / fuar / şirket" },
+  { value: "aile", label: "Aile veya arkadaş ziyareti", description: "Akraba / arkadaş ziyareti" },
+  { value: "ogrenci", label: "Eğitim", description: "Eğitim / kısa kurs" },
   { value: "kulturel", label: "Kültürel", description: "Festival / etkinlik / sanat" },
-  { value: "spor", label: "Spor", description: "Turnuva / spor etkinliği" },
+  { value: "spor", label: "Sportif", description: "Turnuva / spor etkinliği" },
   { value: "konferans", label: "Konferans / fuar", description: "Etkinlik / business event" },
-  { value: "transit", label: "Transit", description: "Aktarma / kısa geçiş" },
-  { value: "saglik", label: "Sağlık / tedavi", description: "Medikal amaç" },
-  { value: "resmi", label: "Resmi / delegasyon", description: "Kurumsal / devlet" },
+  { value: "transit", label: "Havalimanı transit", description: "Aktarma / kısa geçiş" },
+  { value: "saglik", label: "Sağlık sebepleri", description: "Medikal amaç" },
+  { value: "resmi", label: "Resmi ziyaret", description: "Kurumsal / devlet" },
   { value: "diger", label: "Diğer", description: "Özel durum" },
 ];
 

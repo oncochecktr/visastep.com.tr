@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { HomeCopy } from "@/lib/locales/home";
+import { ChecklistOfficialSources } from "./ChecklistOfficialSources";
 import { IconCheck } from "./HomeIcons";
 
 type ChecklistCopy = HomeCopy["checklist"];
@@ -13,6 +14,30 @@ type Region = "us" | "schengen";
 
 const checklistSelectClass =
   "mt-2 w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-navy-900 focus:outline-none focus:ring-1 focus:ring-navy-900 dark:border-slate-600 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-sky-500 dark:focus:ring-sky-500";
+
+function ChecklistOfficialSourcesBlock({ copy }: { copy: ChecklistCopy }) {
+  const sources = copy.officialSources;
+  if (!sources) return null;
+
+  return (
+    <ChecklistOfficialSources
+      title={sources.title}
+      links={sources.links}
+      disclaimer={sources.disclaimer}
+      opensInNewTab={sources.opensInNewTab}
+    />
+  );
+}
+
+function ChecklistHelperNote({ text }: { text?: string }) {
+  if (!text) return null;
+
+  return (
+    <p className="mt-4 max-w-2xl border-l-2 border-sky-300 pl-3 text-sm leading-relaxed text-slate-600 dark:border-sky-600 dark:text-slate-400">
+      {text}
+    </p>
+  );
+}
 
 function useUsChecklist(copy: ChecklistCopy) {
   const us = copy.us!;
@@ -97,6 +122,8 @@ function DualRegionDocumentChecklist({ copy }: { copy: ChecklistCopy }) {
           )}
         </div>
 
+        <ChecklistOfficialSourcesBlock copy={copy} />
+
         <p className="mt-6 max-w-2xl text-xs leading-relaxed text-slate-500 dark:text-slate-500">
           {copy.disclaimer}
         </p>
@@ -120,6 +147,7 @@ function UsDocumentChecklist({ copy }: { copy: ChecklistCopy }) {
           </p>
         ) : null}
         <UsChecklistPanel copy={copy} />
+        <ChecklistOfficialSourcesBlock copy={copy} />
         <p className="mt-6 max-w-2xl text-xs leading-relaxed text-slate-500 dark:text-slate-500">
           {copy.disclaimer}
         </p>
@@ -138,6 +166,7 @@ function SchengenDocumentChecklist({ copy }: { copy: ChecklistCopy }) {
         <h2 className="text-2xl font-semibold text-navy-900 dark:text-slate-50">{copy.title}</h2>
         <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">{copy.subtitle}</p>
         <SchengenChecklistPanel copy={copy} />
+        <ChecklistOfficialSourcesBlock copy={copy} />
         <p className="mt-6 max-w-2xl text-xs leading-relaxed text-slate-500 dark:text-slate-500">
           {copy.disclaimer}
         </p>
@@ -256,6 +285,8 @@ function SchengenChecklistPanel({ copy }: { copy: ChecklistCopy }) {
       </div>
 
       <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">{schengen.baseNote}</p>
+
+      <ChecklistHelperNote text={copy.helper} />
 
       <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {previewItems.map((item) => (
@@ -383,6 +414,8 @@ function UsChecklistPanel({ copy }: { copy: ChecklistCopy }) {
         </div>
 
         <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">{us.baseNote}</p>
+
+        <ChecklistHelperNote text={copy.helper} />
 
         <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {previewItems.map((item) => (
@@ -512,6 +545,8 @@ function LegacyCountryChecklist({ copy }: { copy: ChecklistCopy }) {
             </button>
           ))}
         </div>
+
+        <ChecklistHelperNote text={copy.helper} />
 
         <ul className="mt-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {active.preview.map((item) => (

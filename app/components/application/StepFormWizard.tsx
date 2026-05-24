@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { SiteLayout } from "@/app/components/site/SiteLayout";
 import { emptyApplicationForm } from "@/lib/application-form/defaults";
@@ -14,6 +14,7 @@ import {
 import type { FormFlow } from "@/lib/application-form/flow";
 import { SOCIAL_MEDIA_PLATFORMS } from "@/lib/application-form/social-media-platforms";
 import { clearDraft, draftStorageKey, loadDraft, saveDraft } from "@/lib/application-form/storage";
+import { getStayPurposeDetailsPlaceholder } from "@/lib/application-form/stay-purpose-placeholder";
 import { getFormStepIds } from "@/lib/application-form/step-ids";
 import type { ApplicationFormData, FormStepId } from "@/lib/application-form/types";
 import { validateAll, validateStepForFlow } from "@/lib/application-form/validate";
@@ -23,14 +24,29 @@ import type { Locale } from "@/lib/locales/home";
 import {
   getSchengenPurposeLabel,
   normalizeSchengenPurpose,
+  schengenPurposesEn,
+  schengenPurposesRu,
+  schengenPurposesTr,
 } from "@/lib/locales/schengen-purposes";
+import {
+  getSchengenMemberStateLabel,
+  getSchengenMemberStateOptions,
+} from "@/lib/locales/schengen-member-states";
 import { whatsappHref } from "@/lib/whatsapp";
 import { readLocale, subscribeLocale } from "@/lib/visastep-prefs";
 import type { SocialMediaAccount } from "@/lib/application-form/social-media-account";
 import { DateMaskField } from "./DateMaskField";
+import {
+  formButtonPrimaryClassName,
+  formButtonSecondaryClassName,
+  formButtonSuccessClassName,
+} from "./form-button-styles";
 import { FormField } from "./FormField";
+import { FormGuidedProgress, getGuidedStepIntro } from "./FormGuidedProgress";
 import { RadioYesNoField } from "./RadioYesNoField";
+import { SchengenTravelExpensesField } from "./SchengenTravelExpensesField";
 import { SocialMediaAccountsEditor } from "./SocialMediaAccountsEditor";
+import { toggleSubsistenceMean } from "@/lib/application-form/schengen-subsistence-means";
 import { UsSecurityBackgroundStep } from "./UsSecurityBackgroundStep";
 import { UsContactStep } from "./UsContactStep";
 import { UsFamilyStep } from "./UsFamilyStep";
@@ -40,14 +56,23 @@ import { UsTravelCompanionsStep } from "./UsTravelCompanionsStep";
 import { UsTravelStep } from "./UsTravelStep";
 import { FormReassuranceBanner } from "./FormReassuranceBanner";
 import { FormValidationSummary } from "./FormValidationSummary";
+import { isMinorApplicant } from "@/lib/application-form/age";
 
 type StepFormWizardProps = {
   /** URL yolundan gelir: /basvuru/abd → us, /basvuru/schengen → schengen */
   formFlow: FormFlow;
 };
 
+const FORM_SHELL_CLASS =
+  "mx-auto w-full max-w-5xl overflow-x-hidden px-4 py-10 sm:px-8 sm:py-14 lg:px-10 lg:py-16";
+const FORM_GRID_CLASS = "grid min-w-0 gap-4 sm:grid-cols-2 lg:gap-x-8 lg:gap-y-5";
+const FORM_GRID_FULL_CLASS = "sm:col-span-2";
+const FORM_CARD_PADDING = "p-5 sm:p-8 lg:p-10";
+
 export function StepFormWizard({ formFlow }: StepFormWizardProps) {
   const searchParams = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
   const visaPurpose = searchParams.get("amac");
   const storageKey = draftStorageKey(formFlow);
   const isUsFlow = formFlow === "us";
@@ -55,16 +80,12 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
   const stepIds = useMemo(() => getFormStepIds(formFlow), [formFlow]);
 
   const locale = useSyncExternalStore(subscribeLocale, readLocale, () => "tr" as Locale);
-  const schengenPurposeKey = useMemo(
+  const urlSchengenPurposeKey = useMemo(
     () => (isSchengenFlow ? normalizeSchengenPurpose(visaPurpose) : null),
     [isSchengenFlow, visaPurpose],
   );
-  const schengenPurposeLabel = useMemo(
-    () =>
-      schengenPurposeKey ? getSchengenPurposeLabel(schengenPurposeKey, locale) : (visaPurpose ?? ""),
-    [schengenPurposeKey, locale, visaPurpose],
-  );
   const t = useMemo(() => applicationCopy[locale], [locale]);
+  const gh = t.guided.fieldHints;
   const formTitle = useMemo(
     () => (formFlow === "us" ? t.titleAbd : formFlow === "schengen" ? t.titleSchengen : t.title),
     [formFlow, t],
@@ -100,6 +121,20 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
     [t],
   );
 
+  const schengenMaritalOptions = useMemo(
+    () => [
+      { value: "", label: t.options.select },
+      { value: "single", label: t.options.maritalSingle },
+      { value: "married", label: t.options.maritalMarried },
+      { value: "registered_union", label: t.options.maritalRegisteredUnion },
+      { value: "separated", label: t.options.maritalSeparated },
+      { value: "divorced", label: t.options.maritalDivorced },
+      { value: "widowed", label: t.options.maritalWidowed },
+      { value: "other", label: t.options.maritalOther },
+    ],
+    [t],
+  );
+
   const passportTypeOptions = useMemo(
     () => [
       { value: "", label: t.options.select },
@@ -108,6 +143,65 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
       { value: "D", label: t.options.passportTypeDiplomatic },
       { value: "L", label: t.options.passportTypeLaissezPasser },
       { value: "T", label: t.options.passportTypeOther },
+    ],
+    [t],
+  );
+
+  const schengenPassportTypeOptions = useMemo(
+    () => [
+      { value: "", label: t.options.select },
+      { value: "ordinary", label: t.options.schengenPassportTypeOrdinary },
+      { value: "diplomatic", label: t.options.schengenPassportTypeDiplomatic },
+      { value: "service", label: t.options.schengenPassportTypeService },
+      { value: "official", label: t.options.schengenPassportTypeOfficial },
+      { value: "special", label: t.options.schengenPassportTypeSpecial },
+      { value: "other", label: t.options.schengenPassportTypeOther },
+    ],
+    [t],
+  );
+
+  const euFamilyRelationshipOptions = useMemo(
+    () => [
+      { value: "", label: t.options.select },
+      { value: "spouse", label: t.options.euFamilyRelSpouse },
+      { value: "child", label: t.options.euFamilyRelChild },
+      { value: "grandchild", label: t.options.euFamilyRelGrandchild },
+      { value: "dependent_ascendant", label: t.options.euFamilyRelDependentAscendant },
+      { value: "registered_partnership", label: t.options.euFamilyRelRegisteredPartnership },
+      { value: "other", label: t.options.euFamilyRelOther },
+    ],
+    [t],
+  );
+
+  const schengenTravelPurposeOptions = useMemo(() => {
+    const purposes =
+      locale === "en" ? schengenPurposesEn : locale === "ru" ? schengenPurposesRu : schengenPurposesTr;
+    return [
+      { value: "", label: t.options.select },
+      ...purposes.map((p) => ({ value: p.value, label: p.label })),
+    ];
+  }, [locale, t]);
+
+  const schengenMemberStateOptions = useMemo(
+    () => [{ value: "", label: t.options.select }, ...getSchengenMemberStateOptions(locale)],
+    [locale, t],
+  );
+
+  const schengenRequestedEntriesOptions = useMemo(
+    () => [
+      { value: "", label: t.options.select },
+      { value: "single", label: t.options.schengenEntrySingle },
+      { value: "double", label: t.options.schengenEntryDouble },
+      { value: "multiple", label: t.options.schengenEntryMultiple },
+    ],
+    [t],
+  );
+
+  const schengenInvitingTypeOptions = useMemo(
+    () => [
+      { value: "", label: t.options.select },
+      { value: "person", label: t.options.schengenInvitingTypePerson },
+      { value: "hotel", label: t.options.schengenInvitingTypeHotel },
     ],
     [t],
   );
@@ -134,10 +228,12 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
       if (isUsFlow && id in t.stepsUs) {
         return t.stepsUs[id as keyof typeof t.stepsUs];
       }
-      if (id === "address" && !isUsFlow) return t.steps.address;
+      if (id === "address" && !isUsFlow) return t.steps.addressContact;
+      if (id === "profession" && isSchengenFlow) return t.steps.professionSchengen;
+      if (id === "education" && isSchengenFlow) return t.steps.educationSchengen;
       return t.steps[id as keyof typeof t.steps] ?? id;
     },
-    [isUsFlow, t],
+    [isUsFlow, isSchengenFlow, t],
   );
 
   const stepShortLabel = useCallback(
@@ -145,10 +241,12 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
       if (isUsFlow && id in t.stepsUsShort) {
         return t.stepsUsShort[id as keyof typeof t.stepsUsShort];
       }
-      if (id === "address" && !isUsFlow) return t.stepsShort.address;
+      if (id === "address" && !isUsFlow) return t.stepsShort.addressContact;
+      if (id === "profession" && isSchengenFlow) return t.stepsShort.profession;
+      if (id === "education" && isSchengenFlow) return t.stepsShort.educationSchengen;
       return t.stepsShort[id as keyof typeof t.stepsShort] ?? id;
     },
-    [isUsFlow, t],
+    [isUsFlow, isSchengenFlow, t],
   );
 
   const [step, setStep] = useState(0);
@@ -159,7 +257,22 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
   const [submitStatus, setSubmitStatus] = useState<string | null>(null);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  const activeSchengenPurposeKey = useMemo(() => {
+    const fromForm = data.travel.schengenPurposeKey.trim();
+    if (fromForm) return fromForm;
+    return urlSchengenPurposeKey ?? "";
+  }, [data.travel.schengenPurposeKey, urlSchengenPurposeKey]);
+
+  const displaySchengenPurposeLabel = useMemo(() => {
+    if (!activeSchengenPurposeKey) return "";
+    if (activeSchengenPurposeKey === "diger" && data.travel.schengenPurposeOther.trim()) {
+      return data.travel.schengenPurposeOther.trim();
+    }
+    return getSchengenPurposeLabel(activeSchengenPurposeKey, locale);
+  }, [activeSchengenPurposeKey, data.travel.schengenPurposeOther, locale]);
+
   useEffect(() => {
+    /* eslint-disable react-hooks/set-state-in-effect */
     const draft = loadDraft(storageKey);
     const maxStep = stepIds.length - 1;
     if (draft) {
@@ -167,18 +280,29 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
       setStep(Math.min(draft.currentStep, maxStep));
     }
     setHydrated(true);
+    /* eslint-enable react-hooks/set-state-in-effect */
   }, [storageKey, stepIds]);
 
   useEffect(() => {
-    if (!hydrated || !isSchengenFlow || !schengenPurposeLabel) return;
+    if (!hydrated || !isSchengenFlow || !urlSchengenPurposeKey) return;
+    /* eslint-disable react-hooks/set-state-in-effect */
     setData((prev) => {
-      if (prev.travel.purpose.trim()) return prev;
+      if (prev.travel.schengenPurposeKey.trim()) return prev;
+      const label = getSchengenPurposeLabel(urlSchengenPurposeKey, locale);
       return {
         ...prev,
-        travel: { ...prev.travel, purpose: schengenPurposeLabel },
+        travel: {
+          ...prev.travel,
+          schengenPurposeKey: urlSchengenPurposeKey,
+          purpose: prev.travel.purpose.trim() || label,
+          ...(urlSchengenPurposeKey === "turistik" && !prev.travel.schengenInvitingType.trim()
+            ? { schengenInvitingType: "hotel" }
+            : {}),
+        },
       };
     });
-  }, [hydrated, isSchengenFlow, schengenPurposeLabel]);
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, [hydrated, isSchengenFlow, urlSchengenPurposeKey, locale]);
 
   const persist = useCallback(
     (nextData: ApplicationFormData, nextStep: number) => {
@@ -218,6 +342,219 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
     [persist, step],
   );
 
+  const syncPurposeToUrl = useCallback(
+    (purposeKey: string) => {
+      if (!isSchengenFlow || !purposeKey) return;
+      const normalized = normalizeSchengenPurpose(purposeKey) ?? purposeKey;
+      if (searchParams.get("amac") === normalized) return;
+      const params = new URLSearchParams(searchParams.toString());
+      params.set("amac", normalized);
+      const qs = params.toString();
+      router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+    },
+    [isSchengenFlow, pathname, router, searchParams],
+  );
+
+  const updateSchengenPurposeKey = useCallback(
+    (value: string) => {
+      setData((prev) => {
+        const fields = applicationCopy[locale].fields;
+        const oldKey = prev.travel.schengenPurposeKey;
+        const oldPlaceholder = getStayPurposeDetailsPlaceholder(oldKey, fields);
+        const stay = prev.travel.stayPurposeDetails.trim();
+        const refreshStay = !stay || stay === oldPlaceholder.trim();
+
+        const next = {
+          ...prev,
+          travel: {
+            ...prev.travel,
+            schengenPurposeKey: value,
+            purpose: value ? getSchengenPurposeLabel(value, locale) : prev.travel.purpose,
+            ...(refreshStay ? { stayPurposeDetails: "" } : {}),
+            ...(value === "turistik"
+              ? {
+                  schengenInvitingType: "hotel",
+                  invitingPersonLastName: "",
+                  invitingPersonFirstName: "",
+                  invitingPostalAddress: "",
+                  invitingOrganizationName: "",
+                  invitingOrganizationAddress: "",
+                  invitingOrgContactLastName: "",
+                  invitingOrgContactFirstName: "",
+                  invitingOrgContactAddress: "",
+                  invitingOrgContactEmail: "",
+                  invitingOrgContactPhone: "",
+                  invitingOrganizationPhone: "",
+                }
+              : {}),
+          },
+        };
+        if (saveTimer.current) clearTimeout(saveTimer.current);
+        saveTimer.current = setTimeout(() => persist(next, step), 400);
+        return next;
+      });
+      setStepError(null);
+      syncPurposeToUrl(value);
+    },
+    [locale, persist, step, syncPurposeToUrl],
+  );
+
+  const updateMainDestinationMemberState = useCallback(
+    (value: string) => {
+      setData((prev) => {
+        const next = {
+          ...prev,
+          travel: {
+            ...prev.travel,
+            mainDestinationMemberState: value,
+            destinationCountry: value
+              ? getSchengenMemberStateLabel(value, locale)
+              : prev.travel.destinationCountry,
+          },
+        };
+        if (saveTimer.current) clearTimeout(saveTimer.current);
+        saveTimer.current = setTimeout(() => persist(next, step), 400);
+        return next;
+      });
+      setStepError(null);
+    },
+    [locale, persist, step],
+  );
+
+  const updateSchengenFingerprintsTakenBefore = useCallback(
+    (value: string) => {
+      setData((prev) => {
+        const next = {
+          ...prev,
+          travel: {
+            ...prev.travel,
+            schengenFingerprintsTakenBefore: value,
+            ...(value !== "yes"
+              ? {
+                  schengenPreviousFingerprintDate: "",
+                  schengenPreviousVisaStickerNumber: "",
+                }
+              : {}),
+          },
+        };
+        if (saveTimer.current) clearTimeout(saveTimer.current);
+        saveTimer.current = setTimeout(() => persist(next, step), 400);
+        return next;
+      });
+      setStepError(null);
+    },
+    [persist, step],
+  );
+
+  const updateFinalDestinationEntryPermitRequired = useCallback(
+    (value: string) => {
+      setData((prev) => {
+        const next = {
+          ...prev,
+          travel: {
+            ...prev.travel,
+            finalDestinationEntryPermitRequired: value,
+            ...(value !== "yes"
+              ? {
+                  finalDestinationEntryPermitIssuedBy: "",
+                  finalDestinationEntryPermitValidFrom: "",
+                  finalDestinationEntryPermitValidUntil: "",
+                }
+              : {}),
+          },
+        };
+        if (saveTimer.current) clearTimeout(saveTimer.current);
+        saveTimer.current = setTimeout(() => persist(next, step), 400);
+        return next;
+      });
+      setStepError(null);
+    },
+    [persist, step],
+  );
+
+  const updateSchengenInvitingType = useCallback(
+    (value: string) => {
+      setData((prev) => {
+        const next = {
+          ...prev,
+          travel: {
+            ...prev.travel,
+            schengenInvitingType: value,
+            ...(value === "person"
+              ? { invitingHotelOrAccommodation: "" }
+              : value === "hotel"
+                ? {
+                    invitingPersonLastName: "",
+                    invitingPersonFirstName: "",
+                    invitingPostalAddress: "",
+                  }
+                : {
+                    invitingPersonLastName: "",
+                    invitingPersonFirstName: "",
+                    invitingHotelOrAccommodation: "",
+                    invitingPostalAddress: "",
+                    invitingEmail: "",
+                    invitingPhone: "",
+                  }),
+          },
+        };
+        if (saveTimer.current) clearTimeout(saveTimer.current);
+        saveTimer.current = setTimeout(() => persist(next, step), 400);
+        return next;
+      });
+      setStepError(null);
+    },
+    [persist, step],
+  );
+
+  const updateTravelExpensesCoveredBy = useCallback(
+    (value: string) => {
+      setData((prev) => {
+        const next = {
+          ...prev,
+          travel: {
+            ...prev.travel,
+            travelExpensesCoveredBy: value,
+            ...(value !== "sponsor" ? { travelExpensesSponsorDetails: "" } : {}),
+          },
+        };
+        if (saveTimer.current) clearTimeout(saveTimer.current);
+        saveTimer.current = setTimeout(() => persist(next, step), 400);
+        return next;
+      });
+      setStepError(null);
+    },
+    [persist, step],
+  );
+
+  const updateTravelExpensesField = useCallback(
+    (key: "travelExpensesSponsorDetails" | "subsistenceMeansOther", value: string) => {
+      updateField("travel", key, value);
+    },
+    [updateField],
+  );
+
+  const handleToggleSubsistenceMean = useCallback(
+    (key: Parameters<typeof toggleSubsistenceMean>[1], checked: boolean) => {
+      setData((prev) => {
+        const nextMeans = toggleSubsistenceMean(prev.travel.subsistenceMeans, key, checked);
+        const next = {
+          ...prev,
+          travel: {
+            ...prev.travel,
+            subsistenceMeans: nextMeans,
+            ...(key === "other" && !checked ? { subsistenceMeansOther: "" } : {}),
+          },
+        };
+        if (saveTimer.current) clearTimeout(saveTimer.current);
+        saveTimer.current = setTimeout(() => persist(next, step), 400);
+        return next;
+      });
+      setStepError(null);
+    },
+    [persist, step],
+  );
+
   const updateSocialMediaAccounts = useCallback(
     (accounts: SocialMediaAccount[]) => {
       setData((prev) => {
@@ -235,6 +572,12 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
   );
 
   const currentStepId = stepIds[step] ?? stepIds[0];
+  const guidedStepIntro = useMemo(
+    () => (isSchengenFlow ? getGuidedStepIntro(currentStepId, t) : null),
+    [isSchengenFlow, currentStepId, t],
+  );
+  const requiredErrorMessage = isSchengenFlow ? t.guided.errorRequired : t.errors.required;
+  const stepErrorMessage = isSchengenFlow ? t.guided.errorRequired : t.errors.step;
 
   const goStep = (index: number) => {
     setStep(index);
@@ -245,7 +588,7 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
   const handleNext = () => {
     const miss = validateStepForFlow(currentStepId, data, formFlow);
     if (miss.length) {
-      setStepError(t.errors.step);
+      setStepError(stepErrorMessage);
       return;
     }
     if (step < stepIds.length - 1) goStep(step + 1);
@@ -263,7 +606,7 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
         const idx = stepIds.indexOf(first);
         goStep(idx);
       }
-      setStepError(t.errors.required);
+      setStepError(requiredErrorMessage);
       return;
     }
 
@@ -298,7 +641,7 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
   if (!hydrated) {
     return (
       <SiteLayout>
-        <div className="mx-auto max-w-2xl px-4 py-16 text-center text-slate-500">…</div>
+        <div className={`${FORM_SHELL_CLASS} text-center text-slate-500`}>…</div>
       </SiteLayout>
     );
   }
@@ -307,19 +650,23 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
 
   return (
     <SiteLayout>
-      <div className="mx-auto max-w-3xl overflow-x-hidden px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
-        <div className="flex flex-wrap items-start justify-between gap-3">
+      <div className={FORM_SHELL_CLASS}>
+        <div className="flex flex-wrap items-start justify-between gap-4 lg:gap-6">
           <div>
-            <h1 className="text-2xl font-semibold text-navy-900 dark:text-slate-50">{formTitle}</h1>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{t.subtitle}</p>
+            <h1 className="text-2xl font-semibold tracking-tight text-navy-900 sm:text-[1.65rem] lg:text-3xl dark:text-slate-50">
+              {isSchengenFlow ? t.guided.title : formTitle}
+            </h1>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+              {isSchengenFlow ? t.guided.subtitle : t.subtitle}
+            </p>
             {isUsFlow && visaPurpose ? (
               <p className="mt-2 inline-flex rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-800 dark:bg-sky-950 dark:text-sky-300">
                 {t.fields.usFlowBadge}: {visaPurpose}
               </p>
             ) : null}
-            {isSchengenFlow && schengenPurposeLabel ? (
+            {isSchengenFlow && hydrated && displaySchengenPurposeLabel ? (
               <p className="mt-2 inline-flex rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300">
-                {t.fields.schengenFlowBadge}: {schengenPurposeLabel}
+                {t.fields.schengenFlowBadge}: {displaySchengenPurposeLabel}
               </p>
             ) : null}
           </div>
@@ -337,9 +684,9 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
           </p>
         ) : null}
 
-        <nav className="mt-6" aria-label={t.title}>
+        <nav className="mt-8 lg:mt-10" aria-label={t.title}>
           <ol
-            className={`grid gap-1.5 sm:gap-2 ${
+            className={`grid gap-2 sm:gap-2.5 lg:gap-3 ${
               isUsFlow ? "grid-cols-5 sm:grid-cols-5" : "grid-cols-3 sm:grid-cols-6"
             }`}
           >
@@ -352,19 +699,25 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
                     type="button"
                     onClick={() => goStep(index)}
                     title={stepLabel(id)}
-                    className={`touch-manipulation flex min-h-[3.25rem] w-full min-w-0 flex-col items-center justify-center rounded-md px-1 py-2 text-center transition sm:min-h-[3.5rem] ${
-                      active
-                        ? "bg-navy-900 text-white dark:bg-sky-600"
-                        : done
-                          ? "bg-slate-200 text-navy-900 dark:bg-slate-700 dark:text-slate-100"
-                          : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400"
+                    className={`touch-manipulation flex min-h-[3.25rem] w-full min-w-0 flex-col items-center justify-center px-2 py-2.5 text-center transition sm:min-h-[3.75rem] sm:px-3 sm:py-3 lg:min-h-[4rem] ${
+                      isSchengenFlow
+                        ? active
+                          ? "rounded-xl border border-navy-900/15 bg-navy-900/[0.06] text-navy-900 ring-2 ring-navy-900/10 dark:border-sky-500/25 dark:bg-sky-500/10 dark:text-slate-50 dark:ring-sky-500/20"
+                          : done
+                            ? "rounded-xl border border-emerald-200/70 bg-emerald-50/70 text-emerald-900 dark:border-emerald-900/35 dark:bg-emerald-950/25 dark:text-emerald-100"
+                            : "rounded-xl border border-transparent bg-slate-50 text-slate-500 dark:bg-slate-800/50 dark:text-slate-400"
+                        : active
+                          ? "rounded-md bg-navy-900 text-white dark:bg-sky-600"
+                          : done
+                            ? "rounded-md bg-slate-200 text-navy-900 dark:bg-slate-700 dark:text-slate-100"
+                            : "rounded-md bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400"
                     }`}
                     aria-current={active ? "step" : undefined}
                   >
                     <span className="text-sm font-bold tabular-nums leading-none sm:text-base">
                       {index + 1}
                     </span>
-                    <span className="mt-1 line-clamp-2 text-[10px] font-semibold leading-tight sm:text-xs">
+                    <span className="mt-1 line-clamp-2 text-[10px] font-semibold leading-tight sm:text-xs lg:text-[0.8125rem] lg:leading-snug">
                       <span className="sm:hidden">{stepShortLabel(id)}</span>
                       <span className="hidden sm:line-clamp-2">{stepLabel(id)}</span>
                     </span>
@@ -375,17 +728,36 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
           </ol>
         </nav>
 
-        <div className="mt-6 min-w-0 overflow-x-hidden rounded-lg border border-slate-200 bg-white p-4 sm:p-6 dark:border-slate-700 dark:bg-slate-900">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-            {step + 1} / {stepIds.length} — {stepLabel(currentStepId)}
-          </p>
+        <div
+          className={`mt-8 min-w-0 overflow-x-hidden lg:mt-10 ${FORM_CARD_PADDING} ${
+            isSchengenFlow
+              ? "schengen-guided-form rounded-2xl border border-slate-200/80 bg-white shadow-sm shadow-slate-900/[0.04] dark:border-slate-700/80 dark:bg-slate-900 dark:shadow-none"
+              : "rounded-lg border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900"
+          }`}
+        >
+          {isSchengenFlow ? (
+            <FormGuidedProgress
+              step={step}
+              totalSteps={stepIds.length}
+              stepLabel={stepLabel(currentStepId)}
+              stepIntro={guidedStepIntro}
+              t={t}
+            />
+          ) : (
+            <p className="mb-4 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              {step + 1} / {stepIds.length} — {stepLabel(currentStepId)}
+            </p>
+          )}
 
           {isUsFlow && step === 0 ? (
             <FormReassuranceBanner className="mb-4">{t.reassurance.formStart}</FormReassuranceBanner>
           ) : null}
+          {isSchengenFlow && step === 0 ? (
+            <FormReassuranceBanner className="mb-5">{t.guided.formStart}</FormReassuranceBanner>
+          ) : null}
 
           {currentStepId === "personal" ? (
-            <div className="grid min-w-0 gap-4 sm:grid-cols-2">
+            <div className={FORM_GRID_CLASS}>
               {isUsFlow ? (
                 <div className="sm:col-span-2">
                   <FormField
@@ -402,29 +774,33 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
                   </p>
                 </div>
               ) : null}
-              <FormField
-                id="firstName"
-                label={t.fields.firstName}
-                value={data.personal.firstName}
-                onChange={(v) => updateField("personal", "firstName", v)}
-                required
-              />
-              <FormField
-                id="lastName"
-                label={t.fields.lastName}
-                value={data.personal.lastName}
-                onChange={(v) => updateField("personal", "lastName", v)}
-                required
-              />
-              <div className="sm:col-span-2">
-                <FormField
-                  id="maidenName"
-                  label={t.fields.maidenName}
-                  value={data.personal.maidenName}
-                  onChange={(v) => updateField("personal", "maidenName", v)}
-                  hint={t.fields.maidenNameHint}
-                />
-              </div>
+              {!isSchengenFlow ? (
+                <>
+                  <FormField
+                    id="firstName"
+                    label={t.fields.firstName}
+                    value={data.personal.firstName}
+                    onChange={(v) => updateField("personal", "firstName", v)}
+                    required
+                  />
+                  <FormField
+                    id="lastName"
+                    label={t.fields.lastName}
+                    value={data.personal.lastName}
+                    onChange={(v) => updateField("personal", "lastName", v)}
+                    required
+                  />
+                  <div className="sm:col-span-2">
+                    <FormField
+                      id="maidenName"
+                      label={t.fields.maidenName}
+                      value={data.personal.maidenName}
+                      onChange={(v) => updateField("personal", "maidenName", v)}
+                      hint={t.fields.maidenNameHint}
+                    />
+                  </div>
+                </>
+              ) : null}
               {isUsFlow ? (
                 <div className="sm:col-span-2">
                   <FormField
@@ -596,6 +972,297 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
                     hint={t.fields.usTaxIdHint}
                   />
                 </>
+              ) : isSchengenFlow ? (
+                <>
+                  {isMinorApplicant(data.personal.birthDate) ? (
+                    <div className="sm:col-span-2 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-900/40 dark:bg-amber-950/40 dark:text-amber-100">
+                      {t.fields.guardianMinorNotice}
+                    </div>
+                  ) : null}
+                  <FormField
+                    id="lastName"
+                    fieldNumber={1}
+                    label={t.fields.lastName}
+                    value={data.personal.lastName}
+                    onChange={(v) => updateField("personal", "lastName", v)}
+                    hint={gh.passportMatch}
+                    required
+                  />
+                  <FormField
+                    id="maidenName"
+                    fieldNumber={2}
+                    label={t.fields.surnameAtBirth}
+                    value={data.personal.maidenName}
+                    onChange={(v) => updateField("personal", "maidenName", v)}
+                    hint={gh.surnameAtBirth}
+                  />
+                  <FormField
+                    id="firstName"
+                    fieldNumber={3}
+                    label={t.fields.firstName}
+                    value={data.personal.firstName}
+                    onChange={(v) => updateField("personal", "firstName", v)}
+                    hint={gh.passportMatch}
+                    required
+                  />
+                  <DateMaskField
+                    id="birthDate"
+                    fieldNumber={4}
+                    label={t.fields.birthDate}
+                    value={data.personal.birthDate}
+                    onChange={(v) => updateField("personal", "birthDate", v)}
+                    hint={gh.birthDate}
+                    required
+                  />
+                  <FormField
+                    id="birthPlace"
+                    fieldNumber={5}
+                    label={t.fields.birthPlace}
+                    value={data.personal.birthPlace}
+                    onChange={(v) => updateField("personal", "birthPlace", v)}
+                    hint={gh.birthPlace}
+                    required
+                  />
+                  <FormField
+                    id="birthCountry"
+                    fieldNumber={6}
+                    label={t.fields.birthCountry}
+                    value={data.personal.birthCountry}
+                    onChange={(v) => updateField("personal", "birthCountry", v)}
+                    hint={gh.birthCountry}
+                    required
+                  />
+                  <FormField
+                    id="nationality"
+                    fieldNumber={7}
+                    label={t.fields.nationalityCurrent}
+                    value={data.personal.nationality}
+                    onChange={(v) => updateField("personal", "nationality", v)}
+                    hint={gh.nationality}
+                    required
+                  />
+                  <div className="sm:col-span-2 space-y-4 border-l-2 border-slate-200 pl-4 dark:border-slate-700">
+                    <FormField
+                      id="birthNationality"
+                      label={t.fields.birthNationality}
+                      value={data.personal.birthNationality}
+                      onChange={(v) => updateField("personal", "birthNationality", v)}
+                      hint={t.fields.birthNationalityHint}
+                    />
+                    <FormField
+                      id="otherNationalities"
+                      label={t.fields.otherNationalities}
+                      value={data.personal.otherNationalities}
+                      onChange={(v) => updateField("personal", "otherNationalities", v)}
+                      hint={t.fields.otherNationalitiesHint}
+                    />
+                  </div>
+                  <FormField
+                    id="gender"
+                    fieldNumber={8}
+                    label={t.fields.gender}
+                    value={data.personal.gender}
+                    onChange={(v) => updateField("personal", "gender", v)}
+                    as="select"
+                    options={genderOptions}
+                    required
+                  />
+                  <FormField
+                    id="maritalStatus"
+                    fieldNumber={9}
+                    label={t.fields.maritalStatus}
+                    value={data.personal.maritalStatus}
+                    onChange={(v) => {
+                      updateField("personal", "maritalStatus", v);
+                      if (v !== "other") {
+                        updateField("personal", "maritalStatusOther", "");
+                      }
+                    }}
+                    as="select"
+                    options={schengenMaritalOptions}
+                    required
+                  />
+                  {data.personal.maritalStatus === "other" ? (
+                    <div className="sm:col-span-2 border-l-2 border-slate-200 pl-4 dark:border-slate-700">
+                      <FormField
+                        id="maritalStatusOther"
+                        label={t.fields.maritalStatusOther}
+                        value={data.personal.maritalStatusOther}
+                        onChange={(v) => updateField("personal", "maritalStatusOther", v)}
+                        required
+                      />
+                    </div>
+                  ) : null}
+
+                  <div className="sm:col-span-2 mt-2 rounded-md border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-950/30">
+                    <RadioYesNoField
+                      id="hasEuFamilyMember"
+                      label={t.fields.hasEuFamilyMember}
+                      value={data.personal.hasEuFamilyMember}
+                      onChange={(v) => {
+                        updateField("personal", "hasEuFamilyMember", v);
+                        if (v === "no") {
+                          updateField("personal", "euFamilyLastName", "");
+                          updateField("personal", "euFamilyFirstName", "");
+                          updateField("personal", "euFamilyBirthDate", "");
+                          updateField("personal", "euFamilyNationality", "");
+                          updateField("personal", "euFamilyDocumentNumber", "");
+                          updateField("personal", "euFamilyRelationship", "");
+                          updateField("personal", "euFamilyRelationshipOther", "");
+                        }
+                      }}
+                      yesLabel={t.options.yes}
+                      noLabel={t.options.no}
+                    />
+                    {data.personal.hasEuFamilyMember === "yes" ? (
+                      <div className="mt-4 space-y-4 border-t border-slate-200 pt-4 dark:border-slate-700">
+                        <p className="form-section-label text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                          {t.fields.euFamilySection}
+                        </p>
+                        <div className="grid gap-4 sm:grid-cols-2">
+                          <FormField
+                            id="euFamilyLastName"
+                            fieldNumber={17}
+                            label={t.fields.euFamilyLastName}
+                            value={data.personal.euFamilyLastName}
+                            onChange={(v) => updateField("personal", "euFamilyLastName", v)}
+                            required
+                          />
+                          <FormField
+                            id="euFamilyFirstName"
+                            label={t.fields.euFamilyFirstName}
+                            value={data.personal.euFamilyFirstName}
+                            onChange={(v) => updateField("personal", "euFamilyFirstName", v)}
+                            required
+                          />
+                          <DateMaskField
+                            id="euFamilyBirthDate"
+                            label={t.fields.euFamilyBirthDate}
+                            value={data.personal.euFamilyBirthDate}
+                            onChange={(v) => updateField("personal", "euFamilyBirthDate", v)}
+                            hint={t.fields.dateFormatHint}
+                            required
+                          />
+                          <FormField
+                            id="euFamilyNationality"
+                            label={t.fields.euFamilyNationality}
+                            value={data.personal.euFamilyNationality}
+                            onChange={(v) => updateField("personal", "euFamilyNationality", v)}
+                            required
+                          />
+                          <div className="sm:col-span-2">
+                            <FormField
+                              id="euFamilyDocumentNumber"
+                              label={t.fields.euFamilyDocumentNumber}
+                              value={data.personal.euFamilyDocumentNumber}
+                              onChange={(v) => updateField("personal", "euFamilyDocumentNumber", v)}
+                              required
+                            />
+                          </div>
+                          <FormField
+                            id="euFamilyRelationship"
+                            fieldNumber={18}
+                            label={t.fields.euFamilyRelationship}
+                            value={data.personal.euFamilyRelationship}
+                            onChange={(v) => {
+                              updateField("personal", "euFamilyRelationship", v);
+                              if (v !== "other") updateField("personal", "euFamilyRelationshipOther", "");
+                            }}
+                            as="select"
+                            options={euFamilyRelationshipOptions}
+                            required
+                          />
+                          {data.personal.euFamilyRelationship === "other" ? (
+                            <FormField
+                              id="euFamilyRelationshipOther"
+                              label={t.fields.euFamilyRelationshipOther}
+                              value={data.personal.euFamilyRelationshipOther}
+                              onChange={(v) => updateField("personal", "euFamilyRelationshipOther", v)}
+                              required
+                            />
+                          ) : null}
+                        </div>
+                      </div>
+                    ) : null}
+                  </div>
+
+                  {isMinorApplicant(data.personal.birthDate) ? (
+                    <div className="sm:col-span-2 mt-2 rounded-md border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-950/30">
+                      <p className="mb-3 form-section-label text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                        {t.fields.guardianSection}
+                      </p>
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        <FormField
+                          id="guardianLastName"
+                          label={t.fields.guardianLastName}
+                          value={data.personal.guardianLastName}
+                          onChange={(v) => updateField("personal", "guardianLastName", v)}
+                          required
+                        />
+                        <FormField
+                          id="guardianFirstName"
+                          label={t.fields.guardianFirstName}
+                          value={data.personal.guardianFirstName}
+                          onChange={(v) => updateField("personal", "guardianFirstName", v)}
+                          required
+                        />
+                        <FormField
+                          id="guardianNationality"
+                          label={t.fields.guardianNationality}
+                          value={data.personal.guardianNationality}
+                          onChange={(v) => updateField("personal", "guardianNationality", v)}
+                          required
+                        />
+                        <FormField
+                          id="guardianAddressDifferent"
+                          label={t.fields.guardianAddressDifferent}
+                          value={data.personal.guardianAddressDifferent}
+                          onChange={(v) => {
+                            updateField("personal", "guardianAddressDifferent", v);
+                            if (v !== "yes") {
+                              updateField("personal", "guardianAddress", "");
+                              updateField("personal", "guardianPhone", "");
+                              updateField("personal", "guardianEmail", "");
+                            }
+                          }}
+                          as="select"
+                          options={yesNo}
+                          required
+                        />
+                      </div>
+                      {data.personal.guardianAddressDifferent === "yes" ? (
+                        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                          <div className="sm:col-span-2">
+                            <FormField
+                              id="guardianAddress"
+                              label={t.fields.guardianAddress}
+                              value={data.personal.guardianAddress}
+                              onChange={(v) => updateField("personal", "guardianAddress", v)}
+                              as="textarea"
+                              required
+                            />
+                          </div>
+                          <FormField
+                            id="guardianPhone"
+                            label={t.fields.guardianPhone}
+                            value={data.personal.guardianPhone}
+                            onChange={(v) => updateField("personal", "guardianPhone", v)}
+                            type="tel"
+                            required
+                          />
+                          <FormField
+                            id="guardianEmail"
+                            label={t.fields.guardianEmail}
+                            value={data.personal.guardianEmail}
+                            onChange={(v) => updateField("personal", "guardianEmail", v)}
+                            type="email"
+                            required
+                          />
+                        </div>
+                      ) : null}
+                    </div>
+                  ) : null}
+                </>
               ) : (
                 <>
                   <DateMaskField
@@ -634,29 +1301,13 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
                     as="select"
                     options={maritalOptions}
                   />
-                  <FormField
-                    id="phone"
-                    label={t.fields.phone}
-                    type="tel"
-                    value={data.personal.phone}
-                    onChange={(v) => updateField("personal", "phone", v)}
-                    required
-                  />
-                  <FormField
-                    id="email"
-                    label={t.fields.email}
-                    type="email"
-                    value={data.personal.email}
-                    onChange={(v) => updateField("personal", "email", v)}
-                    required
-                  />
                 </>
               )}
             </div>
           ) : null}
 
           {currentStepId === "passport" ? (
-            <div className="grid min-w-0 gap-4 sm:grid-cols-2">
+            <div className={FORM_GRID_CLASS}>
               {isUsFlow ? (
                 <>
                   <div className="sm:col-span-2">
@@ -764,20 +1415,108 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
                     </div>
                   ) : null}
                 </>
+              ) : isSchengenFlow ? (
+                <>
+                  <FormField
+                    id="tcKimlikNo"
+                    label={t.fields.tcKimlikNo}
+                    value={data.passport.tcKimlikNo}
+                    onChange={(v) => updateField("passport", "tcKimlikNo", v.replace(/\D/g, "").slice(0, 11))}
+                    hint={gh.tcKimlik}
+                    inputMode="numeric"
+                    maxLength={11}
+                    required
+                  />
+                  <FormField
+                    id="passportType"
+                    fieldNumber={12}
+                    label={t.fields.passportType}
+                    value={data.passport.passportType}
+                    onChange={(v) => {
+                      updateField("passport", "passportType", v);
+                      if (v !== "other") updateField("passport", "passportTypeOther", "");
+                    }}
+                    as="select"
+                    options={schengenPassportTypeOptions}
+                    required
+                  />
+                  {data.passport.passportType === "other" ? (
+                    <div className="sm:col-span-2">
+                      <FormField
+                        id="passportTypeOther"
+                        label={t.fields.passportTypeOther}
+                        value={data.passport.passportTypeOther}
+                        onChange={(v) => updateField("passport", "passportTypeOther", v)}
+                        required
+                      />
+                    </div>
+                  ) : null}
+                  <FormField
+                    id="passportNumber"
+                    label={t.fields.passportNumber}
+                    value={data.passport.passportNumber}
+                    onChange={(v) => updateField("passport", "passportNumber", v)}
+                    hint={gh.passportNumber}
+                    required
+                  />
+                  <DateMaskField
+                    id="issueDate"
+                    label={t.fields.issueDate}
+                    value={data.passport.issueDate}
+                    onChange={(v) => updateField("passport", "issueDate", v)}
+                    hint={gh.passportDate}
+                  />
+                  <DateMaskField
+                    id="expiryDate"
+                    label={t.fields.expiryDate}
+                    value={data.passport.expiryDate}
+                    onChange={(v) => updateField("passport", "expiryDate", v)}
+                    hint={gh.passportDate}
+                    required
+                  />
+                  <FormField
+                    id="issuePlace"
+                    label={t.fields.issuePlace}
+                    value={data.passport.issuePlace}
+                    onChange={(v) => updateField("passport", "issuePlace", v)}
+                    hint={gh.issuePlace}
+                  />
+                </>
               ) : (
                 <>
-                  <div className="sm:col-span-2">
-                    <FormField
-                      id="tcKimlikNo"
-                      label={t.fields.tcKimlikNo}
-                      value={data.passport.tcKimlikNo}
-                      onChange={(v) => updateField("passport", "tcKimlikNo", v.replace(/\D/g, "").slice(0, 11))}
-                      hint={t.fields.tcKimlikNoHint}
-                      inputMode="numeric"
-                      maxLength={11}
-                      required
-                    />
-                  </div>
+                  <FormField
+                    id="tcKimlikNo"
+                    label={t.fields.tcKimlikNo}
+                    value={data.passport.tcKimlikNo}
+                    onChange={(v) => updateField("passport", "tcKimlikNo", v.replace(/\D/g, "").slice(0, 11))}
+                    hint={t.fields.tcKimlikNoHint}
+                    inputMode="numeric"
+                    maxLength={11}
+                    required
+                  />
+                  <FormField
+                    id="passportType"
+                    label={t.fields.passportType}
+                    value={data.passport.passportType}
+                    onChange={(v) => {
+                      updateField("passport", "passportType", v);
+                      if (v !== "other") updateField("passport", "passportTypeOther", "");
+                    }}
+                    as="select"
+                    options={schengenPassportTypeOptions}
+                    required
+                  />
+                  {data.passport.passportType === "other" ? (
+                    <div className="sm:col-span-2">
+                      <FormField
+                        id="passportTypeOther"
+                        label={t.fields.passportTypeOther}
+                        value={data.passport.passportTypeOther}
+                        onChange={(v) => updateField("passport", "passportTypeOther", v)}
+                        required
+                      />
+                    </div>
+                  ) : null}
                   <FormField
                     id="passportNumber"
                     label={t.fields.passportNumber}
@@ -806,30 +1545,13 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
                     value={data.passport.issuePlace}
                     onChange={(v) => updateField("passport", "issuePlace", v)}
                   />
-                  <FormField
-                    id="hasOldPassports"
-                    label={t.fields.hasOldPassports}
-                    value={data.passport.hasOldPassports}
-                    onChange={(v) => updateField("passport", "hasOldPassports", v)}
-                    as="select"
-                    options={yesNo}
-                  />
-                  <div className="sm:col-span-2">
-                    <FormField
-                      id="oldPassportNotes"
-                      label={t.fields.oldPassportNotes}
-                      value={data.passport.oldPassportNotes}
-                      onChange={(v) => updateField("passport", "oldPassportNotes", v)}
-                      as="textarea"
-                    />
-                  </div>
                 </>
               )}
             </div>
           ) : null}
 
           {currentStepId === "address" ? (
-            <div className="grid min-w-0 gap-4 sm:grid-cols-2">
+            <div className={FORM_GRID_CLASS}>
               {isUsFlow ? (
                 <>
                   <p className="sm:col-span-2 text-sm font-semibold text-navy-900 dark:text-slate-100">
@@ -1004,6 +1726,114 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
                     </div>
                   ) : null}
                 </>
+              ) : isSchengenFlow ? (
+                <>
+                  <div className="sm:col-span-2 rounded-md border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-950/30">
+                    <RadioYesNoField
+                      id="residesOutsideNationalityCountry"
+                      fieldNumber={19}
+                      label={t.fields.residesOutsideNationalityCountry}
+                      value={data.personal.residesOutsideNationalityCountry}
+                      onChange={(v) => {
+                        updateField("personal", "residesOutsideNationalityCountry", v);
+                        if (v === "no") {
+                          updateField("personal", "residencePermitDocument", "");
+                          updateField("personal", "residencePermitNumber", "");
+                          updateField("personal", "residencePermitValidUntil", "");
+                        }
+                      }}
+                      yesLabel={t.options.yes}
+                      noLabel={t.options.no}
+                      required
+                    />
+                    {data.personal.residesOutsideNationalityCountry === "yes" ? (
+                      <div className="mt-4 grid gap-4 border-t border-slate-200 pt-4 sm:grid-cols-2 dark:border-slate-700">
+                        <FormField
+                          id="residencePermitDocument"
+                          label={t.fields.residencePermitDocument}
+                          value={data.personal.residencePermitDocument}
+                          onChange={(v) => updateField("personal", "residencePermitDocument", v)}
+                          hint={t.fields.residencePermitDocumentHint}
+                          required
+                        />
+                        <FormField
+                          id="residencePermitNumber"
+                          label={t.fields.residencePermitNumber}
+                          value={data.personal.residencePermitNumber}
+                          onChange={(v) => updateField("personal", "residencePermitNumber", v)}
+                          required
+                        />
+                        <DateMaskField
+                          id="residencePermitValidUntil"
+                          label={t.fields.residencePermitValidUntil}
+                          value={data.personal.residencePermitValidUntil}
+                          onChange={(v) => updateField("personal", "residencePermitValidUntil", v)}
+                          hint={t.fields.dateFormatHint}
+                          required
+                        />
+                      </div>
+                    ) : null}
+                  </div>
+                  <p className="form-section-label sm:col-span-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                    {t.fields.homeAddressSectionSchengen}
+                  </p>
+                  <div className="sm:col-span-2">
+                    <FormField
+                      id="street"
+                      label={t.fields.street}
+                      value={data.address.street}
+                      onChange={(v) => updateField("address", "street", v)}
+                      hint={gh.street}
+                      required
+                    />
+                  </div>
+                  <FormField
+                    id="city"
+                    label={t.fields.city}
+                    value={data.address.city}
+                    onChange={(v) => updateField("address", "city", v)}
+                    required
+                  />
+                  <FormField
+                    id="country"
+                    label={t.fields.country}
+                    value={data.address.country}
+                    onChange={(v) => updateField("address", "country", v)}
+                    required
+                  />
+                  <FormField
+                    id="postalCode"
+                    label={t.fields.postalCode}
+                    value={data.address.postalCode}
+                    onChange={(v) => updateField("address", "postalCode", v)}
+                    hint={gh.postalCode}
+                  />
+                  <div className="sm:col-span-2 border-t border-slate-200 pt-4 dark:border-slate-700">
+                    <p className="mb-3 form-section-label text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                      {t.fields.contactSection}
+                    </p>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <FormField
+                        id="phone"
+                        label={t.fields.phone}
+                        type="tel"
+                        value={data.personal.phone}
+                        onChange={(v) => updateField("personal", "phone", v)}
+                        hint={gh.phone}
+                        required
+                      />
+                      <FormField
+                        id="email"
+                        label={t.fields.email}
+                        type="email"
+                        value={data.personal.email}
+                        onChange={(v) => updateField("personal", "email", v)}
+                        hint={gh.email}
+                        required
+                      />
+                    </div>
+                  </div>
+                </>
               ) : (
                 <>
                   <div className="sm:col-span-2">
@@ -1035,12 +1865,29 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
                     value={data.address.postalCode}
                     onChange={(v) => updateField("address", "postalCode", v)}
                   />
-                  <FormField
-                    id="yearsAtAddress"
-                    label={t.fields.yearsAtAddress}
-                    value={data.address.yearsAtAddress}
-                    onChange={(v) => updateField("address", "yearsAtAddress", v)}
-                  />
+                  <div className="sm:col-span-2 border-t border-slate-200 pt-4 dark:border-slate-700">
+                    <p className="mb-3 form-section-label text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                      {t.fields.contactSection}
+                    </p>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <FormField
+                        id="phone"
+                        label={t.fields.phone}
+                        type="tel"
+                        value={data.personal.phone}
+                        onChange={(v) => updateField("personal", "phone", v)}
+                        required
+                      />
+                      <FormField
+                        id="email"
+                        label={t.fields.email}
+                        type="email"
+                        value={data.personal.email}
+                        onChange={(v) => updateField("personal", "email", v)}
+                        required
+                      />
+                    </div>
+                  </div>
                 </>
               )}
             </div>
@@ -1112,100 +1959,486 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
           ) : null}
 
           {currentStepId === "profession" && !isUsFlow ? (
-            <div className="grid min-w-0 gap-4 sm:grid-cols-2">
-              <FormField
-                id="occupation"
-                label={t.fields.occupation}
-                value={data.profession.occupation}
-                onChange={(v) => updateField("profession", "occupation", v)}
-                required
-              />
-              <FormField
-                id="employer"
-                label={t.fields.employer}
-                value={data.profession.employer}
-                onChange={(v) => updateField("profession", "employer", v)}
-              />
-              <div className="sm:col-span-2">
+            isSchengenFlow ? (
+              <div className={FORM_GRID_CLASS}>
+                <div className="sm:col-span-2">
+                  <FormField
+                    id="occupation"
+                    fieldNumber={21}
+                    label={t.fields.schengenOccupation}
+                    value={data.profession.occupation}
+                    onChange={(v) => updateField("profession", "occupation", v)}
+                    hint={gh.occupation}
+                    required
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <FormField
+                    id="employer"
+                    fieldNumber={22}
+                    label={t.fields.schengenEmployerBlock}
+                    value={data.profession.employer}
+                    onChange={(v) => updateField("profession", "employer", v)}
+                    hint={gh.employerBlock}
+                    required
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <FormField
+                    id="employerAddress"
+                    label={t.fields.schengenEmployerAddress}
+                    value={data.profession.employerAddress}
+                    onChange={(v) => updateField("profession", "employerAddress", v)}
+                    required
+                  />
+                </div>
                 <FormField
-                  id="employerAddress"
-                  label={t.fields.employerAddress}
-                  value={data.profession.employerAddress}
-                  onChange={(v) => updateField("profession", "employerAddress", v)}
+                  id="employerPhone"
+                  label={t.fields.schengenEmployerPhone}
+                  type="tel"
+                  value={data.profession.employerPhone}
+                  onChange={(v) => updateField("profession", "employerPhone", v)}
+                  hint={gh.employerPhone}
+                  required
                 />
               </div>
-              <FormField
-                id="monthlyIncome"
-                label={t.fields.monthlyIncome}
-                value={data.profession.monthlyIncome}
-                onChange={(v) => updateField("profession", "monthlyIncome", v)}
-              />
-              <DateMaskField
-                id="employmentStartDate"
-                label={t.fields.employmentStartDate}
-                value={data.profession.employmentStartDate}
-                onChange={(v) => updateField("profession", "employmentStartDate", v)}
-                hint={t.fields.dateFormatHint}
-              />
-            </div>
+            ) : (
+              <div className={FORM_GRID_CLASS}>
+                <FormField
+                  id="occupation"
+                  label={t.fields.occupation}
+                  value={data.profession.occupation}
+                  onChange={(v) => updateField("profession", "occupation", v)}
+                  required
+                />
+                <FormField
+                  id="employer"
+                  label={t.fields.employer}
+                  value={data.profession.employer}
+                  onChange={(v) => updateField("profession", "employer", v)}
+                />
+                <div className="sm:col-span-2">
+                  <FormField
+                    id="employerAddress"
+                    label={t.fields.employerAddress}
+                    value={data.profession.employerAddress}
+                    onChange={(v) => updateField("profession", "employerAddress", v)}
+                  />
+                </div>
+                <FormField
+                  id="monthlyIncome"
+                  label={t.fields.monthlyIncome}
+                  value={data.profession.monthlyIncome}
+                  onChange={(v) => updateField("profession", "monthlyIncome", v)}
+                />
+                <DateMaskField
+                  id="employmentStartDate"
+                  label={t.fields.employmentStartDate}
+                  value={data.profession.employmentStartDate}
+                  onChange={(v) => updateField("profession", "employmentStartDate", v)}
+                  hint={t.fields.dateFormatHint}
+                />
+              </div>
+            )
           ) : null}
 
           {currentStepId === "travel" && !isUsFlow ? (
-            <div className="grid min-w-0 gap-4 sm:grid-cols-2">
-              <FormField
-                id="purpose"
-                label={t.fields.purpose}
-                value={data.travel.purpose}
-                onChange={(v) => updateField("travel", "purpose", v)}
-              />
-              <FormField
-                id="destinationCountry"
-                label={t.fields.destinationCountry}
-                value={data.travel.destinationCountry}
-                onChange={(v) => updateField("travel", "destinationCountry", v)}
-                required
-              />
-              <DateMaskField
-                id="arrivalDate"
-                label={t.fields.arrivalDate}
-                value={data.travel.arrivalDate}
-                onChange={(v) => updateField("travel", "arrivalDate", v)}
-                hint={t.fields.dateFormatHint}
-                required
-              />
-              <DateMaskField
-                id="departureDate"
-                label={t.fields.departureDate}
-                value={data.travel.departureDate}
-                onChange={(v) => updateField("travel", "departureDate", v)}
-                hint={t.fields.dateFormatHint}
-                required
-              />
-              <div className="sm:col-span-2">
+            <div className={FORM_GRID_CLASS}>
+              {!isSchengenFlow ? (
                 <FormField
-                  id="accommodation"
-                  label={t.fields.accommodation}
-                  value={data.travel.accommodation}
-                  onChange={(v) => updateField("travel", "accommodation", v)}
+                  id="purpose"
+                  label={t.fields.purpose}
+                  value={data.travel.purpose}
+                  onChange={(v) => updateField("travel", "purpose", v)}
                 />
-              </div>
-              <FormField
-                id="previousVisit"
-                label={t.fields.previousVisit}
-                value={data.travel.previousVisit}
-                onChange={(v) => updateField("travel", "previousVisit", v)}
-                as="select"
-                options={yesNo}
-              />
-              <div className="sm:col-span-2">
-                <FormField
-                  id="previousVisitNotes"
-                  label={t.fields.previousVisitNotes}
-                  value={data.travel.previousVisitNotes}
-                  onChange={(v) => updateField("travel", "previousVisitNotes", v)}
-                  as="textarea"
-                />
-              </div>
+              ) : null}
+              {isSchengenFlow ? (
+                <>
+                  <FormField
+                    id="schengenPurposeKey"
+                    fieldNumber={23}
+                    label={t.fields.schengenTravelPurpose}
+                    value={data.travel.schengenPurposeKey}
+                    onChange={updateSchengenPurposeKey}
+                    as="select"
+                    options={schengenTravelPurposeOptions}
+                    required
+                  />
+                  {data.travel.schengenPurposeKey === "diger" ? (
+                    <FormField
+                      id="schengenPurposeOther"
+                      label={t.fields.schengenPurposeOther}
+                      value={data.travel.schengenPurposeOther}
+                      onChange={(v) => updateField("travel", "schengenPurposeOther", v)}
+                      required
+                    />
+                  ) : (
+                    <FormField
+                      id="stayPurposeDetails"
+                      fieldNumber={24}
+                      label={t.fields.stayPurposeDetails}
+                      value={data.travel.stayPurposeDetails}
+                      onChange={(v) => updateField("travel", "stayPurposeDetails", v)}
+                      placeholder={getStayPurposeDetailsPlaceholder(
+                        data.travel.schengenPurposeKey,
+                        t.fields,
+                      )}
+                      hint={gh.stayPurposeDetails}
+                    />
+                  )}
+                  {data.travel.schengenPurposeKey === "diger" ? (
+                    <div className={FORM_GRID_FULL_CLASS}>
+                      <FormField
+                        id="stayPurposeDetails"
+                        fieldNumber={24}
+                        label={t.fields.stayPurposeDetails}
+                        value={data.travel.stayPurposeDetails}
+                        onChange={(v) => updateField("travel", "stayPurposeDetails", v)}
+                        placeholder={getStayPurposeDetailsPlaceholder(
+                          data.travel.schengenPurposeKey,
+                          t.fields,
+                        )}
+                        hint={gh.stayPurposeDetails}
+                      />
+                    </div>
+                  ) : null}
+                  <FormField
+                    id="mainDestinationMemberState"
+                    fieldNumber={25}
+                    label={t.fields.schengenMainDestinationMemberState}
+                    value={data.travel.mainDestinationMemberState}
+                    onChange={updateMainDestinationMemberState}
+                    as="select"
+                    options={schengenMemberStateOptions}
+                    hint={gh.mainDestination}
+                    required
+                  />
+                  <FormField
+                    id="otherDestinationMemberStates"
+                    label={t.fields.schengenOtherDestinationMemberStates}
+                    value={data.travel.otherDestinationMemberStates}
+                    onChange={(v) => updateField("travel", "otherDestinationMemberStates", v)}
+                    placeholder={t.fields.schengenOtherDestinationMemberStatesPlaceholder}
+                    hint={gh.otherDestinations}
+                  />
+                  <FormField
+                    id="firstEntryMemberState"
+                    fieldNumber={26}
+                    label={t.fields.schengenFirstEntryMemberState}
+                    value={data.travel.firstEntryMemberState}
+                    onChange={(v) => updateField("travel", "firstEntryMemberState", v)}
+                    as="select"
+                    options={schengenMemberStateOptions}
+                    hint={gh.firstEntry}
+                    required
+                  />
+                  <FormField
+                    id="requestedEntries"
+                    fieldNumber={27}
+                    label={t.fields.schengenRequestedEntries}
+                    value={data.travel.requestedEntries}
+                    onChange={(v) => updateField("travel", "requestedEntries", v)}
+                    as="select"
+                    options={schengenRequestedEntriesOptions}
+                    required
+                  />
+                  <DateMaskField
+                    id="arrivalDate"
+                    label={t.fields.schengenArrivalDate}
+                    value={data.travel.arrivalDate}
+                    onChange={(v) => updateField("travel", "arrivalDate", v)}
+                    hint={gh.travelDate}
+                    required
+                  />
+                  <DateMaskField
+                    id="departureDate"
+                    label={t.fields.schengenDepartureDate}
+                    value={data.travel.departureDate}
+                    onChange={(v) => updateField("travel", "departureDate", v)}
+                    hint={gh.travelDate}
+                    required
+                  />
+                  <RadioYesNoField
+                    id="schengenFingerprintsTakenBefore"
+                    fieldNumber={28}
+                    label={t.fields.schengenFingerprintsTakenBefore}
+                    value={data.travel.schengenFingerprintsTakenBefore}
+                    onChange={updateSchengenFingerprintsTakenBefore}
+                    yesLabel={t.options.yes}
+                    noLabel={t.options.no}
+                    required
+                    span={1}
+                  />
+                  <RadioYesNoField
+                    id="finalDestinationEntryPermitRequired"
+                    fieldNumber={29}
+                    label={t.fields.schengenFinalDestinationEntryPermit}
+                    value={data.travel.finalDestinationEntryPermitRequired}
+                    onChange={updateFinalDestinationEntryPermitRequired}
+                    yesLabel={t.options.yes}
+                    noLabel={t.options.no}
+                    required
+                    span={1}
+                  />
+                  {data.travel.schengenFingerprintsTakenBefore === "yes" ? (
+                    <>
+                      <DateMaskField
+                        id="schengenPreviousFingerprintDate"
+                        label={t.fields.schengenPreviousFingerprintDate}
+                        value={data.travel.schengenPreviousFingerprintDate}
+                        onChange={(v) => updateField("travel", "schengenPreviousFingerprintDate", v)}
+                        hint={t.fields.dateFormatHint}
+                      />
+                      <FormField
+                        id="schengenPreviousVisaStickerNumber"
+                        label={t.fields.schengenPreviousVisaStickerNumber}
+                        value={data.travel.schengenPreviousVisaStickerNumber}
+                        onChange={(v) => updateField("travel", "schengenPreviousVisaStickerNumber", v)}
+                      />
+                    </>
+                  ) : null}
+                  {data.travel.finalDestinationEntryPermitRequired === "yes" ? (
+                    <>
+                      <FormField
+                        id="finalDestinationEntryPermitIssuedBy"
+                        label={t.fields.schengenFinalDestinationEntryPermitIssuedBy}
+                        value={data.travel.finalDestinationEntryPermitIssuedBy}
+                        onChange={(v) => updateField("travel", "finalDestinationEntryPermitIssuedBy", v)}
+                        required
+                      />
+                      <DateMaskField
+                        id="finalDestinationEntryPermitValidFrom"
+                        label={t.fields.schengenFinalDestinationEntryPermitValidFrom}
+                        value={data.travel.finalDestinationEntryPermitValidFrom}
+                        onChange={(v) => updateField("travel", "finalDestinationEntryPermitValidFrom", v)}
+                        hint={t.fields.dateFormatHint}
+                        required
+                      />
+                      <DateMaskField
+                        id="finalDestinationEntryPermitValidUntil"
+                        label={t.fields.schengenFinalDestinationEntryPermitValidUntil}
+                        value={data.travel.finalDestinationEntryPermitValidUntil}
+                        onChange={(v) => updateField("travel", "finalDestinationEntryPermitValidUntil", v)}
+                        hint={t.fields.dateFormatHint}
+                        required
+                      />
+                    </>
+                  ) : null}
+                  {data.travel.schengenPurposeKey !== "turistik" ? (
+                    <div className="sm:col-span-2 border-t border-slate-200 pt-4 dark:border-slate-700">
+                      <FormField
+                        id="schengenInvitingType"
+                        fieldNumber={30}
+                        label={t.fields.schengenInvitingType}
+                        value={data.travel.schengenInvitingType}
+                        onChange={updateSchengenInvitingType}
+                        as="select"
+                        options={schengenInvitingTypeOptions}
+                        required
+                      />
+                    </div>
+                  ) : (
+                    <div className="sm:col-span-2 border-t border-slate-200 pt-4 dark:border-slate-700">
+                      <FormField
+                        id="invitingHotelOrAccommodation"
+                        fieldNumber={30}
+                        label={t.fields.schengenInvitingHotelOrAccommodation}
+                        value={data.travel.invitingHotelOrAccommodation}
+                        onChange={(v) => updateField("travel", "invitingHotelOrAccommodation", v)}
+                        as="textarea"
+                        hint={gh.invitingHotel}
+                        required
+                      />
+                    </div>
+                  )}
+                  {data.travel.schengenPurposeKey !== "turistik" &&
+                  data.travel.schengenInvitingType === "person" ? (
+                    <>
+                      <FormField
+                        id="invitingPersonLastName"
+                        label={t.fields.schengenInvitingPersonLastName}
+                        value={data.travel.invitingPersonLastName}
+                        onChange={(v) => updateField("travel", "invitingPersonLastName", v)}
+                        required
+                      />
+                      <FormField
+                        id="invitingPersonFirstName"
+                        label={t.fields.schengenInvitingPersonFirstName}
+                        value={data.travel.invitingPersonFirstName}
+                        onChange={(v) => updateField("travel", "invitingPersonFirstName", v)}
+                        required
+                      />
+                    </>
+                  ) : null}
+                  {data.travel.schengenPurposeKey !== "turistik" &&
+                  data.travel.schengenInvitingType === "hotel" ? (
+                    <div className="sm:col-span-2">
+                      <FormField
+                        id="invitingHotelOrAccommodation"
+                        label={t.fields.schengenInvitingHotelOrAccommodation}
+                        value={data.travel.invitingHotelOrAccommodation}
+                        onChange={(v) => updateField("travel", "invitingHotelOrAccommodation", v)}
+                        as="textarea"
+                        hint={gh.invitingHotel}
+                        required
+                      />
+                    </div>
+                  ) : null}
+                  {data.travel.schengenPurposeKey === "turistik" ||
+                  data.travel.schengenInvitingType === "person" ||
+                  data.travel.schengenInvitingType === "hotel" ? (
+                    <>
+                      {data.travel.schengenInvitingType === "person" ? (
+                        <div className="sm:col-span-2">
+                          <FormField
+                            id="invitingPostalAddress"
+                            label={t.fields.schengenInvitingPostalAddress}
+                            value={data.travel.invitingPostalAddress}
+                            onChange={(v) => updateField("travel", "invitingPostalAddress", v)}
+                            as="textarea"
+                            required
+                          />
+                        </div>
+                      ) : null}
+                      <FormField
+                        id="invitingEmail"
+                        label={t.fields.schengenInvitingEmail}
+                        type="email"
+                        value={data.travel.invitingEmail}
+                        onChange={(v) => updateField("travel", "invitingEmail", v)}
+                      />
+                      <FormField
+                        id="invitingPhone"
+                        label={t.fields.schengenInvitingPhone}
+                        type="tel"
+                        value={data.travel.invitingPhone}
+                        onChange={(v) => updateField("travel", "invitingPhone", v)}
+                        required
+                      />
+                    </>
+                  ) : null}
+                  {data.travel.schengenPurposeKey !== "turistik" ? (
+                    <>
+                  <div className="sm:col-span-2 border-t border-slate-200 pt-4 dark:border-slate-700">
+                    <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
+                      {t.fields.schengenInvitingOrganizationSection}
+                      <span className="text-red-500"> *</span>
+                    </p>
+                  </div>
+                  <div className="sm:col-span-2">
+                    <FormField
+                      id="invitingOrganizationName"
+                      label={t.fields.schengenInvitingOrganizationName}
+                      value={data.travel.invitingOrganizationName}
+                      onChange={(v) => updateField("travel", "invitingOrganizationName", v)}
+                    />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <FormField
+                      id="invitingOrganizationAddress"
+                      label={t.fields.schengenInvitingOrganizationAddress}
+                      value={data.travel.invitingOrganizationAddress}
+                      onChange={(v) => updateField("travel", "invitingOrganizationAddress", v)}
+                      as="textarea"
+                    />
+                  </div>
+                  <FormField
+                    id="invitingOrgContactLastName"
+                    label={t.fields.schengenInvitingOrgContactLastName}
+                    value={data.travel.invitingOrgContactLastName}
+                    onChange={(v) => updateField("travel", "invitingOrgContactLastName", v)}
+                  />
+                  <FormField
+                    id="invitingOrgContactFirstName"
+                    label={t.fields.schengenInvitingOrgContactFirstName}
+                    value={data.travel.invitingOrgContactFirstName}
+                    onChange={(v) => updateField("travel", "invitingOrgContactFirstName", v)}
+                  />
+                  <div className="sm:col-span-2">
+                    <FormField
+                      id="invitingOrgContactAddress"
+                      label={t.fields.schengenInvitingOrgContactAddress}
+                      value={data.travel.invitingOrgContactAddress}
+                      onChange={(v) => updateField("travel", "invitingOrgContactAddress", v)}
+                      as="textarea"
+                    />
+                  </div>
+                  <FormField
+                    id="invitingOrgContactEmail"
+                    label={t.fields.schengenInvitingOrgContactEmail}
+                    type="email"
+                    value={data.travel.invitingOrgContactEmail}
+                    onChange={(v) => updateField("travel", "invitingOrgContactEmail", v)}
+                  />
+                  <FormField
+                    id="invitingOrgContactPhone"
+                    label={t.fields.schengenInvitingOrgContactPhone}
+                    type="tel"
+                    value={data.travel.invitingOrgContactPhone}
+                    onChange={(v) => updateField("travel", "invitingOrgContactPhone", v)}
+                  />
+                  <FormField
+                    id="invitingOrganizationPhone"
+                    label={t.fields.schengenInvitingOrganizationPhone}
+                    type="tel"
+                    value={data.travel.invitingOrganizationPhone}
+                    onChange={(v) => updateField("travel", "invitingOrganizationPhone", v)}
+                  />
+                    </>
+                  ) : null}
+                </>
+              ) : (
+                <>
+                  <FormField
+                    id="destinationCountry"
+                    label={t.fields.destinationCountry}
+                    value={data.travel.destinationCountry}
+                    onChange={(v) => updateField("travel", "destinationCountry", v)}
+                    required
+                  />
+                  <DateMaskField
+                    id="arrivalDate"
+                    label={t.fields.arrivalDate}
+                    value={data.travel.arrivalDate}
+                    onChange={(v) => updateField("travel", "arrivalDate", v)}
+                    hint={t.fields.dateFormatHint}
+                    required
+                  />
+                  <DateMaskField
+                    id="departureDate"
+                    label={t.fields.departureDate}
+                    value={data.travel.departureDate}
+                    onChange={(v) => updateField("travel", "departureDate", v)}
+                    hint={t.fields.dateFormatHint}
+                    required
+                  />
+                  <div className="sm:col-span-2">
+                    <FormField
+                      id="accommodation"
+                      label={t.fields.accommodation}
+                      value={data.travel.accommodation}
+                      onChange={(v) => updateField("travel", "accommodation", v)}
+                    />
+                  </div>
+                  <FormField
+                    id="previousVisit"
+                    label={t.fields.previousVisit}
+                    value={data.travel.previousVisit}
+                    onChange={(v) => updateField("travel", "previousVisit", v)}
+                    as="select"
+                    options={yesNo}
+                  />
+                  <div className="sm:col-span-2">
+                    <FormField
+                      id="previousVisitNotes"
+                      label={t.fields.previousVisitNotes}
+                      value={data.travel.previousVisitNotes}
+                      onChange={(v) => updateField("travel", "previousVisitNotes", v)}
+                      as="textarea"
+                    />
+                  </div>
+                </>
+              )}
             </div>
           ) : null}
 
@@ -1227,7 +2460,26 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
           ) : null}
 
           {currentStepId === "education" && !isUsFlow ? (
-            <div className="grid min-w-0 gap-4 sm:grid-cols-2">
+            isSchengenFlow ? (
+              <div className={FORM_GRID_CLASS}>
+                <SchengenTravelExpensesField
+                  travelExpensesCoveredBy={data.travel.travelExpensesCoveredBy}
+                  travelExpensesSponsorDetails={data.travel.travelExpensesSponsorDetails}
+                  subsistenceMeans={data.travel.subsistenceMeans}
+                  subsistenceMeansOther={data.travel.subsistenceMeansOther}
+                  onChange={(key, value) => {
+                    if (key === "travelExpensesCoveredBy") {
+                      updateTravelExpensesCoveredBy(value);
+                    } else {
+                      updateTravelExpensesField(key, value);
+                    }
+                  }}
+                  onToggleSubsistenceMean={handleToggleSubsistenceMean}
+                  t={t}
+                />
+              </div>
+            ) : (
+              <div className={FORM_GRID_CLASS}>
               <FormField
                 id="level"
                 label={t.fields.level}
@@ -1254,9 +2506,10 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
                 onChange={(v) => updateField("education", "fieldOfStudy", v)}
               />
             </div>
+            )
           ) : null}
 
-          {isUsFlow && isLast ? (
+          {isLast && (isUsFlow || isSchengenFlow) ? (
             <FormValidationSummary
               data={data}
               formFlow={formFlow}
@@ -1272,6 +2525,11 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
                   <p className="font-medium">{t.reassurance.submitTitle}</p>
                   <p className="mt-2">{t.reassurance.submitBody}</p>
                   <p className="mt-3 text-xs opacity-90">{t.reassurance.submitTechnical}</p>
+                </FormReassuranceBanner>
+              ) : isSchengenFlow ? (
+                <FormReassuranceBanner>
+                  <p className="font-medium">{t.guided.submitTitle}</p>
+                  <p className="mt-2">{t.guided.submitBody}</p>
                 </FormReassuranceBanner>
               ) : (
                 <div className="rounded-md border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/50">
@@ -1295,7 +2553,7 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
           ) : null}
         </div>
 
-        <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between lg:mt-10">
           <button
             type="button"
             onClick={handleClear}
@@ -1308,7 +2566,7 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
               <button
                 type="button"
                 onClick={handleBack}
-                className="touch-manipulation min-h-[48px] rounded-md border border-slate-300 px-5 py-2.5 text-sm font-semibold text-navy-900 dark:border-slate-600 dark:text-slate-100"
+                className={formButtonSecondaryClassName}
               >
                 {t.nav.back}
               </button>
@@ -1317,15 +2575,15 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
               <button
                 type="button"
                 onClick={handleSubmit}
-                className="touch-manipulation min-h-[48px] rounded-md bg-[#25D366] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#20bd5a]"
+                className={formButtonSuccessClassName}
               >
-                {t.nav.submit}
+                {isSchengenFlow ? t.guided.submitCta : t.nav.submit}
               </button>
             ) : (
               <button
                 type="button"
                 onClick={handleNext}
-                className="touch-manipulation min-h-[48px] rounded-md bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white dark:bg-sky-600"
+                className={formButtonPrimaryClassName}
               >
                 {t.nav.next}
               </button>

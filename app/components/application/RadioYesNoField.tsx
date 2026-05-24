@@ -1,57 +1,51 @@
+import { RadioGroup } from "./RadioControl";
+
 type RadioYesNoFieldProps = {
   id: string;
   label: string;
+  fieldNumber?: string | number;
   value: string;
   onChange: (value: string) => void;
   yesLabel: string;
   noLabel: string;
   required?: boolean;
   hint?: string;
+  /** 1 = yarım kolon (2’li grid), 2 = tam satır (varsayılan) */
+  span?: 1 | 2;
 };
 
 export function RadioYesNoField({
   id,
   label,
+  fieldNumber,
   value,
   onChange,
   yesLabel,
   noLabel,
   required,
   hint,
+  span = 2,
 }: RadioYesNoFieldProps) {
-  const name = id;
-
   return (
-    <fieldset className="min-w-0 sm:col-span-2">
+    <fieldset className={`min-w-0${span === 2 ? " sm:col-span-2" : ""}`}>
       <legend className="block break-words text-sm font-medium text-slate-700 dark:text-slate-300">
+        {fieldNumber != null ? (
+          <span className="field-number mr-1 tabular-nums text-slate-500 dark:text-slate-400">{fieldNumber}.</span>
+        ) : null}
         {label}
         {required ? <span className="text-red-500"> *</span> : null}
       </legend>
       {hint ? <p className="mt-1 text-xs text-slate-500 dark:text-slate-500">{hint}</p> : null}
-      <div className="mt-2 flex flex-wrap gap-4">
-        <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-slate-800 dark:text-slate-200">
-          <input
-            type="radio"
-            name={name}
-            value="yes"
-            checked={value === "yes"}
-            onChange={() => onChange("yes")}
-            className="h-4 w-4 border-slate-300 text-navy-900 focus:ring-navy-900 dark:border-slate-600 dark:bg-slate-900 dark:focus:ring-sky-500"
-          />
-          {yesLabel}
-        </label>
-        <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-slate-800 dark:text-slate-200">
-          <input
-            type="radio"
-            name={name}
-            value="no"
-            checked={value === "no"}
-            onChange={() => onChange("no")}
-            className="h-4 w-4 border-slate-300 text-navy-900 focus:ring-navy-900 dark:border-slate-600 dark:bg-slate-900 dark:focus:ring-sky-500"
-          />
-          {noLabel}
-        </label>
-      </div>
+      <RadioGroup
+        name={id}
+        value={value}
+        onChange={onChange}
+        className="mt-2 flex flex-wrap gap-1 sm:gap-2"
+        options={[
+          { value: "yes", label: yesLabel },
+          { value: "no", label: noLabel },
+        ]}
+      />
     </fieldset>
   );
 }

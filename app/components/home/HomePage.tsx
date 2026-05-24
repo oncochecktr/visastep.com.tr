@@ -14,6 +14,7 @@ import { ApplicationTypeCards } from "./ApplicationTypeCards";
 import { BulletList } from "./BulletList";
 import { CommonMistakes } from "./CommonMistakes";
 import { DocumentChecklist } from "./DocumentChecklist";
+import { HeroTrustRow } from "./HeroTrustRow";
 import { ProcessFlow } from "./ProcessFlow";
 
 export function HomePage() {
@@ -110,6 +111,16 @@ export function HomePage() {
               </a>
             </div>
           </div>
+          {t.hero.valueProp ? (
+            <p className="mt-10 max-w-3xl text-base leading-relaxed text-slate-700 dark:text-slate-300 sm:text-[1.05rem]">
+              {t.hero.valueProp}
+            </p>
+          ) : null}
+          <HeroTrustRow
+            badges={t.hero.trustBadges}
+            badgesLabel={t.hero.trustBadgesLabel}
+            freshNote={t.hero.freshNote}
+          />
         </div>
       </section>
 
@@ -124,7 +135,17 @@ export function HomePage() {
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-semibold text-navy-900 dark:text-slate-50">{t.pricing.title}</h2>
-          <p className="mt-2 max-w-xl text-sm text-slate-600 dark:text-slate-400">{t.pricing.note}</p>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">{t.pricing.note}</p>
+          {t.pricing.feeNote ? (
+            <p className="mt-4 max-w-2xl border-l-2 border-slate-300 pl-3 text-sm leading-relaxed text-slate-700 dark:border-slate-600 dark:text-slate-300">
+              {t.pricing.feeNote}
+            </p>
+          ) : null}
+          {"sensitiveDocsNote" in t.pricing && t.pricing.sensitiveDocsNote ? (
+            <p className="mt-4 max-w-2xl rounded-lg border border-emerald-100/90 bg-emerald-50/50 px-4 py-3 text-sm leading-relaxed text-slate-700 dark:border-emerald-900/35 dark:bg-emerald-950/20 dark:text-slate-300">
+              {t.pricing.sensitiveDocsNote}
+            </p>
+          ) : null}
           <div className="mt-8 grid gap-6 lg:grid-cols-2">
             {t.pricing.plans.map((plan) => (
               <div
@@ -135,10 +156,18 @@ export function HomePage() {
                   <h3 className="text-lg font-semibold text-navy-900 dark:text-slate-100">{plan.name}</h3>
                   <p className="text-sm font-medium text-slate-700 dark:text-slate-300">{plan.price}</p>
                 </div>
+                {"tagline" in plan && plan.tagline ? (
+                  <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">{plan.tagline}</p>
+                ) : null}
                 <BulletList items={plan.bullets} />
               </div>
             ))}
           </div>
+          {"evaluationNote" in t.pricing && t.pricing.evaluationNote ? (
+            <p className="mt-6 max-w-2xl text-xs leading-relaxed text-slate-500 dark:text-slate-500">
+              {t.pricing.evaluationNote}
+            </p>
+          ) : null}
         </div>
       </section>
 

@@ -34,8 +34,10 @@ export function buildWhatsAppApplicationMessage(
   const fullName = [firstName, lastName].filter(Boolean).join(" ").trim() || "—";
   const passportNo = sectionString(applicant, "passport", "passportNumber");
   const destination =
-    sectionString(applicant, "travel", "destinationCountry") ||
-    sectionString(applicant, "travel", "usStayCity");
+    payload.meta.formFlow === "schengen"
+      ? sectionString(applicant, "travel", "mainDestinationMemberState")
+      : sectionString(applicant, "travel", "destinationCountry") ||
+        sectionString(applicant, "travel", "usStayCity");
   const arrival = sectionString(applicant, "travel", "arrivalDate");
   const departure = sectionString(applicant, "travel", "departureDate");
   const lengthOfStay = sectionString(applicant, "travel", "lengthOfStay");

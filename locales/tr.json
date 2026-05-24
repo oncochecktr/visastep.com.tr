@@ -26,6 +26,7 @@
   "hero": {
     "title": "Vize başvurunuzu online ve kontrollü şekilde hazırlayın",
     "lead": "Online vize başvuru ve randevu süreci desteği — tüm ülkeler, tek operasyon akışı.",
+    "valueProp": "Yanlış belge, eksik bilgi veya ülkeye uygun olmayan hazırlık nedeniyle oluşabilecek süreci azaltmaya yardımcı olur.",
     "tags": ["ABD", "Schengen"],
     "highlights": [
       "Form hazırlama desteği",
@@ -35,6 +36,17 @@
       "Online süreç yönetimi"
     ],
     "disclaimer": "Vizeyi biz vermiyoruz. Konsolosluk ücreti sizden.",
+    "trustBadges": [
+      "Ülkeye göre rehberli akış",
+      "Güncel operasyon notları",
+      "Resmi kaynak yönlendirmeleri",
+      "Çok dilli destek"
+    ],
+    "trustBadgesLabel": "Güven rozetleri",
+    "freshNote": {
+      "label": "Güncel süreç",
+      "body": "Başvuru merkezleri ve belge talepleri dönemsel olarak değişebilir. Rehberler düzenli olarak güncellenir."
+    },
     "ctaPrimary": "Online formu başlat",
     "ctaSecondary": "Başvuru türlerini gör"
   },
@@ -85,7 +97,7 @@
       { "title": "Kontrol", "desc": "Eksik ve tutarsızlıkları buluruz" },
       { "title": "Onay", "desc": "Son halini birlikte onaylarız" },
       { "title": "Randevu", "desc": "Kayıt ve başvuru adımları" },
-      { "title": "Süreç Takibi", "desc": "Randevuya kadar yazılı takip" }
+      { "title": "Son kontrol ve süreç takibi", "desc": "Son kontrolden randevuya kadar yanınızdayız — yazılı takip ve WhatsApp desteği" }
     ]
   },
   "checklist": {
@@ -98,7 +110,20 @@
     "commonSection": "Ortak hazırlık (çoğu ABD başvurusu)",
     "extraSection": "Bu başvuru türü için sık hazırlananlar",
     "jsonInfo": "VisaStep sürecinde bize genelde doldurduğunuz form bilgileri (JSON) iletilir; belgeleri bu aşamada yüklemeniz gerekmez. Liste, mülakat ve başvuru merkezi öncesi hazırlık içindir.",
+    "helper": "Ülkeye ve başvuru türüne göre ek belge istenebilir. Belgeler kişisel duruma göre değişebilir.",
     "disclaimer": "Belgeler başvuru türüne ve kişisel duruma göre değişebilir. Son kontrol sırasında eksik veya ek evrak ihtiyacı bildirilebilir.",
+    "officialSources": {
+      "title": "Resmi kaynaklar",
+      "opensInNewTab": "yeni sekmede açılır",
+      "disclaimer": "Resmi ücret ve güncel süreç bilgileri ilgili başvuru merkezi üzerinden doğrulanmalıdır.",
+      "links": [
+        { "label": "VFS Global", "href": "https://www.vfsglobal.com/" },
+        { "label": "BLS", "href": "https://www.blsinternational.com/" },
+        { "label": "iDATA", "href": "https://www.i-data.com.tr/" },
+        { "label": "Kosmos", "href": "https://www.kosmosvize.com.tr/" },
+        { "label": "travel.state.gov", "href": "https://travel.state.gov/" }
+      ]
+    },
     "us": {
       "baseNote": "Başvuru türüne göre ek belgeler istenebilir.",
       "basePreview": [
@@ -257,6 +282,7 @@
   "commonMistakes": {
     "title": "En sık yapılan hatalar",
     "subtitle": "Yanlış doldurmak en büyük korku — bunlara dikkat",
+    "intro": "Birçok başvuruda süreç; küçük belge veya form hataları nedeniyle yeniden düzenlenebilir.",
     "items": [
       { "title": "Tarih formatı karışıyor", "body": "Gün/ay/yıl pasaportla aynı olsun; formda tek format kullanın." },
       { "title": "İş bilgisi belgelerle uyuşmuyor", "body": "Mülakat ve iş yazısındaki unvan, tarih ve adres tutarlı olsun." },
@@ -319,17 +345,32 @@
   },
   "pricing": {
     "title": "Fiyatlar",
-    "note": "Başlangıç fiyatı; net tutarı konuşuruz. Konsolosluk harcı ayrı.",
+    "note": "Operasyon rehberliği — ajans veya evrak toplama hizmeti değil. Başlangıç fiyatları; net tutar kısa ön değerlendirme sonrası belirlenir.",
+    "feeNote": "Konsolosluk ve başvuru merkezi ücretleri resmi kuruma ödenir.",
+    "sensitiveDocsNote": "Hassas veri veya belge talep etmeyiz — süreci sizinle birlikte yürütür, formu birlikte hazırlarız. Eksik veya tutarsız bir bilgi fark edersek, resmi kaynaklardaki güncel bilgiye göre doğru yönlendirme yaparız.",
+    "evaluationNote": "Her başvuru yapısı farklı olabilir; net süreç ve ihtiyaçlar kısa ön değerlendirme sonrası belirlenir.",
     "plans": [
       {
-        "name": "Form paketi",
+        "name": "Form desteği",
+        "tagline": "Başvuru formunu birlikte hazırlıyoruz",
         "price": "500 TL'den",
-        "bullets": ["Formu birlikte hazırlıyoruz", "Taslağı kontrol ediyoruz", "E-postadan yazışıyoruz"]
+        "bullets": [
+          "Başvuru akışı",
+          "Form hazırlığı",
+          "WhatsApp üzerinden süreç iletişimi",
+          "Başvuru öncesi son kontrol"
+        ]
       },
       {
-        "name": "Tam paket",
+        "name": "Operasyon desteği",
+        "tagline": "Randevu ve süreç rehberliği",
         "price": "1.500 TL'den",
-        "bullets": ["Form + belgeler", "Randevu adımları", "Görüşmeye hazırlık"]
+        "bullets": [
+          "Randevu süreci yönlendirmesi",
+          "Başvuru kontrolü",
+          "Evrak rehberliği",
+          "Süreç takibi"
+        ]
       }
     ]
   },
@@ -446,6 +487,13 @@
     "brandLine": "VisaStep · Online vize operasyon platformu",
     "rights": "Tüm hakları saklıdır.",
     "kvkk": "KVKK",
-    "privacyNote": "Kişisel veriler yalnızca talebinizi yanıtlamak ve sözleşmeyi yürütmek için işlenir."
+    "privacyNote": "Kişisel veriler yalnızca talebinizi yanıtlamak ve sözleşmeyi yürütmek için işlenir.",
+    "guidesTitle": "Rehberler",
+    "guideLinks": [
+      { "label": "Schengen rehberi", "href": "/#kontrol-listesi" },
+      { "label": "ABD DS-160", "href": "/abd-ds160-formu" },
+      { "label": "Resmi başvuru merkezleri", "href": "/#resmi-kaynaklar" },
+      { "label": "Harç bilgileri", "href": "/#fiyatlar" }
+    ]
   }
 }

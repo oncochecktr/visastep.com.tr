@@ -16,7 +16,9 @@ type Props = {
 
 export function FormValidationSummary({ data, formFlow, t, stepLabel }: Props) {
   const meta = useMemo(() => buildFormValidationMeta(data, formFlow), [data, formFlow]);
+  const guided = formFlow === "schengen";
   const v = t.validationSummary;
+  const g = t.guided;
   const consistency = t.consistency;
 
   const warningMessages = meta.warnings.map((code: UsConsistencyWarningCode) => {
@@ -25,11 +27,13 @@ export function FormValidationSummary({ data, formFlow, t, stepLabel }: Props) {
 
   return (
     <div
-      className="rounded-md border border-slate-200 bg-slate-50/90 p-4 dark:border-slate-600 dark:bg-slate-800/50"
+      className={`p-4 ${guided ? "rounded-xl border border-slate-200/80 bg-slate-50/60 shadow-sm shadow-slate-900/[0.03] dark:border-slate-600/60 dark:bg-slate-800/40" : "rounded-md border border-slate-200 bg-slate-50/90 dark:border-slate-600 dark:bg-slate-800/50"}`}
       role="status"
       aria-live="polite"
     >
-      <p className="text-sm font-semibold text-navy-900 dark:text-slate-100">{v.title}</p>
+      <p className="text-sm font-semibold text-navy-900 dark:text-slate-100">
+        {guided ? g.validationTitle : v.title}
+      </p>
       <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
         {v.completion
           .replace("{{percent}}", String(meta.completionPercent))
@@ -45,10 +49,14 @@ export function FormValidationSummary({ data, formFlow, t, stepLabel }: Props) {
       </div>
 
       {meta.readyToSubmit ? (
-        <p className="mt-3 text-sm font-medium text-emerald-700 dark:text-emerald-400">{v.ready}</p>
+        <p className="mt-3 text-sm font-medium text-emerald-700 dark:text-emerald-400">
+          {guided ? g.validationReady : v.ready}
+        </p>
       ) : (
         <div className="mt-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{v.missing}</p>
+          <p className={`${guided ? "text-sm font-medium text-slate-600 dark:text-slate-400" : "text-xs font-semibold uppercase tracking-wide text-slate-500"}`}>
+            {v.missing}
+          </p>
           <ul className="mt-1 max-h-40 list-inside list-disc overflow-y-auto text-sm text-slate-700 dark:text-slate-300">
             {Object.entries(meta.missingByStep).map(([stepId, fields]) =>
               fields?.map((field) => (

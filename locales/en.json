@@ -26,6 +26,7 @@
   "hero": {
     "title": "Prepare your visa application online, with control",
     "lead": "Online visa application and appointment support — all countries, one operations flow.",
+    "valueProp": "Helps reduce delays caused by wrong documents, missing information, or preparation that does not fit the destination country.",
     "tags": ["US", "Schengen"],
     "highlights": [
       "Form preparation support",
@@ -35,6 +36,17 @@
       "Online case management"
     ],
     "disclaimer": "We don't issue visas. You pay consular fees.",
+    "trustBadges": [
+      "Country-guided flow",
+      "Current operations notes",
+      "Official source links",
+      "Multilingual support"
+    ],
+    "trustBadgesLabel": "Trust badges",
+    "freshNote": {
+      "label": "Current process",
+      "body": "Application centers and document requirements can change over time. Our guides are updated regularly."
+    },
     "ctaPrimary": "Start online form",
     "ctaSecondary": "See application types"
   },
@@ -85,7 +97,7 @@
       { "title": "Review", "desc": "We spot gaps and inconsistencies" },
       { "title": "Approve", "desc": "You sign off the final version" },
       { "title": "Appointment", "desc": "Booking and submission steps" },
-      { "title": "Tracking", "desc": "Written follow-up until your appointment" }
+      { "title": "Final review & tracking", "desc": "We stay with you from final review through your appointment — written follow-up and WhatsApp support" }
     ]
   },
   "checklist": {
@@ -98,7 +110,20 @@
     "commonSection": "Common preparation (most US applications)",
     "extraSection": "Often prepared for this visa type",
     "jsonInfo": "In the VisaStep process you usually send completed form data (JSON), not uploads at this stage. This list is for interview and appointment-center preparation.",
+    "helper": "Additional documents may be required by country and application type. Requirements vary with your personal situation.",
     "disclaimer": "Documents may vary by visa type and personal situation. We may flag missing or additional items during final review.",
+    "officialSources": {
+      "title": "Official sources",
+      "opensInNewTab": "opens in a new tab",
+      "disclaimer": "Official fees and current process details should be verified with the relevant application center.",
+      "links": [
+        { "label": "VFS Global", "href": "https://www.vfsglobal.com/" },
+        { "label": "BLS", "href": "https://www.blsinternational.com/" },
+        { "label": "iDATA", "href": "https://www.i-data.com.tr/" },
+        { "label": "Kosmos", "href": "https://www.kosmosvize.com.tr/" },
+        { "label": "travel.state.gov", "href": "https://travel.state.gov/" }
+      ]
+    },
     "us": {
       "baseNote": "Additional documents may apply depending on visa type.",
       "basePreview": ["Valid passport", "US visa photo (5×5)", "DS-160 confirmation", "Old passports and visas", "Travel plan", "Financial overview", "Interview appointment"],
@@ -178,6 +203,7 @@
   "commonMistakes": {
     "title": "Most common mistakes",
     "subtitle": "Getting the form wrong is the biggest fear — watch these",
+    "intro": "In many applications, the process can be reworked because of small document or form errors.",
     "items": [
       { "title": "Date format mix-up", "body": "Use one format throughout; match your passport." },
       { "title": "Work info doesn't match papers", "body": "Job title, dates, and address must match your documents and interview." },
@@ -240,17 +266,32 @@
   },
   "pricing": {
     "title": "Pricing",
-    "note": "Starting price; we'll agree the final amount. Consular fee is separate.",
+    "note": "Operations guidance — not an agency or document-collection service. Starting prices; the final amount is set after a short initial review.",
+    "feeNote": "Consular and application centre fees are paid directly to the official authority.",
+    "sensitiveDocsNote": "We do not ask for sensitive data or documents — we run the process with you and prepare the form together. If we spot a gap or inconsistency, we guide you based on current information from official sources.",
+    "evaluationNote": "Every application is different; the exact process and needs are confirmed after a short initial review.",
     "plans": [
       {
-        "name": "Form package",
+        "name": "Form support",
+        "tagline": "We prepare your application form together",
         "price": "From 500 TRY",
-        "bullets": ["We prepare your form together", "We check your draft", "Email back and forth"]
+        "bullets": [
+          "Application flow",
+          "Form preparation",
+          "Process communication via WhatsApp",
+          "Pre-submission final check"
+        ]
       },
       {
-        "name": "Full package",
+        "name": "Operations support",
+        "tagline": "Appointment and process guidance",
         "price": "From 1,500 TRY",
-        "bullets": ["Form + documents", "Appointment steps", "Interview prep"]
+        "bullets": [
+          "Appointment process guidance",
+          "Application review",
+          "Document guidance",
+          "Process tracking"
+        ]
       }
     ]
   },
@@ -367,6 +408,13 @@
     "brandLine": "VisaStep · Online visa operations platform",
     "rights": "All rights reserved.",
     "kvkk": "Privacy notice",
-    "privacyNote": "Personal data is processed only to respond to your request and perform the contract."
+    "privacyNote": "Personal data is processed only to respond to your request and perform the contract.",
+    "guidesTitle": "Guides",
+    "guideLinks": [
+      { "label": "Schengen guide", "href": "/#kontrol-listesi" },
+      { "label": "US DS-160", "href": "/abd-ds160-formu" },
+      { "label": "Official application centres", "href": "/#resmi-kaynaklar" },
+      { "label": "Fee information", "href": "/#fiyatlar" }
+    ]
   }
 }

@@ -1,6 +1,14 @@
+import {
+  formControlClassName,
+  formControlSpacingClassName,
+  formHintClassName,
+} from "./form-control-styles";
+
 type FormFieldProps = {
   id: string;
   label: string;
+  /** Resmi Schengen formu ile eşleşmesi için alan numarası (örn. 1, "7a") */
+  fieldNumber?: string | number;
   value: string;
   onChange: (value: string) => void;
   type?: "text" | "email" | "tel" | "date" | "number";
@@ -14,12 +22,10 @@ type FormFieldProps = {
   disabled?: boolean;
 };
 
-const inputClass =
-  "mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-900 placeholder:text-slate-400 focus:border-navy-900 focus:outline-none focus:ring-1 focus:ring-navy-900 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-sky-500 dark:focus:ring-sky-500";
-
 export function FormField({
   id,
   label,
+  fieldNumber,
   value,
   onChange,
   type = "text",
@@ -33,13 +39,20 @@ export function FormField({
   disabled,
 }: FormFieldProps) {
   const disabledClass = disabled ? " cursor-not-allowed opacity-60" : "";
+  const controlClass = `${formControlClassName} ${formControlSpacingClassName}${disabledClass}`;
+  const textareaClass = `${controlClass} min-h-[5.5rem] resize-y leading-relaxed`;
+  const selectClass = `${controlClass} cursor-pointer`;
+
   return (
     <div className="min-w-0">
       <label htmlFor={id} className="block break-words text-sm font-medium text-slate-700 dark:text-slate-300">
+        {fieldNumber != null ? (
+          <span className="field-number mr-1 tabular-nums text-slate-500 dark:text-slate-400">{fieldNumber}.</span>
+        ) : null}
         {label}
         {required ? <span className="text-red-500"> *</span> : null}
       </label>
-      {hint ? <p className="mt-1 text-xs text-slate-500 dark:text-slate-500">{hint}</p> : null}
+      {hint ? <p className={formHintClassName}>{hint}</p> : null}
       {as === "textarea" ? (
         <textarea
           id={id}
@@ -47,7 +60,8 @@ export function FormField({
           rows={3}
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className={inputClass + disabledClass}
+          className={textareaClass}
+          placeholder={placeholder}
           disabled={disabled}
         />
       ) : as === "select" ? (
@@ -56,7 +70,7 @@ export function FormField({
           name={id}
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className={inputClass + disabledClass}
+          className={selectClass}
           disabled={disabled}
         >
           {options?.map((opt) => (
@@ -72,7 +86,7 @@ export function FormField({
           type={type}
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className={inputClass + disabledClass}
+          className={controlClass}
           placeholder={placeholder}
           inputMode={inputMode}
           maxLength={maxLength}

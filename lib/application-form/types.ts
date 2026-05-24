@@ -49,6 +49,19 @@ export type PersonalInfo = {
   birthCountry: string;
   gender: string;
   nationality: string;
+  /** Schengen: doğum uyruğu (güncel uyruktan farklıysa) */
+  birthNationality: string;
+  /** Schengen: diğer uyruklar (serbest metin) */
+  otherNationalities: string;
+  /** Schengen: reşit değilse yasal veli bilgileri */
+  guardianLastName: string;
+  guardianFirstName: string;
+  /** Başvuru sahibininkinden farklı mı? (yes/no) */
+  guardianAddressDifferent: string;
+  guardianAddress: string;
+  guardianPhone: string;
+  guardianEmail: string;
+  guardianNationality: string;
   hasOtherNationality: string;
   otherNationalityHasPassport: string;
   otherNationalityPassportNumber: string;
@@ -60,6 +73,23 @@ export type PersonalInfo = {
   usSsn: string;
   usTaxId: string;
   maritalStatus: string;
+  /** Medeni durum «Diğer» seçildiğinde açıklama */
+  maritalStatusOther: string;
+  /** Schengen 17–18: AB/AEA/İsviçre vatandaşı aile üyesi var mı? */
+  hasEuFamilyMember: string;
+  euFamilyLastName: string;
+  euFamilyFirstName: string;
+  euFamilyBirthDate: string;
+  euFamilyNationality: string;
+  euFamilyDocumentNumber: string;
+  /** spouse | child | grandchild | dependent_ascendant | registered_partnership | other */
+  euFamilyRelationship: string;
+  euFamilyRelationshipOther: string;
+  /** Schengen 19: kendi ülkesi dışında ikamet */
+  residesOutsideNationalityCountry: string;
+  residencePermitDocument: string;
+  residencePermitNumber: string;
+  residencePermitValidUntil: string;
   phone: string;
   email: string;
 };
@@ -67,6 +97,8 @@ export type PersonalInfo = {
 export type PassportInfo = {
   tcKimlikNo: string;
   passportType: string;
+  /** Schengen: «Diğer seyahat belgesi» seçildiğinde açıklama */
+  passportTypeOther: string;
   passportNumber: string;
   issuingAuthority: string;
   issueCity: string;
@@ -154,6 +186,72 @@ export type ProfessionInfo = {
 
 export type TravelInfo = {
   purpose: string;
+  /** Schengen 23: seyahat amacı anahtarı (turistik, ticari, …) */
+  schengenPurposeKey: string;
+  /** Schengen 24: kalış sebebi ek bilgi */
+  stayPurposeDetails: string;
+  /** Schengen 23: «Diğer» seçildiğinde açıklama */
+  schengenPurposeOther: string;
+  /** Schengen 25: gidilecek asıl üye ülke (anahtar) */
+  mainDestinationMemberState: string;
+  /** Schengen 25: varsa diğer üye ülkeler */
+  otherDestinationMemberStates: string;
+  /** Schengen 26: ilk giriş yapılacak üye ülke (anahtar) */
+  firstEntryMemberState: string;
+  /** Schengen 27: talep edilen giriş sayısı (single | double | multiple) */
+  requestedEntries: string;
+  /** Schengen 28: daha önce Schengen vizesi için parmak izi alındı mı (yes | no) */
+  schengenFingerprintsTakenBefore: string;
+  /** Schengen 28: biliniyorsa parmak izi alınma tarihi */
+  schengenPreviousFingerprintDate: string;
+  /** Schengen 28: biliniyorsa vize etiket numarası */
+  schengenPreviousVisaStickerNumber: string;
+  /** Schengen 29: nihai ülkeye giriş izni gerekli mi (yes | no) */
+  finalDestinationEntryPermitRequired: string;
+  /** Schengen 29: giriş iznini veren makam */
+  finalDestinationEntryPermitIssuedBy: string;
+  /** Schengen 29: geçerlilik başlangıcı */
+  finalDestinationEntryPermitValidFrom: string;
+  /** Schengen 29: geçerlilik bitişi */
+  finalDestinationEntryPermitValidUntil: string;
+  /** Schengen 30: davetiye / konaklama türü (person | hotel) */
+  schengenInvitingType: string;
+  /** Schengen 30: davet eden kişi soyadı */
+  invitingPersonLastName: string;
+  /** Schengen 30: davet eden kişi adı */
+  invitingPersonFirstName: string;
+  /** Schengen 30: davetiye yoksa otel / konaklama yeri bilgisi */
+  invitingHotelOrAccommodation: string;
+  /** Schengen 30: posta adresi */
+  invitingPostalAddress: string;
+  /** Schengen 30: e-posta */
+  invitingEmail: string;
+  /** Schengen 30: telefon */
+  invitingPhone: string;
+  /** Schengen 31: davet eden şirket / kurum adı */
+  invitingOrganizationName: string;
+  /** Schengen 31: şirket / kurum adresi */
+  invitingOrganizationAddress: string;
+  /** Schengen 31: irtibat kişisi soyadı */
+  invitingOrgContactLastName: string;
+  /** Schengen 31: irtibat kişisi adı */
+  invitingOrgContactFirstName: string;
+  /** Schengen 31: irtibat kişisi adresi */
+  invitingOrgContactAddress: string;
+  /** Schengen 31: irtibat kişisi e-posta */
+  invitingOrgContactEmail: string;
+  /** Schengen 31: irtibat kişisi telefon */
+  invitingOrgContactPhone: string;
+  /** Schengen 31: şirket / kurum telefon */
+  invitingOrganizationPhone: string;
+  /** Schengen 32: masrafları kim karşılıyor (self | sponsor) */
+  travelExpensesCoveredBy: string;
+  /** Schengen 32: sponsor açıklaması */
+  travelExpensesSponsorDetails: string;
+  /** Schengen 32: geçim kaynakları (virgülle ayrılmış anahtarlar) */
+  subsistenceMeans: string;
+  /** Schengen 32: geçim kaynağı — diğer açıklama */
+  subsistenceMeansOther: string;
   destinationCountry: string;
   arrivalDate: string;
   departureDate: string;

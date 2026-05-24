@@ -10,6 +10,7 @@ import "./globals.css";
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin", "latin-ext", "cyrillic"],
+  display: "swap",
 });
 
 const site = getSiteUrl();
@@ -64,7 +65,7 @@ export default function RootLayout({
   return (
     <html
       lang="tr"
-      className={`${inter.variable} h-full antialiased`}
+      className={`${inter.variable} ${inter.className} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">

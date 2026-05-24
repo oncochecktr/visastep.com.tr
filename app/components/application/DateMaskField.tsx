@@ -4,6 +4,7 @@ import { FormField } from "./FormField";
 type DateMaskFieldProps = {
   id: string;
   label: string;
+  fieldNumber?: string | number;
   value: string;
   onChange: (value: string) => void;
   required?: boolean;
@@ -14,6 +15,7 @@ type DateMaskFieldProps = {
 export function DateMaskField({
   id,
   label,
+  fieldNumber,
   value,
   onChange,
   required,
@@ -24,6 +26,7 @@ export function DateMaskField({
     <FormField
       id={id}
       label={label}
+      fieldNumber={fieldNumber}
       value={value}
       onChange={(v) => onChange(formatDateMaskInput(v))}
       placeholder={DATE_MASK_PLACEHOLDER}

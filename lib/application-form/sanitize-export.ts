@@ -124,7 +124,6 @@ const SCHENGEN_EXPORT_SECTIONS = [
   "address",
   "profession",
   "travel",
-  "education",
 ] as const;
 
 function pickSections(

@@ -11,9 +11,16 @@ import { validateUsTravelStep } from "./validate-us-travel";
 import { validateUsPassportStep } from "./validate-us-passport";
 import { validateUsPersonalStep } from "./validate-us-personal";
 import { validateUsSecurityBackgroundStep } from "./validate-us-security-background";
+import { validateSchengenPersonalStep } from "./validate-schengen-personal";
+import { validateSchengenPassportStep } from "./validate-schengen-passport";
+import { validateSchengenAddressStep } from "./validate-schengen-address";
+import { validateSchengenProfessionStep } from "./validate-schengen-profession";
+import { validateSchengenTravelStep } from "./validate-schengen-travel";
+import { validateSchengenExpensesStep } from "./validate-schengen-expenses";
+import { validateSimpleAddressStep } from "./validate-simple-address";
 
 const REQUIRED: Partial<Record<FormStepId, readonly string[]>> = {
-  personal: ["firstName", "lastName", "birthDate", "email", "phone"],
+  personal: ["firstName", "lastName", "birthDate"],
   passport: ["tcKimlikNo", "passportNumber", "expiryDate"],
   address: ["street", "city", "country"],
   profession: ["occupation"],
@@ -35,7 +42,7 @@ export function validateStep(stepId: FormStepId, data: ApplicationFormData): str
 const FLOW_REQUIRED: Record<FormFlow, Partial<Record<FormStepId, readonly string[]>>> = {
   general: REQUIRED,
   us: {},
-  schengen: REQUIRED,
+  schengen: { ...REQUIRED, education: [] },
 };
 
 export function validateStepForFlow(
@@ -45,6 +52,27 @@ export function validateStepForFlow(
 ): string[] {
   if (flow === "us" && stepId === "personal") {
     return validateUsPersonalStep(data);
+  }
+  if (flow === "schengen" && stepId === "personal") {
+    return validateSchengenPersonalStep(data);
+  }
+  if (flow === "schengen" && stepId === "address") {
+    return validateSchengenAddressStep(data);
+  }
+  if (flow === "general" && stepId === "address") {
+    return validateSimpleAddressStep(data);
+  }
+  if (flow === "schengen" && stepId === "passport") {
+    return validateSchengenPassportStep(data);
+  }
+  if (flow === "schengen" && stepId === "profession") {
+    return validateSchengenProfessionStep(data);
+  }
+  if (flow === "schengen" && stepId === "travel") {
+    return validateSchengenTravelStep(data);
+  }
+  if (flow === "schengen" && stepId === "education") {
+    return validateSchengenExpensesStep(data);
   }
   if (flow === "us" && stepId === "passport") {
     return validateUsPassportStep(data);

@@ -35,13 +35,32 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
           <div className="flex flex-col gap-3 sm:max-w-md">
             <SiteLogo size="footer" />
             <p className="text-sm font-medium text-navy-900 dark:text-slate-100">{t.brandSubtitle}</p>
             <p className="text-sm text-slate-600 dark:text-slate-400">{t.footer.privacyNote}</p>
           </div>
-          <div className="flex flex-col gap-3 text-sm sm:items-end">
+
+          <nav aria-label={t.footer.guidesTitle} className="min-w-0">
+            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              {t.footer.guidesTitle}
+            </p>
+            <ul className="mt-3 flex flex-col gap-2">
+              {t.footer.guideLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm font-medium text-navy-900 transition hover:text-sky-700 hover:underline dark:text-slate-200 dark:hover:text-sky-400"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="flex flex-col gap-3 text-sm lg:items-end">
             <Link
               href="/kvkk"
               className="font-medium text-navy-900 hover:underline dark:text-sky-400 dark:hover:text-sky-300"
