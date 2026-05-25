@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VisaStep — Dilekçe Üreteci</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#f5f4f0;color:#1a1a1a;font-size:14px}
+.app{display:grid;grid-template-columns:340px 1fr;min-height:100vh}
+.form-panel{background:#fff;border-right:1px solid #e0ddd6;padding:24px;overflow-y:auto;display:flex;flex-direction:column;gap:20px}
+.preview-panel{padding:24px;display:flex;flex-direction:column;gap:16px}
+.logo{font-size:18px;font-weight:700;letter-spacing:-0.5px;color:#1a1a1a}
+.logo span{color:#2563eb}
+.section-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:#888;margin-bottom:8px}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.field label{font-size:12px;font-weight:500;color:#555}
+.field input,.field select,.field textarea{border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit;color:#1a1a1a;background:#fafaf8;transition:border 0.15s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:#2563eb;background:#fff}
+.field textarea{resize:vertical;min-height:60px}
+.radio-group{display:flex;flex-direction:column;gap:6px}
+.radio-group label{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;padding:7px 10px;border:1px solid #e0ddd6;border-radius:6px;transition:all 0.15s}
+.radio-group label:hover{background:#f0efeb}
+.radio-group input[type=radio]{accent-color:#2563eb}
+.radio-group label.active{border-color:#2563eb;background:#eff6ff}
+.chip-group{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:5px 12px;border:1px solid #ddd;border-radius:20px;font-size:12px;cursor:pointer;background:#fafaf8;transition:all 0.15s;white-space:nowrap}
+.chip:hover{border-color:#2563eb;color:#2563eb}
+.chip.active{background:#2563eb;color:#fff;border-color:#2563eb}
+.btn{padding:10px 18px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;transition:all 0.15s;border:1px solid}
+.btn-primary{background:#2563eb;color:#fff;border-color:#2563eb}
+.btn-primary:hover{background:#1d4ed8}
+.btn-ghost{background:#fff;color:#1a1a1a;border-color:#ddd}
+.btn-ghost:hover{background:#f5f4f0}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.divider{height:1px;background:#e0ddd6;margin:4px 0}
+
+/* Mektup önizleme */
+.doc-wrapper{background:#fff;border:1px solid #ddd;border-radius:8px;padding:0;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,0.06)}
+.doc-toolbar{background:#f5f4f0;border-bottom:1px solid #e0ddd6;padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
+.doc-toolbar-title{font-size:12px;color:#666;font-weight:500}
+.doc-content{padding:48px 56px;min-height:600px;font-family:'Times New Roman',Georgia,serif;font-size:13.5px;line-height:1.7;color:#1a1a1a}
+.doc-header{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:32px;align-items:start}
+.doc-to{font-size:13px;line-height:1.6}
+.doc-date{text-align:right;font-size:13px}
+.doc-subject{margin-bottom:20px;font-weight:700;font-size:13.5px}
+.doc-salutation{margin-bottom:16px}
+.doc-body{margin-bottom:28px;text-align:justify}
+.doc-body p{margin-bottom:12px}
+.doc-closing{margin-bottom:40px}
+.doc-signature{display:grid;grid-template-columns:1fr;gap:4px}
+.sig-line{border-bottom:1px solid #333;width:200px;margin-bottom:8px}
+.sig-name{font-weight:700;font-size:13.5px}
+.sig-position{font-size:12.5px;color:#555}
+.sig-date{font-size:12px;color:#777}
+
+/* Şirket başlığı */
+.letterhead{border-bottom:2px solid #2563eb;padding-bottom:16px;margin-bottom:28px}
+.letterhead-company{font-size:18px;font-weight:700;color:#1a1a1a;letter-spacing:-0.3px}
+.letterhead-info{font-size:11.5px;color:#666;margin-top:3px}
+
+.lang-block{margin-bottom:24px}
+.lang-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#aaa;margin-bottom:12px;border-bottom:1px solid #eee;padding-bottom:4px}
+.lang-divider{margin:32px 0;border-top:1px dashed #ccc;position:relative}
+.lang-divider::after{content:'* * *';position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#fff;padding:0 12px;font-size:11px;color:#bbb}
+
+@media print{
+  .form-panel,.doc-toolbar,.btn-row{display:none!important}
+  .app{display:block}
+  .preview-panel{padding:0}
+  .doc-wrapper{border:none;box-shadow:none}
+  .doc-content{padding:32px 48px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- FORM PANELİ -->
+  <div class="form-panel">
+    <div class="logo">Visa<span>Step</span> <span style="font-size:12px;font-weight:400;color:#888">Dilekçe Üreteci</span></div>
+    <div class="divider"></div>
+
+    <div>
+      <div class="section-title">Belge Türü</div>
+      <div class="radio-group" id="docTypeGroup">
+        <label class="active"><input type="radio" name="docType" value="dilekce" checked> Konsolosluk Dilekçesi</label>
+        <label><input type="radio" name="docType" value="sirket"> Şirket / İşveren Yazısı</label>
+        <label><input type="radio" name="docType" value="niyet"> Niyet Beyan Mektubu</label>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title">Başvuru Amacı</div>
+      <div class="chip-group" id="amacGroup">
+        <span class="chip active" data-val="turistik">Turistik</span>
+        <span class="chip" data-val="ticari">Ticari</span>
+        <span class="chip" data-val="aile">Aile Ziyareti</span>
+        <span class="chip" data-val="kulturel">Kültürel</span>
+        <span class="chip" data-val="ogrenci">Öğrenci</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Konsolosluk / Ülke</label>
+      <select id="ulke">
+        <option value="ABD">Amerika Birleşik Devletleri (ABD)</option>
+        <option value="Almanya">Almanya</option>
+        <option value="Fransa">Fransa</option>
+        <option value="İtalya">İtalya</option>
+        <option value="Hollanda">Hollanda</option>
+        <option value="Belçika">Belçika</option>
+        <option value="İspanya">İspanya</option>
+        <option value="Portekiz">Portekiz</option>
+        <option value="Yunanistan">Yunanistan</option>
+        <option value="Avusturya">Avusturya</option>
+        <option value="İsviçre">İsviçre</option>
+        <option value="Polonya">Polonya</option>
+        <option value="İngiltere">İngiltere (UK)</option>
+        <option value="Norveç">Norveç</option>
+        <option value="Danimarka">Danimarka</option>
+        <option value="Finlandiya">Finlandiya</option>
+        <option value="İsveç">İsveç</option>
+        <option value="Çekya">Çekya</option>
+        <option value="Macaristan">Macaristan</option>
+        <option value="Japonya">Japonya</option>
+        <option value="Kanada">Kanada</option>
+        <option value="Avustralya">Avustralya</option>
+      </select>
+    </div>
+
+    <div>
+      <div class="section-title">Dil</div>
+      <div class="chip-group" id="dilGroup">
+        <span class="chip active" data-val="tr">Türkçe</span>
+        <span class="chip" data-val="en">English</span>
+        <span class="chip" data-val="both">Her İkisi</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-title">Başvuru Sahibi Bilgileri</div>
+
+    <div class="field">
+      <label>Ad Soyad</label>
+      <input type="text" id="adSoyad" placeholder="Ahmet Yılmaz">
+    </div>
+    <div class="field">
+      <label>Pasaport No</label>
+      <input type="text" id="pasaportNo" placeholder="U12345678">
+    </div>
+    <div class="field">
+      <label>Doğum Tarihi</label>
+      <input type="date" id="dogumTarihi">
+    </div>
+    <div class="field">
+      <label>Seyahat Başlangıç</label>
+      <input type="date" id="seyahatBaslangic">
+    </div>
+    <div class="field">
+      <label>Seyahat Bitiş</label>
+      <input type="date" id="seyahatBitis">
+    </div>
+
+    <!-- Şirket alanları -->
+    <div id="sirketAlanlari" style="display:none">
+      <div class="divider"></div>
+      <div class="section-title">Şirket / İşveren Bilgileri</div>
+      <div class="field"><label>Şirket Adı</label><input type="text" id="sirketAdi" placeholder="ABC Teknoloji A.Ş."></div>
+      <div class="field"><label>Şirket Adresi</label><input type="text" id="sirketAdres" placeholder="Maslak Mah. No:12 İstanbul"></div>
+      <div class="field"><label>Şirket Tel / E-posta</label><input type="text" id="sirketTel" placeholder="+90 212 000 00 00"></div>
+      <div class="field"><label>Çalışanın Pozisyonu</label><input type="text" id="pozisyon" placeholder="Yazılım Mühendisi"></div>
+      <div class="field"><label>Çalışma Başlangıç Tarihi</label><input type="date" id="calismaTarihi"></div>
+      <div class="field"><label>İmzalayan Yetkili Adı</label><input type="text" id="yetkiliAdi" placeholder="Mehmet Kaya"></div>
+      <div class="field"><label>Yetkili Pozisyonu</label><input type="text" id="yetkiliPozisyon" placeholder="İnsan Kaynakları Müdürü"></div>
+    </div>
+
+    <!-- Aile ziyareti alanları -->
+    <div id="aileAlanlari" style="display:none">
+      <div class="divider"></div>
+      <div class="section-title">Ziyaret Edilecek Kişi Bilgileri</div>
+      <div class="field"><label>Yakının Adı Soyadı</label><input type="text" id="yakınAdi" placeholder="Ali Yılmaz"></div>
+      <div class="field"><label>Yakınlık Derecesi</label><select id="yakinlik"><option>Kardeş</option><option>Ebeveyn</option><option>Çocuk</option><option>Eş</option><option>Arkadaş</option><option>Diğer akraba</option></select></div>
+      <div class="field"><label>Adres (yurt dışı)</label><input type="text" id="yakinAdres" placeholder="123 Main St, Berlin"></div>
+    </div>
+
+    <!-- Öğrenci alanları -->
+    <div id="ogrenciAlanlari" style="display:none">
+      <div class="divider"></div>
+      <div class="section-title">Öğrenci Bilgileri</div>
+      <div class="field"><label>Üniversite / Okul Adı</label><input type="text" id="universitiAdi" placeholder="TU Berlin"></div>
+      <div class="field"><label>Program Adı</label><input type="text" id="programAdi" placeholder="Bilgisayar Mühendisliği Yüksek Lisans"></div>
+      <div class="field"><label>Kabul Tarihi</label><input type="date" id="kabulTarihi"></div>
+      <div class="field"><label>Program Başlangıç</label><input type="date" id="programBaslangic"></div>
+    </div>
+
+    <div class="field">
+      <label>Ek not / detay (isteğe bağlı)</label>
+      <textarea id="ekNot" placeholder="Belgeye eklemek istediğiniz ek bilgi..."></textarea>
+    </div>
+
+    <div class="field">
+      <label>Mektup Tarihi</label>
+      <input type="date" id="mektupTarihi">
+    </div>
+
+    <button class="btn btn-primary" onclick="generateDoc()">Dilekçeyi Oluştur</button>
+  </div>
+
+  <!-- ÖNIZLEME PANELİ -->
+  <div class="preview-panel">
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="window.print()">🖨 Yazdır / PDF</button>
+      <button class="btn btn-ghost" onclick="copyText()">📋 Metni Kopyala</button>
+    </div>
+    <div class="doc-wrapper">
+      <div class="doc-toolbar">
+        <span class="doc-toolbar-title" id="docLabel">Konsolosluk Dilekçesi — Turistik</span>
+        <span style="font-size:11px;color:#999">Önizleme</span>
+      </div>
+      <div class="doc-content" id="docContent">
+        <div style="color:#bbb;text-align:center;margin-top:100px;font-family:sans-serif;font-size:13px">
+          Formu doldurun ve "Dilekçeyi Oluştur" butonuna tıklayın.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const state = { docType:'dilekce', amac:'turistik', dil:'tr' };
+
+// Chip seçimi
+document.querySelectorAll('#amacGroup .chip').forEach(c=>{
+  c.onclick=()=>{
+    document.querySelectorAll('#amacGroup .chip').forEach(x=>x.classList.remove('active'));
+    c.classList.add('active');
+    state.amac=c.dataset.val;
+    toggleConditionalFields();
+  }
+});
+document.querySelectorAll('#dilGroup .chip').forEach(c=>{
+  c.onclick=()=>{
+    document.querySelectorAll('#dilGroup .chip').forEach(x=>x.classList.remove('active'));
+    c.classList.add('active');
+    state.dil=c.dataset.val;
+  }
+});
+
+// Radio seçimi
+document.querySelectorAll('input[name=docType]').forEach(r=>{
+  r.onchange=()=>{
+    state.docType=r.value;
+    document.querySelectorAll('#docTypeGroup label').forEach(l=>l.classList.remove('active'));
+    r.parentElement.classList.add('active');
+    toggleConditionalFields();
+  }
+});
+
+function toggleConditionalFields(){
+  document.getElementById('sirketAlanlari').style.display = (state.docType==='sirket'||state.amac==='ticari') ? '' : 'none';
+  document.getElementById('aileAlanlari').style.display = state.amac==='aile' ? '' : 'none';
+  document.getElementById('ogrenciAlanlari').style.display = state.amac==='ogrenci' ? '' : 'none';
+}
+
+function v(id){return (document.getElementById(id)||{}).value||'';}
+
+function formatDate(d,lang){
+  if(!d)return lang==='en'?'[date]':'[tarih]';
+  const [y,m,mo]=d.split('-');
+  const trMonths=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+  const enMonths=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const idx=parseInt(m)-1;
+  return lang==='en'?`${enMonths[idx]} ${parseInt(mo)}, ${y}`:`${parseInt(mo)} ${trMonths[idx]} ${y}`;
+}
+
+const konsolosluklar = {
+  'ABD':       {tr:'Amerika Birleşik Devletleri\nBüyükelçiliği\nVize Birimi\nİstanbul / Ankara', en:'Embassy of the United States of America\nVisa Section\nIstanbul / Ankara, Türkiye'},
+  'Almanya':   {tr:'Almanya Federal Cumhuriyeti\nBaşkonsolosluğu\nVize Birimi\nİstanbul', en:'Consulate General of the Federal Republic of Germany\nVisa Section\nIstanbul, Türkiye'},
+  'Fransa':    {tr:'Fransa Cumhuriyeti\nBaşkonsolosluğu\nVize Birimi\nİstanbul', en:'Consulate General of France\nVisa Section\nIstanbul, Türkiye'},
+  'İtalya':    {tr:'İtalya Cumhuriyeti\nBaşkonsolosluğu\nVize Birimi\nİstanbul', en:'Consulate General of Italy\nVisa Section\nIstanbul, Türkiye'},
+  'Hollanda':  {tr:'Hollanda Krallığı\nBaşkonsolosluğu\nVize Birimi\nİstanbul', en:'Consulate General of the Kingdom of the Netherlands\nVisa Section\nIstanbul, Türkiye'},
+  'Belçika':   {tr:'Belçika Krallığı\nBaşkonsolosluğu\nVize Birimi\nİstanbul', en:'Consulate General of the Kingdom of Belgium\nVisa Section\nIstanbul, Türkiye'},
+  'İspanya':   {tr:'İspanya Krallığı\nBaşkonsolosluğu\nVize Birimi\nİstanbul', en:'Consulate General of the Kingdom of Spain\nVisa Section\nIstanbul, Türkiye'},
+  'Portekiz':  {tr:'Portekiz Cumhuriyeti\nBaşkonsolosluğu\nVize Birimi\nİstanbul', en:'Consulate General of Portugal\nVisa Section\nIstanbul, Türkiye'},
+  'Yunanistan':{tr:'Yunanistan Cumhuriyeti\nBaşkonsolosluğu\nVize Birimi\nİstanbul', en:'Consulate General of Greece\nVisa Section\nIstanbul, Türkiye'},
+  'Avusturya': {tr:'Avusturya Cumhuriyeti\nBaşkonsolosluğu\nVize Birimi\nİstanbul', en:'Consulate General of Austria\nVisa Section\nIstanbul, Türkiye'},
+  'İsviçre':   {tr:'İsviçre Konfederasyonu\nBaşkonsolosluğu\nVize Birimi\nİstanbul', en:'Consulate General of Switzerland\nVisa Section\nIstanbul, Türkiye'},
+  'Polonya':   {tr:'Polonya Cumhuriyeti\nBaşkonsolosluğu\nVize Birimi\nİstanbul', en:'Consulate General of the Republic of Poland\nVisa Section\nIstanbul, Türkiye'},
+  'İngiltere': {tr:'Büyük Britanya ve Kuzey İrlanda\nBirleşik Krallığı Büyükelçiliği\nVize Birimi\nAnkara', en:'British Embassy\nVisa Section\nAnkara, Türkiye'},
+  'Norveç':    {tr:'Norveç Krallığı\nBüyükelçiliği\nVize Birimi\nAnkara', en:'Royal Norwegian Embassy\nVisa Section\nAnkara, Türkiye'},
+  'Danimarka': {tr:'Danimarka Krallığı\nBüyükelçiliği\nVize Birimi\nAnkara', en:'Royal Danish Embassy\nVisa Section\nAnkara, Türkiye'},
+  'Finlandiya':{tr:'Finlandiya Cumhuriyeti\nBüyükelçiliği\nVize Birimi\nAnkara', en:'Embassy of Finland\nVisa Section\nAnkara, Türkiye'},
+  'İsveç':     {tr:'İsveç Krallığı\nBüyükelçiliği\nVize Birimi\nAnkara', en:'Embassy of Sweden\nVisa Section\nAnkara, Türkiye'},
+  'Çekya':     {tr:'Çek Cumhuriyeti\nBaşkonsolosluğu\nVize Birimi\nİstanbul', en:'Consulate General of the Czech Republic\nVisa Section\nIstanbul, Türkiye'},
+  'Macaristan':{tr:'Macaristan Cumhuriyeti\nBüyükelçiliği\nVize Birimi\nAnkara', en:'Embassy of Hungary\nVisa Section\nAnkara, Türkiye'},
+  'Japonya':   {tr:'Japonya Büyükelçiliği\nVize Birimi\nAnkara', en:'Embassy of Japan\nVisa Section\nAnkara, Türkiye'},
+  'Kanada':    {tr:'Kanada Büyükelçiliği\nVize Birimi\nAnkara', en:'Embassy of Canada\nVisa Section\nAnkara, Türkiye'},
+  'Avustralya':{tr:'Avustralya Büyükelçiliği\nVize Birimi\nAnkara', en:'Embassy of Australia\nVisa Section\nAnkara, Türkiye'},
+};
+
+const konuTR = {turistik:'Turistik Vize Başvurusu',ticari:'Ticari Vize Başvurusu',aile:'Aile Ziyareti Vize Başvurusu',kulturel:'Kültürel Ziyaret Vize Başvurusu',ogrenci:'Öğrenci Vize Başvurusu'};
+const konuEN = {turistik:'Application for Tourist Visa',ticari:'Application for Business Visa',aile:'Application for Family Visit Visa',kulturel:'Application for Cultural Visit Visa',ogrenci:'Application for Student Visa'};
+
+function bodyTR(amac,ad,ulke,bas,bit,ekNot){
+  const tarihAr = (bas&&bit)?`${formatDate(bas,'tr')} – ${formatDate(bit,'tr')} tarihleri arasında`:'[seyahat tarihleri]';
+  const extra = ekNot?`\n\n${ekNot}`:'';
+  const texts = {
+    turistik:`Ben, aşağıda bilgileri yer alan başvuru sahibi olarak, ${ulke}'ye turistik amaçlı seyahat etmek amacıyla vize başvurusunda bulunmaktayım.\n\n${tarihAr} ${ulke}'yi ziyaret etmeyi planlamaktayım. Seyahatim süresince tüm konaklama ve ulaşım masraflarımı kendim karşılayacağım. Seyahat tarihlerinde yürürlükte olan vize kurallarına eksiksiz uyacağımı taahhüt ederim.\n\nTüm vize süresince yasa dışı herhangi bir faaliyette bulunmayacağımı, vize süresi dolmadan ülkeyi terk edeceğimi beyan ederim. Türkiye'deki bağlantılarım (aile, işim, mülklerim) seyahat sonrası dönüşümü güvence altına almaktadır.${extra}`,
+    ticari:`Ben, aşağıda bilgileri yer alan başvuru sahibi olarak, ${ulke}'ye ticari amaçlı ziyaret için vize başvurusunda bulunmaktayım.\n\n${tarihAr} iş toplantıları ve görüşmeler kapsamında ${ulke}'de bulunmayı planlamaktayım. Söz konusu ziyaret, herhangi bir çalışma iznini gerektiren iş faaliyeti içermemekte olup yalnızca iş geliştirme, toplantı ve müzakere amaçlıdır.\n\nTüm konaklama ve seyahat giderlerim tarafımca veya bağlı olduğum kurum tarafından karşılanacaktır.${extra}`,
+    aile:`Ben, aşağıda bilgileri yer alan başvuru sahibi olarak, ${ulke}'de ikamet eden yakınımı ziyaret etmek amacıyla vize başvurusunda bulunmaktayım.\n\n${tarihAr} ${ulke}'de bulunan aile üyemi ziyaret etmeyi planlamaktayım. Ziyaret süresince tüm masraflarımı karşılayacak, konaklama yakınımın ikametinde olacaktır.\n\nVize süresi içinde yasalara eksiksiz uyacağımı, süre dolmadan ülkeyi terk edeceğimi taahhüt ederim.${extra}`,
+    kulturel:`Ben, aşağıda bilgileri yer alan başvuru sahibi olarak, ${ulke}'ye kültürel amaçlı ziyaret için vize başvurusunda bulunmaktayım.\n\n${tarihAr} müzeler, tarihi alanlar ve kültürel etkinlikler kapsamında ${ulke}'de bulunmayı planlamaktayım. Ziyaret yalnızca kültürel ve turistik amaçlı olup herhangi bir kazanç sağlayan faaliyeti içermemektedir.\n\nTüm konaklama ve ulaşım giderlerimi kendim karşılayacağımı beyan ederim.${extra}`,
+    ogrenci:`Ben, aşağıda bilgileri yer alan başvuru sahibi olarak, ${ulke}'de eğitim almak amacıyla öğrenci vizesi başvurusunda bulunmaktayım.\n\nKabul aldığım eğitim kurumunda öngörülen program süresince öğrenciliğimi eksiksiz sürdüreceğimi, program tamamlanınca ülkeyi terk edeceğimi taahhüt ederim. Eğitim masraflarım burs / aile desteği / kendi öz kaynaklarımla karşılanacaktır.${extra}`
+  };
+  return texts[amac];
+}
+
+function bodyEN(amac,ad,ulke,bas,bit,ekNot){
+  const tarihAr=(bas&&bit)?`from ${formatDate(bas,'en')} to ${formatDate(bit,'en')}`:'[travel dates]';
+  const extra=ekNot?`\n\n${ekNot}`:'';
+  const texts={
+    turistik:`I, the undersigned applicant, hereby apply for a tourist visa to visit ${ulke}.\n\nI plan to travel to ${ulke} ${tarihAr}. During my stay, I will cover all accommodation and travel expenses. I commit to fully comply with the visa regulations in force during my travel dates and to depart the country before my visa expires.\n\nI declare that I will not engage in any unlawful activity during my stay. My ties to Türkiye — including family, employment, and property — guarantee my return.${extra}`,
+    ticari:`I, the undersigned applicant, hereby apply for a business visa to visit ${ulke}.\n\nI plan to be present in ${ulke} ${tarihAr} for business meetings and negotiations. This visit does not involve any employment or activity requiring a work permit; it is limited to business development and meetings.\n\nAll accommodation and travel expenses will be covered by myself or my employer.${extra}`,
+    aile:`I, the undersigned applicant, hereby apply for a family visit visa to ${ulke}.\n\nI plan to visit my family member residing in ${ulke} ${tarihAr}. During the visit, I will cover all expenses and will be accommodated at my relative's residence.\n\nI commit to comply with all laws during the visa period and to depart the country before expiry.${extra}`,
+    kulturel:`I, the undersigned applicant, hereby apply for a cultural visit visa to ${ulke}.\n\nI plan to visit museums, historical sites, and cultural events in ${ulke} ${tarihAr}. This visit is strictly for cultural and tourism purposes and does not involve any paid activity.\n\nI will cover all accommodation and transportation expenses myself.${extra}`,
+    ogrenci:`I, the undersigned applicant, hereby apply for a student visa to ${ulke}.\n\nI declare that I will fulfil my academic obligations at the institution that has accepted me, and I will leave the country upon completion of the program. My educational expenses will be covered by scholarship / family support / personal funds.${extra}`
+  };
+  return texts[amac];
+}
+
+function sirketBodyTR(ad,ulke,sirket,pozisyon,calisma,bas,bit,ekNot){
+  const tarihAr=(bas&&bit)?`${formatDate(bas,'tr')} – ${formatDate(bit,'tr')}`:'[seyahat tarihleri]';
+  const calismaTr=calisma?formatDate(calisma,'tr'):'[tarih]';
+  const extra=ekNot?`\n\n${ekNot}`:'';
+  return `${sirket||'[Şirket Adı]'} bünyesinde ${pozisyon||'[pozisyon]'} pozisyonunda çalışan ${ad||'[Ad Soyad]'}'nın ${calismaTr} tarihinden bu yana şirketimizle tam zamanlı olarak çalışmakta olduğunu saygıyla bildiririz.\n\nSöz konusu çalışanımız, ${ulke}'ye ${tarihAr} tarihleri arasında gerçekleştireceği seyahat için izin talebinde bulunmuş olup bu talep tarafımızca onaylanmıştır. Çalışanımızın seyahat süresince maaş ve sosyal haklarının eksiksiz devam edeceğini; dönüşünde görevine başlayacağını taahhüt ederiz.\n\nGerekli vize izninin tarafınızca sağlanması için saygılarımızla başvururuz.${extra}`;
+}
+
+function sirketBodyEN(ad,ulke,sirket,pozisyon,calisma,bas,bit,ekNot){
+  const tarihAr=(bas&&bit)?`from ${formatDate(bas,'en')} to ${formatDate(bit,'en')}`:'[travel dates]';
+  const calismaEn=calisma?formatDate(calisma,'en'):'[date]';
+  const extra=ekNot?`\n\n${ekNot}`:'';
+  return `We hereby confirm that ${ad||'[Full Name]'} has been employed at ${sirket||'[Company Name]'} as ${pozisyon||'[Position]'} since ${calismaEn} on a full-time basis.\n\nThe employee has been granted leave of absence to travel to ${ulke} ${tarihAr}. We confirm that the employee's salary and benefits will continue during the trip, and that they are expected to resume duties upon return.\n\nWe kindly request the granting of the required visa.${extra}`;
+}
+
+function generateDoc(){
+  const ad=v('adSoyad');
+  const pasaport=v('pasaportNo');
+  const dogum=v('dogumTarihi');
+  const bas=v('seyahatBaslangic');
+  const bit=v('seyahatBitis');
+  const ulke=v('ulke');
+  const mektupTar=v('mektupTarihi');
+  const ekNot=v('ekNot');
+  const {docType,amac,dil}=state;
+
+  const sirket=v('sirketAdi');
+  const sirketAdres=v('sirketAdres');
+  const sirketTel=v('sirketTel');
+  const pozisyon=v('pozisyon');
+  const calisma=v('calismaTarihi');
+  const yetkili=v('yetkiliAdi');
+  const yetkiliPoz=v('yetkiliPozisyon');
+
+  const yakin=v('yakınAdi');
+  const yakinlik=v('yakinlik');
+  const yakinAdres=v('yakinAdres');
+  const uni=v('universitiAdi');
+  const program=v('programAdi');
+  const kabul=v('kabulTarihi');
+  const progBas=v('programBaslangic');
+
+  const konsolosluk=konsolosluklar[ulke]||{tr:ulke+' Konsolosluğu\nVize Birimi',en:ulke+' Consulate\nVisa Section'};
+
+  // Etiket güncelle
+  const labels={dilekce:'Konsolosluk Dilekçesi',sirket:'Şirket / İşveren Yazısı',niyet:'Niyet Beyan Mektubu'};
+  const amacLabel={turistik:'Turistik',ticari:'Ticari',aile:'Aile Ziyareti',kulturel:'Kültürel',ogrenci:'Öğrenci'};
+  document.getElementById('docLabel').textContent=`${labels[docType]} — ${amacLabel[amac]}`;
+
+  let html='';
+
+  function buildBlock(lang){
+    const isTR=lang==='tr';
+    const tarih=formatDate(mektupTar||'',lang);
+    const adDisplay=ad||(isTR?'[Ad Soyad]':'[Full Name]');
+    const dogumStr=dogum?(isTR?`Doğum Tarihi: ${formatDate(dogum,'tr')}`:`Date of Birth: ${formatDate(dogum,'en')}`):null;
+    const pasStr=pasaport?(isTR?`Pasaport No: ${pasaport}`:`Passport No: ${pasaport}`):null;
+
+    let toHtml='';
+    let dateHtml='';
+    let subjectHtml='';
+    let salutation='';
+    let bodyHtml='';
+    let closingHtml='';
+    let signerName='';
+    let signerPos='';
+    let letterheadHtml='';
+
+    if(docType==='sirket'){
+      // Şirket mektubu — letterhead formatı
+      letterheadHtml=`<div class="letterhead">
+        <div class="letterhead-company">${sirket||'[Şirket Adı]'}</div>
+        <div class="letterhead-info">${sirketAdres||'[Adres]'} &nbsp;|&nbsp; ${sirketTel||'[Tel]'}</div>
+      </div>`;
+      toHtml=`<div class="doc-to" style="white-space:pre-line">${isTR?konsolosluk.tr:konsolosluk.en}</div>`;
+      dateHtml=`<div class="doc-date">${tarih}</div>`;
+      subjectHtml=`<p class="doc-subject">${isTR?'KONU: İzin ve Görevlendirme Yazısı':'RE: Leave Authorization Letter'}</p>`;
+      salutation=isTR?'Sayın Vize Görevlisi,':'Dear Visa Officer,';
+      let ekNotSirket=ekNot;
+      if(amac==='aile'&&yakin){ekNotSirket=(ekNotSirket?ekNotSirket+'\n':'')}
+      bodyHtml=isTR?sirketBodyTR(ad,ulke,sirket,pozisyon,calisma,bas,bit,ekNot):sirketBodyEN(ad,ulke,sirket,pozisyon,calisma,bas,bit,ekNot);
+      closingHtml=isTR?'Saygılarımızla,':'Respectfully,';
+      signerName=yetkili||(isTR?'[Yetkili Adı]':'[Authorized Name]');
+      signerPos=yetkiliPoz||(isTR?'[Pozisyon]':'[Position]');
+    } else {
+      // Dilekçe / niyet mektubu
+      toHtml=`<div class="doc-to" style="white-space:pre-line">${isTR?konsolosluk.tr:konsolosluk.en}</div>`;
+      dateHtml=`<div class="doc-date">${tarih}</div>`;
+      const konu=isTR?konuTR[amac]:konuEN[amac];
+      subjectHtml=`<p class="doc-subject">${isTR?'KONU:':'RE:'} ${konu}</p>`;
+      salutation=isTR?'Sayın Vize Görevlisi,':'Dear Visa Officer,';
+
+      let bodyText='';
+      if(amac==='aile'&&yakin){
+        const yakinEk=isTR?`\n\nZiyaret edilecek kişi bilgileri: ${yakin} (${yakinlik||'akraba'}), ${yakinAdres||'[adres]'}.`:`\n\nDetails of person to visit: ${yakin} (${yakinlik||'relative'}), ${yakinAdres||'[address]'}.`;
+        bodyText=(isTR?bodyTR(amac,ad,ulke,bas,bit,''):bodyEN(amac,ad,ulke,bas,bit,''))+yakinEk+(ekNot?'\n\n'+ekNot:'');
+      } else if(amac==='ogrenci'&&uni){
+        const uniEk=isTR?`\n\nKurum: ${uni}, Program: ${program||'[program]'}, Kabul tarihi: ${formatDate(kabul,'tr')}, Program başlangıcı: ${formatDate(progBas,'tr')}.`:`\n\nInstitution: ${uni}, Programme: ${program||'[programme]'}, Acceptance date: ${formatDate(kabul,'en')}, Programme start: ${formatDate(progBas,'en')}.`;
+        bodyText=(isTR?bodyTR(amac,ad,ulke,bas,bit,''):bodyEN(amac,ad,ulke,bas,bit,''))+uniEk+(ekNot?'\n\n'+ekNot:'');
+      } else {
+        bodyText=isTR?bodyTR(amac,ad,ulke,bas,bit,ekNot):bodyEN(amac,ad,ulke,bas,bit,ekNot);
+      }
+      bodyHtml=bodyText;
+      closingHtml=isTR?'Saygılarımla,':'Respectfully yours,';
+      signerName=adDisplay;
+      signerPos=isTR?'Başvuru Sahibi':'Applicant';
+    }
+
+    const infoItems=[dogumStr,pasStr].filter(Boolean);
+    const infoHtml=infoItems.length?`<div style="margin-bottom:8px;font-size:12.5px;color:#555">${infoItems.join(' &nbsp;·&nbsp; ')}</div>`:'';
+
+    return `
+      ${lang==='both'?`<div class="lang-label">${isTR?'TÜRKÇE':'ENGLISH'}</div>`:''}
+      ${letterheadHtml}
+      <div class="doc-header">
+        ${toHtml}
+        ${dateHtml}
+      </div>
+      ${subjectHtml}
+      <p class="doc-salutation">${salutation}</p>
+      <div class="doc-body">
+        ${bodyHtml.split('\n\n').map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join('')}
+      </div>
+      ${infoHtml}
+      <p class="doc-closing">${closingHtml}</p>
+      <div class="doc-signature">
+        <div class="sig-line"></div>
+        <div class="sig-name">${signerName}</div>
+        <div class="sig-position">${signerPos}</div>
+        <div class="sig-date">${tarih}</div>
+      </div>
+    `;
+  }
+
+  if(dil==='tr'){
+    html=buildBlock('tr');
+  } else if(dil==='en'){
+    html=buildBlock('en');
+  } else {
+    html=`<div class="lang-block">${buildBlock('tr')}</div><div class="lang-divider"></div><div class="lang-block">${buildBlock('en')}</div>`;
+  }
+
+  document.getElementById('docContent').innerHTML=html;
+}
+
+function copyText(){
+  const el=document.getElementById('docContent');
+  const range=document.createRange();
+  range.selectNodeContents(el);
+  const sel=window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+  document.execCommand('copy');
+  sel.removeAllRanges();
+  const btn=event.target;
+  const orig=btn.textContent;
+  btn.textContent='✓ Kopyalandı';
+  setTimeout(()=>btn.textContent=orig,1800);
+}
+
+// Bugünün tarihini varsayılan olarak seç
+const today=new Date().toISOString().split('T')[0];
+document.getElementById('mektupTarihi').value=today;
+</script>
+</body>
+</html>

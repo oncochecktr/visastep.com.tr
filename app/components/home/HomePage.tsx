@@ -13,6 +13,7 @@ import type { FeeRecord } from "@/visa-intelligence";
 import { ApplicationTypeCards } from "./ApplicationTypeCards";
 import { BlogPreviewSection } from "./BlogPreviewSection";
 import { CommonMistakes } from "./CommonMistakes";
+import { DilekcePromoStrip } from "./DilekcePromoStrip";
 import { DocumentChecklist } from "./DocumentChecklist";
 import { HomeOnboardingTour } from "./HomeOnboardingTour";
 import { HeroTicker } from "./HeroTicker";
@@ -20,6 +21,7 @@ import { HeroSection } from "./HeroSection";
 import { HeroTrustStrip } from "./HeroTrustStrip";
 import { OperationalHelpers } from "./OperationalHelpers";
 import { PreEvaluationCta } from "./PreEvaluationCta";
+import { ProductFeedbackSection } from "./ProductFeedbackSection";
 import { PricingSection } from "./PricingSection";
 import { ProcessFlow } from "./ProcessFlow";
 import { TestimonialsStrip } from "./TestimonialsStrip";
@@ -85,6 +87,7 @@ export function HomePage({
 
       <HeroTicker copy={t.heroTicker} feeRecords={feeRecords} />
       <HeroTrustStrip copy={t.trustStrip} />
+      <DilekcePromoStrip copy={t.dilekcePromo} />
       <TransparencyStrip copy={t.transparency} />
       <ApplicationTypeCards copy={t.applicationTypes} />
       <TestimonialsStrip copy={t.testimonials} />
@@ -125,6 +128,8 @@ export function HomePage({
           </div>
         </div>
       </section>
+
+      <ProductFeedbackSection copy={t.productFeedback} />
 
       <section id="iletisim" className="scroll-mt-20 bg-navy-900 py-16 text-white sm:py-20 dark:bg-slate-950">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">

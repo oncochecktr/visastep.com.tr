@@ -84,6 +84,7 @@ export function SiteHeader() {
             {navLink(sectionHref("surec"), t.nav.process)}
             {navLink(sectionHref("fiyatlar"), t.nav.pricing)}
             {navLink("/blog", t.nav.blog, onBlog)}
+            {navLink(sectionHref("oneri"), t.nav.feedback)}
             {navLink(sectionHref("iletisim"), t.nav.contact)}
             {navLink(sectionHref("sss"), t.nav.faq)}
           </div>
@@ -111,6 +112,7 @@ export function SiteHeader() {
           <Link href="/blog" className={onBlog ? "font-semibold text-navy-900 dark:text-sky-400" : undefined}>
             {t.nav.blog}
           </Link>
+          <a href={sectionHref("oneri")}>{t.nav.feedback}</a>
           <a href={sectionHref("iletisim")}>{t.nav.contact}</a>
           <a href={sectionHref("sss")}>{t.nav.faq}</a>
           <Link href="/basvuru" className="font-semibold text-navy-900 dark:text-sky-400">

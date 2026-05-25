@@ -109,6 +109,15 @@ export function HeroSection({ brandSubtitle, copy, fileReviewHref }: HeroSection
                 >
                   {copy.ctaSecondary}
                 </a>
+                {"ctaPetitionCenter" in copy && copy.ctaPetitionCenter ? (
+                  <Link
+                    data-tour="tour-cta-dilekce"
+                    href="/dilekce-merkezi/olustur"
+                    className={`${homeBtnOutlineClass} w-full border-emerald-300 text-emerald-950 hover:border-emerald-500 hover:bg-emerald-50 sm:w-auto dark:border-emerald-800 dark:text-emerald-200 dark:hover:border-emerald-600 dark:hover:bg-emerald-950/40`}
+                  >
+                    {copy.ctaPetitionCenter}
+                  </Link>
+                ) : null}
                 {"ctaCurrentFees" in copy && copy.ctaCurrentFees ? (
                   <Link
                     data-tour="tour-cta-fees"

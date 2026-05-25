@@ -15,10 +15,13 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "invalid_body" }, { status: 400 });
   }
 
-  const { name, email, message } = body as Record<string, unknown>;
+  const { name, email, message, kind, category } = body as Record<string, unknown>;
   const trimmedName = typeof name === "string" ? name.trim() : "";
   const trimmedEmail = typeof email === "string" ? email.trim() : "";
   const trimmedMessage = typeof message === "string" ? message.trim() : "";
+  const trimmedKind = kind === "feedback" ? "feedback" : "contact";
+  const trimmedCategory =
+    category === "suggestion" || category === "complaint" || category === "other" ? category : undefined;
 
   if (!trimmedName || !trimmedEmail || !trimmedMessage) {
     return NextResponse.json({ error: "missing_fields" }, { status: 400 });
@@ -37,6 +40,8 @@ export async function POST(request: Request) {
       name: trimmedName,
       email: trimmedEmail,
       message: trimmedMessage,
+      kind: trimmedKind,
+      category: trimmedCategory,
     });
     return NextResponse.json({ ok: true });
   } catch (err) {

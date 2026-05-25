@@ -9,7 +9,9 @@
     "currentFees": "Güncel harçlar",
     "faq": "SSS",
     "blog": "Blog",
+    "petitionCenter": "Dilekçe Merkezi",
     "contact": "İletişim",
+    "feedback": "Öneri",
     "apply": "Başvur"
   },
   "a11y": {
@@ -57,6 +59,12 @@
       "Resmi makam adına karar vermek",
       "Sahte belge veya yanıltıcı bilgi üretmek"
     ]
+  },
+  "dilekcePromo": {
+    "badge": "Ücretsiz",
+    "title": "Dilekçe Merkezi",
+    "body": "Turistik, ticari, aile ziyareti ve daha fazlası — konsolosluk standartlarına uygun dilekçenizi oluşturun, örneği görün, PDF indirin.",
+    "cta": "Dilekçe oluştur →"
   },
   "trustStrip": {
     "ariaLabel": "Operasyon özeti",
@@ -219,6 +227,7 @@
     "ctaPrimary": "Online formu başlat",
     "ctaSecondary": "Başvuru türlerini gör",
     "ctaCurrentFees": "Güncel harçlar",
+    "ctaPetitionCenter": "Ücretsiz dilekçe",
     "ctaFileReview": "Kısa dosya değerlendirmesi",
     "valuePropDisclosureTitle": "Bu süreç size nasıl yardımcı olur?",
     "highlightsLabel": "Neler dahil",
@@ -650,6 +659,37 @@
       }
     ]
   },
+  "productFeedback": {
+    "badge": "Sizden duyuyoruz",
+    "title": "Öneri ve geri bildirim",
+    "subtitle": "«Şunu görmek isteriz» diyenler için — platformu birlikte şekillendirelim.",
+    "body": "Yeni ülke, belge şablonu, araç fikri veya yaşadığınız bir sorunu yazın. Okuyoruz; önceliklendirmeye yardımcı oluyor.",
+    "ideasTitle": "Sık duyduklarımız",
+    "ideas": [
+      "Başka ülke / vize türü",
+      "Yeni dilekçe veya belge şablonu",
+      "Harç ve kur bilgisi güncellemesi",
+      "Formda eksik alan veya hata",
+      "Daha iyi Türkçe / İngilizce metin"
+    ],
+    "form": {
+      "categoryLabel": "Konu",
+      "categories": {
+        "suggestion": "Öneri",
+        "complaint": "Şikayet",
+        "other": "Diğer"
+      },
+      "nameLabel": "Ad soyad",
+      "emailLabel": "E-posta",
+      "messageLabel": "Mesajınız",
+      "messagePlaceholder": "Örn. Şunu görmek isteriz: Almanya için şirket izin yazısı gibi…",
+      "submit": "Gönder",
+      "sending": "Gönderiliyor…",
+      "success": "Teşekkürler — mesajınız bize ulaştı.",
+      "error": "Gönderilemedi. İletişim bölümünden e-posta veya WhatsApp ile de yazabilirsiniz.",
+      "requiredNote": "Ad, e-posta ve mesaj zorunludur."
+    }
+  },
   "contact": {
     "title": "İletişim",
     "body": "Yazın — bir iş günü içinde döneriz.",
@@ -681,7 +721,8 @@
       { "label": "Schengen rehberi", "href": "/#kontrol-listesi" },
       { "label": "ABD DS-160", "href": "/abd-ds160-formu" },
       { "label": "Resmi başvuru merkezleri", "href": "/#resmi-kaynaklar" },
-      { "label": "Harç bilgileri", "href": "/guncel-harclar" }
+      { "label": "Harç bilgileri", "href": "/guncel-harclar" },
+      { "label": "Dilekçe Merkezi (ücretsiz)", "href": "/dilekce-merkezi/olustur" }
     ]
   }
 }

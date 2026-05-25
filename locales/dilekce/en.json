@@ -1,0 +1,222 @@
+{
+  "meta": {
+    "title": "Petition Center — free visa letter builder",
+    "description": "Consulate-style letters for tourism, business, family, cultural and student applications. Live preview and PDF."
+  },
+  "metaGenerator": {
+    "title": "Letter of Good Faith",
+    "description": "Tourist visa letter of good faith — Ankara or Istanbul post, live preview, PDF."
+  },
+  "hub": {
+    "badge": "Free",
+    "title": "Petition Center",
+    "subtitle": "Create consulate-style letters for free — professional letter layout.",
+    "freeNote": "All tools are free. Adapt the text to your case; you remain responsible for accuracy.",
+    "categoriesTitle": "Your travel purpose",
+    "howTitle": "How it works",
+    "howSteps": [
+      "Open the generator and pick document type and purpose",
+      "Enter your details — the letter updates instantly",
+      "Save as PDF or print"
+    ],
+    "ctaCreate": "Open letter generator",
+    "ctaSirketIzin": "Create employer leave letter",
+    "sirketIzinTitle": "Employer leave letter",
+    "sirketIzinDesc": "Company letterhead leave and assignment letter for an employee's trip.",
+    "openCategory": "Start with this purpose →"
+  },
+  "sirketIzin": {
+    "back": "← Center",
+    "title": "Employer leave letter",
+    "subtitle": "Company letterhead leave and travel authorisation",
+    "docTitle": "Employer leave letter",
+    "subtitles": {
+      "turistik": "Employer letter for tourism travel",
+      "ticari": "Employer letter for business travel",
+      "aile": "Employer letter for family visit",
+      "kulturel": "Employer letter for cultural travel",
+      "ogrenci": "Employer letter for study travel"
+    },
+    "previewLabel": "Preview",
+    "previewEmpty": "Enter details on the left — the letter updates here live.",
+    "printPdf": "Print / PDF",
+    "copyText": "Copy text",
+    "copied": "Copied",
+    "disclaimer": "This tool is not legal advice. Check letterhead, signature and company details.",
+    "sections": {
+      "amac": "Travel purpose",
+      "country": "Country",
+      "post": "Application centre",
+      "lang": "Letter language",
+      "company": "Employer / company",
+      "employee": "Employee",
+      "travel": "Travel dates"
+    },
+    "amac": {
+      "turistik": "Tourism",
+      "ticari": "Business",
+      "aile": "Family visit",
+      "kulturel": "Cultural",
+      "ogrenci": "Study"
+    },
+    "post": {
+      "ankara": "Ankara — Embassy",
+      "istanbul": "Istanbul — Consulate General",
+      "istanbulFahri": "Istanbul — Honorary Consulate"
+    },
+    "lang": {
+      "tr": "Turkish",
+      "en": "English",
+      "both": "TR + EN"
+    },
+    "antetliKagit": {
+      "evet": "We use pre-printed letterhead — hide digital header (recommended)",
+      "hayir": "No letterhead paper — show digital header (name + blue line)",
+      "hint": "Most companies print on branded paper; the default avoids overlapping headers.",
+      "previewPlaceholder": "Letterhead area — your logo and header print here; this box is not printed."
+    },
+    "fields": {
+      "antetSecimi": "Paper / letterhead",
+      "sirketAdi": "Company name",
+      "sirketAdres": "Company address",
+      "sirketTel": "Phone",
+      "yetkiliAdi": "Signatory full name",
+      "yetkiliPozisyon": "Signatory title",
+      "calisanAdi": "Employee full name",
+      "pozisyon": "Job title / position",
+      "calismaBaslangic": "Employment start date",
+      "maasBelirt": "Include salary information",
+      "maasTutar": "Monthly net salary",
+      "seyahatBaslangic": "Travel start",
+      "seyahatBitis": "Travel end",
+      "masrafKarsilayan": "Travel and accommodation costs",
+      "davetKurum": "Inviting organisation",
+      "yakinAdi": "Inviting relative name",
+      "mektupTarihi": "Letter date"
+    },
+    "sirketMasraf": {
+      "kenisi": "The employee",
+      "sirketimiz": "Our company",
+      "davetSirket": "Inviting company / organisation",
+      "davetAkraba": "Inviting relative"
+    },
+    "placeholders": {
+      "maasTutar": "e.g. EUR 3,500"
+    },
+    "docTitles": {
+      "turistik": "Employer leave letter — tourism",
+      "ticari": "Employer leave letter — business",
+      "aile": "Employer leave letter — family visit",
+      "kulturel": "Employer leave letter — cultural",
+      "ogrenci": "Employer leave letter — study"
+    }
+  },
+  "generator": {
+    "back": "← Center",
+    "title": "Letter generator",
+    "subtitle": "Create a letter matched to your application purpose.",
+    "docTitles": {
+      "turistik": "Letter of good faith — tourism",
+      "ticari": "Business visit letter",
+      "aile": "Family visit letter",
+      "kulturel": "Cultural visit letter",
+      "ogrenci": "Student / education letter"
+    },
+    "subtitles": {
+      "turistik": "Good faith letter for tourist visa",
+      "ticari": "Meetings, trade fairs or commercial visits",
+      "aile": "Visiting a relative abroad",
+      "kulturel": "Cultural event or programme visit",
+      "ogrenci": "Study, internship or exchange programme"
+    },
+    "previewLabel": "Preview",
+    "previewEmpty": "Enter details on the left — the letter updates live here.",
+    "printPdf": "Print / PDF",
+    "copyText": "Copy text",
+    "copied": "Copied",
+    "disclaimer": "This tool is not legal advice. Review the text and attachments before submitting.",
+    "sections": {
+      "amac": "Purpose",
+      "country": "Country",
+      "post": "Application centre",
+      "lang": "Letter language",
+      "applicant": "Applicant",
+      "nationality": "Nationality",
+      "occupation": "Occupation / status",
+      "travel": "Travel dates",
+      "business": "Business visit",
+      "family": "Person to visit",
+      "cultural": "Cultural programme",
+      "student": "Education details"
+    },
+    "amac": {
+      "turistik": "Tourism",
+      "ticari": "Business",
+      "aile": "Family visit",
+      "kulturel": "Cultural",
+      "ogrenci": "Student"
+    },
+    "post": {
+      "ankara": "Ankara — Embassy",
+      "istanbul": "Istanbul — Consulate General",
+      "istanbulFahri": "Istanbul — Honorary Consulate"
+    },
+    "lang": {
+      "tr": "Turkish",
+      "en": "English",
+      "both": "TR + EN",
+      "de": "Deutsch (German)",
+      "es": "Español (Spanish)",
+      "it": "Italiano (Italian)",
+      "fr": "Français (French)",
+      "nl": "Nederlands (Dutch)",
+      "pt": "Português (Portuguese)"
+    },
+    "uyruk": {
+      "tc": "Citizen of the Republic of Türkiye",
+      "diger": "Other nationality (specify)"
+    },
+    "meslek": {
+      "calisan": "Employed",
+      "sirketSahibi": "Company owner",
+      "emekli": "Retired",
+      "ogrenci": "Student",
+      "issiz": "Unemployed",
+      "evHanimi": "Homemaker"
+    },
+    "fields": {
+      "adSoyad": "Full name",
+      "pasaportNo": "Passport no.",
+      "telefon": "Phone",
+      "eposta": "Email",
+      "uyrukMetin": "Nationality",
+      "sirketAdi": "Company name",
+      "pozisyon": "Position / role",
+      "seyahatBaslangic": "Travel start",
+      "seyahatBitis": "Travel end",
+      "mektupTarihi": "Letter date",
+      "ekNot": "Extra note (optional)",
+      "davetKurum": "Inviting organisation",
+      "toplantiKonusu": "Meeting / event subject",
+      "masrafKarsilayan": "Travel and accommodation costs",
+      "yakinAdi": "Relative's full name",
+      "yakinlik": "Relationship",
+      "yakinAdres": "Accommodation (address abroad)",
+      "etkinlikAdi": "Event / programme name",
+      "universiteAdi": "University / school",
+      "programAdi": "Programme name",
+      "kabulTarihi": "Acceptance date",
+      "programBaslangic": "Programme start"
+    },
+    "masrafKarsilayan": {
+      "sahsi": "Myself (self-funded)",
+      "sirketim": "My employer / company",
+      "davetEden": "Inviting organisation"
+    },
+    "yakinlikOptions": ["Sibling", "Parent", "Child", "Spouse", "Friend", "Other relative"],
+    "placeholders": {
+      "uyrukMetin": "e.g. German, Russian",
+      "ekNot": "Optional short note to append"
+    }
+  }
+}

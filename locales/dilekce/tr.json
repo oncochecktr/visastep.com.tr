@@ -1,0 +1,222 @@
+{
+  "meta": {
+    "title": "Dilekçe Merkezi — ücretsiz vize dilekçesi oluştur",
+    "description": "Turistik, ticari, aile ziyareti, kültürel ve öğrenci başvuruları için konsolosluk standartlarına uygun dilekçe oluşturun. Canlı önizleme ve PDF."
+  },
+  "metaGenerator": {
+    "title": "İyi Niyet Dilekçesi",
+    "description": "Turistik vize için iyi niyet dilekçesi — Ankara veya İstanbul başvuru merkezi, canlı önizleme, PDF."
+  },
+  "hub": {
+    "badge": "Ücretsiz",
+    "title": "Dilekçe Merkezi",
+    "subtitle": "Konsolosluk standartlarına uygun dilekçelerinizi ücretsiz oluşturun — profesyonel mektup formatında.",
+    "freeNote": "Tüm şablonlar ücretsizdir. Metni kendi durumunuza göre düzenleyin; nihai kontrol sizdedir.",
+    "categoriesTitle": "Başvuru amacınız",
+    "howTitle": "Nasıl çalışır?",
+    "howSteps": [
+      "Üreteci açın, belge türü ve amacı seçin",
+      "Bilgilerinizi girin — mektup anında oluşur",
+      "PDF olarak kaydedin veya yazdırın"
+    ],
+    "ctaCreate": "Dilekçe üreteci",
+    "ctaSirketIzin": "Şirket izin yazısı oluştur",
+    "sirketIzinTitle": "Şirket izin yazısı",
+    "sirketIzinDesc": "İşveren antetli izin ve görevlendirme yazısı — çalışanın seyahati için.",
+    "openCategory": "Bu amaçla başla →"
+  },
+  "sirketIzin": {
+    "back": "← Merkez",
+    "title": "Şirket izin yazısı",
+    "subtitle": "İşveren antetli izin ve görevlendirme mektubu",
+    "docTitle": "Şirket izin yazısı",
+    "subtitles": {
+      "turistik": "Turistik seyahat için işveren izin yazısı",
+      "ticari": "Ticari seyahat için işveren izin yazısı",
+      "aile": "Aile ziyareti için işveren izin yazısı",
+      "kulturel": "Kültürel seyahat için işveren izin yazısı",
+      "ogrenci": "Öğrenim seyahati için işveren izin yazısı"
+    },
+    "previewLabel": "Önizleme",
+    "previewEmpty": "Sol panelden bilgileri girin — izin yazısı burada canlı güncellenir.",
+    "printPdf": "Yazdır / PDF",
+    "copyText": "Metni kopyala",
+    "copied": "Kopyalandı",
+    "disclaimer": "Bu araç hukuki danışmanlık değildir. Antet, imza ve şirket bilgilerini kontrol edin.",
+    "sections": {
+      "amac": "Seyahat amacı",
+      "country": "Ülke",
+      "post": "Başvuru merkezi",
+      "lang": "Mektup dili",
+      "company": "İşveren / şirket",
+      "employee": "Çalışan",
+      "travel": "Seyahat tarihleri"
+    },
+    "amac": {
+      "turistik": "Turistik",
+      "ticari": "Ticari",
+      "aile": "Aile ziyareti",
+      "kulturel": "Kültürel",
+      "ogrenci": "Öğrenim"
+    },
+    "post": {
+      "ankara": "Ankara — Büyükelçilik",
+      "istanbul": "İstanbul — Başkonsolosluk",
+      "istanbulFahri": "İstanbul — Fahri Konsolosluk"
+    },
+    "lang": {
+      "tr": "Türkçe",
+      "en": "English",
+      "both": "TR + EN"
+    },
+    "antetliKagit": {
+      "evet": "Antetli kağıdım var — dijital antet gösterme (önerilen)",
+      "hayir": "Antetli kağıt yok — dijital antet (şirket adı + mavi çizgi) göster",
+      "hint": "Çoğu şirket kendi logolu kağıda basar; dijital antet üst üste binmesin diye varsayılan bu seçenektir.",
+      "previewPlaceholder": "Antetli kağıt alanı — yazdırırken şirket logosu ve üst bilginiz burada görünür; bu kutu çıkmaz."
+    },
+    "fields": {
+      "antetSecimi": "Kağıt / antet",
+      "sirketAdi": "Şirket adı",
+      "sirketAdres": "Şirket adresi",
+      "sirketTel": "Telefon",
+      "yetkiliAdi": "İmzalayan adı soyadı",
+      "yetkiliPozisyon": "İmzalayan görevi",
+      "calisanAdi": "Çalışan adı soyadı",
+      "pozisyon": "Görev / pozisyon",
+      "calismaBaslangic": "İşe başlama tarihi",
+      "maasBelirt": "Maaş bilgisini belirtmek istiyorum",
+      "maasTutar": "Aylık net ücret",
+      "seyahatBaslangic": "Seyahat başlangıç",
+      "seyahatBitis": "Seyahat bitiş",
+      "masrafKarsilayan": "Yol ve konaklama masrafları",
+      "davetKurum": "Davet eden kurum / şirket",
+      "yakinAdi": "Davet eden akraba adı",
+      "mektupTarihi": "Mektup tarihi"
+    },
+    "sirketMasraf": {
+      "kenisi": "Çalışanın kendisi",
+      "sirketimiz": "Şirketimiz",
+      "davetSirket": "Davet eden şirket / kurum",
+      "davetAkraba": "Davet eden akraba"
+    },
+    "placeholders": {
+      "maasTutar": "Örn. 45.000 TL"
+    },
+    "docTitles": {
+      "turistik": "Şirket izin yazısı — turistik",
+      "ticari": "Şirket izin yazısı — ticari",
+      "aile": "Şirket izin yazısı — aile ziyareti",
+      "kulturel": "Şirket izin yazısı — kültürel",
+      "ogrenci": "Şirket izin yazısı — öğrenim"
+    }
+  },
+  "generator": {
+    "back": "← Merkez",
+    "title": "Dilekçe Üreteci",
+    "subtitle": "Başvuru amacınıza uygun dilekçe metnini oluşturun.",
+    "docTitles": {
+      "turistik": "İyi niyet dilekçesi — turistik",
+      "ticari": "Ticari ziyaret dilekçesi",
+      "aile": "Aile ziyareti dilekçesi",
+      "kulturel": "Kültürel ziyaret dilekçesi",
+      "ogrenci": "Öğrenci / eğitim dilekçesi"
+    },
+    "subtitles": {
+      "turistik": "Turistik vize için iyi niyet dilekçesi",
+      "ticari": "İş görüşmesi, fuar veya ticari ziyaret",
+      "aile": "Yurt dışındaki yakınınızı ziyaret",
+      "kulturel": "Kültürel etkinlik veya program ziyareti",
+      "ogrenci": "Eğitim, staj veya değişim programı"
+    },
+    "previewLabel": "Önizleme",
+    "previewEmpty": "Sol panelden bilgileri girin — dilekçe burada canlı güncellenir.",
+    "printPdf": "Yazdır / PDF",
+    "copyText": "Metni kopyala",
+    "copied": "Kopyalandı",
+    "disclaimer": "Bu araç hukuki danışmanlık değildir. Başvurudan önce metni ve ek belgeleri kontrol edin.",
+    "sections": {
+      "amac": "Başvuru amacı",
+      "country": "Ülke",
+      "post": "Başvuru merkezi",
+      "lang": "Mektup dili",
+      "applicant": "Başvuru sahibi",
+      "nationality": "Uyruk",
+      "occupation": "Meslek / durum",
+      "travel": "Seyahat tarihleri",
+      "business": "Ticari ziyaret",
+      "family": "Ziyaret edilecek kişi",
+      "cultural": "Kültürel program",
+      "student": "Eğitim bilgileri"
+    },
+    "amac": {
+      "turistik": "Turistik",
+      "ticari": "Ticari",
+      "aile": "Aile ziyareti",
+      "kulturel": "Kültürel",
+      "ogrenci": "Öğrenci"
+    },
+    "post": {
+      "ankara": "Ankara — Büyükelçilik",
+      "istanbul": "İstanbul — Başkonsolosluk",
+      "istanbulFahri": "İstanbul — Fahri Konsolosluk"
+    },
+    "lang": {
+      "tr": "Türkçe",
+      "en": "English",
+      "both": "TR + EN",
+      "de": "Deutsch (Almanca)",
+      "es": "Español (İspanyolca)",
+      "it": "Italiano (İtalyanca)",
+      "fr": "Français (Fransızca)",
+      "nl": "Nederlands (Felemenkçe)",
+      "pt": "Português (Portekizce)"
+    },
+    "uyruk": {
+      "tc": "Türkiye Cumhuriyeti vatandaşıyım",
+      "diger": "Başka uyruk (yazın)"
+    },
+    "meslek": {
+      "calisan": "Çalışan",
+      "sirketSahibi": "Şirket sahibi",
+      "emekli": "Emekli",
+      "ogrenci": "Öğrenci",
+      "issiz": "İşsiz",
+      "evHanimi": "Ev hanımı"
+    },
+    "fields": {
+      "adSoyad": "Ad soyad",
+      "pasaportNo": "Pasaport no",
+      "telefon": "Telefon",
+      "eposta": "E-posta",
+      "uyrukMetin": "Uyruk",
+      "sirketAdi": "Şirket adı",
+      "pozisyon": "Görev / pozisyon",
+      "seyahatBaslangic": "Seyahat başlangıç",
+      "seyahatBitis": "Seyahat bitiş",
+      "mektupTarihi": "Mektup tarihi",
+      "ekNot": "Ek not (isteğe bağlı)",
+      "davetKurum": "Davet eden kurum",
+      "toplantiKonusu": "Görüşme / etkinlik konusu",
+      "masrafKarsilayan": "Yol ve konaklama masrafları",
+      "yakinAdi": "Yakının adı soyadı",
+      "yakinlik": "Yakınlık derecesi",
+      "yakinAdres": "Konaklama (yurt dışı adres)",
+      "etkinlikAdi": "Etkinlik / program adı",
+      "universiteAdi": "Üniversite / okul",
+      "programAdi": "Program adı",
+      "kabulTarihi": "Kabul tarihi",
+      "programBaslangic": "Program başlangıcı"
+    },
+    "masrafKarsilayan": {
+      "sahsi": "Şahsımdan (kendim karşılıyorum)",
+      "sirketim": "Şirketimden (bağlı olduğum kurum)",
+      "davetEden": "Davet eden kurum / şirket"
+    },
+    "yakinlikOptions": ["Kardeş", "Ebeveyn", "Çocuk", "Eş", "Arkadaş", "Diğer akraba"],
+    "placeholders": {
+      "uyrukMetin": "Örn. Alman, Rus",
+      "ekNot": "Eklemek istediğiniz kısa not"
+    }
+  }
+}

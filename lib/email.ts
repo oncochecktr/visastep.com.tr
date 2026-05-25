@@ -1,10 +1,16 @@
 import { Resend } from "resend";
 import { contactEmail, siteBrand } from "@/lib/seo";
 
+export type ContactKind = "contact" | "feedback";
+
+export type FeedbackCategory = "suggestion" | "complaint" | "other";
+
 export type ContactPayload = {
   name: string;
   email: string;
   message: string;
+  kind?: ContactKind;
+  category?: FeedbackCategory;
 };
 
 function getResendClient() {
@@ -35,20 +41,35 @@ export async function sendContactEmail(payload: ContactPayload) {
     throw new Error("RESEND_API_KEY is not configured");
   }
 
-  const { name, email, message } = payload;
+  const { name, email, message, kind = "contact", category } = payload;
   const safeName = escapeHtml(name);
   const safeEmail = escapeHtml(email);
   const safeMessage = escapeHtml(message).replaceAll("\n", "<br />");
+
+  const categoryLabels: Record<FeedbackCategory, string> = {
+    suggestion: "Öneri",
+    complaint: "Şikayet",
+    other: "Diğer",
+  };
+  const categoryLine =
+    kind === "feedback" && category && category in categoryLabels
+      ? `\nKonu: ${categoryLabels[category as FeedbackCategory]}`
+      : "";
+  const subject =
+    kind === "feedback"
+      ? `[${siteBrand}] Öneri / geri bildirim: ${name}`
+      : `[${siteBrand}] Yeni iletişim: ${name}`;
 
   const { error } = await resend.emails.send({
     from: getFromAddress(),
     to: [getToAddress()],
     replyTo: email,
-    subject: `[${siteBrand}] Yeni iletişim: ${name}`,
-    text: `Ad: ${name}\nE-posta: ${email}\n\n${message}`,
+    subject,
+    text: `Ad: ${name}\nE-posta: ${email}${categoryLine}\n\n${message}`,
     html: `
       <p><strong>Ad:</strong> ${safeName}</p>
       <p><strong>E-posta:</strong> <a href="mailto:${safeEmail}">${safeEmail}</a></p>
+      ${kind === "feedback" && category ? `<p><strong>Konu:</strong> ${escapeHtml(categoryLabels[category])}</p>` : ""}
       <p><strong>Mesaj:</strong></p>
       <p>${safeMessage}</p>
     `,

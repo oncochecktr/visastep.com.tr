@@ -9,7 +9,9 @@
     "currentFees": "Current fees",
     "faq": "FAQ",
     "blog": "Blog",
+    "petitionCenter": "Petition Center",
     "contact": "Contact",
+    "feedback": "Feedback",
     "apply": "Apply"
   },
   "a11y": {
@@ -57,6 +59,12 @@
       "Make decisions on behalf of authorities",
       "Create false or misleading documents"
     ]
+  },
+  "dilekcePromo": {
+    "badge": "Free",
+    "title": "Petition Center",
+    "body": "Tourism, business, family visits and more — build a consulate-style letter, view samples, download PDF.",
+    "cta": "Create a letter →"
   },
   "trustStrip": {
     "ariaLabel": "Operations summary",
@@ -219,6 +227,7 @@
     "ctaPrimary": "Start online form",
     "ctaSecondary": "See application types",
     "ctaCurrentFees": "Current fees",
+    "ctaPetitionCenter": "Free petition letter",
     "ctaFileReview": "Short file review",
     "valuePropDisclosureTitle": "How this process helps you",
     "highlightsLabel": "What's included",
@@ -571,6 +580,37 @@
       }
     ]
   },
+  "productFeedback": {
+    "badge": "We listen",
+    "title": "Suggestions & feedback",
+    "subtitle": "For «we'd love to see this» — help shape the platform.",
+    "body": "Tell us about a new country, document template, tool idea, or an issue you hit. We read every message.",
+    "ideasTitle": "Common requests",
+    "ideas": [
+      "Another country / visa type",
+      "New letter or document template",
+      "Fee or centre info update",
+      "Missing field or bug in a form",
+      "Clearer Turkish / English copy"
+    ],
+    "form": {
+      "categoryLabel": "Topic",
+      "categories": {
+        "suggestion": "Suggestion",
+        "complaint": "Complaint",
+        "other": "Other"
+      },
+      "nameLabel": "Full name",
+      "emailLabel": "Email",
+      "messageLabel": "Your message",
+      "messagePlaceholder": "e.g. We'd love to see: employer leave letter for Germany…",
+      "submit": "Send",
+      "sending": "Sending…",
+      "success": "Thank you — we received your message.",
+      "error": "Could not send. You can also use the contact section below.",
+      "requiredNote": "Name, email, and message are required."
+    }
+  },
   "contact": {
     "title": "Contact",
     "body": "Write to us — we reply within one business day.",
@@ -602,7 +642,8 @@
       { "label": "Schengen guide", "href": "/#kontrol-listesi" },
       { "label": "US DS-160", "href": "/abd-ds160-formu" },
       { "label": "Official application centres", "href": "/#resmi-kaynaklar" },
-      { "label": "Fee information", "href": "/guncel-harclar" }
+      { "label": "Fee information", "href": "/guncel-harclar" },
+      { "label": "Petition Center (free)", "href": "/dilekce-merkezi/olustur" }
     ]
   }
 }

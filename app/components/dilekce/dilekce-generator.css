@@ -1,0 +1,57 @@
+.dilekce-generator-root {
+  box-sizing: border-box;
+}
+
+@media print {
+  header,
+  footer,
+  .dilekce-gen-sidebar,
+  .dilekce-gen-toolbar,
+  .dilekce-gen-mobile-bar {
+    display: none !important;
+  }
+
+  #icerik,
+  main {
+    padding: 0 !important;
+    max-width: none !important;
+    overflow: visible !important;
+  }
+
+  .dilekce-generator-root {
+    display: block !important;
+    min-height: auto !important;
+    max-width: none !important;
+  }
+
+  .dilekce-gen-preview-wrap {
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: white !important;
+  }
+
+  .dilekce-gen-doc {
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .dilekce-gen-doc > div {
+    box-shadow: none !important;
+    border: none !important;
+    max-width: none !important;
+  }
+
+  .dilekce-gen-doc .min-h-\[min\(600px\,70vh\)\] {
+    min-height: auto !important;
+    padding: 1.5cm 2cm !important;
+  }
+
+  .dilekce-letterhead-placeholder {
+    display: none !important;
+  }
+
+  article.dilekce-own-letterhead-paper {
+    padding-top: 3.2cm;
+  }
+}
