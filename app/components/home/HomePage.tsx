@@ -15,6 +15,7 @@ import { BlogPreviewSection } from "./BlogPreviewSection";
 import { CommonMistakes } from "./CommonMistakes";
 import { DilekcePromoStrip } from "./DilekcePromoStrip";
 import { DocumentChecklist } from "./DocumentChecklist";
+import { FaqSection } from "./FaqSection";
 import { HomeOnboardingTour } from "./HomeOnboardingTour";
 import { HeroTicker } from "./HeroTicker";
 import { HeroSection } from "./HeroSection";
@@ -26,8 +27,6 @@ import { PricingSection } from "./PricingSection";
 import { ProcessFlow } from "./ProcessFlow";
 import { TestimonialsStrip } from "./TestimonialsStrip";
 import { TransparencyStrip } from "./TransparencyStrip";
-import { homeHeadingClass, homeSectionClass, homeSectionInnerClass, homeSubheadingClass } from "./home-styles";
-
 export function HomePage({
   latestPosts = [],
   feeRecords = [],
@@ -100,34 +99,7 @@ export function HomePage({
 
       <PricingSection copy={t.pricing} />
 
-      <section id="sss" className={`${homeSectionClass} border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/50`}>
-        <div className={`${homeSectionInnerClass} max-w-3xl`}>
-          <h2 className={homeHeadingClass}>{t.faq.title}</h2>
-          {t.faq.subtitle ? <p className={homeSubheadingClass}>{t.faq.subtitle}</p> : null}
-          <div className="mt-8 divide-y divide-slate-200 rounded-xl border border-slate-200/90 bg-white shadow-sm shadow-slate-900/[0.03] dark:divide-slate-700 dark:border-slate-700 dark:bg-slate-900">
-            {t.faq.items.map((item) => (
-              <details key={item.q} className="group px-5 py-4">
-                <summary className="cursor-pointer list-none font-medium text-navy-900 marker:content-none dark:text-slate-100 [&::-webkit-details-marker]:hidden">
-                  <span className="flex items-start justify-between gap-3">
-                    <span>{item.q}</span>
-                    <svg
-                      className="mt-1 h-4 w-4 shrink-0 text-slate-400 transition group-open:rotate-180 dark:text-slate-500"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      aria-hidden
-                    >
-                      <path d="M4 6l4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </span>
-                </summary>
-                <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{item.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <FaqSection copy={t.faq} />
 
       <ProductFeedbackSection copy={t.productFeedback} />
 

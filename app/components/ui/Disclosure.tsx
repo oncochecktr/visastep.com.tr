@@ -27,8 +27,10 @@ type DisclosureProps = {
 };
 
 export function Disclosure({ summary, children, className = "", panelClassName = "", defaultOpen }: DisclosureProps) {
+  const openProps = defaultOpen === undefined ? {} : { open: defaultOpen };
+
   return (
-    <details className={`group ${className}`} open={defaultOpen}>
+    <details className={`group ${className}`} {...openProps}>
       <summary className={summaryClassName}>
         <span className="flex items-start justify-between gap-3 py-0.5">
           <span className="text-sm leading-snug">{summary}</span>

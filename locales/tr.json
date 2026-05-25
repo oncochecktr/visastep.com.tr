@@ -116,7 +116,7 @@
   },
   "operationalHelpers": {
     "title": "Pratik örnekler",
-    "subtitle": "Sık sorulan belge ve form konuları — detayları açarak okuyun.",
+    "subtitle": "Form, belge ve randevu örnekleri — soruya tıklayarak açın.",
     "items": [
       {
         "title": "Şirket yazısı nasıl olmalı?",
@@ -567,7 +567,7 @@
   },
   "faq": {
     "title": "Sık sorulanlar",
-    "subtitle": "Form, belge ve randevu hazırlığında en çok karşılaşılan konular — ülkeye göre değişebilir; güncel listeyi başvuru merkezinden doğrulayın.",
+    "subtitle": "Form, belge ve randevu hazırlığında en çok karşılaşılan konular — ülkeye göre değişebilir; güncel listeyi başvuru merkezinden doğrulayın. Soruya tıklayarak cevabı açın.",
     "items": [
       {
         "q": "Biyometrik fotoğraf kaç aylık olmalı?",
