@@ -36,14 +36,56 @@ export function downloadSubmissionJson(sub: StoredSubmission): void {
   URL.revokeObjectURL(url);
 }
 
+function printSummaryViaIframe(html: string): void {
+  const iframe = document.createElement("iframe");
+  iframe.setAttribute("title", "VisaStep — yazdır");
+  iframe.setAttribute(
+    "style",
+    "position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;background:#fff",
+  );
+  document.body.appendChild(iframe);
+
+  const runPrint = () => {
+    try {
+      iframe.contentWindow?.focus();
+      iframe.contentWindow?.print();
+    } finally {
+      window.setTimeout(() => iframe.remove(), 1500);
+    }
+  };
+
+  const doc = iframe.contentDocument ?? iframe.contentWindow?.document;
+  if (!doc) {
+    iframe.remove();
+    return;
+  }
+  doc.open();
+  doc.write(html);
+  doc.close();
+  iframe.onload = () => window.setTimeout(runPrint, 350);
+  window.setTimeout(runPrint, 800);
+}
+
 export function openSummaryPrintView(sub: StoredSubmission, labels: SummarySectionLabels): void {
-  const html = buildSummaryHtml(sub.payload, labels, sub.id);
-  const win = window.open("", "_blank", "noopener,noreferrer");
-  if (!win) return;
-  win.document.write(html);
-  win.document.close();
-  win.focus();
-  win.setTimeout(() => win.print(), 400);
+  const html = buildSummaryHtml(sub.payload, labels, sub.id, { autoPrint: true });
+  const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+
+  // noopener kullanılmaz — aksi halde document.write çalışmaz, about:blank kalır
+  const win = window.open(url, "_blank");
+  if (!win) {
+    URL.revokeObjectURL(url);
+    printSummaryViaIframe(html);
+    return;
+  }
+
+  const revoke = () => URL.revokeObjectURL(url);
+  try {
+    win.addEventListener("load", revoke, { once: true });
+  } catch {
+    /* cross-origin blob — load event parent'ta olmayabilir */
+  }
+  window.setTimeout(revoke, 120_000);
 }
 
 type WhatsAppLabels = Parameters<typeof buildWhatsAppApplicationMessage>[1];

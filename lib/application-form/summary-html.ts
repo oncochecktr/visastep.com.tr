@@ -89,10 +89,16 @@ function renderSection(
     </section>`;
 }
 
+export type BuildSummaryHtmlOptions = {
+  /** Yazdırma penceresinde yükleme sonrası print() çağır */
+  autoPrint?: boolean;
+};
+
 export function buildSummaryHtml(
   payload: ApplicationExport,
   labels: SummarySectionLabels,
   submissionId?: string,
+  options?: BuildSummaryHtmlOptions,
 ): string {
   const { meta, applicant } = payload;
   const flowLabel =
@@ -158,6 +164,11 @@ export function buildSummaryHtml(
     <p>Bu belge VisaStep başvuru formundan oluşturulmuştur. Resmi konsolosluk formu değildir.</p>
   </footer>
   <script type="application/vnd.visastep.export+json" class="vs-no-print" aria-hidden="true">${embeddedJson}</script>
+  ${
+    options?.autoPrint
+      ? `<script class="vs-no-print">window.addEventListener("load",function(){setTimeout(function(){window.print()},350)});</script>`
+      : ""
+  }
 </body>
 </html>`;
 }
