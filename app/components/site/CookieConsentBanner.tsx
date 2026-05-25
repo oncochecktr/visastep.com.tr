@@ -5,11 +5,13 @@ import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { hasCookieConsent, persistCookieConsent, subscribeCookieConsent } from "@/lib/cookie-consent";
 import { homeCopy, type Locale } from "@/lib/locales/home";
 import { readLocale, subscribeLocale } from "@/lib/visastep-prefs";
+import { readHomeTourActive, subscribeHomeTourActive } from "@/lib/visastep-onboarding";
 
 export function CookieConsentBanner() {
   const [mounted, setMounted] = useState(false);
   const locale = useSyncExternalStore(subscribeLocale, readLocale, () => "tr" as Locale);
   const consented = useSyncExternalStore(subscribeCookieConsent, hasCookieConsent, () => false);
+  const tourActive = useSyncExternalStore(subscribeHomeTourActive, readHomeTourActive, () => false);
 
   useEffect(() => {
     setMounted(true);
@@ -25,10 +27,11 @@ export function CookieConsentBanner() {
     persistCookieConsent("all");
   }, []);
 
-  if (!mounted || consented) return null;
+  if (!mounted || consented || tourActive) return null;
 
   return (
     <div
+      id="cookie-consent-banner"
       role="dialog"
       aria-labelledby="cookie-consent-title"
       aria-describedby="cookie-consent-desc"

@@ -83,6 +83,12 @@ button {
   }
 }
 
+/* Ana sayfa spotlight turu — mobilde alt/üst kesilmesin */
+.tour-spotlight-target {
+  scroll-margin-top: max(4.5rem, env(safe-area-inset-top, 0px));
+  scroll-margin-bottom: max(6.5rem, calc(env(safe-area-inset-bottom, 0px) + 5.5rem));
+}
+
 @keyframes hero-ticker-scroll {
   from {
     transform: translateX(0);
