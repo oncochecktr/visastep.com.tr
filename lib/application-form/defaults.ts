@@ -169,6 +169,7 @@ export function emptyApplicationForm(): ApplicationFormData {
       travelExpensesSponsorDetails: "",
       subsistenceMeans: "",
       subsistenceMeansOther: "",
+      schengenTravelPlanNeedsHelp: "",
       destinationCountry: "",
       arrivalDate: "",
       departureDate: "",

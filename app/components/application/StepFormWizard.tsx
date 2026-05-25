@@ -64,7 +64,9 @@ import { UsAdditionalPointOfContactStep } from "./UsAdditionalPointOfContactStep
 import { UsCrewVisaStep } from "./UsCrewVisaStep";
 import { UsSevisStep } from "./UsSevisStep";
 import { UsTravelStep } from "./UsTravelStep";
+import { FormHelpNudge } from "./FormHelpNudge";
 import { FormReassuranceBanner } from "./FormReassuranceBanner";
+import { FormSaveToast } from "./FormSaveToast";
 import { FormValidationSummary } from "./FormValidationSummary";
 import { isMinorApplicant } from "@/lib/application-form/age";
 
@@ -78,6 +80,8 @@ const FORM_SHELL_CLASS =
 const FORM_GRID_CLASS = "grid min-w-0 gap-4 sm:grid-cols-2 lg:gap-x-8 lg:gap-y-5";
 const FORM_GRID_FULL_CLASS = "sm:col-span-2";
 const FORM_CARD_PADDING = "p-5 sm:p-8 lg:p-10";
+
+const SCHENGEN_HELP_NUDGE_STEPS: FormStepId[] = ["address", "profession", "travel", "education"];
 
 export function StepFormWizard({ formFlow }: StepFormWizardProps) {
   const searchParams = useSearchParams();
@@ -268,9 +272,13 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
   const [data, setData] = useState<ApplicationFormData>(emptyApplicationForm);
   const [hydrated, setHydrated] = useState(false);
   const [savedFlash, setSavedFlash] = useState(false);
+  const [stepScrollHint, setStepScrollHint] = useState(false);
   const [stepError, setStepError] = useState<string | null>(null);
   const [submitStatus, setSubmitStatus] = useState<string | null>(null);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const saveFlashTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const stepScrollHintTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const formStepRef = useRef<HTMLDivElement>(null);
 
   const activeUsVisaPurposeKey = useMemo(() => {
     const fromForm = data.travel.usVisaPurposeKey.trim();
@@ -375,11 +383,22 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
         storageKey,
       );
       setSavedFlash(true);
-      const flashTimer = setTimeout(() => setSavedFlash(false), 2000);
-      return () => clearTimeout(flashTimer);
+      if (saveFlashTimer.current) clearTimeout(saveFlashTimer.current);
+      saveFlashTimer.current = setTimeout(() => setSavedFlash(false), 2200);
     },
     [storageKey],
   );
+
+  const scrollToFormTop = useCallback(() => {
+    formStepRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (saveFlashTimer.current) clearTimeout(saveFlashTimer.current);
+      if (stepScrollHintTimer.current) clearTimeout(stepScrollHintTimer.current);
+    };
+  }, []);
 
   const updateField = useCallback(
     <S extends keyof ApplicationFormData, K extends keyof ApplicationFormData[S]>(
@@ -393,7 +412,7 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
           [section]: { ...prev[section], [key]: value },
         };
         if (saveTimer.current) clearTimeout(saveTimer.current);
-        saveTimer.current = setTimeout(() => persist(next, step), 400);
+        saveTimer.current = setTimeout(() => persist(next, step), 900);
         return next;
       });
       setStepError(null);
@@ -476,7 +495,7 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
           },
         };
         if (saveTimer.current) clearTimeout(saveTimer.current);
-        saveTimer.current = setTimeout(() => persist(next, step), 400);
+        saveTimer.current = setTimeout(() => persist(next, step), 900);
         return next;
       });
       setStepError(null);
@@ -499,7 +518,7 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
           },
         };
         if (saveTimer.current) clearTimeout(saveTimer.current);
-        saveTimer.current = setTimeout(() => persist(next, step), 400);
+        saveTimer.current = setTimeout(() => persist(next, step), 900);
         return next;
       });
       setStepError(null);
@@ -524,7 +543,7 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
           },
         };
         if (saveTimer.current) clearTimeout(saveTimer.current);
-        saveTimer.current = setTimeout(() => persist(next, step), 400);
+        saveTimer.current = setTimeout(() => persist(next, step), 900);
         return next;
       });
       setStepError(null);
@@ -550,7 +569,38 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
           },
         };
         if (saveTimer.current) clearTimeout(saveTimer.current);
-        saveTimer.current = setTimeout(() => persist(next, step), 400);
+        saveTimer.current = setTimeout(() => persist(next, step), 900);
+        return next;
+      });
+      setStepError(null);
+    },
+    [persist, step],
+  );
+
+  const updateSchengenTravelPlanNeedsHelp = useCallback(
+    (value: string) => {
+      setData((prev) => {
+        const next = {
+          ...prev,
+          travel: {
+            ...prev.travel,
+            schengenTravelPlanNeedsHelp: value,
+            ...(value === "yes"
+              ? {
+                  arrivalDate: "",
+                  departureDate: "",
+                  invitingHotelOrAccommodation: "",
+                  invitingPersonLastName: "",
+                  invitingPersonFirstName: "",
+                  invitingPostalAddress: "",
+                  invitingEmail: "",
+                  invitingPhone: "",
+                }
+              : {}),
+          },
+        };
+        if (saveTimer.current) clearTimeout(saveTimer.current);
+        saveTimer.current = setTimeout(() => persist(next, step), 900);
         return next;
       });
       setStepError(null);
@@ -585,7 +635,7 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
           },
         };
         if (saveTimer.current) clearTimeout(saveTimer.current);
-        saveTimer.current = setTimeout(() => persist(next, step), 400);
+        saveTimer.current = setTimeout(() => persist(next, step), 900);
         return next;
       });
       setStepError(null);
@@ -605,7 +655,7 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
           },
         };
         if (saveTimer.current) clearTimeout(saveTimer.current);
-        saveTimer.current = setTimeout(() => persist(next, step), 400);
+        saveTimer.current = setTimeout(() => persist(next, step), 900);
         return next;
       });
       setStepError(null);
@@ -633,7 +683,7 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
           },
         };
         if (saveTimer.current) clearTimeout(saveTimer.current);
-        saveTimer.current = setTimeout(() => persist(next, step), 400);
+        saveTimer.current = setTimeout(() => persist(next, step), 900);
         return next;
       });
       setStepError(null);
@@ -649,7 +699,7 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
           address: { ...prev.address, socialMediaAccounts: accounts },
         };
         if (saveTimer.current) clearTimeout(saveTimer.current);
-        saveTimer.current = setTimeout(() => persist(next, step), 400);
+        saveTimer.current = setTimeout(() => persist(next, step), 900);
         return next;
       });
       setStepError(null);
@@ -665,10 +715,16 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
   const requiredErrorMessage = isSchengenFlow ? t.guided.errorRequired : t.errors.required;
   const stepErrorMessage = isSchengenFlow ? t.guided.errorRequired : t.errors.step;
 
-  const goStep = (index: number) => {
+  const goStep = (index: number, options?: { showScrollHint?: boolean }) => {
     setStep(index);
     persist(data, index);
     setStepError(null);
+    requestAnimationFrame(() => scrollToFormTop());
+    if (options?.showScrollHint && typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches) {
+      setStepScrollHint(true);
+      if (stepScrollHintTimer.current) clearTimeout(stepScrollHintTimer.current);
+      stepScrollHintTimer.current = setTimeout(() => setStepScrollHint(false), 4500);
+    }
   };
 
   const handleNext = () => {
@@ -677,11 +733,11 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
       setStepError(stepErrorMessage);
       return;
     }
-    if (step < stepIds.length - 1) goStep(step + 1);
+    if (step < stepIds.length - 1) goStep(step + 1, { showScrollHint: true });
   };
 
   const handleBack = () => {
-    if (step > 0) goStep(step - 1);
+    if (step > 0) goStep(step - 1, { showScrollHint: true });
   };
 
   const handleSubmit = async () => {
@@ -783,12 +839,6 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
           </Link>
         </div>
 
-        {savedFlash ? (
-          <p className="mt-3 text-xs font-medium text-emerald-600 dark:text-emerald-400" role="status">
-            {t.savedHint}
-          </p>
-        ) : null}
-
         <nav className="mt-8 lg:mt-10" aria-label={t.title}>
           <ol
             className={`grid gap-2 sm:gap-2.5 lg:gap-3 ${
@@ -822,10 +872,28 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
         </nav>
 
         <div
-          className={`mt-8 min-w-0 overflow-x-hidden lg:mt-10 ${FORM_CARD_PADDING} ${
+          ref={formStepRef}
+          className={`mt-8 min-w-0 scroll-mt-24 overflow-x-hidden lg:mt-10 ${FORM_CARD_PADDING} ${
             isSchengenFlow ? FORM_CARD_SCHENGEN_CLASS : FORM_CARD_CLASS
           }`}
         >
+          {stepScrollHint ? (
+            <p
+              className="mb-4 rounded-lg border border-sky-200/80 bg-sky-50/90 px-3.5 py-2.5 text-sm font-medium text-sky-900 dark:border-sky-800/60 dark:bg-sky-950/40 dark:text-sky-200"
+              role="status"
+            >
+              {t.stepScrollHint}
+            </p>
+          ) : null}
+
+          {isSchengenFlow && SCHENGEN_HELP_NUDGE_STEPS.includes(currentStepId) ? (
+            <FormHelpNudge
+              className="mb-5"
+              message={t.helpNudge.message}
+              ctaLabel={t.helpNudge.cta}
+              ctaHref={whatsappHref(t.helpNudge.whatsappMessage)}
+            />
+          ) : null}
           {isUsFlow || isSchengenFlow ? (
             <FormGuidedProgress
               step={step}
@@ -2235,6 +2303,22 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
                     options={schengenRequestedEntriesOptions}
                     required
                   />
+                  <RadioYesNoField
+                    id="schengenTravelPlanNeedsHelp"
+                    label={t.fields.schengenTravelPlanNeedsHelp}
+                    value={data.travel.schengenTravelPlanNeedsHelp}
+                    onChange={updateSchengenTravelPlanNeedsHelp}
+                    yesLabel={t.options.travelPlanNeedsHelp}
+                    noLabel={t.options.travelPlanKnown}
+                    required
+                  />
+                  {data.travel.schengenTravelPlanNeedsHelp === "yes" ? (
+                    <div className={FORM_GRID_FULL_CLASS}>
+                      <FormReassuranceBanner>{t.reassurance.travelPlanNeedsHelp}</FormReassuranceBanner>
+                    </div>
+                  ) : null}
+                  {data.travel.schengenTravelPlanNeedsHelp !== "yes" ? (
+                    <>
                   <DateMaskField
                     id="arrivalDate"
                     label={t.fields.schengenArrivalDate}
@@ -2251,6 +2335,8 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
                     hint={gh.travelDate}
                     required
                   />
+                    </>
+                  ) : null}
                   <RadioYesNoField
                     id="schengenFingerprintsTakenBefore"
                     fieldNumber={28}
@@ -2317,7 +2403,8 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
                       />
                     </>
                   ) : null}
-                  {data.travel.schengenPurposeKey !== "turistik" ? (
+                  {data.travel.schengenTravelPlanNeedsHelp !== "yes" &&
+                  (data.travel.schengenPurposeKey !== "turistik" ? (
                     <div className="sm:col-span-2 border-t border-slate-200 pt-4 dark:border-slate-700">
                       <FormField
                         id="schengenInvitingType"
@@ -2343,8 +2430,9 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
                         required
                       />
                     </div>
-                  )}
-                  {data.travel.schengenPurposeKey !== "turistik" &&
+                  ))}
+                  {data.travel.schengenTravelPlanNeedsHelp !== "yes" &&
+                  data.travel.schengenPurposeKey !== "turistik" &&
                   data.travel.schengenInvitingType === "person" ? (
                     <>
                       <FormField
@@ -2363,7 +2451,8 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
                       />
                     </>
                   ) : null}
-                  {data.travel.schengenPurposeKey !== "turistik" &&
+                  {data.travel.schengenTravelPlanNeedsHelp !== "yes" &&
+                  data.travel.schengenPurposeKey !== "turistik" &&
                   data.travel.schengenInvitingType === "hotel" ? (
                     <div className="sm:col-span-2">
                       <FormField
@@ -2377,9 +2466,10 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
                       />
                     </div>
                   ) : null}
-                  {data.travel.schengenPurposeKey === "turistik" ||
+                  {data.travel.schengenTravelPlanNeedsHelp !== "yes" &&
+                  (data.travel.schengenPurposeKey === "turistik" ||
                   data.travel.schengenInvitingType === "person" ||
-                  data.travel.schengenInvitingType === "hotel" ? (
+                  data.travel.schengenInvitingType === "hotel") ? (
                     <>
                       {data.travel.schengenInvitingType === "person" ? (
                         <div className="sm:col-span-2">
@@ -2711,6 +2801,8 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
           </div>
         </div>
       </div>
+
+      <FormSaveToast visible={savedFlash} label={t.savedHint} />
     </SiteLayout>
   );
 }

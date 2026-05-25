@@ -260,6 +260,8 @@ export type TravelInfo = {
   subsistenceMeans: string;
   /** Schengen 32: geçim kaynağı — diğer açıklama */
   subsistenceMeansOther: string;
+  /** Schengen: tarih/konaklama henüz net değil — yardım istiyorum (yes | no) */
+  schengenTravelPlanNeedsHelp: string;
   destinationCountry: string;
   arrivalDate: string;
   departureDate: string;

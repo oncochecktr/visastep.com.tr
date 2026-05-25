@@ -10,14 +10,12 @@ import {
   homeSectionClass,
   homeSectionInnerClass,
   homeSubheadingClass,
+  proHomeSelectClass,
 } from "./home-styles";
 
 type Props = {
   copy: HomeCopy["applicationTypes"];
 };
-
-const selectClass =
-  "mt-4 w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-navy-900 focus:outline-none focus:ring-1 focus:ring-navy-900 dark:border-slate-600 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-sky-500 dark:focus:ring-sky-500";
 
 function buildHref(base: string, paramName: string, value: string): string {
   const sep = base.includes("?") ? "&" : "?";
@@ -64,7 +62,7 @@ export function ApplicationTypeCards({ copy }: Props) {
               name="seyahat_amaci"
               value={usPurpose}
               onChange={(e) => setUsPurpose(e.target.value)}
-              className={selectClass}
+              className={proHomeSelectClass}
             >
               <option value="" disabled>
                 {copy.purposePlaceholder}
@@ -118,7 +116,7 @@ export function ApplicationTypeCards({ copy }: Props) {
               name="schengen_amac"
               value={schengenPurpose}
               onChange={(e) => setSchengenPurpose(e.target.value)}
-              className={selectClass}
+              className={proHomeSelectClass}
             >
               <option value="" disabled>
                 {copy.purposePlaceholder}

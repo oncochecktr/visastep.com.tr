@@ -29,7 +29,13 @@
     "officialNote": "Official sources should be verified separately.",
     "platformNote": "VisaStep is not an official application centre. It helps simplify preparation and the operations process."
   },
-  "savedHint": "Auto-saved",
+  "savedHint": "Draft saved",
+  "stepScrollHint": "You moved to a new step — continue filling from the top of the form.",
+  "helpNudge": {
+    "message": "Feeling unsure? If you are not sure what to enter, we can help.",
+    "cta": "Get help on WhatsApp",
+    "whatsappMessage": "Hello, I need help with the application form."
+  },
   "clearDraft": "Clear draft",
   "backHome": "Home",
   "steps": {
@@ -312,6 +318,7 @@
     "schengenOtherDestinationMemberStatesPlaceholder": "Separate multiple countries with commas.",
     "schengenFirstEntryMemberState": "Member State where you will first enter",
     "schengenRequestedEntries": "Number of entries requested",
+    "schengenTravelPlanNeedsHelp": "Travel dates and accommodation",
     "schengenArrivalDate": "Intended date of arrival for the first stay in the Schengen area",
     "schengenDepartureDate": "Intended date of departure from the Schengen area after the first stay",
     "schengenFingerprintsTakenBefore": "Were fingerprints collected previously for a Schengen visa application?",
@@ -608,6 +615,8 @@
   "options": {
     "yes": "Yes",
     "no": "No",
+    "travelPlanKnown": "I know my dates and accommodation / I will enter them",
+    "travelPlanNeedsHelp": "Not sure yet — I would like help from you",
     "select": "Select",
     "genderFemale": "Female",
     "genderMale": "Male",
@@ -824,6 +833,7 @@
     "formStart": "You can complete your information in about 10–15 minutes at your own pace. If we find missing or inconsistent details during review, we will contact you to clarify. Before anything is finalized, you will confirm the summary.",
     "previousUsTravel": "If you do not remember exact dates, approximate information is fine. We can refine details together at the final review.",
     "travel": "If your travel plans are not final yet, estimated dates and length of stay are acceptable.",
+    "travelPlanNeedsHelp": "No problem. We can clarify travel dates and accommodation together — you can fill the other fields for now.",
     "workEducation": "Fields you are unsure about can be completed together during the final review.",
     "family": "“Do not know” options on DS-160 are normal for parents or spouse details and can be updated later.",
     "security": "Most applicants answer No to all security questions. If you are unsure or have a past incident, add a short note—we can clarify during final review.",

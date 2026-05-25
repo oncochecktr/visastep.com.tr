@@ -29,7 +29,13 @@
     "officialNote": "Resmi kaynaklar ayrıca doğrulanmalıdır.",
     "platformNote": "VisaStep resmi başvuru merkezi değildir. Başvuru hazırlık ve operasyon sürecini sadeleştirmeye yardımcı olur."
   },
-  "savedHint": "Otomatik kaydedildi",
+  "savedHint": "Taslak kaydedildi",
+  "stepScrollHint": "Yeni adıma geçtiniz — formun üstünden doldurmaya devam edebilirsiniz.",
+  "helpNudge": {
+    "message": "Kararsız mı kaldınız? Ne yazacağınızı bilmiyorsanız size yardımda bulunalım.",
+    "cta": "WhatsApp ile yardım al",
+    "whatsappMessage": "Merhaba, başvuru formunda yardıma ihtiyacım var."
+  },
   "clearDraft": "Taslağı sil",
   "backHome": "Ana sayfa",
   "steps": {
@@ -312,6 +318,7 @@
     "schengenOtherDestinationMemberStatesPlaceholder": "Birden fazla ülke varsa virgülle ayırarak yazabilirsiniz.",
     "schengenFirstEntryMemberState": "İlk giriş yapacağınız üye ülke",
     "schengenRequestedEntries": "Talep edilen giriş sayısı",
+    "schengenTravelPlanNeedsHelp": "Seyahat tarihleri ve konaklama",
     "schengenArrivalDate": "Schengen alanında ilk kalmaya başlayacağınız geliş için öngörülen geliş tarihi",
     "schengenDepartureDate": "İlk kalıştan sonra Schengen alanından öngörülen çıkış tarihi",
     "schengenFingerprintsTakenBefore": "Schengen vizesi talebinde daha önce parmak iziniz alındı mı?",
@@ -607,6 +614,8 @@
   "options": {
     "yes": "Evet",
     "no": "Hayır",
+    "travelPlanKnown": "Tarihlerimi ve konaklamayı biliyorum / gireceğim",
+    "travelPlanNeedsHelp": "Henüz bilmiyorum veya kararsızım — sizden yardım almak istiyorum",
     "select": "Seçin",
     "genderFemale": "Kadın",
     "genderMale": "Erkek",
@@ -823,6 +832,7 @@
     "formStart": "Bilgilerinizi yaklaşık 10–15 dakikada, rahat bir şekilde girebilirsiniz. Form kontrolü sırasında eksik veya tutarsız bir bilgi tespit edilirse, düzenlenmesi için sizinle tekrar iletişime geçilir. Son kontrol aşamasında bilgileriniz sizin onayınızla birlikte ilerletilir.",
     "previousUsTravel": "Tam hatırlamadığınız tarih veya ayrıntılar için yaklaşık bilgi girmeniz yeterlidir. Son kontrolde birlikte netleştirebilirsiniz.",
     "travel": "Seyahat planınız henüz net değilse tahmini tarih ve süre girebilirsiniz.",
+    "travelPlanNeedsHelp": "Sorun değil. Seyahat tarihleri ve konaklama bilgilerini birlikte netleştirebiliriz; şimdilik diğer alanları doldurmanız yeterli.",
     "workEducation": "Eksik kalan veya emin olmadığınız alanlar son kontrol aşamasında birlikte düzenlenebilir.",
     "family": "Ebeveyn veya eş bilgilerinde «Bilmiyorum» seçenekleri DS-160 ile uyumludur; sonradan tamamlanabilir.",
     "security": "Çoğu başvuruda tüm güvenlik sorularına «Hayır» yanıtı verilir. Emin değilseniz veya geçmişte bir olay varsa kısa not yazın; son kontrolde birlikte netleştiririz.",

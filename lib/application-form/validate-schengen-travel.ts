@@ -16,17 +16,29 @@ function schengenInvitingType(data: ApplicationFormData): string {
   return data.travel.schengenInvitingType;
 }
 
+const DATE_KEYS = ["arrivalDate", "departureDate"] as const;
+
 export function validateSchengenTravelStep(data: ApplicationFormData): string[] {
   const t = data.travel;
+  const needsHelp = t.schengenTravelPlanNeedsHelp === "yes";
   const isTuristik = t.schengenPurposeKey === "turistik";
   const invitingType = schengenInvitingType(data);
-  const missing: string[] = TRAVEL_REQUIRED.filter((key) => !t[key].trim());
+  const missing: string[] = [];
+
+  if (!t.schengenTravelPlanNeedsHelp.trim()) {
+    missing.push("schengenTravelPlanNeedsHelp");
+  }
+
+  for (const key of TRAVEL_REQUIRED) {
+    if (needsHelp && (DATE_KEYS as readonly string[]).includes(key)) continue;
+    if (!t[key].trim()) missing.push(key);
+  }
 
   if (t.schengenPurposeKey === "diger" && !t.schengenPurposeOther.trim()) {
     missing.push("schengenPurposeOther");
   }
 
-  if (!isTuristik && !t.schengenInvitingType.trim()) {
+  if (!isTuristik && !needsHelp && !t.schengenInvitingType.trim()) {
     missing.push("schengenInvitingType");
   }
 
@@ -42,18 +54,20 @@ export function validateSchengenTravelStep(data: ApplicationFormData): string[] 
     }
   }
 
-  if (invitingType === "person") {
-    if (!t.invitingPersonLastName.trim()) missing.push("invitingPersonLastName");
-    if (!t.invitingPersonFirstName.trim()) missing.push("invitingPersonFirstName");
-  } else if (invitingType === "hotel") {
-    if (!t.invitingHotelOrAccommodation.trim()) missing.push("invitingHotelOrAccommodation");
-  }
+  if (!needsHelp) {
+    if (invitingType === "person") {
+      if (!t.invitingPersonLastName.trim()) missing.push("invitingPersonLastName");
+      if (!t.invitingPersonFirstName.trim()) missing.push("invitingPersonFirstName");
+    } else if (invitingType === "hotel") {
+      if (!t.invitingHotelOrAccommodation.trim()) missing.push("invitingHotelOrAccommodation");
+    }
 
-  if (invitingType === "person") {
-    if (!t.invitingPostalAddress.trim()) missing.push("invitingPostalAddress");
-    if (!t.invitingPhone.trim()) missing.push("invitingPhone");
-  } else if (invitingType === "hotel") {
-    if (!t.invitingPhone.trim()) missing.push("invitingPhone");
+    if (invitingType === "person") {
+      if (!t.invitingPostalAddress.trim()) missing.push("invitingPostalAddress");
+      if (!t.invitingPhone.trim()) missing.push("invitingPhone");
+    } else if (invitingType === "hotel") {
+      if (!t.invitingPhone.trim()) missing.push("invitingPhone");
+    }
   }
 
   if (!isTuristik) {

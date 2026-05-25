@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { HomeCopy } from "@/lib/locales/home";
+import { proHomeSelectClass } from "./home-styles";
 import { ChecklistContextNote } from "./ChecklistContextNote";
 import { ChecklistOfficialSources } from "./ChecklistOfficialSources";
 import { IconCheck } from "./HomeIcons";
@@ -12,9 +13,6 @@ type SchengenCategoryKey = keyof NonNullable<ChecklistCopy["schengen"]>["categor
 type SchengenCountryKey = keyof NonNullable<ChecklistCopy["schengen"]>["countries"];
 
 type Region = "us" | "schengen";
-
-const checklistSelectClass =
-  "mt-2 w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-navy-900 focus:outline-none focus:ring-1 focus:ring-navy-900 dark:border-slate-600 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-sky-500 dark:focus:ring-sky-500";
 
 function ChecklistOfficialSourcesBlock({ copy }: { copy: ChecklistCopy }) {
   const sources = copy.officialSources;
@@ -286,7 +284,7 @@ function SchengenChecklistPanel({ copy }: { copy: ChecklistCopy }) {
             id={countrySelectId}
             value={country}
             onChange={(e) => setCountry(e.target.value as SchengenCountryKey)}
-            className={checklistSelectClass}
+            className={proHomeSelectClass}
           >
             {countryKeys.map((key) => (
               <option key={key} value={key}>
@@ -309,7 +307,7 @@ function SchengenChecklistPanel({ copy }: { copy: ChecklistCopy }) {
             id={categorySelectId}
             value={category}
             onChange={(e) => setCategory(e.target.value as SchengenCategoryKey)}
-            className={checklistSelectClass}
+            className={proHomeSelectClass}
           >
             {categoryKeys.map((key) => {
               const cat = schengen.categories[key];
@@ -457,7 +455,7 @@ function UsChecklistPanel({ copy }: { copy: ChecklistCopy }) {
             id={visaTypeSelectId}
             value={visaType}
             onChange={(e) => setVisaType(e.target.value as UsTypeKey)}
-            className={checklistSelectClass}
+            className={proHomeSelectClass}
           >
             {typeKeys.map((key) => (
               <option key={key} value={key}>
