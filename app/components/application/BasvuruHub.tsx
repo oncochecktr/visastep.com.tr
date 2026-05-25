@@ -46,6 +46,14 @@ export function BasvuruHub() {
               ))}
             </ul>
             <p className="mt-4 text-sm leading-relaxed text-sky-950/90 dark:text-sky-100/90">{g.whyManyQuestions}</p>
+            <p className="mt-3 text-sm">
+              <Link
+                href="/basvuru/formlarim"
+                className="font-semibold text-sky-800 underline decoration-sky-600/40 underline-offset-2 dark:text-sky-300"
+              >
+                {t.submissions.depotLink}
+              </Link>
+            </p>
             <p className="mt-4 rounded-lg border border-sky-200/60 bg-white/60 px-3.5 py-3 text-sm leading-relaxed text-sky-950 dark:border-sky-800/50 dark:bg-slate-900/30 dark:text-sky-100/95">
               {g.reassurance}
             </p>

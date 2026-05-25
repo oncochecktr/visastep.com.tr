@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HomeDisplayFont } from "./components/home/HomeDisplayFont";
 import { HomePage } from "./components/home/HomePage";
 import { getPublishedPosts } from "@/lib/blog";
 import { getSiteUrl } from "@/lib/site";
@@ -42,5 +43,9 @@ export default async function Home() {
     getFees(),
   ]);
 
-  return <HomePage latestPosts={latestPosts} feeRecords={fees.records} />;
+  return (
+    <HomeDisplayFont>
+      <HomePage latestPosts={latestPosts} feeRecords={fees.records} />
+    </HomeDisplayFont>
+  );
 }

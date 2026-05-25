@@ -236,7 +236,7 @@ function mergeAddress(defaults: AddressInfo, saved: unknown): AddressInfo {
   };
 }
 
-function mergeData(saved: unknown): ApplicationFormData {
+export function mergeData(saved: unknown): ApplicationFormData {
   const base = emptyApplicationForm();
   if (!isRecord(saved)) return base;
   return {

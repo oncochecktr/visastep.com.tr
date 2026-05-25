@@ -5,12 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { SiteLayout } from "@/app/components/site/SiteLayout";
 import { emptyApplicationForm } from "@/lib/application-form/defaults";
-import {
-  buildApplicationExport,
-  copyJsonToClipboard,
-  downloadJsonFile,
-  exportToJsonString,
-} from "@/lib/application-form/export";
+import { buildApplicationExport } from "@/lib/application-form/export";
 import type { FormFlow } from "@/lib/application-form/flow";
 import { SOCIAL_MEDIA_PLATFORMS } from "@/lib/application-form/social-media-platforms";
 import { clearDraft, draftStorageKey, loadDraft, saveDraft } from "@/lib/application-form/storage";
@@ -19,7 +14,14 @@ import { getFormStepIds } from "@/lib/application-form/step-ids";
 import { isUsStudentVisaPurpose } from "@/lib/locales/us-visa-purposes";
 import type { ApplicationFormData, FormStepId } from "@/lib/application-form/types";
 import { validateAll, validateStepForFlow } from "@/lib/application-form/validate";
-import { buildWhatsAppApplicationMessage } from "@/lib/application-form/whatsapp";
+import {
+  applicationDataFromSubmission,
+  DUPLICATE_APPLICANT_HINT_KEY,
+  duplicateSubmissionForNewApplicant,
+  restoreSubmissionToDraft,
+  saveSubmission,
+  type StoredSubmission,
+} from "@/lib/application-form/submissions";
 import { applicationCopy } from "@/lib/locales/application";
 import type { Locale } from "@/lib/locales/home";
 import {
@@ -64,6 +66,7 @@ import { UsAdditionalPointOfContactStep } from "./UsAdditionalPointOfContactStep
 import { UsCrewVisaStep } from "./UsCrewVisaStep";
 import { UsSevisStep } from "./UsSevisStep";
 import { UsTravelStep } from "./UsTravelStep";
+import { SubmissionCompletePanel } from "./SubmissionCompletePanel";
 import { FormHelpNudge } from "./FormHelpNudge";
 import { FormReassuranceBanner } from "./FormReassuranceBanner";
 import { FormSaveToast } from "./FormSaveToast";
@@ -275,6 +278,8 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
   const [stepScrollHint, setStepScrollHint] = useState(false);
   const [stepError, setStepError] = useState<string | null>(null);
   const [submitStatus, setSubmitStatus] = useState<string | null>(null);
+  const [completedSubmission, setCompletedSubmission] = useState<StoredSubmission | null>(null);
+  const [showDuplicateBanner, setShowDuplicateBanner] = useState(false);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const saveFlashTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const stepScrollHintTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -331,6 +336,18 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
     setHydrated(true);
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [storageKey]);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    try {
+      if (sessionStorage.getItem(DUPLICATE_APPLICANT_HINT_KEY)) {
+        setShowDuplicateBanner(true);
+        sessionStorage.removeItem(DUPLICATE_APPLICANT_HINT_KEY);
+      }
+    } catch {
+      /* private mode */
+    }
+  }, [hydrated]);
 
   useEffect(() => {
     if (!hydrated || !isSchengenFlow || !urlSchengenPurposeKey) return;
@@ -740,7 +757,7 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
     if (step > 0) goStep(step - 1, { showScrollHint: true });
   };
 
-  const handleSubmit = async () => {
+  const handleSubmit = () => {
     const allErrors = validateAll(data, formFlow, {
       usVisaPurposeKey: isUsFlow ? activeUsVisaPurposeKey || undefined : undefined,
     });
@@ -767,28 +784,49 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
     const payload = buildApplicationExport(
       data,
       locale,
-      exportPurposeKey,
+      exportPurposeKey ?? undefined,
       formFlow,
       exportPurposeLabel,
     );
-    const json = exportToJsonString(payload, true);
-    downloadJsonFile(json);
-    const copied = await copyJsonToClipboard(json);
-    const message = buildWhatsAppApplicationMessage(payload, {
-      header: t.whatsapp.header,
-      name: t.whatsapp.name,
-      passport: t.whatsapp.passport,
-      destination: t.whatsapp.destination,
-      dates: t.whatsapp.dates,
-      jsonAttached: t.whatsapp.jsonAttached,
-      jsonClipboard: t.whatsapp.jsonClipboard,
-      dataBlockHeader: t.whatsapp.dataBlockHeader,
+    const saved = saveSubmission({
+      payload,
+      formFlow,
+      visaPurpose: exportPurposeKey ?? undefined,
+      visaPurposeLabel: exportPurposeLabel,
     });
-
-    window.open(whatsappHref(message), "_blank", "noopener,noreferrer");
-    setSubmitStatus(copied ? `${t.submit.success} ${t.submit.copyOk}` : `${t.submit.success} ${t.submit.copyFail}`);
+    setCompletedSubmission(saved);
+    setSubmitStatus(null);
+    setStepError(null);
     persist(data, step);
+    requestAnimationFrame(() => {
+      formStepRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   };
+
+  const handleEditCompletedSubmission = useCallback(() => {
+    if (!completedSubmission) return;
+    restoreSubmissionToDraft(completedSubmission, storageKey);
+    setData(applicationDataFromSubmission(completedSubmission));
+    setStep(0);
+    setCompletedSubmission(null);
+    setShowDuplicateBanner(false);
+    setSubmitStatus(null);
+    setStepError(null);
+  }, [completedSubmission, storageKey]);
+
+  const handleDuplicateFromCompletedSubmission = useCallback(() => {
+    if (!completedSubmission) return;
+    const nextData = duplicateSubmissionForNewApplicant(completedSubmission, storageKey);
+    setData(nextData);
+    setStep(0);
+    setCompletedSubmission(null);
+    setShowDuplicateBanner(true);
+    setSubmitStatus(null);
+    setStepError(null);
+    requestAnimationFrame(() => {
+      formStepRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }, [completedSubmission, storageKey]);
 
   const handleClear = () => {
     if (!window.confirm(t.clearDraft)) return;
@@ -831,12 +869,20 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
               </p>
             ) : null}
           </div>
-          <Link
-            href="/"
-            className="text-sm font-medium text-sky-600 underline decoration-sky-600/40 underline-offset-2 dark:text-sky-400"
-          >
-            ← {t.backHome}
-          </Link>
+          <div className="flex flex-col items-end gap-2">
+            <Link
+              href="/basvuru/formlarim"
+              className="text-sm font-medium text-sky-600 underline decoration-sky-600/40 underline-offset-2 dark:text-sky-400"
+            >
+              {t.submissions.depotLink}
+            </Link>
+            <Link
+              href="/"
+              className="text-sm font-medium text-slate-500 underline decoration-slate-300/80 underline-offset-2 dark:text-slate-400"
+            >
+              ← {t.backHome}
+            </Link>
+          </div>
         </div>
 
         <nav className="mt-8 lg:mt-10" aria-label={t.title}>
@@ -913,6 +959,9 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
           ) : null}
           {isSchengenFlow && step === 0 ? (
             <FormReassuranceBanner className="mb-5">{t.guided.formStart}</FormReassuranceBanner>
+          ) : null}
+          {showDuplicateBanner && step === 0 ? (
+            <FormReassuranceBanner className="mb-5">{t.submissions.duplicateBanner}</FormReassuranceBanner>
           ) : null}
 
           {currentStepId === "personal" ? (
@@ -2763,6 +2812,15 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
           ) : null}
         </div>
 
+        {completedSubmission ? (
+          <SubmissionCompletePanel
+            submission={completedSubmission}
+            t={t}
+            onEdit={handleEditCompletedSubmission}
+            onDuplicate={handleDuplicateFromCompletedSubmission}
+          />
+        ) : null}
+
         <div className="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between lg:mt-10">
           <button
             type="button"
@@ -2787,7 +2845,7 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
                 onClick={handleSubmit}
                 className={formButtonSuccessClassName}
               >
-                {isSchengenFlow ? t.guided.submitCta : t.nav.submit}
+                {t.guided.submitCta}
               </button>
             ) : (
               <button

@@ -1,5 +1,4 @@
 import type { ApplicationExport } from "./types";
-import { exportToJsonString } from "./export";
 
 const WA_TEXT_LIMIT = 3500;
 
@@ -9,9 +8,7 @@ type SummaryLabels = {
   passport: string;
   destination: string;
   dates: string;
-  jsonAttached: string;
-  jsonClipboard: string;
-  dataBlockHeader: string;
+  summaryNote: string;
 };
 
 function sectionString(
@@ -55,15 +52,8 @@ export function buildWhatsAppApplicationMessage(
     `${labels.destination}: ${destination || "—"}`,
     `${labels.dates}: ${dates}`,
     "",
-    labels.jsonClipboard,
+    labels.summaryNote,
   ];
 
-  const compactJson = exportToJsonString(payload, false);
-  const block = `\n--- ${labels.dataBlockHeader} ---\n${compactJson}`;
-
-  if (lines.join("\n").length + block.length <= WA_TEXT_LIMIT) {
-    return lines.join("\n") + block;
-  }
-
-  return [...lines, "", labels.jsonAttached].join("\n");
+  return lines.join("\n").slice(0, WA_TEXT_LIMIT);
 }
