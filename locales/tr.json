@@ -38,16 +38,16 @@
     "hideDetails": "Detayı gizle"
   },
   "preEvaluation": {
-    "badge": "Ücretsiz ön görüşme",
-    "title": "Kısa dosya değerlendirmesi",
-    "body": "Vize türünüzü ve durumunuzu kısaca yazın; size uygun akışı ve eksikleri birlikte netleştirelim.",
+    "badge": "Ücretsiz profil analizi",
+    "title": "Güçlü ve zayıf yönlerinizi 2 dakikada görün",
+    "body": "4 adımlık profil analizi — sonuç cihazınızda üretilir, sunucuya gönderilmez.",
     "bullets": [
-      "Yaklaşık 10–15 dakikalık WhatsApp yazışması",
-      "Resmi karar veya vize garantisi verilmez",
-      "Sonra isterseniz online formu adım adım doldurursunuz"
+      "Yaklaşık 2 dakika",
+      "Vize garantisi veya resmi karar verilmez",
+      "Sonrasında formu adım adım doldurabilirsiniz"
     ],
-    "cta": "WhatsApp'tan değerlendirme iste",
-    "message": "Merhaba, kısa dosya değerlendirmesi için yazıyorum. Vize türüm: "
+    "cta": "Ücretsiz analiz başlat",
+    "href": "/degerlendirme"
   },
   "transparency": {
     "title": "Ne yapıyoruz, ne yapmıyoruz?",
@@ -164,33 +164,18 @@
     "steps": [
       {
         "target": "tour-hero-process",
-        "title": "Süreç odak noktası",
-        "body": "ABD ve Schengen başvurularında form ve randevu desteği — kısaca buradan başlıyoruz."
+        "title": "Profil analizi",
+        "body": "2 dakikada güçlü ve zayıf yönlerinizi görün — ücretsiz, cihazınızda çalışır."
       },
       {
-        "target": "tour-cta-file-review",
-        "title": "Kısa dosya değerlendirmesi",
-        "body": "En hızlı başlangıç: durumunuzu WhatsApp'tan yazın, size uygun akışı birlikte netleştirelim."
-      },
-      {
-        "target": "tour-cta-form",
-        "title": "Online formu başlat",
-        "body": "Hazırsanız DS-160 veya Schengen formuna doğrudan buradan geçebilirsiniz."
-      },
-      {
-        "target": "tour-cta-applications",
-        "title": "Başvuru türleri",
-        "body": "Aşağıdaki ABD / Schengen kartlarına kaydırır; önce seyahat amacınızı seçmeniz yeterli."
-      },
-      {
-        "target": "tour-cta-fees",
-        "title": "Güncel harçlar",
-        "body": "Konsolosluk ve VAC ücretlerini resmi kaynaklardan takip edin."
+        "target": "tour-cta-analysis",
+        "title": "Analize başla",
+        "body": "Tek tıkla profil analizine geçin; sonrasında form ve belge akışına devam edebilirsiniz."
       },
       {
         "target": "tour-application-cards",
-        "title": "ABD ve Schengen kartları",
-        "body": "Amacınızı seçin — doğru forma ve belge akışına yönlendirilirsiniz."
+        "title": "ABD ve Schengen",
+        "body": "Aşağı kaydırın — amacınızı seçin, doğru forma yönlendirilirsiniz."
       }
     ]
   },
@@ -202,14 +187,18 @@
     "fallbackItems": ["Güncel harç verisi yükleniyor…"]
   },
   "hero": {
-    "title": "Vize formunuzu doğru doldurun — randevuya eksiksiz gidin",
-    "promise": "ABD ve Schengen başvurularında form ve randevu sürecinde operasyon desteği.",
-    "lead": "DS-160 ve Schengen formlarını adım adım hazırlıyoruz; belge tutarlılığını kontrol ediyoruz. WhatsApp ile süreci birlikte yürütüyoruz.",
-    "proofBullets": [
-      "Vize onayı vermiyoruz",
-      "Konsolosluk ücreti sizden",
-      "Resmi kaynaklara yönlendirme"
+    "title": "Vize başvurusunda ret alır mısınız?",
+    "subtitleLines": [
+      "Profilinizi 2 dakikada analiz ediyoruz.",
+      "Güçlü yönlerinizi görün, eksikleri kapatın, hazır gidin."
     ],
+    "promise": "Profilinizi 2 dakikada analiz ediyoruz.",
+    "lead": "Güçlü yönlerinizi görün, eksikleri kapatın, hazır gidin.",
+    "ctaAnalysis": "Ücretsiz analiz başlat",
+    "ctaAnalysisHref": "/degerlendirme",
+    "trustLine": "2021'den beri · ABD & Schengen · Sonuç garantisi verilmez",
+    "howItWorksLabel": "Nasıl çalışır?",
+    "howItWorksHref": "#surec",
     "valueProp": "Yanlış belge, eksik bilgi veya tutarsız form nedeniyle oluşan gecikmeleri azaltmaya yardımcı olur.",
     "ctaFileReviewHint": "Formu kendiniz doldurmak için «Online formu başlat» butonunu kullanın.",
     "highlights": [
@@ -236,6 +225,7 @@
     "ctaCurrentFees": "Güncel harçlar",
     "ctaPetitionCenter": "Ücretsiz dilekçe",
     "ctaFileReview": "Kısa dosya değerlendirmesi",
+    "ctaFileReviewMessage": "Merhaba, kısa dosya değerlendirmesi için yazıyorum. Vize türüm: ",
     "valuePropDisclosureTitle": "Bu süreç size nasıl yardımcı olur?",
     "highlightsLabel": "Neler dahil",
     "detailsDisclosureTitle": "Platform detayları ve güncel notlar"
@@ -283,7 +273,13 @@
       { "title": "Onay", "desc": "Son halini birlikte onaylarız" },
       { "title": "Randevu", "desc": "Kayıt ve başvuru adımları" },
       { "title": "Son kontrol ve süreç takibi", "desc": "Son kontrolden randevuya kadar yanınızdayız — yazılı takip ve WhatsApp desteği" }
-    ]
+    ],
+    "cta": {
+      "text": "Süreci başlatmaya hazır mısınız?",
+      "sub": "Formunuzu birlikte hazırlayalım.",
+      "btn": "Başvuruya geç",
+      "href": "/basvuru"
+    }
   },
   "checklist": {
     "title": "Belge hazırlık rehberi",
@@ -467,6 +463,12 @@
       "us": { "label": "ABD", "preview": [], "modalTitle": "", "full": [] },
       "schengen": { "label": "Schengen", "preview": [], "modalTitle": "", "full": [] },
       "general": { "label": "Genel", "preview": [], "modalTitle": "", "full": [] }
+    },
+    "whatsappCta": {
+      "text": "Eksik belgeniz mi var?",
+      "sub": "Dosyanızı birlikte tamamlayalım.",
+      "btn": "WhatsApp'tan yazın",
+      "message": "Merhaba, belge kontrolü için yardım almak istiyorum."
     }
   },
   "commonMistakes": {
@@ -557,7 +559,9 @@
           "Form hazırlığı",
           "WhatsApp üzerinden süreç iletişimi",
           "Başvuru öncesi son kontrol"
-        ]
+        ],
+        "badge": null,
+        "cta": "Başlamak için yazın"
       },
       {
         "name": "Operasyon desteği",
@@ -568,7 +572,9 @@
           "Başvuru kontrolü",
           "Evrak rehberliği",
           "Süreç takibi"
-        ]
+        ],
+        "badge": "En çok tercih edilen",
+        "cta": "Başlamak için yazın"
       }
     ]
   },
@@ -665,7 +671,13 @@
         "q": "Resmî başvuruyu ben mi gönderirim?",
         "a": "Evet. DS-160, Schengen formu ve randevu kayıtları resmî sistemler üzerinden sizin adınıza tamamlanır; konsolosluk harçları ve biyometri randevusuna da siz katılırsınız."
       }
-    ]
+    ],
+    "whatsappCta": {
+      "text": "Hâlâ sorunuz mu var?",
+      "sub": "Dosyanızı birlikte değerlendirelim.",
+      "btn": "WhatsApp'tan yazın",
+      "message": "Merhaba, SSS bölümünden sonra sorum var."
+    }
   },
   "productFeedback": {
     "badge": "Sizden duyuyoruz",

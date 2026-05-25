@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { HomeCopy } from "@/lib/locales/home";
 import { homeHeadingClass, homeSectionClass, homeSectionInnerClass, homeSubheadingClass } from "./home-styles";
 
@@ -29,6 +30,8 @@ function FlowArrow({ vertical, className }: { vertical?: boolean; className?: st
 }
 
 export function ProcessFlow({ copy }: { copy: ProcessFlowCopy }) {
+  const cta = "cta" in copy ? copy.cta : null;
+
   return (
     <section id="surec" className={`${homeSectionClass} bg-slate-50/50 dark:bg-slate-900/20`}>
       <div className={homeSectionInnerClass}>
@@ -62,6 +65,19 @@ export function ProcessFlow({ copy }: { copy: ProcessFlowCopy }) {
             </li>
           ))}
         </ol>
+
+        {cta ? (
+          <div className="mt-10 flex flex-col items-center gap-2 text-center">
+            <p className="text-sm font-semibold text-navy-900 dark:text-slate-100">{cta.text}</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">{cta.sub}</p>
+            <Link
+              href={cta.href}
+              className="mt-2 inline-flex items-center gap-2 rounded-lg bg-navy-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-navy-800 dark:bg-sky-600 dark:hover:bg-sky-500"
+            >
+              {cta.btn} →
+            </Link>
+          </div>
+        ) : null}
       </div>
     </section>
   );

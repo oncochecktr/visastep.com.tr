@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { HomeCopy } from "@/lib/locales/home";
+import { whatsappHref } from "@/lib/whatsapp";
 import { DisclosureGroup, DisclosureItem } from "@/app/components/ui/Disclosure";
 import { BulletList } from "./BulletList";
 import { homeBtnPrimaryClass, homeCardClass, homeHeadingClass, homeSectionClass, homeSectionInnerClass, homeSubheadingClass } from "./home-styles";
@@ -41,7 +42,13 @@ export function PricingSection({ copy }: { copy: PricingCopy }) {
 
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
           {copy.plans.map((plan) => (
-            <div key={plan.name} className={homeCardClass}>
+            <div key={plan.name} className={`${homeCardClass} relative`}>
+              {"badge" in plan && plan.badge ? (
+                <span className="absolute -top-3 left-4 rounded-full bg-sky-600 px-3 py-0.5 text-xs font-semibold text-white dark:bg-sky-500">
+                  {plan.badge}
+                </span>
+              ) : null}
+
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="text-lg font-semibold text-navy-900 dark:text-slate-100">{plan.name}</h3>
                 <p className="text-sm font-medium text-slate-700 dark:text-slate-300">{plan.price}</p>
@@ -50,6 +57,17 @@ export function PricingSection({ copy }: { copy: PricingCopy }) {
                 <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">{plan.tagline}</p>
               ) : null}
               <BulletList items={plan.bullets} />
+
+              {"cta" in plan && plan.cta ? (
+                <a
+                  href={whatsappHref(`Merhaba, ${plan.name} hakkında bilgi almak istiyorum.`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex w-full items-center justify-center rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                >
+                  {plan.cta} →
+                </a>
+              ) : null}
             </div>
           ))}
         </div>

@@ -5,6 +5,8 @@
 import assert from "node:assert/strict";
 import { emptyApplicationForm } from "../lib/application-form/defaults";
 import { buildApplicationExport } from "../lib/application-form/export";
+import { parseSummaryHtml } from "../lib/application-form/parse-summary-html";
+import { buildSummaryHtml } from "../lib/application-form/summary-html";
 import { buildFormValidationMeta } from "../lib/application-form/export-validation";
 import { sanitizeApplicantForExport } from "../lib/application-form/sanitize-export";
 import type { ApplicationFormData } from "../lib/application-form/types";
@@ -92,5 +94,25 @@ const fullJson = JSON.stringify(fullExport);
 assert.ok(fullJson.includes('"exportSchema":2') || fullJson.includes('"exportSchema": 2'));
 assert.ok(fullJson.includes('"validation"'));
 console.log("✓ Dolu fixture export schema + validation");
+
+// 7 — Özet HTML içinden export geri okunur
+const summaryLabels = {
+  documentTitle: "Özet",
+  flowUs: "ABD",
+  flowSchengen: "Schengen",
+  flowGeneral: "Genel",
+  exportedAt: "Tarih",
+  reference: "Ref",
+  visaPurpose: "Vize",
+  completion: "Tamamlanma",
+  sections: { personal: "Kişisel" },
+  fieldLabels: { firstName: "Ad", lastName: "Soyad" },
+};
+const html = buildSummaryHtml(fullExport, summaryLabels, "test-roundtrip-id");
+const fromHtml = parseSummaryHtml(html);
+assert.ok(fromHtml, "HTML içinden export parse edilmeli");
+assert.equal(fromHtml?.meta.source, "visastep-web");
+assert.equal((fromHtml?.applicant.personal as Record<string, string>).firstName, "Test");
+console.log("✓ Özet HTML → JSON roundtrip");
 
 console.log("\nTüm kontroller geçti.");

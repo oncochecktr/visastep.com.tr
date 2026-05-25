@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint app lib",
     "check:brand": "node scripts/check-brand.mjs",
-    "test:form": "npx tsx scripts/check-form-pipeline.ts"
+    "test:form": "npx tsx scripts/check-form-pipeline.ts",
+    "parse:summary": "npx tsx scripts/parse-summary-html.ts"
   },
   "dependencies": {
     "next": "16.2.6",

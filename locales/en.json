@@ -38,16 +38,16 @@
     "hideDetails": "Hide details"
   },
   "preEvaluation": {
-    "badge": "Free initial review",
-    "title": "Short file review",
-    "body": "Briefly describe your visa type and situation — we'll suggest the right flow and clarify gaps.",
+    "badge": "Free profile analysis",
+    "title": "See strengths and gaps in about 2 minutes",
+    "body": "Four-step profile analysis — results are generated on your device, not sent to our servers.",
     "bullets": [
-      "About 10–15 minutes on WhatsApp",
-      "No visa approval or guarantee",
-      "Then start the online form step by step if you wish"
+      "About 2 minutes",
+      "No visa guarantee or official decision",
+      "Then continue to the step-by-step form if you wish"
     ],
-    "cta": "Request review on WhatsApp",
-    "message": "Hello, I'd like a short file review. My visa type: "
+    "cta": "Start free analysis",
+    "href": "/degerlendirme"
   },
   "transparency": {
     "title": "What we do — and don't do",
@@ -164,33 +164,18 @@
     "steps": [
       {
         "target": "tour-hero-process",
-        "title": "How we work",
-        "body": "Operations support for US and Schengen forms and appointments — start here."
+        "title": "Profile analysis",
+        "body": "See strengths and gaps in about 2 minutes — free, runs on your device."
       },
       {
-        "target": "tour-cta-file-review",
-        "title": "Short file review",
-        "body": "Fastest start: message us on WhatsApp and we'll clarify the right flow."
-      },
-      {
-        "target": "tour-cta-form",
-        "title": "Start online form",
-        "body": "Ready to go? Open the DS-160 or Schengen form directly from here."
-      },
-      {
-        "target": "tour-cta-applications",
-        "title": "Application types",
-        "body": "Scroll to the US / Schengen cards below and pick your travel purpose first."
-      },
-      {
-        "target": "tour-cta-fees",
-        "title": "Current fees",
-        "body": "Track consular and VAC fees from official sources."
+        "target": "tour-cta-analysis",
+        "title": "Start analysis",
+        "body": "One click to the profile analysis; then continue to forms and documents."
       },
       {
         "target": "tour-application-cards",
-        "title": "US & Schengen cards",
-        "body": "Choose your purpose — we'll route you to the right form and checklist."
+        "title": "US & Schengen",
+        "body": "Scroll down — pick your purpose and we'll route you to the right form."
       }
     ]
   },
@@ -202,11 +187,20 @@
     "fallbackItems": ["Loading current fee data…"]
   },
   "hero": {
-    "title": "Get your visa forms right — arrive at the appointment prepared",
-    "promise": "Operations support for US and Schengen forms and appointments.",
-    "lead": "We prepare DS-160 and Schengen forms step by step and check document consistency. WhatsApp keeps the process clear.",
+    "title": "Could you be refused on a visa application?",
+    "subtitleLines": [
+      "We analyse your profile in about 2 minutes.",
+      "See strengths, close gaps, and apply prepared."
+    ],
+    "promise": "We analyse your profile in about 2 minutes.",
+    "lead": "See strengths, close gaps, and apply prepared.",
+    "ctaAnalysis": "Start free analysis",
+    "ctaAnalysisHref": "/degerlendirme",
+    "trustLine": "Since 2021 · US & Schengen · No outcome guarantee",
+    "howItWorksLabel": "How it works",
+    "howItWorksHref": "#surec",
     "proofBullets": [
-      "No visa approval",
+      "No visa approval or refusal prediction",
       "You pay consular fees",
       "Official source links"
     ],
@@ -236,6 +230,7 @@
     "ctaCurrentFees": "Current fees",
     "ctaPetitionCenter": "Free petition letter",
     "ctaFileReview": "Short file review",
+    "ctaFileReviewMessage": "Hello, I'd like a short file review. My visa type: ",
     "valuePropDisclosureTitle": "How this process helps you",
     "highlightsLabel": "What's included",
     "detailsDisclosureTitle": "Platform details & current notes"
@@ -283,7 +278,13 @@
       { "title": "Approve", "desc": "You sign off the final version" },
       { "title": "Appointment", "desc": "Booking and submission steps" },
       { "title": "Final review & tracking", "desc": "We stay with you from final review through your appointment — written follow-up and WhatsApp support" }
-    ]
+    ],
+    "cta": {
+      "text": "Ready to start the process?",
+      "sub": "Let's prepare your form together.",
+      "btn": "Go to application",
+      "href": "/basvuru"
+    }
   },
   "checklist": {
     "title": "Document preparation guide",
@@ -388,6 +389,12 @@
       "us": { "label": "US", "preview": [], "modalTitle": "", "full": [] },
       "schengen": { "label": "Schengen", "preview": [], "modalTitle": "", "full": [] },
       "general": { "label": "General", "preview": [], "modalTitle": "", "full": [] }
+    },
+    "whatsappCta": {
+      "text": "Missing a document?",
+      "sub": "Let's complete your file together.",
+      "btn": "Message on WhatsApp",
+      "message": "Hello, I'd like help with my document checklist."
     }
   },
   "commonMistakes": {
@@ -478,7 +485,9 @@
           "Form preparation",
           "Process communication via WhatsApp",
           "Pre-submission final check"
-        ]
+        ],
+        "badge": null,
+        "cta": "Message us to start"
       },
       {
         "name": "Operations support",
@@ -489,7 +498,9 @@
           "Application review",
           "Document guidance",
           "Process tracking"
-        ]
+        ],
+        "badge": "Most popular",
+        "cta": "Message us to start"
       }
     ]
   },
@@ -586,7 +597,13 @@
         "q": "Do I submit the official application myself?",
         "a": "Yes. DS-160, Schengen forms, and appointments are completed through official systems; you attend biometrics and pay consular fees."
       }
-    ]
+    ],
+    "whatsappCta": {
+      "text": "Still have a question?",
+      "sub": "Let's review your file together.",
+      "btn": "Message on WhatsApp",
+      "message": "Hello, I have a question after reading the FAQ."
+    }
   },
   "productFeedback": {
     "badge": "We listen",

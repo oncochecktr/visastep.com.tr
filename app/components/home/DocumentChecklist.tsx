@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { HomeCopy } from "@/lib/locales/home";
+import { whatsappHref } from "@/lib/whatsapp";
 import { proHomeSelectClass } from "./home-styles";
 import { ChecklistContextNote } from "./ChecklistContextNote";
 import { ChecklistOfficialSources } from "./ChecklistOfficialSources";
@@ -13,6 +14,28 @@ type SchengenCategoryKey = keyof NonNullable<ChecklistCopy["schengen"]>["categor
 type SchengenCountryKey = keyof NonNullable<ChecklistCopy["schengen"]>["countries"];
 
 type Region = "us" | "schengen";
+
+function ChecklistWhatsAppCta({ copy }: { copy: ChecklistCopy }) {
+  const cta = "whatsappCta" in copy ? copy.whatsappCta : null;
+  if (!cta) return null;
+
+  return (
+    <div className="mt-8 flex flex-col gap-4 rounded-xl border border-slate-200 bg-slate-50 px-5 py-4 sm:flex-row sm:items-center sm:justify-between dark:border-slate-700 dark:bg-slate-800/50">
+      <div>
+        <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">{cta.text}</p>
+        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{cta.sub}</p>
+      </div>
+      <a
+        href={whatsappHref(cta.message)}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-700"
+      >
+        {cta.btn} →
+      </a>
+    </div>
+  );
+}
 
 function ChecklistOfficialSourcesBlock({ copy }: { copy: ChecklistCopy }) {
   const sources = copy.officialSources;
@@ -161,6 +184,7 @@ function DualRegionDocumentChecklist({ copy }: { copy: ChecklistCopy }) {
         <p className="mt-6 max-w-2xl text-xs leading-relaxed text-slate-500 dark:text-slate-500">
           {copy.disclaimer}
         </p>
+        <ChecklistWhatsAppCta copy={copy} />
       </div>
     </section>
   );
@@ -190,6 +214,7 @@ function UsDocumentChecklist({ copy }: { copy: ChecklistCopy }) {
         <p className="mt-6 max-w-2xl text-xs leading-relaxed text-slate-500 dark:text-slate-500">
           {copy.disclaimer}
         </p>
+        <ChecklistWhatsAppCta copy={copy} />
       </div>
     </section>
   );
@@ -209,6 +234,7 @@ function SchengenDocumentChecklist({ copy }: { copy: ChecklistCopy }) {
         <p className="mt-6 max-w-2xl text-xs leading-relaxed text-slate-500 dark:text-slate-500">
           {copy.disclaimer}
         </p>
+        <ChecklistWhatsAppCta copy={copy} />
       </div>
     </section>
   );
@@ -658,6 +684,7 @@ function LegacyCountryChecklist({ copy }: { copy: ChecklistCopy }) {
             ))}
           </ul>
         </dialog>
+        <ChecklistWhatsAppCta copy={copy} />
       </div>
     </section>
   );

@@ -6,7 +6,6 @@ import { SiteLogo } from "@/app/components/SiteLogo";
 import { homeCopy } from "@/lib/locales/home";
 import type { Locale } from "@/lib/locales/home";
 import { contactEmail, contactPhoneDisplay, contactWhatsappE164 } from "@/lib/seo";
-import { whatsappHref } from "@/lib/whatsapp";
 import { readLocale, subscribeLocale } from "@/lib/visastep-prefs";
 import type { BlogPost } from "@/lib/blog";
 import type { FeeRecord } from "@/visa-intelligence";
@@ -77,11 +76,10 @@ export function HomePage({
   );
 
   const t = useMemo(() => homeCopy[locale], [locale]);
-  const fileReviewHref = whatsappHref(t.preEvaluation.message);
 
   return (
     <SiteLayout>
-      <HeroSection brandSubtitle={t.brandSubtitle} copy={t.hero} fileReviewHref={fileReviewHref} />
+      <HeroSection copy={t.hero} />
       <HomeOnboardingTour copy={t.onboarding} />
 
       <HeroTicker copy={t.heroTicker} feeRecords={feeRecords} />

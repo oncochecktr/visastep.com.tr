@@ -1,0 +1,36 @@
+import type { Metadata } from "next";
+import { FullDisclaimer } from "@/app/components/assessment/AssessmentDisclaimers";
+import { SiteLayout } from "@/app/components/site/SiteLayout";
+import { getSiteUrl } from "@/lib/site";
+import { siteBrand, siteOgImage } from "@/lib/seo";
+
+const title = "Sorumluluk reddi — VisaStep";
+const description = "VisaStep profil analizi ve platform kullanımına ilişkin sorumluluk reddi beyanı.";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const base = getSiteUrl();
+  const url = new URL("/sorumluluk-reddi", base).toString();
+
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "website",
+      locale: "tr_TR",
+      url,
+      siteName: siteBrand,
+      title,
+      description,
+      images: [siteOgImage],
+    },
+  };
+}
+
+export default function SorumlulukReddiPage() {
+  return (
+    <SiteLayout>
+      <FullDisclaimer />
+    </SiteLayout>
+  );
+}

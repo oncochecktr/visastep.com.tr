@@ -1,0 +1,80 @@
+{
+  "title": "Profil analizi",
+  "subtitle": "Başvurunuzun güçlü ve zayıf yönlerini olasılık modeline göre değerlendiriyoruz — karar konsolosluğa aittir.",
+  "disclaimerLink": "Tam sorumluluk reddi",
+  "disclaimer": {
+    "bannerTitle": "Bu araç hakkında",
+    "bannerBody": "VisaStep Profil Analizi, girdiğiniz bilgilere ve genel başvuru pratiklerine dayanarak dosyanızın güçlü ve zayıf yönlerini değerlendirir. Sonuç bir olasılık tahminidir; vize kararı yalnızca ilgili konsolosluk veya büyükelçiliğe aittir. Başvuru operasyon rehberliği sunarız; hukuki danışmanlık veya vize garantisi verilmez.",
+    "resultPrefix": "Önemli:",
+    "resultBody": "Bu skor, kamuya açık başvuru gereksinimlerine ve genel ihtimal modeline dayalı bir tahmindir. Bireysel koşullar, konsolosluğun takdir yetkisi ve anlık politika değişiklikleri sonucu etkiler. Kesin vize kararı yalnızca yetkili makam tarafından verilir; VisaStep garanti vermez.",
+    "fullTitle": "Sorumluluk reddi beyanı",
+    "fullIntro": "Bu platformu kullanan kullanıcılar aşağıdaki koşulları okumuş ve kabul etmiş sayılır.",
+    "fullFooter": "VisaStep, işbu beyan metnini önceden haber vermeksizin güncelleme hakkını saklı tutar.",
+    "kvkkLink": "KVKK aydınlatma metni",
+    "sections": [
+      {
+        "heading": "1. Hizmetin niteliği",
+        "body": "VisaStep, vize başvuru sürecinde form hazırlığı, belge tutarlılık kontrolü ve operasyon rehberliği sunan bir platformdur. Profil Analizi aracı, kullanıcı tarafından girilen bilgileri genel başvuru pratiklerine ve kamuya açık gereksinimlere dayanarak değerlendiren ihtimal tabanlı bir tahmin modelidir."
+      },
+      {
+        "heading": "2. Kesin sonuç üretilmez",
+        "body": "Üretilen skor, renk skalası veya metin değerlendirmeleri hiçbir koşulda vize onayı ya da reddi anlamına gelmez. Vize kararı münhasıran ilgili ülkenin yetkili konsolosluğu, büyükelçiliği veya vize başvuru merkezi tarafından verilir."
+      },
+      {
+        "heading": "3. Hukuki ve mesleki tavsiye değildir",
+        "body": "Bu platform hukuki danışmanlık, göç danışmanlığı veya akredite vize danışmanlığı hizmeti sunmaz. Sunulan içerik yalnızca genel bilgilendirme amacıyla hazırlanmıştır."
+      },
+      {
+        "heading": "4. Güncellik ve doğruluk",
+        "body": "Konsolosluk gereksinimleri önceden bildirim yapılmaksızın değişebilir. En güncel gereksinimleri resmi kaynaklardan doğrulamanız zorunludur."
+      },
+      {
+        "heading": "5. Sorumluluk sınırı",
+        "body": "VisaStep, platform üzerinden sağlanan bilgi veya değerlendirmelere dayanılarak gerçekleştirilen başvurulardan doğabilecek doğrudan veya dolaylı zararlardan sorumlu tutulamaz. Kullanıcı, girdiği bilgilerin doğruluğundan ve çıktıları kendi inisiyatifiyle değerlendirmekten sorumludur."
+      },
+      {
+        "heading": "6. Kişisel verilerin işlenmesi",
+        "body": "Profil Analizi aracına girilen veriler sunucularımıza iletilmez; değerlendirme tamamen cihazınızda (tarayıcı ortamında) gerçekleştirilir. İletişim formları aracılığıyla iletilen veriler KVKK kapsamında yalnızca talebinizi yanıtlamak amacıyla işlenir."
+      }
+    ],
+    "officialSourcesTitle": "7. Resmi kaynaklar",
+    "officialSources": [
+      { "label": "VFS Global", "href": "https://www.vfsglobal.com" },
+      { "label": "iDATA (Schengen)", "href": "https://www.idata.com.tr" },
+      { "label": "BLS International", "href": "https://www.blsinternational.com" },
+      { "label": "ABD DS-160", "href": "https://ceac.state.gov/genniv/" },
+      { "label": "travel.state.gov", "href": "https://travel.state.gov" },
+      { "label": "T.C. Dışişleri Bakanlığı", "href": "https://www.mfa.gov.tr" }
+    ]
+  },
+  "result": {
+    "scoreHint": "Hazırlık göstergesi — düşük daha olumlu, yüksek daha fazla hazırlık gerekir",
+    "newAnalysis": "← Yeni analiz",
+    "bands": {
+      "GÜÇLÜ": "Dosya profili güçlü sinyaller taşıyor",
+      "MAKUL": "Dosya makul — eksikler giderilirse profil güçlenir",
+      "RİSKLİ": "Hazırlık gerekli — risk faktörleri belirgin",
+      "KRİTİK": "Kapsamlı hazırlık şart — profil zayıf sinyaller içeriyor"
+    },
+    "sections": {
+      "guclu": "Güçlü yönler",
+      "risk": "Risk faktörleri",
+      "eksik": "Kritik eksikler",
+      "ret": "Ret geçmişi analizi",
+      "retiKir": "Ret sonrası hazırlık önerileri",
+      "todo": "Yapılması gerekenler",
+      "senaryo": "Alternatif senaryo"
+    }
+  },
+  "cta": {
+    "start": "Analize başla",
+    "whatsapp": "Sonucu WhatsApp ile gönder",
+    "share": "Paylaş",
+    "toForm": "Formu doldurmaya geç"
+  },
+  "resultWhatsapp": {
+    "title": "Dosyanızı birlikte inceleyelim",
+    "body": "Analiz sonucunuzu ve profilinizi paylaşın — eksikleri birlikte kapatalım.",
+    "cta": "WhatsApp ile devam et"
+  }
+}

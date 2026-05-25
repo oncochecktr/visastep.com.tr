@@ -1,0 +1,80 @@
+{
+  "title": "Profile analysis",
+  "subtitle": "We assess your application's strengths and weaknesses using a probability model — the decision belongs to the consulate.",
+  "disclaimerLink": "Full disclaimer",
+  "disclaimer": {
+    "bannerTitle": "About this tool",
+    "bannerBody": "VisaStep Profile Analysis evaluates strengths and weaknesses based on your inputs and general application practices. Results are probability estimates only; visa decisions belong solely to the relevant consulate or embassy. We provide application operations guidance — not legal advice or visa guarantees.",
+    "resultPrefix": "Important:",
+    "resultBody": "This score is an estimate based on publicly available requirements and a general probability model. Individual circumstances, consular discretion, and policy changes affect outcomes. Only the competent authority issues a final visa decision; VisaStep provides no guarantee.",
+    "fullTitle": "Disclaimer",
+    "fullIntro": "By using this platform you are deemed to have read and accepted the following.",
+    "fullFooter": "VisaStep reserves the right to update this statement without prior notice.",
+    "kvkkLink": "Privacy notice (KVKK)",
+    "sections": [
+      {
+        "heading": "1. Nature of the service",
+        "body": "VisaStep is a platform for form preparation, document consistency checks, and application operations guidance. Profile Analysis is a probability-based estimate model based on user input and publicly available requirements."
+      },
+      {
+        "heading": "2. No definitive outcome",
+        "body": "Scores, color scales, or text assessments never mean visa approval or refusal. Visa decisions are made exclusively by the competent consulate, embassy, or application centre."
+      },
+      {
+        "heading": "3. Not legal or professional advice",
+        "body": "This platform does not provide legal, immigration, or accredited visa consultancy. Content is for general information only."
+      },
+      {
+        "heading": "4. Accuracy and timeliness",
+        "body": "Consular requirements may change without notice. You must verify the latest requirements from official sources."
+      },
+      {
+        "heading": "5. Limitation of liability",
+        "body": "VisaStep cannot be held liable for direct or indirect damages arising from applications based on information or assessments on the platform. You are responsible for the accuracy of your inputs and for evaluating outputs at your own discretion."
+      },
+      {
+        "heading": "6. Personal data",
+        "body": "Data entered into Profile Analysis is not sent to our servers; assessment runs entirely on your device (in the browser). Data sent via contact forms is processed under applicable privacy law solely to respond to your request."
+      }
+    ],
+    "officialSourcesTitle": "7. Official sources",
+    "officialSources": [
+      { "label": "VFS Global", "href": "https://www.vfsglobal.com" },
+      { "label": "iDATA (Schengen)", "href": "https://www.idata.com.tr" },
+      { "label": "BLS International", "href": "https://www.blsinternational.com" },
+      { "label": "US DS-160", "href": "https://ceac.state.gov/genniv/" },
+      { "label": "travel.state.gov", "href": "https://travel.state.gov" },
+      { "label": "Republic of Türkiye MFA", "href": "https://www.mfa.gov.tr" }
+    ]
+  },
+  "result": {
+    "scoreHint": "Preparation indicator — lower is more favourable, higher means more preparation needed",
+    "newAnalysis": "← New analysis",
+    "bands": {
+      "GÜÇLÜ": "File profile shows strong signals",
+      "MAKUL": "Reasonable file — addressing gaps strengthens the profile",
+      "RİSKLİ": "Preparation needed — risk factors are notable",
+      "KRİTİK": "Substantial preparation required — profile shows weak signals"
+    },
+    "sections": {
+      "guclu": "Strengths",
+      "risk": "Risk factors",
+      "eksik": "Critical gaps",
+      "ret": "Refusal history analysis",
+      "retiKir": "Post-refusal preparation tips",
+      "todo": "Action items",
+      "senaryo": "Alternative scenario"
+    }
+  },
+  "cta": {
+    "start": "Start analysis",
+    "whatsapp": "Send result via WhatsApp",
+    "share": "Share",
+    "toForm": "Continue to form"
+  },
+  "resultWhatsapp": {
+    "title": "Let's review your file together",
+    "body": "Share your analysis result and profile — we'll work through the gaps together.",
+    "cta": "Continue on WhatsApp"
+  }
+}
