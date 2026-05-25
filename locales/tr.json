@@ -567,7 +567,8 @@
   },
   "faq": {
     "title": "Sık sorulanlar",
-    "subtitle": "Form, belge ve randevu hazırlığında en çok karşılaşılan konular — ülkeye göre değişebilir; güncel listeyi başvuru merkezinden doğrulayın. Soruya tıklayarak cevabı açın.",
+    "subtitle": "Form, belge ve randevu hazırlığında en çok karşılaşılan konular — ülkeye göre değişebilir; güncel listeyi başvuru merkezinden doğrulayın.",
+    "toggleLabel": "Tüm soruları göster ({count} madde)",
     "items": [
       {
         "q": "Biyometrik fotoğraf kaç aylık olmalı?",

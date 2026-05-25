@@ -488,7 +488,8 @@
   },
   "faq": {
     "title": "Frequently asked questions",
-    "subtitle": "Common topics for forms, documents and appointments — rules vary by country; confirm the latest list with your application centre. Click a question to open the answer.",
+    "subtitle": "Common topics for forms, documents and appointments — rules vary by country; confirm the latest list with your application centre.",
+    "toggleLabel": "Show all questions ({count} items)",
     "items": [
       {
         "q": "How recent must my biometric photo be?",
