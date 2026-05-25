@@ -24,7 +24,7 @@ export function DilekcePromoStrip({ copy }: { copy: DilekcePromoCopy }) {
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">{copy.body}</p>
         </div>
         <Link
-          href="/dilekce-merkezi/olustur"
+          href="/dilekce-merkezi"
           className="inline-flex shrink-0 items-center justify-center rounded-md bg-emerald-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 sm:px-6"
         >
           {copy.cta}

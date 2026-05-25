@@ -64,7 +64,7 @@
     "badge": "Ücretsiz",
     "title": "Dilekçe Merkezi",
     "body": "Turistik, ticari, aile ziyareti ve daha fazlası — konsolosluk standartlarına uygun dilekçenizi oluşturun, örneği görün, PDF indirin.",
-    "cta": "Dilekçe oluştur →"
+    "cta": "Dilekçe Merkezi →"
   },
   "trustStrip": {
     "ariaLabel": "Operasyon özeti",
@@ -725,7 +725,7 @@
       { "label": "ABD DS-160", "href": "/abd-ds160-formu" },
       { "label": "Resmi başvuru merkezleri", "href": "/#resmi-kaynaklar" },
       { "label": "Harç bilgileri", "href": "/guncel-harclar" },
-      { "label": "Dilekçe Merkezi (ücretsiz)", "href": "/dilekce-merkezi/olustur" }
+      { "label": "Dilekçe Merkezi (ücretsiz)", "href": "/dilekce-merkezi" }
     ]
   }
 }

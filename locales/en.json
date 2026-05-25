@@ -64,7 +64,7 @@
     "badge": "Free",
     "title": "Petition Center",
     "body": "Tourism, business, family visits and more — build a consulate-style letter, view samples, download PDF.",
-    "cta": "Create a letter →"
+    "cta": "Petition Center →"
   },
   "trustStrip": {
     "ariaLabel": "Operations summary",
@@ -646,7 +646,7 @@
       { "label": "US DS-160", "href": "/abd-ds160-formu" },
       { "label": "Official application centres", "href": "/#resmi-kaynaklar" },
       { "label": "Fee information", "href": "/guncel-harclar" },
-      { "label": "Petition Center (free)", "href": "/dilekce-merkezi/olustur" }
+      { "label": "Petition Center (free)", "href": "/dilekce-merkezi" }
     ]
   }
 }
