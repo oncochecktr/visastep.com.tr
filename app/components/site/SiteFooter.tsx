@@ -42,7 +42,28 @@ export function SiteFooter() {
             <p className="text-sm text-slate-600 dark:text-slate-400">{t.footer.privacyNote}</p>
           </div>
 
-          <nav aria-label={t.footer.guidesTitle} className="min-w-0">
+          <div className="flex flex-col gap-8 sm:flex-row sm:gap-12 lg:gap-16">
+            {"siteTitle" in t.footer && t.footer.siteLinks?.length ? (
+              <nav aria-label={t.footer.siteTitle} className="min-w-0">
+                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                  {t.footer.siteTitle}
+                </p>
+                <ul className="mt-3 flex flex-col gap-2">
+                  {t.footer.siteLinks.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        className="text-sm font-medium text-navy-900 transition hover:text-sky-700 hover:underline dark:text-slate-200 dark:hover:text-sky-400"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ) : null}
+
+            <nav aria-label={t.footer.guidesTitle} className="min-w-0">
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
               {t.footer.guidesTitle}
             </p>
@@ -59,6 +80,7 @@ export function SiteFooter() {
               ))}
             </ul>
           </nav>
+          </div>
 
           <div className="flex flex-col gap-3 text-sm lg:items-end">
             <div className="flex flex-col gap-1">

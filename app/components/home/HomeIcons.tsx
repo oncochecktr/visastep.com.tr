@@ -76,3 +76,48 @@ export function IconCheck({ className }: IconProps) {
     </svg>
   );
 }
+
+export function IconChart({ className = base }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
+      <path d="M4 19V5M10 19V9M16 19v-6M22 19V3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function IconCoins({ className = base }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
+      <ellipse cx="9" cy="9" rx="6" ry="3" />
+      <path d="M3 9v4c0 1.66 2.69 3 6 3s6-1.34 6-3V9M3 13v4c0 1.66 2.69 3 6 3s6-1.34 6-3v-4" strokeLinecap="round" />
+      <path d="M15 7.5c2.5-.8 5-.8 7 0" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function IconClipboard({ className = base }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
+      <path d="M9 5H7a2 2 0 0 0-2 2v14h12V7a2 2 0 0 0-2-2h-2" strokeLinecap="round" />
+      <rect x="9" y="3" width="6" height="4" rx="1" />
+      <path d="M9 12h6M9 16h4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function IconWallet({ className = base }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
+      <path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M16 12h4M4 7V5a2 2 0 0 1 2-2h10" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function IconCode({ className = base }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
+      <path d="M9 8l-4 4 4 4M15 8l4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}

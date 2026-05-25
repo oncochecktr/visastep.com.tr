@@ -9,6 +9,7 @@
     "currentFees": "Güncel harçlar",
     "faq": "SSS",
     "blog": "Blog",
+    "tools": "Araçlar",
     "petitionCenter": "Dilekçe Merkezi",
     "contact": "İletişim",
     "feedback": "Öneri",
@@ -739,6 +740,15 @@
     "cookies": "Çerez bilgisi",
     "privacyNote": "Kişisel veriler yalnızca talebinizi yanıtlamak ve sözleşmeyi yürütmek için işlenir.",
     "guidesTitle": "Rehberler",
+    "siteTitle": "Site",
+    "siteLinks": [
+      { "label": "Başvuru türleri", "href": "/#basvurular" },
+      { "label": "Süreç akışı", "href": "/#surec" },
+      { "label": "Fiyatlar", "href": "/#fiyatlar" },
+      { "label": "Profil analizi", "href": "/degerlendirme" },
+      { "label": "SSS", "href": "/#sss" },
+      { "label": "Öneri ve geri bildirim", "href": "/#oneri" }
+    ],
     "guideLinks": [
       { "label": "Blog — vize rehberleri", "href": "/blog" },
       { "label": "Schengen rehberi", "href": "/#kontrol-listesi" },

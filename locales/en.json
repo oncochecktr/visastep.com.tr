@@ -9,6 +9,7 @@
     "currentFees": "Current fees",
     "faq": "FAQ",
     "blog": "Blog",
+    "tools": "Tools",
     "petitionCenter": "Petition Center",
     "contact": "Contact",
     "feedback": "Feedback",
@@ -665,6 +666,15 @@
     "cookies": "Cookie notice",
     "privacyNote": "Personal data is processed only to respond to your request and perform the contract.",
     "guidesTitle": "Guides",
+    "siteTitle": "Site",
+    "siteLinks": [
+      { "label": "Application types", "href": "/#basvurular" },
+      { "label": "Process flow", "href": "/#surec" },
+      { "label": "Pricing", "href": "/#fiyatlar" },
+      { "label": "Profile analysis", "href": "/degerlendirme" },
+      { "label": "FAQ", "href": "/#sss" },
+      { "label": "Feedback", "href": "/#oneri" }
+    ],
     "guideLinks": [
       { "label": "Blog — visa guides", "href": "/blog" },
       { "label": "Schengen guide", "href": "/#kontrol-listesi" },

@@ -1,0 +1,54 @@
+{
+  "title": "Başvurunuzu kendiniz hazırlayın",
+  "subtitle": "Ücretsiz araçlar — sonuç cihazınızda üretilir",
+  "badgeFree": "Ücretsiz",
+  "badgeSoon": "Yakında",
+  "items": [
+    {
+      "icon": "chart",
+      "title": "Risk analizi",
+      "description": "Profilinizi değerlendirin — güçlü ve zayıf yönlerinizi görün.",
+      "badge": "free",
+      "cta": "Başlat",
+      "href": "/degerlendirme"
+    },
+    {
+      "icon": "file",
+      "title": "Dilekçe",
+      "description": "Konsolosluk standartlarında dilekçe metinleri oluşturun.",
+      "badge": "free",
+      "cta": "Oluştur",
+      "href": "/dilekce-merkezi"
+    },
+    {
+      "icon": "coins",
+      "title": "Harçlar",
+      "description": "Güncel konsolosluk ve başvuru merkezi ücretleri.",
+      "badge": "free",
+      "cta": "Görüntüle",
+      "href": "/guncel-harclar"
+    },
+    {
+      "icon": "clipboard",
+      "title": "Checklist",
+      "description": "Hangi belgenin neden gerekli olduğunu anlayın.",
+      "badge": "free",
+      "cta": "Aç",
+      "href": "/#kontrol-listesi"
+    },
+    {
+      "icon": "wallet",
+      "title": "Finansal yeterlilik",
+      "description": "Seyahat için bakiyeniz yeterli mi — hızlı hesap.",
+      "badge": "soon",
+      "cta": "Hesapla"
+    },
+    {
+      "icon": "code",
+      "title": "Ret kodu",
+      "description": "Ret kodunuzu çözümleyin ve ne yapmanız gerektiğini görün.",
+      "badge": "soon",
+      "cta": "Çözümle"
+    }
+  ]
+}

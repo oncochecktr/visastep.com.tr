@@ -1,0 +1,54 @@
+{
+  "title": "Подготовьте заявку сами",
+  "subtitle": "Бесплатные инструменты — результат на вашем устройстве",
+  "badgeFree": "Бесплатно",
+  "badgeSoon": "Скоро",
+  "items": [
+    {
+      "icon": "chart",
+      "title": "Анализ риска",
+      "description": "Оцените профиль — сильные и слабые стороны.",
+      "badge": "free",
+      "cta": "Начать",
+      "href": "/degerlendirme"
+    },
+    {
+      "icon": "file",
+      "title": "Письма / заявления",
+      "description": "Тексты заявлений по консульским стандартам.",
+      "badge": "free",
+      "cta": "Создать",
+      "href": "/dilekce-merkezi"
+    },
+    {
+      "icon": "coins",
+      "title": "Сборы",
+      "description": "Актуальные консульские и сервисные сборы.",
+      "badge": "free",
+      "cta": "Смотреть",
+      "href": "/guncel-harclar"
+    },
+    {
+      "icon": "clipboard",
+      "title": "Чек-лист",
+      "description": "Какие документы нужны и зачем.",
+      "badge": "free",
+      "cta": "Открыть",
+      "href": "/#kontrol-listesi"
+    },
+    {
+      "icon": "wallet",
+      "title": "Финансовая достаточность",
+      "description": "Хватит ли баланса на поездку — быстрая оценка.",
+      "badge": "soon",
+      "cta": "Рассчитать"
+    },
+    {
+      "icon": "code",
+      "title": "Код отказа",
+      "description": "Расшифруйте код отказа и следующие шаги.",
+      "badge": "soon",
+      "cta": "Расшифровать"
+    }
+  ]
+}

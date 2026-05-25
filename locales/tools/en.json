@@ -1,0 +1,54 @@
+{
+  "title": "Prepare your application yourself",
+  "subtitle": "Free tools — results are generated on your device",
+  "badgeFree": "Free",
+  "badgeSoon": "Coming soon",
+  "items": [
+    {
+      "icon": "chart",
+      "title": "Risk analysis",
+      "description": "Review your profile — see strengths and gaps.",
+      "badge": "free",
+      "cta": "Start",
+      "href": "/degerlendirme"
+    },
+    {
+      "icon": "file",
+      "title": "Petition letters",
+      "description": "Draft petition texts aligned with consular standards.",
+      "badge": "free",
+      "cta": "Create",
+      "href": "/dilekce-merkezi"
+    },
+    {
+      "icon": "coins",
+      "title": "Fees",
+      "description": "Current consular and application centre fees.",
+      "badge": "free",
+      "cta": "View",
+      "href": "/guncel-harclar"
+    },
+    {
+      "icon": "clipboard",
+      "title": "Checklist",
+      "description": "Understand which documents are needed and why.",
+      "badge": "free",
+      "cta": "Open",
+      "href": "/#kontrol-listesi"
+    },
+    {
+      "icon": "wallet",
+      "title": "Financial adequacy",
+      "description": "Is your balance enough for the trip — quick estimate.",
+      "badge": "soon",
+      "cta": "Calculate"
+    },
+    {
+      "icon": "code",
+      "title": "Refusal code",
+      "description": "Decode your refusal code and see suggested next steps.",
+      "badge": "soon",
+      "cta": "Decode"
+    }
+  ]
+}

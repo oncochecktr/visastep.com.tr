@@ -9,6 +9,7 @@
     "currentFees": "Актуальные сборы",
     "faq": "Вопросы",
     "blog": "Блог",
+    "tools": "Инструменты",
     "petitionCenter": "Центр писем",
     "contact": "Контакты",
     "feedback": "Идеи",
@@ -665,6 +666,15 @@
     "cookies": "Cookie",
     "privacyNote": "Персональные данные обрабатываются только для ответа на запрос и исполнения договора.",
     "guidesTitle": "Руководства",
+    "siteTitle": "Сайт",
+    "siteLinks": [
+      { "label": "Типы заявок", "href": "/#basvurular" },
+      { "label": "Ход процесса", "href": "/#surec" },
+      { "label": "Цены", "href": "/#fiyatlar" },
+      { "label": "Анализ профиля", "href": "/degerlendirme" },
+      { "label": "Вопросы", "href": "/#sss" },
+      { "label": "Обратная связь", "href": "/#oneri" }
+    ],
     "guideLinks": [
       { "label": "Блог — визовые гиды", "href": "/blog" },
       { "label": "Шенген — руководство", "href": "/#kontrol-listesi" },
