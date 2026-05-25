@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 
+import { brandMarkColors, brandMarkMonogram } from "@/lib/brand-mark";
 import { siteBrand } from "@/lib/seo";
 
 export const size = { width: 512, height: 512 };
@@ -22,15 +23,41 @@ export default function AppleIcon() {
       >
         <div
           style={{
-            fontSize: 56,
-            fontWeight: 700,
-            color: "#ffffff",
-            letterSpacing: -1,
-            textAlign: "center",
-            lineHeight: 1.1,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 20,
           }}
         >
-          {siteBrand}
+          <div
+            style={{
+              width: 200,
+              height: 200,
+              borderRadius: 48,
+              background: brandMarkColors.background,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: 96,
+              fontWeight: 700,
+              color: brandMarkColors.foreground,
+              letterSpacing: -2,
+            }}
+          >
+            {brandMarkMonogram}
+          </div>
+          <div
+            style={{
+              fontSize: 40,
+              fontWeight: 700,
+              color: "#ffffff",
+              letterSpacing: -1,
+              textAlign: "center",
+            }}
+          >
+            {siteBrand}
+          </div>
         </div>
       </div>
     ),

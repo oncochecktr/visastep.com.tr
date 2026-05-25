@@ -33,7 +33,7 @@
 
 ## Statik varlıklar (`public`)
 
-- `favicon.svg` — sekme ikonu; vektör kağıt uçak (`layout` metadata)
+- `favicon.svg` + `app/icon.tsx` — sekme ikonu; VS monogramı (`layout` metadata)
 - Navbar / footer / iletişim markası: `app/components/SiteLogo.tsx` (`siteBrand` + aynı ikon; raster logo dosyası yok)
 
 ## OG / Apple
