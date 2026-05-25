@@ -30,8 +30,8 @@ export function HeroSection({ brandSubtitle, copy, fileReviewHref }: HeroSection
       : "Platform detayları";
   const fileReviewCta =
     "ctaFileReview" in copy && copy.ctaFileReview ? copy.ctaFileReview : "WhatsApp";
-  const proofLine = "proofLine" in copy && copy.proofLine ? copy.proofLine : null;
   const proofBullets = "proofBullets" in copy && copy.proofBullets ? copy.proofBullets : [];
+  const tags = "tags" in copy && Array.isArray(copy.tags) ? copy.tags : [];
 
   return (
     <section className="relative overflow-hidden border-b border-slate-100 bg-gradient-to-b from-slate-50 via-white to-white dark:border-slate-800 dark:from-slate-900 dark:via-slate-950 dark:to-slate-950">
@@ -45,16 +45,15 @@ export function HeroSection({ brandSubtitle, copy, fileReviewHref }: HeroSection
             <h1 className="mt-3 text-[1.75rem] font-semibold leading-[1.12] tracking-tight text-navy-900 sm:text-4xl lg:text-[2.65rem] dark:text-slate-50">
               {copy.title}
             </h1>
-            <p className="mt-4 text-base font-medium leading-relaxed text-navy-800 sm:text-lg dark:text-slate-200">
-              {copy.promise}
-            </p>
-            <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">{copy.lead}</p>
-
-            {proofLine ? (
-              <p className="mt-4 rounded-lg border border-sky-200/70 bg-sky-50/80 px-3.5 py-2.5 text-sm font-medium text-sky-950 dark:border-sky-900/50 dark:bg-sky-950/30 dark:text-sky-100">
-                {proofLine}
+            <div
+              data-tour="tour-hero-process"
+              className="rounded-xl ring-offset-2 ring-offset-slate-50 dark:ring-offset-slate-950"
+            >
+              <p className="mt-4 text-base font-medium leading-relaxed text-navy-800 sm:text-lg dark:text-slate-200">
+                {copy.promise}
               </p>
-            ) : null}
+              <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">{copy.lead}</p>
+            </div>
 
             {proofBullets.length > 0 ? (
               <ul className="mt-4 flex list-none flex-col gap-2 sm:flex-row sm:flex-wrap">
@@ -72,19 +71,22 @@ export function HeroSection({ brandSubtitle, copy, fileReviewHref }: HeroSection
               </ul>
             ) : null}
 
-            <div className="mt-5 flex flex-wrap gap-2">
-              {copy.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full border border-slate-200/90 bg-white px-3 py-1 text-xs font-semibold text-slate-600 shadow-sm dark:border-slate-600 dark:bg-slate-900 dark:text-slate-400"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
+            {tags.length > 0 ? (
+              <div className="mt-5 flex flex-wrap gap-2">
+                {tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full border border-slate-200/90 bg-white px-3 py-1 text-xs font-semibold text-slate-600 shadow-sm dark:border-slate-600 dark:bg-slate-900 dark:text-slate-400"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            ) : null}
 
             <div className="mt-8 flex flex-col gap-3">
               <a
+                data-tour="tour-cta-file-review"
                 href={fileReviewHref}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -93,14 +95,26 @@ export function HeroSection({ brandSubtitle, copy, fileReviewHref }: HeroSection
                 {fileReviewCta}
               </a>
               <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <Link href="/basvuru" className={`${homeBtnPrimaryClass} w-full sm:w-auto`}>
+                <Link
+                  data-tour="tour-cta-form"
+                  href="/basvuru"
+                  className={`${homeBtnPrimaryClass} w-full sm:w-auto`}
+                >
                   {copy.ctaPrimary}
                 </Link>
-                <a href="#basvurular" className={`${homeBtnOutlineClass} w-full sm:w-auto`}>
+                <a
+                  data-tour="tour-cta-applications"
+                  href="#basvurular"
+                  className={`${homeBtnOutlineClass} w-full sm:w-auto`}
+                >
                   {copy.ctaSecondary}
                 </a>
                 {"ctaCurrentFees" in copy && copy.ctaCurrentFees ? (
-                  <Link href="/guncel-harclar" className={`${homeBtnOutlineClass} w-full border-sky-300 text-sky-900 hover:border-sky-500 hover:bg-sky-50 sm:w-auto dark:border-sky-700 dark:text-sky-200 dark:hover:border-sky-500 dark:hover:bg-sky-950/40`}>
+                  <Link
+                    data-tour="tour-cta-fees"
+                    href="/guncel-harclar"
+                    className={`${homeBtnOutlineClass} w-full border-sky-300 text-sky-900 hover:border-sky-500 hover:bg-sky-50 sm:w-auto dark:border-sky-700 dark:text-sky-200 dark:hover:border-sky-500 dark:hover:bg-sky-950/40`}
+                  >
                     {copy.ctaCurrentFees}
                   </Link>
                 ) : null}
@@ -111,35 +125,7 @@ export function HeroSection({ brandSubtitle, copy, fileReviewHref }: HeroSection
             </div>
           </div>
 
-          <div className="mt-10 space-y-4 lg:mt-0">
-            {"preEvalCard" in copy && copy.preEvalCard ? (
-              <div className="rounded-2xl border-2 border-[#25D366]/40 bg-gradient-to-br from-emerald-50/90 via-white to-sky-50/50 p-5 shadow-md shadow-emerald-900/[0.06] dark:border-emerald-800/50 dark:from-emerald-950/25 dark:via-slate-950 dark:to-sky-950/20 sm:p-6">
-                <p className="text-xs font-semibold uppercase tracking-wide text-emerald-800 dark:text-emerald-300">
-                  {copy.preEvalCard.badge}
-                </p>
-                <h2 className="mt-2 text-lg font-semibold text-navy-900 dark:text-slate-50">{copy.preEvalCard.title}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{copy.preEvalCard.body}</p>
-                <ul className="mt-3 list-none space-y-1.5">
-                  {copy.preEvalCard.bullets.map((b) => (
-                    <li key={b} className="flex gap-2 text-xs text-slate-600 dark:text-slate-400">
-                      <span className="text-sky-600 dark:text-sky-400" aria-hidden>
-                        •
-                      </span>
-                      {b}
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href={fileReviewHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${homeBtnWhatsAppClass} mt-5 w-full`}
-                >
-                  {copy.preEvalCard.cta}
-                </a>
-              </div>
-            ) : null}
-
+          <div className="mt-10 lg:mt-0">
             <DisclosureGroup className="max-w-xl lg:ml-auto">
               <DisclosureItem summary={detailsTitle} defaultOpen={false}>
                 <div className="space-y-4">

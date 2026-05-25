@@ -14,6 +14,7 @@ import { ApplicationTypeCards } from "./ApplicationTypeCards";
 import { BlogPreviewSection } from "./BlogPreviewSection";
 import { CommonMistakes } from "./CommonMistakes";
 import { DocumentChecklist } from "./DocumentChecklist";
+import { HomeOnboardingTour } from "./HomeOnboardingTour";
 import { HeroTicker } from "./HeroTicker";
 import { HeroSection } from "./HeroSection";
 import { HeroTrustStrip } from "./HeroTrustStrip";
@@ -80,15 +81,15 @@ export function HomePage({
   return (
     <SiteLayout>
       <HeroSection brandSubtitle={t.brandSubtitle} copy={t.hero} fileReviewHref={fileReviewHref} />
+      <HomeOnboardingTour copy={t.onboarding} />
 
       <HeroTicker copy={t.heroTicker} feeRecords={feeRecords} />
       <HeroTrustStrip copy={t.trustStrip} />
       <TransparencyStrip copy={t.transparency} />
+      <ApplicationTypeCards copy={t.applicationTypes} />
       <TestimonialsStrip copy={t.testimonials} />
       <PreEvaluationCta copy={t.preEvaluation} />
       <BlogPreviewSection posts={latestPosts} copy={t.blogPreview} />
-
-      <ApplicationTypeCards copy={t.applicationTypes} />
       <OperationalHelpers copy={t.operationalHelpers} />
       <ProcessFlow copy={t.processFlow} />
       <CommonMistakes copy={t.commonMistakes} />

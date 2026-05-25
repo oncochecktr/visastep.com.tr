@@ -60,16 +60,11 @@
   },
   "trustStrip": {
     "ariaLabel": "Operasyon özeti",
-    "experienceStat": {
-      "value": "15.000+",
-      "label": "Form ve randevu süreci",
-      "footnote": "2021'den beri operasyonel destek geçmişi"
-    },
     "items": [
-      { "label": "2021'den beri", "desc": "Operasyonel form ve randevu desteği" },
+      { "label": "2021'den beri", "desc": "Form ve randevu operasyon desteği" },
       { "label": "ABD & Schengen", "desc": "Rehberli form ve belge akışı" },
-      { "label": "WhatsApp süreci", "desc": "Adım adım iletişim ve kontrol" },
-      { "label": "TR · EN · RU", "desc": "Çok dilli operasyon desteği" }
+      { "label": "WhatsApp", "desc": "Adım adım iletişim ve kontrol" },
+      { "label": "TR · EN · RU", "desc": "Çok dilli destek" }
     ]
   },
   "testimonials": {
@@ -146,6 +141,44 @@
       }
     ]
   },
+  "onboarding": {
+    "next": "Sonraki",
+    "skip": "Turu atla",
+    "finish": "Tamam, başlayalım",
+    "progress": "Adım {current} / {total}",
+    "steps": [
+      {
+        "target": "tour-hero-process",
+        "title": "Süreç odak noktası",
+        "body": "ABD ve Schengen başvurularında form ve randevu desteği — kısaca buradan başlıyoruz."
+      },
+      {
+        "target": "tour-cta-file-review",
+        "title": "Kısa dosya değerlendirmesi",
+        "body": "En hızlı başlangıç: durumunuzu WhatsApp'tan yazın, size uygun akışı birlikte netleştirelim."
+      },
+      {
+        "target": "tour-cta-form",
+        "title": "Online formu başlat",
+        "body": "Hazırsanız DS-160 veya Schengen formuna doğrudan buradan geçebilirsiniz."
+      },
+      {
+        "target": "tour-cta-applications",
+        "title": "Başvuru türleri",
+        "body": "Aşağıdaki ABD / Schengen kartlarına kaydırır; önce seyahat amacınızı seçmeniz yeterli."
+      },
+      {
+        "target": "tour-cta-fees",
+        "title": "Güncel harçlar",
+        "body": "Konsolosluk ve VAC ücretlerini resmi kaynaklardan takip edin."
+      },
+      {
+        "target": "tour-application-cards",
+        "title": "ABD ve Schengen kartları",
+        "body": "Amacınızı seçin — doğru forma ve belge akışına yönlendirilirsiniz."
+      }
+    ]
+  },
   "heroTicker": {
     "ariaLabel": "Güncel vize harçları — resmi kaynaklardan",
     "badge": "HARÇ",
@@ -155,28 +188,15 @@
   },
   "hero": {
     "title": "Vize formunuzu doğru doldurun — randevuya eksiksiz gidin",
-    "promise": "2021'den beri 15.000+ form ve randevu sürecinde operasyon desteği — ABD ve Schengen.",
+    "promise": "ABD ve Schengen başvurularında form ve randevu sürecinde operasyon desteği.",
     "lead": "DS-160 ve Schengen formlarını adım adım hazırlıyoruz; belge tutarlılığını kontrol ediyoruz. WhatsApp ile süreci birlikte yürütüyoruz.",
-    "proofLine": "15.000+ süreç · 2021'den beri · Resmi karar vermiyoruz — hazırlığı netleştiriyoruz.",
     "proofBullets": [
       "Vize onayı vermiyoruz",
       "Konsolosluk ücreti sizden",
       "Resmi kaynaklara yönlendirme"
     ],
     "valueProp": "Yanlış belge, eksik bilgi veya tutarsız form nedeniyle oluşan gecikmeleri azaltmaya yardımcı olur.",
-    "preEvalCard": {
-      "badge": "Önerilen ilk adım",
-      "title": "Kısa dosya değerlendirmesi",
-      "body": "Durumunuzu yazın; hangi vize akışının size uyduğunu ve nereden başlamanız gerektiğini söyleyelim.",
-      "bullets": [
-        "Ücretsiz ön görüşme (WhatsApp)",
-        "Yaklaşık süre ve belge listesi özeti",
-        "Sonra online formu birlikte doldurabilirsiniz"
-      ],
-      "cta": "WhatsApp'tan başla"
-    },
-    "ctaFileReviewHint": "En hızlı başlangıç: kısa değerlendirme. Formu doldurmak için aşağıdaki butonu da kullanabilirsiniz.",
-    "tags": ["ABD", "Schengen"],
+    "ctaFileReviewHint": "Formu kendiniz doldurmak için «Online formu başlat» butonunu kullanın.",
     "highlights": [
       "Form hazırlama desteği",
       "Randevu süreci",
@@ -184,7 +204,7 @@
       "Adım adım ilerleme",
       "Online süreç yönetimi"
     ],
-    "disclaimer": "Vizeyi biz vermiyoruz. Konsolosluk ücreti sizden.",
+    "disclaimer": "Resmi makamlar başvuru kararını verir; güncel süreç notları yukarıdaki rozetlerde özetlenir.",
     "trustBadges": [
       "Ülkeye göre rehberli akış",
       "Güncel operasyon notları",

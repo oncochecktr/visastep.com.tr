@@ -60,16 +60,11 @@
   },
   "trustStrip": {
     "ariaLabel": "Operations summary",
-    "experienceStat": {
-      "value": "15,000+",
-      "label": "Form and appointment workflows",
-      "footnote": "Operational support track record since 2021"
-    },
     "items": [
-      { "label": "Since 2021", "desc": "Operational form & appointment support" },
+      { "label": "Since 2021", "desc": "Form and appointment operations support" },
       { "label": "US & Schengen", "desc": "Guided form and document flow" },
-      { "label": "WhatsApp process", "desc": "Step-by-step communication" },
-      { "label": "TR · EN · RU", "desc": "Multilingual operations support" }
+      { "label": "WhatsApp", "desc": "Step-by-step communication" },
+      { "label": "TR · EN · RU", "desc": "Multilingual support" }
     ]
   },
   "testimonials": {
@@ -146,6 +141,44 @@
       }
     ]
   },
+  "onboarding": {
+    "next": "Next",
+    "skip": "Skip tour",
+    "finish": "Got it",
+    "progress": "Step {current} / {total}",
+    "steps": [
+      {
+        "target": "tour-hero-process",
+        "title": "How we work",
+        "body": "Operations support for US and Schengen forms and appointments — start here."
+      },
+      {
+        "target": "tour-cta-file-review",
+        "title": "Short file review",
+        "body": "Fastest start: message us on WhatsApp and we'll clarify the right flow."
+      },
+      {
+        "target": "tour-cta-form",
+        "title": "Start online form",
+        "body": "Ready to go? Open the DS-160 or Schengen form directly from here."
+      },
+      {
+        "target": "tour-cta-applications",
+        "title": "Application types",
+        "body": "Scroll to the US / Schengen cards below and pick your travel purpose first."
+      },
+      {
+        "target": "tour-cta-fees",
+        "title": "Current fees",
+        "body": "Track consular and VAC fees from official sources."
+      },
+      {
+        "target": "tour-application-cards",
+        "title": "US & Schengen cards",
+        "body": "Choose your purpose — we'll route you to the right form and checklist."
+      }
+    ]
+  },
   "heroTicker": {
     "ariaLabel": "Current visa fees from official sources",
     "badge": "FEE",
@@ -155,28 +188,15 @@
   },
   "hero": {
     "title": "Get your visa forms right — arrive at the appointment prepared",
-    "promise": "15,000+ form and appointment workflows since 2021 — US and Schengen operations support.",
+    "promise": "Operations support for US and Schengen forms and appointments.",
     "lead": "We prepare DS-160 and Schengen forms step by step and check document consistency. WhatsApp keeps the process clear.",
-    "proofLine": "15,000+ workflows · Since 2021 · We don't decide visas — we clarify preparation.",
     "proofBullets": [
       "No visa approval",
       "You pay consular fees",
       "Official source links"
     ],
     "valueProp": "Helps reduce delays from wrong documents, missing data, or inconsistent forms.",
-    "preEvalCard": {
-      "badge": "Recommended first step",
-      "title": "Short file review",
-      "body": "Tell us your situation — we'll say which visa flow fits and where to start.",
-      "bullets": [
-        "Free initial chat (WhatsApp)",
-        "Rough timeline and document list outline",
-        "Then complete the online form together if you wish"
-      ],
-      "cta": "Start on WhatsApp"
-    },
-    "ctaFileReviewHint": "Fastest start: short review. You can also use the button below to open the online form.",
-    "tags": ["US", "Schengen"],
+    "ctaFileReviewHint": "To fill out the form yourself, use «Start online form» below.",
     "highlights": [
       "Form preparation support",
       "Appointment process",
@@ -184,7 +204,7 @@
       "Step-by-step progress",
       "Online case management"
     ],
-    "disclaimer": "We don't issue visas. You pay consular fees.",
+    "disclaimer": "Authorities make the final decision; current process notes are summarized in the badges above.",
     "trustBadges": [
       "Country-guided flow",
       "Current operations notes",

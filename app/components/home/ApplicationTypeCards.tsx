@@ -38,7 +38,7 @@ export function ApplicationTypeCards({ copy }: Props) {
         <h2 className={homeHeadingClass}>{copy.title}</h2>
         <p className={homeSubheadingClass}>{copy.subtitle}</p>
 
-        <ul className="mt-8 grid list-none gap-6 lg:grid-cols-2">
+        <ul data-tour="tour-application-cards" className="mt-8 grid list-none gap-6 lg:grid-cols-2">
           <li className={`flex flex-col ${homeCardMutedClass}`}>
             <div className="flex items-start justify-between gap-3">
               <div>
