@@ -664,6 +664,8 @@
     "badge": "Sizden duyuyoruz",
     "title": "Öneri ve geri bildirim",
     "subtitle": "«Şunu görmek isteriz» diyenler için — platformu birlikte şekillendirelim.",
+    "toggleLabel": "Öneri veya geri bildirim gönderin — aç",
+    "toggleLabelClose": "Kapat",
     "body": "Yeni ülke, belge şablonu, araç fikri veya yaşadığınız bir sorunu yazın. Okuyoruz; önceliklendirmeye yardımcı oluyor.",
     "ideasTitle": "Sık duyduklarımız",
     "ideas": [

@@ -585,6 +585,8 @@
     "badge": "We listen",
     "title": "Suggestions & feedback",
     "subtitle": "For «we'd love to see this» — help shape the platform.",
+    "toggleLabel": "Send a suggestion or feedback — open",
+    "toggleLabelClose": "Close",
     "body": "Tell us about a new country, document template, tool idea, or an issue you hit. We read every message.",
     "ideasTitle": "Common requests",
     "ideas": [
