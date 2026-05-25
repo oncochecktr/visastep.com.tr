@@ -61,12 +61,20 @@ export function SiteFooter() {
           </nav>
 
           <div className="flex flex-col gap-3 text-sm lg:items-end">
-            <Link
-              href="/kvkk"
-              className="font-medium text-navy-900 hover:underline dark:text-sky-400 dark:hover:text-sky-300"
-            >
-              {t.footer.kvkk}
-            </Link>
+            <div className="flex flex-col gap-1">
+              <Link
+                href="/kvkk"
+                className="font-medium text-navy-900 hover:underline dark:text-sky-400 dark:hover:text-sky-300"
+              >
+                {t.footer.kvkk}
+              </Link>
+              <Link
+                href="/kvkk#cerezler"
+                className="font-medium text-navy-900 hover:underline dark:text-sky-400 dark:hover:text-sky-300"
+              >
+                {t.footer.cookies}
+              </Link>
+            </div>
             <p className="text-slate-500 dark:text-slate-500">
               © {new Date().getFullYear()} {t.footer.rights}
             </p>

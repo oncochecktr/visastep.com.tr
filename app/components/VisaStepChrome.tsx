@@ -18,6 +18,11 @@ const WhatsAppFloat = dynamic(
   { ssr: false },
 );
 
+const CookieConsentBanner = dynamic(
+  () => import("@/app/components/site/CookieConsentBanner").then((m) => ({ default: m.CookieConsentBanner })),
+  { ssr: false },
+);
+
 export function VisaStepChrome({ children }: { children: React.ReactNode }) {
   const locale = useSyncExternalStore(subscribeLocale, readLocale, () => "tr") as Locale;
   const isDark = useSyncExternalStore(
@@ -50,6 +55,7 @@ export function VisaStepChrome({ children }: { children: React.ReactNode }) {
         {t.skipToContent}
       </a>
       {children}
+      <CookieConsentBanner />
       <WhatsAppFloat />
     </>
   );

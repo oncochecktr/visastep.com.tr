@@ -14,6 +14,13 @@
     "feedback": "Öneri",
     "apply": "Başvur"
   },
+  "cookieConsent": {
+    "title": "Çerez ve yerel depolama",
+    "body": "Sitemizde dil, görünüm ve form taslakları için zorunlu çerezler / yerel depolama kullanılır. İstatistik veya reklam çerezi şu an yoktur. Ayrıntılar:",
+    "policyLink": "KVKK ve çerez bilgisi",
+    "acceptEssential": "Yalnızca zorunlu",
+    "acceptAll": "Kabul et"
+  },
   "a11y": {
     "skipToContent": "İçeriğe atla",
     "themeLabel": "Görünüm",
@@ -717,6 +724,7 @@
     "brandLine": "VisaStep · Online vize operasyon platformu",
     "rights": "Tüm hakları saklıdır.",
     "kvkk": "KVKK",
+    "cookies": "Çerez bilgisi",
     "privacyNote": "Kişisel veriler yalnızca talebinizi yanıtlamak ve sözleşmeyi yürütmek için işlenir.",
     "guidesTitle": "Rehberler",
     "guideLinks": [

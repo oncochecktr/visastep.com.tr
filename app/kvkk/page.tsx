@@ -41,9 +41,11 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-function SectionTitle({ children }: { children: ReactNode }) {
+function SectionTitle({ children, id }: { children: ReactNode; id?: string }) {
   return (
-    <h3 className="mt-8 text-base font-semibold text-navy-900 first:mt-0 dark:text-slate-50">{children}</h3>
+    <h3 id={id} className="mt-8 scroll-mt-24 text-base font-semibold text-navy-900 first:mt-0 dark:text-slate-50">
+      {children}
+    </h3>
   );
 }
 
@@ -116,6 +118,25 @@ export default function KvkkPage() {
               {contactEmail}
             </a>
             .
+          </Body>
+
+          <SectionTitle id="cerezler">8. Çerezler ve yerel depolama</SectionTitle>
+          <Body>
+            Web sitemizde ziyaretinizi sürdürebilmeniz için aşağıdaki zorunlu teknolojiler kullanılır; bunlar tarayıcınızda
+            çerez veya yerel depolama (localStorage / sessionStorage) olarak saklanabilir:
+          </Body>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+            <li>Dil tercihi</li>
+            <li>Açık / koyu tema ve büyük yazı seçimi</li>
+            <li>Çerez tercihinizin kaydı</li>
+            <li>Başvuru formlarında taslak verileriniz (yalnızca cihazınızda)</li>
+            <li>Ana sayfa tanıtım turunun tamamlanma bilgisi</li>
+            <li>WhatsApp kısayol düğmesinin gizlenme tercihi (oturum süresince)</li>
+          </ul>
+          <Body>
+            Şu an <strong className="font-semibold">istatistik, reklam veya profil çıkarma amaçlı üçüncü taraf çerezleri</strong>{" "}
+            kullanılmamaktadır. İleride eklenecek analitik araçlar yalnızca açık rızanız ile devreye alınacaktır. Tercihinizi
+            sitedeki çerez bildirimi üzerinden yönetebilirsiniz.
           </Body>
         </article>
 

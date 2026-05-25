@@ -14,6 +14,13 @@
     "feedback": "Feedback",
     "apply": "Apply"
   },
+  "cookieConsent": {
+    "title": "Cookies & local storage",
+    "body": "We use essential cookies / local storage for language, display settings and form drafts. We do not use analytics or advertising cookies at this time. Details:",
+    "policyLink": "Privacy & cookie notice",
+    "acceptEssential": "Essential only",
+    "acceptAll": "Accept"
+  },
   "a11y": {
     "skipToContent": "Skip to content",
     "themeLabel": "Appearance",
@@ -638,6 +645,7 @@
     "brandLine": "VisaStep · Online visa operations platform",
     "rights": "All rights reserved.",
     "kvkk": "Privacy notice",
+    "cookies": "Cookie notice",
     "privacyNote": "Personal data is processed only to respond to your request and perform the contract.",
     "guidesTitle": "Guides",
     "guideLinks": [
