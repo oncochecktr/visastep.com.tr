@@ -24,6 +24,9 @@
 .DS_Store
 Thumbs.db
 *.pem
+scripts/eventseye-germany.json
+scripts/*.err.log
+scripts/data/fairs/
 
 # debug
 npm-debug.log*

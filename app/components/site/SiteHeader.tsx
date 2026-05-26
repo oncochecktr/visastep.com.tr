@@ -39,6 +39,7 @@ export function SiteHeader() {
   const t = useMemo(() => homeCopy[locale], [locale]);
   const onBlog = pathname === "/blog" || pathname.startsWith("/blog/");
   const onTools = pathname === "/araclar";
+  const onFairs = pathname === "/fuar-takvimi" || pathname.startsWith("/fuar-takvimi/");
   const onApply = pathname === "/basvuru" || pathname.startsWith("/basvuru/");
   const sectionHref = (id: string) => (pathname === "/" ? `#${id}` : homeSectionHref(id));
 
@@ -79,6 +80,7 @@ export function SiteHeader() {
         >
           <div className="flex max-w-full flex-nowrap items-center justify-center gap-x-5 text-sm font-medium text-slate-700 dark:text-slate-200 xl:gap-x-8">
             {navLink("/araclar", t.nav.tools, onTools)}
+            {navLink("/fuar-takvimi", t.nav.tradeFairs, onFairs)}
             {navLink("/blog", t.nav.blog, onBlog)}
             {navLink(sectionHref("iletisim"), t.nav.contact)}
           </div>
@@ -106,6 +108,9 @@ export function SiteHeader() {
         <div className="mx-auto flex max-w-6xl flex-wrap justify-center gap-x-6 gap-y-2">
           <Link href="/araclar" className={onTools ? "font-semibold text-navy-900 dark:text-sky-400" : undefined}>
             {t.nav.tools}
+          </Link>
+          <Link href="/fuar-takvimi" className={onFairs ? "font-semibold text-navy-900 dark:text-sky-400" : undefined}>
+            {t.nav.tradeFairs}
           </Link>
           <Link href="/blog" className={onBlog ? "font-semibold text-navy-900 dark:text-sky-400" : undefined}>
             {t.nav.blog}

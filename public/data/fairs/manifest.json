@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "builtAt": "2026-05-26T18:19:10.876Z",
+  "countries": {
+    "de": {
+      "country": "de",
+      "version": "v1",
+      "active": true,
+      "comingSoon": false,
+      "label": "Germany",
+      "labelTr": "Almanya",
+      "recordCount": 731,
+      "listPath": "/data/fairs/de/list.v1.json",
+      "checksum": "82569d971d6df8c98673bf9e0599fc6a3ed2962729fd7901540e2559abb04af5",
+      "gzipKb": 107.7,
+      "estimatedMemoryKb": 533
+    },
+    "fr": {
+      "country": "fr",
+      "version": "v1",
+      "active": true,
+      "comingSoon": false,
+      "label": "France",
+      "labelTr": "Fransa",
+      "recordCount": 1383,
+      "listPath": "/data/fairs/fr/list.v1.json",
+      "checksum": "0b41f369d2e276bfc374fa2629cd9fbd291a32b236b9179780f3f5bf1040969b",
+      "gzipKb": 208.3,
+      "estimatedMemoryKb": 1048
+    },
+    "nl": {
+      "country": "nl",
+      "version": "v1",
+      "active": true,
+      "comingSoon": false,
+      "label": "Netherlands",
+      "labelTr": "Hollanda",
+      "recordCount": 162,
+      "listPath": "/data/fairs/nl/list.v1.json",
+      "checksum": "75d2e0f0f47319fee883043f68a09b9d26f7a25acd56b6dd15803b6fc3c6fc9c",
+      "gzipKb": 26,
+      "estimatedMemoryKb": 125
+    }
+  }
+}

@@ -114,6 +114,59 @@ button {
   }
 }
 
+/* Ana sayfa — Trade Discovery önizleme (CSS only, GPU-friendly) */
+@keyframes trade-discovery-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.trade-discovery-viewport {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.trade-discovery-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: trade-discovery-scroll 48s linear infinite;
+}
+
+.trade-discovery-strip:hover .trade-discovery-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trade-discovery-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .trade-discovery-viewport {
+    mask-image: none;
+  }
+
+  .trade-discovery-card {
+    width: auto;
+    min-width: 140px;
+    flex: 1 1 calc(50% - 0.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .trade-discovery-track {
+    animation-duration: 48s;
+    animation-iteration-count: infinite;
+  }
+}
+
 @keyframes divider-beam-flow {
   0% {
     transform: translateX(-100%);

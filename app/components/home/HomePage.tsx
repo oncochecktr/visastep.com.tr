@@ -13,6 +13,7 @@ import { ApplicationTypeCards } from "./ApplicationTypeCards";
 import { BlogPreviewSection } from "./BlogPreviewSection";
 import { CommonMistakes } from "./CommonMistakes";
 import { DilekcePromoStrip } from "./DilekcePromoStrip";
+import { TradeDiscoveryPreview } from "./TradeDiscoveryPreview";
 import { DocumentChecklist } from "./DocumentChecklist";
 import { FaqSection } from "./FaqSection";
 import { HomeOnboardingTour } from "./HomeOnboardingTour";
@@ -83,8 +84,9 @@ export function HomePage({
       <HomeOnboardingTour copy={t.onboarding} />
 
       <HeroTicker copy={t.heroTicker} feeRecords={feeRecords} />
-      <HeroTrustStrip copy={t.trustStrip} />
+      <TradeDiscoveryPreview copy={t.tradeDiscoveryPreview} />
       <DilekcePromoStrip copy={t.dilekcePromo} />
+      <HeroTrustStrip copy={t.trustStrip} />
       <TransparencyStrip copy={t.transparency} />
       <ApplicationTypeCards copy={t.applicationTypes} />
       <TestimonialsStrip copy={t.testimonials} />

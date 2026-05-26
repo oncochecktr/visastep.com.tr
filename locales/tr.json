@@ -10,6 +10,7 @@
     "faq": "SSS",
     "blog": "Blog",
     "tools": "Araçlar",
+    "tradeFairs": "Fuar takvimi",
     "petitionCenter": "Dilekçe Merkezi",
     "contact": "İletişim",
     "feedback": "Öneri",
@@ -66,6 +67,22 @@
       "Konsolosluk / VAC ücretini sizin yerinize ödemek",
       "Resmi makam adına karar vermek",
       "Sahte belge veya yanıltıcı bilgi üretmek"
+    ]
+  },
+  "tradeDiscoveryPreview": {
+    "eyebrow": "Trade Discovery",
+    "title": "Almanya'da ticaret fuarlarını keşfedin",
+    "subtitle": "Ticari fuarlar ve exhibitor fırsatları.",
+    "body": "Sektör, şehir ve tarihe göre filtreleyin. Organizatör iletişimine güvenli erişim — veriler cihazınızda, hesap gerekmez.",
+    "trustNote": "Almanya, Fransa ve Hollanda — ülke bazlı listeler.",
+    "cta": "Fuar takvimine git →",
+    "scrollHint": "Örnek fuarlar — yavaş önizleme",
+    "checklist": [
+      "731 fuar (Almanya)",
+      "Organizatör iletişimi",
+      "Exhibitor erişimi",
+      "Cihazda önbellek",
+      "Hesap gerekmez"
     ]
   },
   "dilekcePromo": {
@@ -747,6 +764,7 @@
       { "label": "Süreç akışı", "href": "/#surec" },
       { "label": "Fiyatlar", "href": "/#fiyatlar" },
       { "label": "Profil analizi", "href": "/degerlendirme" },
+      { "label": "Fuar takvimi", "href": "/fuar-takvimi" },
       { "label": "SSS", "href": "/#sss" },
       { "label": "Öneri ve geri bildirim", "href": "/#oneri" }
     ],

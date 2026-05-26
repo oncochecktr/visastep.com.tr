@@ -1,0 +1,79 @@
+import Link from "next/link";
+import type { HomeCopy } from "@/lib/locales/home";
+import { HOME_PREVIEW_FAIRS } from "@/lib/fuar-takvimi/home-preview-fairs";
+import { homeBtnPrimaryClass } from "./home-styles";
+
+type Copy = HomeCopy["tradeDiscoveryPreview"];
+
+function PreviewCard({ fair }: { fair: (typeof HOME_PREVIEW_FAIRS)[number] }) {
+  return (
+    <article className="trade-discovery-card w-[148px] shrink-0 rounded-lg border border-slate-200/90 bg-white px-3 py-2.5 shadow-sm shadow-slate-900/[0.03] transition duration-300 will-change-transform hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md dark:border-slate-700 dark:bg-slate-900/80 dark:hover:border-slate-600">
+      <p className="truncate text-[0.7rem] font-bold uppercase tracking-wide text-navy-900 dark:text-slate-100">
+        {fair.title}
+      </p>
+      <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">{fair.city}</p>
+      <p className="mt-1 line-clamp-2 text-[0.65rem] leading-snug text-slate-500">{fair.sector}</p>
+      <p className="mt-1.5 text-[0.65rem] font-medium text-sky-800 dark:text-sky-400">{fair.dateLabel}</p>
+    </article>
+  );
+}
+
+export function TradeDiscoveryPreview({ copy }: { copy: Copy }) {
+  const track = [...HOME_PREVIEW_FAIRS, ...HOME_PREVIEW_FAIRS];
+
+  return (
+    <section
+      className="trade-discovery-section border-b border-slate-200/80 bg-white dark:border-slate-800 dark:bg-slate-950"
+      aria-labelledby="trade-discovery-title"
+    >
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center lg:gap-10">
+          <div className="min-w-0">
+            <p className="text-xs font-semibold uppercase tracking-widest text-sky-800 dark:text-sky-400">
+              {copy.eyebrow}
+            </p>
+            <h2
+              id="trade-discovery-title"
+              className="mt-2 text-2xl font-semibold tracking-tight text-navy-900 dark:text-slate-50 sm:text-[1.65rem]"
+            >
+              {copy.title}
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{copy.subtitle}</p>
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-600 dark:text-slate-400">{copy.body}</p>
+            <p className="mt-3 text-xs text-slate-500 dark:text-slate-500">{copy.trustNote}</p>
+            <Link href="/fuar-takvimi" className={`${homeBtnPrimaryClass} mt-6 inline-flex !min-h-[44px]`}>
+              {copy.cta}
+            </Link>
+          </div>
+
+          <div className="min-w-0">
+            <ul className="mb-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
+              {copy.checklist.map((line) => (
+                <li key={line} className="flex gap-2 text-sm text-slate-700 dark:text-slate-300">
+                  <span className="mt-0.5 shrink-0 font-semibold text-emerald-600" aria-hidden>
+                    ✓
+                  </span>
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div
+              className="trade-discovery-strip relative overflow-hidden rounded-xl border border-slate-200/90 bg-slate-50/80 py-3 dark:border-slate-700 dark:bg-slate-900/50"
+              aria-hidden
+            >
+              <div className="trade-discovery-viewport overflow-hidden">
+                <div className="trade-discovery-track items-stretch gap-3 px-3">
+                  {track.map((fair, i) => (
+                    <PreviewCard key={`${fair.id}-${i}`} fair={fair} />
+                  ))}
+                </div>
+              </div>
+            </div>
+            <p className="mt-2 text-center text-[0.65rem] text-slate-400 lg:text-left">{copy.scrollHint}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

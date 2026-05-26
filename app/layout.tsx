@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { SiteJsonLd } from "@/app/components/SiteJsonLd";
 import { VisaStepChrome } from "@/app/components/VisaStepChrome";
-import { visastepBlockingPrefsScript } from "@/lib/visastep-prefs";
 import { getSiteUrl } from "@/lib/site";
 import { siteBrand, siteDescription, siteKeywords, siteOgImage, siteTitle } from "@/lib/seo";
 import "./globals.css";
@@ -73,11 +72,11 @@ export default function RootLayout({
       className={`${inter.variable} ${inter.className} h-full antialiased`}
       suppressHydrationWarning
     >
+      <head>
+        {/* Harici dosya — React 19 inline/script bileşeni uyarısını önler; tema FOUC */}
+        <script src="/visastep-blocking-prefs.js" />
+      </head>
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
-        <script
-          id="visastep-blocking-prefs"
-          dangerouslySetInnerHTML={{ __html: visastepBlockingPrefsScript }}
-        />
         <SiteJsonLd />
         <VisaStepChrome>{children}</VisaStepChrome>
       </body>

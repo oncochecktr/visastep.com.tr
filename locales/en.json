@@ -10,6 +10,7 @@
     "faq": "FAQ",
     "blog": "Blog",
     "tools": "Tools",
+    "tradeFairs": "Trade fairs",
     "petitionCenter": "Petition Center",
     "contact": "Contact",
     "feedback": "Feedback",
@@ -66,6 +67,22 @@
       "Pay consular / VAC fees for you",
       "Make decisions on behalf of authorities",
       "Create false or misleading documents"
+    ]
+  },
+  "tradeDiscoveryPreview": {
+    "eyebrow": "Trade Discovery",
+    "title": "Discover Trade Fairs in Germany",
+    "subtitle": "Business exhibitions and exhibitor opportunities.",
+    "body": "Filter by sector, city, and date. Unlock organizer contact securely — data stays on your device, no account required.",
+    "trustNote": "Germany, France & Netherlands — browse by country.",
+    "cta": "Explore trade fairs →",
+    "scrollHint": "Sample fairs — slow preview",
+    "checklist": [
+      "731 fairs (Germany)",
+      "Organizer contacts",
+      "Exhibitor access",
+      "Cached on device",
+      "No account required"
     ]
   },
   "dilekcePromo": {
@@ -673,6 +690,7 @@
       { "label": "Process flow", "href": "/#surec" },
       { "label": "Pricing", "href": "/#fiyatlar" },
       { "label": "Profile analysis", "href": "/degerlendirme" },
+      { "label": "Trade fairs", "href": "/fuar-takvimi" },
       { "label": "FAQ", "href": "/#sss" },
       { "label": "Feedback", "href": "/#oneri" }
     ],
