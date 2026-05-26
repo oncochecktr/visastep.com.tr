@@ -9,12 +9,12 @@ export function CommonMistakes({ copy }: { copy: MistakesCopy }) {
     "introDisclosureTitle" in copy && copy.introDisclosureTitle ? copy.introDisclosureTitle : "Note";
 
   return (
-    <section id="hatalar" className={`${homeSectionClass} bg-white dark:bg-slate-950`}>
+    <section id="hatalar" className={`${homeSectionClass} bg-white py-12 sm:py-14 dark:bg-slate-950`}>
       <div className={homeSectionInnerClass}>
         <h2 className={homeHeadingClass}>{copy.title}</h2>
         <p className={homeSubheadingClass}>{copy.subtitle}</p>
 
-        <DisclosureGroup className="mt-8 max-w-3xl">
+        <DisclosureGroup className="mt-6 max-w-3xl">
           {copy.intro ? <DisclosureItem summary={introTitle}>{copy.intro}</DisclosureItem> : null}
           {copy.items.map((item) => (
             <DisclosureItem key={item.title} summary={item.title}>

@@ -236,6 +236,7 @@
     "subtitle": "Önce amacınızı seçin — sizi doğru akışa yönlendiririz.",
     "purposeLabel": "Seyahat / başvuru amacı",
     "purposePlaceholder": "— Lütfen seçiniz —",
+    "purposeHint": "Açılır listeden seyahat amacınızı seçin",
     "purposeParam": "amac",
     "cta": "Başla",
     "selectFirst": "Önce amaç seçin",
@@ -273,7 +274,7 @@
       { "title": "Kontrol", "desc": "Eksik ve tutarsızlıkları buluruz" },
       { "title": "Onay", "desc": "Son halini birlikte onaylarız" },
       { "title": "Randevu", "desc": "Kayıt ve başvuru adımları" },
-      { "title": "Son kontrol ve süreç takibi", "desc": "Son kontrolden randevuya kadar yanınızdayız — yazılı takip ve WhatsApp desteği" }
+      { "title": "Son kontrol ve süreç takibi", "desc": "Son kontrolden randevuya kadar yanınızdayız — WhatsApp ile takip" }
     ],
     "cta": {
       "text": "Süreci başlatmaya hazır mısınız?",

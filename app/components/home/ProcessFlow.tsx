@@ -8,15 +8,15 @@ type Step = ProcessFlowCopy["steps"][number];
 
 function ProcessStepCard({ step, index }: { step: Step; index: number }) {
   return (
-    <div className="flex h-full w-full min-w-0 flex-col rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm shadow-slate-900/[0.03] transition duration-200 hover:border-slate-300/90 hover:shadow-md dark:border-slate-700/80 dark:bg-slate-900/60 dark:hover:border-slate-600 sm:p-5 md:flex-1">
+    <div className="flex w-full min-w-0 flex-col rounded-xl border border-slate-200/90 bg-white p-3 shadow-sm shadow-slate-900/[0.03] transition duration-200 hover:border-slate-300/90 hover:shadow-md dark:border-slate-700/80 dark:bg-slate-900/60 dark:hover:border-slate-600 sm:p-4 md:flex-1">
       <span
-        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy-900 text-xs font-bold text-white dark:bg-sky-600"
+        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy-900 text-[0.65rem] font-bold text-white dark:bg-sky-600"
         aria-hidden
       >
         {index + 1}
       </span>
-      <h3 className="mt-3 text-sm font-semibold leading-snug text-navy-900 dark:text-slate-100">{step.title}</h3>
-      <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">{step.desc}</p>
+      <h3 className="mt-2 text-sm font-semibold leading-snug text-navy-900 dark:text-slate-100">{step.title}</h3>
+      <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">{step.desc}</p>
     </div>
   );
 }
@@ -33,18 +33,18 @@ export function ProcessFlow({ copy }: { copy: ProcessFlowCopy }) {
   const cta = "cta" in copy ? copy.cta : null;
 
   return (
-    <section id="surec" className={`${homeSectionClass} bg-slate-50/50 dark:bg-slate-900/20`}>
+    <section id="surec" className={`${homeSectionClass} bg-white py-12 sm:py-14 dark:bg-slate-950`}>
       <div className={homeSectionInnerClass}>
         <h2 className={homeHeadingClass}>{copy.title}</h2>
         <p className={homeSubheadingClass}>{copy.subtitle}</p>
 
         {/* Mobil: dikey tam genişlik kartlar */}
-        <ol className="mt-8 flex list-none flex-col md:hidden" role="list">
+        <ol className="mt-6 flex list-none flex-col md:hidden" role="list">
           {copy.steps.map((step, index) => (
             <li key={step.title}>
               <ProcessStepCard step={step} index={index} />
               {index < copy.steps.length - 1 ? (
-                <div className="flex justify-center py-2.5 text-lg text-slate-300 dark:text-slate-600" aria-hidden>
+                <div className="flex justify-center py-1.5 text-base text-slate-300 dark:text-slate-600" aria-hidden>
                   <FlowArrow vertical />
                 </div>
               ) : null}
@@ -52,13 +52,13 @@ export function ProcessFlow({ copy }: { copy: ProcessFlowCopy }) {
           ))}
         </ol>
 
-        {/* Masaüstü: 5 kart + ok */}
-        <ol className="mt-8 hidden list-none items-stretch gap-1 md:flex" role="list">
+        {/* Masaüstü: 5 kart + ok — kart yüksekliği içeriğe göre */}
+        <ol className="mt-6 hidden list-none items-start gap-2 md:flex" role="list">
           {copy.steps.map((step, index) => (
             <li key={step.title} className="contents">
               <ProcessStepCard step={step} index={index} />
               {index < copy.steps.length - 1 ? (
-                <div className="flex w-6 shrink-0 items-center justify-center text-slate-300 dark:text-slate-600">
+                <div className="flex w-5 shrink-0 items-center self-center text-slate-300 dark:text-slate-600">
                   <FlowArrow />
                 </div>
               ) : null}
@@ -67,7 +67,7 @@ export function ProcessFlow({ copy }: { copy: ProcessFlowCopy }) {
         </ol>
 
         {cta ? (
-          <div className="mt-10 flex flex-col items-center gap-2 text-center">
+          <div className="mt-8 flex flex-col items-center gap-1.5 text-center">
             <p className="text-sm font-semibold text-navy-900 dark:text-slate-100">{cta.text}</p>
             <p className="text-xs text-slate-500 dark:text-slate-400">{cta.sub}</p>
             <Link

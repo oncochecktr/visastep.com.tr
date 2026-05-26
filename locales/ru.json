@@ -241,6 +241,7 @@
     "subtitle": "Сначала выберите цель — подскажем нужный поток.",
     "purposeLabel": "Цель поездки / заявки",
     "purposePlaceholder": "— Выберите —",
+    "purposeHint": "Выберите цель поездки из списка",
     "purposeParam": "amac",
     "cta": "Начать",
     "selectFirst": "Сначала выберите цель",

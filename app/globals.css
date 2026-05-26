@@ -141,3 +141,28 @@ button {
     );
   }
 }
+
+/* Başvuru kartı — amaç seçilmeden hafif dropdown vurgusu */
+@keyframes application-select-hint {
+  0%,
+  100% {
+    box-shadow:
+      0 1px 2px rgb(15 23 42 / 0.04),
+      0 0 0 0 rgb(14 165 233 / 0);
+  }
+  50% {
+    box-shadow:
+      0 1px 3px rgb(15 23 42 / 0.06),
+      0 0 0 3px rgb(14 165 233 / 0.18);
+  }
+}
+
+.application-select-hint select {
+  animation: application-select-hint 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .application-select-hint select {
+    animation: none;
+  }
+}

@@ -241,6 +241,7 @@
     "subtitle": "Choose your purpose first — we'll guide you to the right flow.",
     "purposeLabel": "Travel / application purpose",
     "purposePlaceholder": "— Please select —",
+    "purposeHint": "Choose your travel purpose from the list",
     "purposeParam": "amac",
     "cta": "Start",
     "selectFirst": "Select a purpose first",
