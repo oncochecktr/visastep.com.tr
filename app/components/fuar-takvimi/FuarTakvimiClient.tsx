@@ -398,9 +398,12 @@ export function FuarTakvimiClient() {
 
   useEffect(() => {
     if (!selected) return;
+    const html = document.documentElement;
+    html.classList.add("vs-modal-open");
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
+      html.classList.remove("vs-modal-open");
       document.body.style.overflow = prev;
     };
   }, [selected]);
@@ -630,7 +633,7 @@ export function FuarTakvimiClient() {
 
       {selected ? (
         <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-navy-900/45 p-3 sm:items-center sm:p-4"
+          className="fixed inset-0 z-[70] flex items-end justify-center bg-navy-900/45 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:items-center sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="fair-modal-title"
@@ -654,7 +657,7 @@ export function FuarTakvimiClient() {
               </button>
             </div>
 
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4 pb-6">
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4 pb-[max(1.25rem,env(safe-area-inset-bottom,0px))] sm:pb-6">
             {detailLoading ? (
               <p className="text-sm text-slate-500">Loading…</p>
             ) : detail ? (

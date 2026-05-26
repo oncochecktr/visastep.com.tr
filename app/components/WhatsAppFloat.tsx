@@ -75,7 +75,7 @@ export function WhatsAppFloat() {
         onClick={expand}
         title={a11y.whatsappFloatShow}
         aria-label={`${a11y.whatsappFloatShow}: ${label}`}
-        className="touch-manipulation fixed right-0 top-[38%] z-[60] -translate-y-1/2 rounded-l-xl border border-r-0 border-emerald-600/30 bg-[#25D366] py-3 pl-2.5 pr-1.5 text-white shadow-lg transition hover:bg-[#20bd5a] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#25D366] dark:border-emerald-500/40"
+        className="wa-float-chrome touch-manipulation fixed right-0 top-[38%] z-[60] -translate-y-1/2 rounded-l-xl border border-r-0 border-emerald-600/30 bg-[#25D366] py-3 pl-2.5 pr-1.5 text-white shadow-lg transition hover:bg-[#20bd5a] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#25D366] dark:border-emerald-500/40"
       >
         <WhatsAppGlyph className="h-7 w-7" />
       </button>
@@ -83,7 +83,7 @@ export function WhatsAppFloat() {
   }
 
   return (
-    <div className="wa-float-safe pointer-events-none fixed z-[60] flex flex-col items-end gap-2">
+    <div className="wa-float-chrome wa-float-safe pointer-events-none fixed z-[60] flex flex-col items-end gap-2">
       <div className="pointer-events-auto flex flex-col items-end gap-2">
         <button
           type="button"
