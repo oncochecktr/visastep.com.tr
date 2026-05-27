@@ -1,0 +1,202 @@
+{
+  "country": "netherlands",
+  "country_code": "nl",
+  "type": "spouse_reunification",
+  "process_type": "ind_driven",
+  "route_groups": ["standard_partner"],
+  "authority": {
+    "primary": "IND",
+    "secondary": "Netherlands Worldwide",
+    "embassy_tr": "Ankara / İstanbul — netherlandsworldwide.nl",
+    "notes": "MVV randevusu büyükelçilik/konsolosluk; evrak paketi 3 hafta içinde IND'ye postalanır."
+  },
+  "timeline": {
+    "ind_submission_after_embassy_weeks": 3,
+    "mvv_collection_months": 3,
+    "refugee_family_months": 6,
+    "notes": "refugee_family_months mülteci sponsor yolu için hedef süre — IND güncel işlem sürelerinden doğrulanmalı."
+  },
+  "source": "https://ind.nl/en/apply-for-mvv-and-residence-permit-from-abroad",
+  "source_title_tr": "IND — yurtdışından MVV ve oturum izni (Form 9511 — evli partner)",
+  "children_source": "https://ind.nl/en/family",
+  "last_updated": "2026-05",
+  "fee": {
+    "adult": 228,
+    "child": 228,
+    "currency": "EUR",
+    "notes": "MVV + oturum izni birlikte başvuru — güncel tutar için ind.nl/en/finance doğrulanmalı."
+  },
+  "originals_and_two_copies_rule": false,
+  "general_notes_tr": [
+    "Hollanda süreci IND odaklıdır: önce büyükelçilik/konsoloslukta randevu (MVV), ardından tamamlanmış Form 9511 ve belgeler 3 hafta içinde IND'ye gönderilir.",
+    "Bu paket v1 yalnızca evli partner — standart aile birleşimi (Form 9511) yolunu kapsar. AB hukuku, mülteci sponsor ve çocuk rotaları JSON v2'de genişletilecek.",
+    "Türk vatandaşları için AB-Türkiye Ortaklık rejimi ayrı rota olabilir (eu_law) — motor v2."
+  ],
+  "language_requirement": {
+    "required": true,
+    "level": "A1",
+    "accepted_providers": [
+      "Inburgeringsexamen A1 (yurtdışı temel sınav — DUO)"
+    ],
+    "notes": "Muafiyetler IND / ind.nl/en/family sayfasından doğrulanmalı (yaş, eğitim, bazı sponsor statüleri)."
+  },
+  "income_requirement": {
+    "notes": "Standart aile birleşiminde Hollanda'daki sponsor geliri IND asgari eşiğini karşılamalıdır — güncel tutar ind.nl/en/family üzerinden doğrulanmalı (motor v1'de kullanıcı beyanı)."
+  },
+  "application_channel": {
+    "primary": "embassy_mvv_then_ind",
+    "appointment_portal": "https://www.netherlandsworldwide.nl/country/turkiye/tr",
+    "notes": "Randevu: Netherlands Worldwide (Türkiye). Form 9511 büyükelçilikte tarihlenir; 3 hafta içinde IND'ye posta."
+  },
+  "documents": {
+    "base": [
+      {
+        "id": "application_form_9511",
+        "title_tr": "Form 9511 — aile üyesi yanında kalış başvurusu",
+        "title_nl": "Aanvraag toelating en verblijf bij familielid (9511)",
+        "required": true,
+        "original_required": true,
+        "required_copies": 0,
+        "translation_required": false,
+        "apostille_required": false,
+        "notes": "Büyükelçilik/konsoloslukta randevuda tarihlenir; V-numarası alınır. Kaynak: ind.nl — Form 9511 (evli partner ve reşit olmayan çocuk)."
+      },
+      {
+        "id": "valid_passport",
+        "title_tr": "Geçerli pasaport",
+        "title_nl": "Geldig paspoort",
+        "required": true,
+        "original_required": true,
+        "required_copies": 0,
+        "translation_required": false,
+        "apostille_required": false,
+        "notes": "Randevuda biyometri (parmak izi, imza) alınır."
+      },
+      {
+        "id": "biometric_photos",
+        "title_tr": "Pasaport fotoğrafı (biyometrik)",
+        "title_nl": "Pasfoto",
+        "required": true,
+        "original_required": true,
+        "required_copies": 0,
+        "translation_required": false,
+        "apostille_required": false,
+        "notes": "Form 9511 ve büyükelçilik talimatlarına uygun format."
+      },
+      {
+        "id": "certificate_of_conduct",
+        "title_tr": "Adli sicil / antecedents belgesi",
+        "title_nl": "Verklaring omtrent het gedrag (VOG) equivalent",
+        "required": true,
+        "original_required": true,
+        "required_copies": 0,
+        "translation_required": true,
+        "translation_language": "nl",
+        "apostille_required": false,
+        "notes": "Türkiye'den alınan belge; Form 9511 ek listesine ve netherlandsworldwide.nl TR checklist'ine göre yasal tercüme gerekebilir."
+      },
+      {
+        "id": "ind_application_fee",
+        "title_tr": "IND başvuru harcı",
+        "required": true,
+        "original_required": false,
+        "required_copies": 0,
+        "translation_required": false,
+        "apostille_required": false,
+        "notes": "Büyükelçilik tarihinden itibaren 3 hafta içinde ödenmeli; Form 9511 ödeme talimatı."
+      }
+    ],
+    "marriage": [
+      {
+        "id": "marriage_certificate",
+        "title_tr": "Evlilik cüzdanı / evlilik kayıt örneği",
+        "title_nl": "Huwelijksakte",
+        "required": true,
+        "original_required": true,
+        "required_copies": 0,
+        "translation_required": true,
+        "translation_language": "nl",
+        "apostille_required": true,
+        "notes": "Apostil ve yasal tercüme — Form 9511 ve konsolosluk checklist'i."
+      },
+      {
+        "id": "inburgering_a1_abroad",
+        "title_tr": "Yurtdışı temel inburgering sınavı (A1) sertifikası",
+        "title_nl": "Inburgeringsexamen A1 in het buitenland",
+        "required": true,
+        "original_required": true,
+        "required_copies": 0,
+        "translation_required": false,
+        "apostille_required": false,
+        "notes": "DUO Inburgeringsexamen A1; muafiyetler motor sorularında ayrılır."
+      },
+      {
+        "id": "sponsor_income_proof",
+        "title_tr": "Sponsor gelir kanıtı (Hollanda)",
+        "title_nl": "Bewijs inkomen sponsor",
+        "required": true,
+        "original_required": false,
+        "required_copies": 0,
+        "translation_required": false,
+        "apostille_required": false,
+        "notes": "İş sözleşmesi, maaş bordroları, vergi beyanı vb. — IND asgari gelir eşiği."
+      },
+      {
+        "id": "sponsor_registration_municipality",
+        "title_tr": "Sponsor belediye kaydı (BRP)",
+        "title_nl": "Inschrijving sponsor gemeente",
+        "required": true,
+        "original_required": false,
+        "required_copies": 0,
+        "translation_required": false,
+        "apostille_required": false,
+        "notes": "Hollanda'da ikamet ve adres kaydı."
+      }
+    ],
+    "conditional": {
+      "sponsor_is_dutch_citizen": [
+        {
+          "id": "sponsor_dutch_passport_or_id_copy",
+          "title_tr": "Hollanda vatandaşı sponsor — pasaport veya kimlik fotokopisi",
+          "title_nl": "Kopie paspoort of ID Nederlandse sponsor",
+          "required": true,
+          "original_required": false,
+          "required_copies": 1,
+          "translation_required": false,
+          "apostille_required": false
+        }
+      ],
+      "sponsor_has_residence_permit": [
+        {
+          "id": "sponsor_residence_permit_copy",
+          "title_tr": "Oturum izni sahibi sponsor — ikamet belgesi fotokopisi",
+          "title_nl": "Kopie verblijfsvergunning sponsor",
+          "required": true,
+          "original_required": false,
+          "required_copies": 1,
+          "translation_required": false,
+          "apostille_required": false
+        }
+      ],
+      "sponsor_is_eu_eea": [],
+      "sponsor_is_refugee": [],
+      "previous_marriage_or_death": [
+        {
+          "id": "previous_marriage_divorce_decree",
+          "title_tr": "Önceki evlilik — boşanma kararı",
+          "required": false,
+          "original_required": true,
+          "required_copies": 0,
+          "translation_required": true,
+          "translation_language": "nl",
+          "apostille_required": true,
+          "notes": "Duruma göre; apostil + yasal tercüme."
+        }
+      ]
+    },
+    "children": {
+      "base": [],
+      "conditional": {}
+    }
+  }
+}

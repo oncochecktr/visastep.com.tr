@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import type { HomeCopy } from "@/lib/locales/home";
 import {
   homeBtnPrimaryClass,
+  homeBtnOutlineClass,
   homeHeadingClass,
   homeSectionClass,
   homeSectionInnerClass,
@@ -160,21 +161,36 @@ export function FamilyReunificationSection({ copy }: { copy: Copy }) {
               </ol>
             </div>
 
-            <div className="w-full rounded-2xl border border-emerald-200/90 bg-emerald-50/50 p-4 dark:border-emerald-900/40">
-              <p className="text-sm font-semibold text-navy-900 dark:text-slate-50">{copy.suitabilityTitle}</p>
-              <p className="mt-1 text-sm text-slate-700 dark:text-slate-200">{copy.suitabilityBody}</p>
-              {"suitabilityDisclaimer" in copy && copy.suitabilityDisclaimer ? (
-                <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-                  {copy.suitabilityDisclaimer}
-                </p>
-              ) : null}
-              <Link
-                href="/degerlendirme/uzun-donem/almanya/aile-birlesimi"
-                className={`${homeBtnPrimaryClass} mt-3 w-full justify-center`}
-              >
-                {copy.suitabilityButton}
-              </Link>
-            </div>
+            {active ? (
+              <div className="w-full rounded-2xl border border-emerald-200/90 bg-emerald-50/50 p-4 dark:border-emerald-900/40">
+                <p className="text-sm font-semibold text-navy-900 dark:text-slate-50">{copy.suitabilityTitle}</p>
+                <p className="mt-1 text-sm text-slate-700 dark:text-slate-200">{active.suitabilityBody}</p>
+                {active.suitabilityDisclaimer ? (
+                  <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                    {active.suitabilityDisclaimer}
+                  </p>
+                ) : null}
+                <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+                  <Link
+                    href={active.suitabilityHref}
+                    className={`${homeBtnPrimaryClass} w-full sm:min-w-[12rem] sm:flex-1 sm:w-auto justify-center`}
+                  >
+                    {active.suitabilityButton}
+                  </Link>
+                  {"suitabilitySecondaryHref" in active &&
+                  active.suitabilitySecondaryHref &&
+                  "suitabilitySecondaryButton" in active &&
+                  active.suitabilitySecondaryButton ? (
+                    <Link
+                      href={active.suitabilitySecondaryHref}
+                      className={`${homeBtnOutlineClass} w-full sm:min-w-[12rem] sm:flex-1 sm:w-auto justify-center`}
+                    >
+                      {active.suitabilitySecondaryButton}
+                    </Link>
+                  ) : null}
+                </div>
+              </div>
+            ) : null}
           </div>
         </div>
       </div>

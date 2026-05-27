@@ -3,11 +3,17 @@
 import { AssessmentComingSoon } from "@/app/components/assessment/AssessmentComingSoon";
 import { AssessmentShell } from "@/app/components/assessment/AssessmentShell";
 import { GermanyFamilyAssessment } from "@/app/components/assessment/GermanyFamilyAssessment";
+import { NetherlandsFamilyAssessment } from "@/app/components/assessment/NetherlandsFamilyAssessment";
 import {
   DEGERLENDIRME_PATHS,
   uzunDonemCountryPath,
   type UzunDonemCountry,
 } from "@/lib/assessment/navigation";
+
+const SUBTITLES: Partial<Record<UzunDonemCountry["code"], string>> = {
+  de: "Yanıtlarınız Alman Dışişleri Bakanlığı Türkiye temsilciliğinin resmi bilgi notlarına göre değerlendirilir; nihai karar yetkili makamdadır.",
+  nl: "Yanıtlarınız IND ve Netherlands Worldwide resmi kaynaklarına göre değerlendirilir; MVV + oturum süreci IND odaklıdır. Nihai karar IND ve büyükelçiliktedir.",
+};
 
 export function AileBirlesimiAssessmentPage({ country }: { country: UzunDonemCountry }) {
   const countryHref = uzunDonemCountryPath(country.slug);
@@ -41,9 +47,9 @@ export function AileBirlesimiAssessmentPage({ country }: { country: UzunDonemCou
         { label: "Aile birleşimi" },
       ]}
       title={`${country.name} — eş birleşimi uygunluk testi`}
-      subtitle="Yanıtlarınız Alman Dışişleri Bakanlığı Türkiye temsilciliğinin resmi bilgi notlarına göre değerlendirilir; nihai karar yetkili makamdadır."
+      subtitle={SUBTITLES[country.code]}
     >
-      <GermanyFamilyAssessment />
+      {country.code === "nl" ? <NetherlandsFamilyAssessment /> : <GermanyFamilyAssessment />}
     </AssessmentShell>
   );
 }

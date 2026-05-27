@@ -21,6 +21,7 @@ export type {
 
 export { runAssessment } from "./engine";
 export { runGermanyFamilyAssessment } from "./germany-family-engine";
+export { runNetherlandsFamilyAssessment } from "./netherlands-family-engine";
 export { buildAssessmentWhatsAppMessage } from "./format-whatsapp";
 export { HEDEF_TXT, ISTIHDAM_TXT } from "./labels";
 
@@ -30,3 +31,10 @@ export type {
   GermanyFamilyDocumentItem,
   GermanySpouseStatus,
 } from "./germany-family-types";
+
+export type {
+  NetherlandsFamilyAssessmentInput,
+  NetherlandsFamilyAssessmentResult,
+  NetherlandsFamilyDocumentItem,
+  NetherlandsSponsorStatus,
+} from "./netherlands-family-types";

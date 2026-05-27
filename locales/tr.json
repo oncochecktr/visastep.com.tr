@@ -99,9 +99,6 @@
     "miniChecklistTitle": "Mini checklist",
     "flowTitle": "Süreç akışı",
     "suitabilityTitle": "Uygunluk kontrolü",
-    "suitabilityBody": "Almanya eş birleşimi için 5 soruluk test: evrak listesi, başvuru kanalı, uyarılar ve olası engeller.",
-    "suitabilityDisclaimer": "Almanya testi yayında — tuerkei.diplo.de resmi verisine dayanır. Hollanda, Fransa ve diğer ülkeler yakında. Schengen profil analizi (/degerlendirme/schengen) ayrıdır.",
-    "suitabilityButton": "Almanya testine başla →",
     "formTitle": "Online form (placeholder)",
     "formButton": "Kısa analizi başlat (yakında)",
     "formNote": "Bu alan şu an önizleme amaçlıdır — veri bağlanınca etkileşimli olacak.",
@@ -127,16 +124,26 @@
         "languageRequirement": "A1 Almanca (Goethe Start Deutsch 1 veya ÖSD; en fazla 12 ay)",
         "sponsorRequirement": "Almanya'daki eşin statüsüne göre (vatandaş, oturum, mülteci vb.)",
         "documentRequirement": "Eş birleşimi evrak paketi — resmi bilgi notu 01F",
-        "appointmentSystem": "digital.diplo.de veya iDATA (eşin statüsüne göre)"
+        "appointmentSystem": "digital.diplo.de veya iDATA (eşin statüsüne göre)",
+        "suitabilityBody": "Almanya eş birleşimi için 5 soruluk test: evrak listesi, başvuru kanalı, uyarılar ve olası engeller.",
+        "suitabilityDisclaimer": "Test yayında — tuerkei.diplo.de resmi verisine dayanır. Schengen profil analizi (/degerlendirme/schengen) ayrıdır.",
+        "suitabilityButton": "Almanya testine başla →",
+        "suitabilityHref": "/degerlendirme/uzun-donem/almanya/aile-birlesimi"
       },
       {
         "code": "nl",
         "label": "Hollanda",
-        "avgWaiting": "Ortalama: veri eklenecek",
-        "languageRequirement": "Dil şartı: veri eklenecek",
-        "sponsorRequirement": "Sponsor şartı: veri eklenecek",
-        "documentRequirement": "Evrak gereksinimi: veri eklenecek",
-        "appointmentSystem": "Randevu: veri eklenecek"
+        "avgWaiting": "IND hedefi ~3 ay (MVV + oturum); mülteci ailesi ~6 ay — ind.nl güncel sürelerden doğrulanmalı",
+        "languageRequirement": "Inburgeringsexamen A1 (yurtdışı — DUO); muafiyetler IND'den kontrol edilmeli",
+        "sponsorRequirement": "Hollanda'daki sponsor: vatandaş veya geçerli oturum; IND asgari gelir eşiği",
+        "documentRequirement": "Form 9511 — MVV + oturum paketi (pasaport, evlilik, adli sicil, gelir kanıtı)",
+        "appointmentSystem": "netherlandsworldwide.nl (Türkiye) → büyükelçilik MVV; 3 hafta içinde IND'ye posta",
+        "suitabilityBody": "Hollanda eş birleşimi (IND): 7 soruluk uygunluk testi (evrak, uyarılar) ve Form 9511 rehberli doldurma (9 kategori).",
+        "suitabilityDisclaimer": "Test ve form yardımcısı ind.nl kaynaklıdır. Schengen profil analizi (/degerlendirme/schengen) ayrıdır.",
+        "suitabilityButton": "Hollanda testine başla →",
+        "suitabilityHref": "/degerlendirme/uzun-donem/hollanda/aile-birlesimi",
+        "suitabilitySecondaryButton": "Formunu doldur →",
+        "suitabilitySecondaryHref": "/basvuru/uzun-donem/hollanda"
       },
       {
         "code": "fr",
@@ -145,7 +152,11 @@
         "languageRequirement": "Dil şartı: veri eklenecek",
         "sponsorRequirement": "Sponsor şartı: veri eklenecek",
         "documentRequirement": "Evrak gereksinimi: veri eklenecek",
-        "appointmentSystem": "Randevu: veri eklenecek"
+        "appointmentSystem": "Randevu: veri eklenecek",
+        "suitabilityBody": "Fransa eş birleşimi uygunluk testi hazırlanıyor.",
+        "suitabilityDisclaimer": "Resmi kaynaklar doğrulanınca yayınlanacak.",
+        "suitabilityButton": "Fransa aile birleşimi sayfası →",
+        "suitabilityHref": "/degerlendirme/uzun-donem/fransa/aile-birlesimi"
       },
       {
         "code": "be",
@@ -154,7 +165,11 @@
         "languageRequirement": "Dil şartı: veri eklenecek",
         "sponsorRequirement": "Sponsor şartı: veri eklenecek",
         "documentRequirement": "Evrak gereksinimi: veri eklenecek",
-        "appointmentSystem": "Randevu: veri eklenecek"
+        "appointmentSystem": "Randevu: veri eklenecek",
+        "suitabilityBody": "Belçika eş birleşimi uygunluk testi hazırlanıyor.",
+        "suitabilityDisclaimer": "Resmi kaynaklar doğrulanınca yayınlanacak.",
+        "suitabilityButton": "Belçika aile birleşimi sayfası →",
+        "suitabilityHref": "/degerlendirme/uzun-donem/belcika/aile-birlesimi"
       },
       {
         "code": "at",
@@ -163,7 +178,11 @@
         "languageRequirement": "Dil şartı: veri eklenecek",
         "sponsorRequirement": "Sponsor şartı: veri eklenecek",
         "documentRequirement": "Evrak gereksinimi: veri eklenecek",
-        "appointmentSystem": "Randevu: veri eklenecek"
+        "appointmentSystem": "Randevu: veri eklenecek",
+        "suitabilityBody": "Avusturya için uzun dönem aile birleşimi akışı bu listede henüz tanımlı değil.",
+        "suitabilityDisclaimer": "Genel uzun dönem rehberine dönebilir veya diğer ülkeleri seçebilirsiniz.",
+        "suitabilityButton": "Uzun dönem rehberi →",
+        "suitabilityHref": "/degerlendirme/uzun-donem"
       },
       {
         "code": "ch",
@@ -172,7 +191,11 @@
         "languageRequirement": "Dil şartı: veri eklenecek",
         "sponsorRequirement": "Sponsor şartı: veri eklenecek",
         "documentRequirement": "Evrak gereksinimi: veri eklenecek",
-        "appointmentSystem": "Randevu: veri eklenecek"
+        "appointmentSystem": "Randevu: veri eklenecek",
+        "suitabilityBody": "İsviçre eş birleşimi uygunluk testi hazırlanıyor.",
+        "suitabilityDisclaimer": "Resmi kaynaklar doğrulanınca yayınlanacak.",
+        "suitabilityButton": "İsviçre aile birleşimi sayfası →",
+        "suitabilityHref": "/degerlendirme/uzun-donem/isvicre/aile-birlesimi"
       }
     ],
     "miniChecklist": [

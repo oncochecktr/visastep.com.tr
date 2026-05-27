@@ -2,6 +2,14 @@
   "country": "germany",
   "country_code": "de",
   "type": "spouse_reunification",
+  "process_type": "consulate_driven",
+  "route_groups": ["standard_partner"],
+  "authority": {
+    "primary": "German Embassy / Consulate Turkey",
+    "secondary": "tuerkei.diplo.de",
+    "embassy_tr": "Ankara / İstanbul — tuerkei.diplo.de"
+  },
+  "timeline": {},
   "source": "https://tuerkei.diplo.de/tr-tr/service/05-visaeinreise/2769600-2769600",
   "children_source": "https://tuerkei.diplo.de/tr-de/service/05-VisaEinreise/-/2628566",
   "source_title_tr": "Bilgi Notu 01F: Eşin Yanına Gidebilmek İçin Aile Birleşimi Vizesi",

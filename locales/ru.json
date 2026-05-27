@@ -99,9 +99,6 @@
     "miniChecklistTitle": "Мини-чеклист",
     "flowTitle": "Схема процесса",
     "suitabilityTitle": "Проверка соответствия",
-    "suitabilityBody": "Германия — воссоединение с супругом: тест из 5 вопросов (документы, канал подачи, предупреждения, блокеры).",
-    "suitabilityDisclaimer": "Тест для Германии доступен — на основе tuerkei.diplo.de. Другие страны скоро. Анализ профиля Шенген (/degerlendirme/schengen) отдельно.",
-    "suitabilityButton": "Тест для Германии →",
     "formTitle": "Онлайн-форма (заглушка)",
     "formButton": "Запустить быстрый анализ (скоро)",
     "formNote": "Сейчас это превью — форма станет активной, когда подключим данные.",
@@ -127,16 +124,26 @@
         "languageRequirement": "A1 немецкий (Goethe Start Deutsch 1 или ÖSD; не старше 12 месяцев)",
         "sponsorRequirement": "Зависит от статуса супруга в Германии (гражданин, ВНЖ, беженец и т.д.)",
         "documentRequirement": "Пакет документов для воссоединения с супругом — официальная справка 01F",
-        "appointmentSystem": "digital.diplo.de или iDATA (по статусу супруга)"
+        "appointmentSystem": "digital.diplo.de или iDATA (по статусу супруга)",
+        "suitabilityBody": "Германия — воссоединение с супругом: тест из 5 вопросов (документы, канал подачи, предупреждения, блокеры).",
+        "suitabilityDisclaimer": "Тест доступен — на основе tuerkei.diplo.de. Анализ профиля Шенген (/degerlendirme/schengen) отдельно.",
+        "suitabilityButton": "Тест для Германии →",
+        "suitabilityHref": "/degerlendirme/uzun-donem/almanya/aile-birlesimi"
       },
       {
         "code": "nl",
         "label": "Нидерланды",
-        "avgWaiting": "Среднее: данные скоро",
-        "languageRequirement": "Язык: данные скоро",
-        "sponsorRequirement": "Спонсор: данные скоро",
-        "documentRequirement": "Документы: данные скоро",
-        "appointmentSystem": "Запись: данные скоро"
+        "avgWaiting": "Цель IND ~3 мес. (MVV + ВНЖ); для семьи беженца ~6 мес. — уточняйте на ind.nl",
+        "languageRequirement": "Inburgeringsexamen A1 за рубежом (DUO); освобождения по IND",
+        "sponsorRequirement": "Спонсор в NL: гражданин или действующий ВНЖ; минимальный доход IND",
+        "documentRequirement": "Форма 9511 — MVV + ВНЖ (паспорт, брак, справка о несудимости, доход)",
+        "appointmentSystem": "netherlandsworldwide.nl (Турция) → MVV в посольстве; отправка в IND за 3 недели",
+        "suitabilityBody": "Нидерланды (IND): тест из 7 вопросов и помощник Form 9511 (9 категорий).",
+        "suitabilityDisclaimer": "На основе ind.nl. Анализ Шенген отдельно.",
+        "suitabilityButton": "Тест для Нидерландов →",
+        "suitabilityHref": "/degerlendirme/uzun-donem/hollanda/aile-birlesimi",
+        "suitabilitySecondaryButton": "Заполнить форму →",
+        "suitabilitySecondaryHref": "/basvuru/uzun-donem/hollanda"
       },
       {
         "code": "fr",
@@ -145,7 +152,11 @@
         "languageRequirement": "Язык: данные скоро",
         "sponsorRequirement": "Спонсор: данные скоро",
         "documentRequirement": "Документы: данные скоро",
-        "appointmentSystem": "Запись: данные скоро"
+        "appointmentSystem": "Запись: данные скоро",
+        "suitabilityBody": "Тест воссоединения семьи для Франции готовится.",
+        "suitabilityDisclaimer": "Будет опубликован после проверки официальных источников.",
+        "suitabilityButton": "Страница воссоединения семьи (Франция) →",
+        "suitabilityHref": "/degerlendirme/uzun-donem/fransa/aile-birlesimi"
       },
       {
         "code": "be",
@@ -154,7 +165,11 @@
         "languageRequirement": "Язык: данные скоро",
         "sponsorRequirement": "Спонсор: данные скоро",
         "documentRequirement": "Документы: данные скоро",
-        "appointmentSystem": "Запись: данные скоро"
+        "appointmentSystem": "Запись: данные скоро",
+        "suitabilityBody": "Тест воссоединения семьи для Бельгии готовится.",
+        "suitabilityDisclaimer": "Будет опубликован после проверки официальных источников.",
+        "suitabilityButton": "Страница воссоединения семьи (Бельгия) →",
+        "suitabilityHref": "/degerlendirme/uzun-donem/belcika/aile-birlesimi"
       },
       {
         "code": "at",
@@ -163,7 +178,11 @@
         "languageRequirement": "Язык: данные скоро",
         "sponsorRequirement": "Спонсор: данные скоро",
         "documentRequirement": "Документы: данные скоро",
-        "appointmentSystem": "Запись: данные скоро"
+        "appointmentSystem": "Запись: данные скоро",
+        "suitabilityBody": "Долгосрочное воссоединение семьи для Австрии пока не определено в этом списке.",
+        "suitabilityDisclaimer": "Можно вернуться к общему руководству или выбрать другую страну.",
+        "suitabilityButton": "Руководство по долгосрочным визам →",
+        "suitabilityHref": "/degerlendirme/uzun-donem"
       },
       {
         "code": "ch",
@@ -172,7 +191,11 @@
         "languageRequirement": "Язык: данные скоро",
         "sponsorRequirement": "Спонсор: данные скоро",
         "documentRequirement": "Документы: данные скоро",
-        "appointmentSystem": "Запись: данные скоро"
+        "appointmentSystem": "Запись: данные скоро",
+        "suitabilityBody": "Тест воссоединения семьи для Швейцарии готовится.",
+        "suitabilityDisclaimer": "Будет опубликован после проверки официальных источников.",
+        "suitabilityButton": "Страница воссоединения семьи (Швейцария) →",
+        "suitabilityHref": "/degerlendirme/uzun-donem/isvicre/aile-birlesimi"
       }
     ],
     "miniChecklist": [

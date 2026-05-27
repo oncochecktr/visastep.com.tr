@@ -99,9 +99,6 @@
     "miniChecklistTitle": "Mini checklist",
     "flowTitle": "Process flow",
     "suitabilityTitle": "Eligibility check",
-    "suitabilityBody": "Germany spouse reunification: 5-step test for documents, application channel, warnings, and blockers.",
-    "suitabilityDisclaimer": "Germany test is live — based on official tuerkei.diplo.de data. Other countries coming soon. Schengen profile analysis (/degerlendirme/schengen) is separate.",
-    "suitabilityButton": "Start Germany test →",
     "formTitle": "Online form (placeholder)",
     "formButton": "Start the quick check (coming soon)",
     "formNote": "This section is a preview right now — it will become interactive once data is connected.",
@@ -127,16 +124,26 @@
         "languageRequirement": "A1 German (Goethe Start Deutsch 1 or ÖSD; max. 12 months old)",
         "sponsorRequirement": "Depends on spouse status in Germany (citizen, residence, refugee, etc.)",
         "documentRequirement": "Spouse reunification document pack — official info note 01F",
-        "appointmentSystem": "digital.diplo.de or iDATA (by spouse status)"
+        "appointmentSystem": "digital.diplo.de or iDATA (by spouse status)",
+        "suitabilityBody": "Germany spouse reunification: 5-question test for documents, application channel, warnings, and blockers.",
+        "suitabilityDisclaimer": "Test is live — based on official tuerkei.diplo.de data. Schengen profile analysis (/degerlendirme/schengen) is separate.",
+        "suitabilityButton": "Start Germany test →",
+        "suitabilityHref": "/degerlendirme/uzun-donem/almanya/aile-birlesimi"
       },
       {
         "code": "nl",
         "label": "Netherlands",
-        "avgWaiting": "Average: data coming soon",
-        "languageRequirement": "Language: data coming soon",
-        "sponsorRequirement": "Sponsor: data coming soon",
-        "documentRequirement": "Documents: data coming soon",
-        "appointmentSystem": "Appointments: data coming soon"
+        "avgWaiting": "IND target ~3 months (MVV + residence); refugee family ~6 months — verify on ind.nl",
+        "languageRequirement": "Inburgeringsexamen A1 abroad (DUO); exemptions per IND",
+        "sponsorRequirement": "Sponsor in NL: citizen or valid residence; IND minimum income threshold",
+        "documentRequirement": "Form 9511 — MVV + residence pack (passport, marriage, conduct, income proof)",
+        "appointmentSystem": "netherlandsworldwide.nl (Turkey) → embassy MVV; post to IND within 3 weeks",
+        "suitabilityBody": "Netherlands spouse reunification (IND): 7-question eligibility test plus guided Form 9511 filling (9 categories).",
+        "suitabilityDisclaimer": "Test and form assistant based on ind.nl. Schengen profile analysis is separate.",
+        "suitabilityButton": "Start Netherlands test →",
+        "suitabilityHref": "/degerlendirme/uzun-donem/hollanda/aile-birlesimi",
+        "suitabilitySecondaryButton": "Fill your form →",
+        "suitabilitySecondaryHref": "/basvuru/uzun-donem/hollanda"
       },
       {
         "code": "fr",
@@ -145,7 +152,11 @@
         "languageRequirement": "Language: data coming soon",
         "sponsorRequirement": "Sponsor: data coming soon",
         "documentRequirement": "Documents: data coming soon",
-        "appointmentSystem": "Appointments: data coming soon"
+        "appointmentSystem": "Appointments: data coming soon",
+        "suitabilityBody": "France spouse reunification eligibility test is in preparation.",
+        "suitabilityDisclaimer": "Will be published once official sources are verified.",
+        "suitabilityButton": "France family reunification page →",
+        "suitabilityHref": "/degerlendirme/uzun-donem/fransa/aile-birlesimi"
       },
       {
         "code": "be",
@@ -154,7 +165,11 @@
         "languageRequirement": "Language: data coming soon",
         "sponsorRequirement": "Sponsor: data coming soon",
         "documentRequirement": "Documents: data coming soon",
-        "appointmentSystem": "Appointments: data coming soon"
+        "appointmentSystem": "Appointments: data coming soon",
+        "suitabilityBody": "Belgium spouse reunification eligibility test is in preparation.",
+        "suitabilityDisclaimer": "Will be published once official sources are verified.",
+        "suitabilityButton": "Belgium family reunification page →",
+        "suitabilityHref": "/degerlendirme/uzun-donem/belcika/aile-birlesimi"
       },
       {
         "code": "at",
@@ -163,7 +178,11 @@
         "languageRequirement": "Language: data coming soon",
         "sponsorRequirement": "Sponsor: data coming soon",
         "documentRequirement": "Documents: data coming soon",
-        "appointmentSystem": "Appointments: data coming soon"
+        "appointmentSystem": "Appointments: data coming soon",
+        "suitabilityBody": "Long-term family reunification for Austria is not yet defined in this list.",
+        "suitabilityDisclaimer": "You can return to the general long-stay guide or choose another country.",
+        "suitabilityButton": "Long-stay guide →",
+        "suitabilityHref": "/degerlendirme/uzun-donem"
       },
       {
         "code": "ch",
@@ -172,7 +191,11 @@
         "languageRequirement": "Language: data coming soon",
         "sponsorRequirement": "Sponsor: data coming soon",
         "documentRequirement": "Documents: data coming soon",
-        "appointmentSystem": "Appointments: data coming soon"
+        "appointmentSystem": "Appointments: data coming soon",
+        "suitabilityBody": "Switzerland spouse reunification eligibility test is in preparation.",
+        "suitabilityDisclaimer": "Will be published once official sources are verified.",
+        "suitabilityButton": "Switzerland family reunification page →",
+        "suitabilityHref": "/degerlendirme/uzun-donem/isvicre/aile-birlesimi"
       }
     ],
     "miniChecklist": [

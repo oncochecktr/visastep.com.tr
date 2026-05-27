@@ -28,7 +28,7 @@ export const UZUN_DONEM_COUNTRIES: UzunDonemCountry[] = [
     slug: "hollanda",
     name: "Hollanda",
     code: "nl",
-    familyTestAvailable: false,
+    familyTestAvailable: true,
     workTestAvailable: false,
   },
   {
