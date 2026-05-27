@@ -17,7 +17,7 @@ export function SiteLayout({
       <SiteHeader />
       <main
         id="icerik"
-        className={`main-with-wa-float flex-1 scroll-mt-20 outline-none ${mainClassName}`.trim()}
+        className={`main-with-wa-float min-w-0 flex-1 scroll-mt-20 overflow-x-clip outline-none ${mainClassName}`.trim()}
         tabIndex={-1}
       >
         {children}

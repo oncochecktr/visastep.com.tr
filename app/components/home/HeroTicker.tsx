@@ -54,7 +54,7 @@ export function HeroTicker({ copy, feeRecords }: HeroTickerProps) {
 
   return (
     <section
-      className="relative overflow-hidden border-b border-sky-200/70 bg-gradient-to-r from-navy-900 via-navy-950 to-sky-950 py-2.5 dark:border-sky-900/50 dark:from-slate-950 dark:via-navy-950 dark:to-slate-950"
+      className="hero-ticker-section relative overflow-hidden border-b border-sky-200/70 bg-gradient-to-r from-navy-900 via-navy-950 to-sky-950 py-2.5 dark:border-sky-900/50 dark:from-slate-950 dark:via-navy-950 dark:to-slate-950"
       aria-label={copy.ariaLabel}
     >
       <div
@@ -67,7 +67,7 @@ export function HeroTicker({ copy, feeRecords }: HeroTickerProps) {
       />
 
       <div
-        className="hero-ticker-track relative z-[1] flex w-max items-center gap-8 whitespace-nowrap px-4"
+        className="hero-ticker-track relative z-[1] mx-auto flex w-max max-w-full items-center gap-8 whitespace-nowrap px-4 xl:mx-0"
         style={{ animationDuration: `${durationSec}s` }}
       >
         {hasQuotes

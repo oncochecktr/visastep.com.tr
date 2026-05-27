@@ -27,7 +27,7 @@ export function TradeDiscoveryPreview({ copy }: { copy: Copy }) {
       aria-labelledby="trade-discovery-title"
     >
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center lg:gap-10">
+        <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] xl:items-center xl:gap-10">
           <div className="min-w-0">
             <p className="text-xs font-semibold uppercase tracking-widest text-sky-800 dark:text-sky-400">
               {copy.eyebrow}
@@ -47,7 +47,7 @@ export function TradeDiscoveryPreview({ copy }: { copy: Copy }) {
           </div>
 
           <div className="min-w-0">
-            <ul className="mb-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
+            <ul className="mb-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-1">
               {copy.checklist.map((line) => (
                 <li key={line} className="flex gap-2 text-sm text-slate-700 dark:text-slate-300">
                   <span className="mt-0.5 shrink-0 font-semibold text-emerald-600" aria-hidden>
@@ -70,7 +70,7 @@ export function TradeDiscoveryPreview({ copy }: { copy: Copy }) {
                 </div>
               </div>
             </div>
-            <p className="mt-2 text-center text-[0.65rem] text-slate-400 lg:text-left">{copy.scrollHint}</p>
+            <p className="mt-2 text-center text-[0.65rem] text-slate-400 xl:text-left">{copy.scrollHint}</p>
           </div>
         </div>
       </div>

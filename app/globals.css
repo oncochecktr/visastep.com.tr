@@ -16,10 +16,16 @@ html.access-large-text {
   font-size: 112.5%;
 }
 
-/* Cross-browser: prevent horizontal layout shift from animated tracks */
-html,
+/* Cross-browser: prevent horizontal layout shift (100vw includes scrollbar on Windows) */
+html {
+  overflow-x: hidden;
+  width: 100%;
+}
+
 body {
   overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
 }
 
 @supports (overflow-x: clip) {
@@ -27,6 +33,13 @@ body {
   body {
     overflow-x: clip;
   }
+}
+
+#icerik {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -133,15 +146,36 @@ html.vs-modal-open .wa-float-chrome {
   }
 }
 
+.hero-ticker-section {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 .hero-ticker-track {
   animation: hero-ticker-scroll 45s linear infinite;
+}
+
+/* Laptop / tablet: marquee yerine sarılı liste — taşma ve hizalama sorunlarını önler */
+@media (max-width: 1279px) {
+  .hero-ticker-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 100%;
+    justify-content: center;
+    white-space: normal;
+    gap: 0.5rem 1rem;
+    padding-block: 0.35rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-ticker-track {
     animation: none;
     flex-wrap: wrap;
-    width: auto;
+    width: 100%;
+    max-width: 100%;
     justify-content: center;
     white-space: normal;
     gap: 0.5rem 1.5rem;
@@ -159,6 +193,12 @@ html.vs-modal-open .wa-float-chrome {
   }
 }
 
+.trade-discovery-section {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 .trade-discovery-viewport {
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
@@ -173,6 +213,32 @@ html.vs-modal-open .wa-float-chrome {
 
 .trade-discovery-strip:hover .trade-discovery-track {
   animation-play-state: paused;
+}
+
+@media (max-width: 1279px) {
+  .trade-discovery-viewport {
+    mask-image: none;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .trade-discovery-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 100%;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    padding-bottom: 0.15rem;
+  }
+
+  .trade-discovery-card {
+    width: auto;
+    min-width: 140px;
+    flex: 1 1 calc(50% - 0.5rem);
+    max-width: 100%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -195,7 +261,7 @@ html.vs-modal-open .wa-float-chrome {
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
   .trade-discovery-track {
     animation-duration: 48s;
     animation-iteration-count: infinite;
@@ -207,7 +273,8 @@ html.vs-modal-open .wa-float-chrome {
     transform: translateX(-100%);
   }
   100% {
-    transform: translateX(calc(100vw + 100%));
+    /* 100vw scrollbar genişliği ekler — ebeveyn içinde kal */
+    transform: translateX(400%);
   }
 }
 
