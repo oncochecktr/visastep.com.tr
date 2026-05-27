@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import { HeroSection } from "./components/home/HeroSection";
 import { HomeDisplayFont } from "./components/home/HomeDisplayFont";
 import { HomePage } from "./components/home/HomePage";
 import { SiteLayout } from "./components/site/SiteLayout";
 import { getPublishedPosts } from "@/lib/blog";
-import { homeCopy } from "@/lib/locales/home";
 import { getSiteUrl } from "@/lib/site";
 import { siteBrand, siteOgImage } from "@/lib/seo";
 import { getFees } from "@/visa-intelligence";
@@ -49,7 +47,6 @@ export default async function Home() {
   return (
     <HomeDisplayFont>
       <SiteLayout>
-        <HeroSection copy={homeCopy.tr.hero} />
         <HomePage latestPosts={latestPosts} feeRecords={fees.records} />
       </SiteLayout>
     </HomeDisplayFont>

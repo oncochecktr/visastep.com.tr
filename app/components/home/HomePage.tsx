@@ -10,6 +10,7 @@ import { readLocale, subscribeLocale } from "@/lib/visastep-prefs";
 import type { BlogPost } from "@/lib/blog";
 import type { FeeRecord } from "@/visa-intelligence";
 import { ApplicationTypeCards } from "./ApplicationTypeCards";
+import { HeroSection } from "./HeroSection";
 import { BlogPreviewSection } from "./BlogPreviewSection";
 import { CommonMistakes } from "./CommonMistakes";
 import { DilekcePromoStrip } from "./DilekcePromoStrip";
@@ -89,6 +90,7 @@ export function HomePage({
     <>
       <HomeOnboardingTour copy={t.onboarding} />
 
+      <HeroSection copy={t.hero} />
       <HeroTicker copy={t.heroTicker} feeRecords={feeRecords} />
       <TradeDiscoveryPreview copy={t.tradeDiscoveryPreview} />
       <FamilyReunificationSection copy={t.familyReunification} />
