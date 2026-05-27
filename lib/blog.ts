@@ -1,10 +1,17 @@
 import postsData from "@/content/blog/posts.json";
 import type { Locale } from "@/lib/locales/home";
 
+export type BlogLinkItem = {
+  href: string;
+  label: string;
+  description?: string;
+};
+
 export type BlogSection =
   | { type: "paragraph"; text: string }
   | { type: "heading"; level: 2 | 3; text: string }
-  | { type: "list"; ordered?: boolean; items: string[] };
+  | { type: "list"; ordered?: boolean; items: string[] }
+  | { type: "links"; items: BlogLinkItem[] };
 
 export type BlogPostLocale = {
   title: string;
@@ -68,6 +75,9 @@ export function estimateReadingMinutes(post: BlogPost, locale: Locale): number {
     .map((s) => {
       if (s.type === "paragraph" || s.type === "heading") return s.text;
       if (s.type === "list") return s.items.join(" ");
+      if (s.type === "links") {
+        return s.items.map((i) => `${i.label} ${i.description ?? ""}`).join(" ");
+      }
       return "";
     })
     .join(" ")

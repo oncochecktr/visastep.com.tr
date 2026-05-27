@@ -12,4 +12,9 @@
 
 `types.ts` — belge alanları: `id`, `title_tr`, `title_de`, `required`, `original_required`, `required_copies`, `translation_required`, `translation_language`, `apostille_required`, `notes`.
 
-Paket yapısı: `documents.base` | `marriage` | `conditional.*` | `children`.
+Paket yapısı: `documents.base` | `marriage` | `conditional.*` | `children.base` + `children.conditional.*`.
+
+## Uygunluk motoru (Almanya)
+
+`lib/visa-assessment/germany-family-engine.ts` — `runGermanyFamilyAssessment(input)`  
+Schengen `/degerlendirme` motorundan **ayrıdır**; yalnızca Almanya eş birleşimi JSON paketini filtreler.

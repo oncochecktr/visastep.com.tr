@@ -36,11 +36,26 @@ export type FamilyReunificationConditionalDocs = {
   previous_marriage_or_death?: FamilyReunificationDoc[];
 };
 
+export type FamilyReunificationChildrenDocs = {
+  /** Aileniz ile birlikte seyahat — her çocuk için */
+  base: FamilyReunificationDoc[];
+  conditional: {
+    parents_divorced?: FamilyReunificationDoc[];
+    parent_deceased?: FamilyReunificationDoc[];
+    parent_remaining_in_turkey?: FamilyReunificationDoc[];
+    parent_is_refugee?: FamilyReunificationDoc[];
+    /** 16–18 yaş bağımsız başvuru */
+    child_age_16_18_independent?: FamilyReunificationDoc[];
+  };
+};
+
 export type FamilyReunificationCountryPack = {
   country: string;
   country_code: string;
   type: "spouse_reunification";
   source: string;
+  /** Çocuk evrakları için ek resmi sayfa (varsa) */
+  children_source?: string;
   last_updated: string;
   fee: FamilyReunificationFee;
   language_requirement?: FamilyReunificationLanguageRequirement;
@@ -50,6 +65,6 @@ export type FamilyReunificationCountryPack = {
     base: FamilyReunificationDoc[];
     marriage: FamilyReunificationDoc[];
     conditional: FamilyReunificationConditionalDocs;
-    children: FamilyReunificationDoc[];
+    children: FamilyReunificationChildrenDocs;
   };
 };

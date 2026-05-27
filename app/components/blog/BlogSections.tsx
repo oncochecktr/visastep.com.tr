@@ -27,6 +27,32 @@ export function BlogSections({ sections }: { sections: BlogSection[] }) {
             </Tag>
           );
         }
+        if (section.type === "links" && section.items?.length) {
+          return (
+            <ul key={key} className="ml-0 list-none space-y-4">
+              {section.items.map((item) => (
+                <li
+                  key={item.href}
+                  className="rounded-xl border border-slate-200/90 bg-slate-50/60 px-4 py-3 dark:border-slate-800 dark:bg-slate-900/40"
+                >
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-semibold text-sky-700 underline decoration-sky-600/40 underline-offset-2 hover:text-sky-600 dark:text-sky-400"
+                  >
+                    {item.label}
+                  </a>
+                  {item.description ? (
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                      {item.description}
+                    </p>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          );
+        }
         if (section.type !== "list" || !section.items?.length) {
           return null;
         }

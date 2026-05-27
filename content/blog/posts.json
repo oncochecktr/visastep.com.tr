@@ -1,6 +1,289 @@
 {
   "posts": [
     {
+      "slug": "cascade-kurali-schengen-vizesi-2026",
+      "published": true,
+      "publishedAt": "2026-05-27",
+      "updatedAt": "2026-05-27",
+      "readingTimeMinutes": 8,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "Cascade Kuralı Nedir? Uzun Süreli Schengen Vizesi İçin 2026 Rehberi",
+          "description": "Türk vatandaşları için Cascade (kademeli) Schengen vize sistemi: 1-3-5 yıl çok girişli vize basamakları, 15 Temmuz 2025 AB kararı ve pratik başvuru tavsiyeleri.",
+          "excerpt": "Cascade Kuralı, düzenli Schengen seyahati yapan Türk vatandaşlarına 1, 3 ve 5 yıllık çok girişli vizeler için kademeli bir yol sunar. 2026 güncel rehber.",
+          "keywords": [
+            "Cascade kuralı",
+            "Cascade Schengen",
+            "uzun süreli Schengen vizesi",
+            "5 yıl Schengen vizesi",
+            "çok girişli Schengen",
+            "Schengen vizesi 2026",
+            "Türkiye Schengen",
+            "kademeli vize sistemi"
+          ],
+          "sections": [
+            {
+              "type": "paragraph",
+              "text": "Cascade Kuralı (Kademeli Vize Sistemi), Schengen Bölgesi'ne düzenli ve kurallara uygun seyahat eden güvenilir yolculara (bona fide traveller) daha uzun süreli ve çok girişli (multiple-entry) vizeler veren bir uygulamadır. Bu sistem sayesinde Türk vatandaşları, vize geçmişlerini bozmadan adım adım 1 yıl, 3 yıl ve 5 yıl geçerli vizelere ulaşabilir."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Cascade Kuralı ne zaman çıktı ve kimin aklına geldi?"
+            },
+            {
+              "type": "paragraph",
+              "text": "Cascade sistemi, Schengen Vize Kodunda (Visa Code) uzun yıllardır yer alan genel bir mekanizmaydı. Ancak Türkiye'ye özel avantajlı versiyonu, Avrupa Birliği Komisyonu tarafından 15 Temmuz 2025 tarihinde resmen kabul edildi."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Resmi karar numarası: C(2025) 4694",
+                "Kararı yayımlayan: Avrupa Komisyonu (Migration and Home Affairs)",
+                "Amaç: Türkiye ile AB arasındaki insan hareketliliğini artırmak ve düzenli seyahat eden vatandaşlara kolaylık sağlamak"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Bu karar, AB-Türkiye ilişkilerinde vize kolaylaştırması yönünde atılmış somut bir adımdır."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Resmi kaynaklar"
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "https://home-affairs.ec.europa.eu/document/download/7a34579c-120f-4801-b6cb-77a8603c4f9a_en",
+                  "label": "Avrupa Komisyonu — Cascade Kararı (PDF, 15 Temmuz 2025)",
+                  "description": "15 Temmuz 2025 tarihli Cascade kararının resmi PDF belgesi. Kararın tam metni burada yer alır."
+                },
+                {
+                  "href": "https://home-affairs.ec.europa.eu/news/new-rules-turkish-citizens-applying-schengen-visas-2025-07-29_en",
+                  "label": "Avrupa Komisyonu — Resmi haber duyurusu",
+                  "description": "Cascade kuralı hakkında Komisyonun resmi duyurusu; kararın özeti ve detayları."
+                },
+                {
+                  "href": "https://www.eeas.europa.eu/delegations/t%C3%BCrkiye/more-favourable-visa-rules-turkish-citizens-applying-schengen-visas_en",
+                  "label": "AB Türkiye Delegasyonu (EEAS) — Resmi açıklama",
+                  "description": "Türk vatandaşlarına yönelik daha uygun vize kuralları; insan teması kolaylaştırması bağlamında yayınlandı."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Türk vatandaşları için Cascade kademeleri (2026 güncel)"
+            },
+            {
+              "type": "paragraph",
+              "text": "Türkiye'de ikamet eden ve Türkiye'den başvuru yapan Türk vatandaşları (tır şoförleri hariç) için şu kademeler geçerlidir:"
+            },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                "Son 3 yıl içinde 2 adet Schengen vizesi alıp bunları kurallara uygun kullandıysanız → 1 yıl geçerli çok girişli vize",
+                "1 yıllık vizeyi kurallara uygun kullandıktan sonra → 3 yıl geçerli çok girişli vize",
+                "3 yıllık vizeyi kurallara uygun kullandıktan sonra → 5 yıl geçerli çok girişli vize (pasaport süresi elverdiği ölçüde)"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Kritik şart: Her vizeyi 90/180 kuralına uyarak, overstay yapmadan kullanmak zorunludur. Cascade otomatik bir hak değildir; konsolosluk takdir yetkisini kullanır."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Cascade kuralını hangi Schengen ülkeleri uyguluyor?"
+            },
+            {
+              "type": "paragraph",
+              "text": "Cascade Kuralı tüm Schengen ülkeleri için bağlayıcıdır. Danimarka, Bulgaristan, Almanya, Fransa fark etmeksizin Schengen üyesi devletler bu çerçeveyi uygulamak zorundadır. Ancak uygulama kalitesi ülkeden ülkeye değişir."
+            },
+            {
+              "type": "paragraph",
+              "text": "Topluluk deneyimleri ve başvuru başarı oranlarına göre en esnek davranan ülkeler (resmi istatistik değil, başvuru sahiplerinin paylaştığı gözlemlere dayalı):"
+            },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                "Norveç — çok yüksek uygulama (en başarılı gözlemler)",
+                "Danimarka — çok yüksek",
+                "İsveç — çok yüksek, tavsiye edilir",
+                "Hollanda — yüksek, dengeli",
+                "Çekya — yüksek",
+                "İsviçre — yüksek",
+                "Macaristan — yüksek",
+                "Almanya — orta-yüksek (daha detaylı inceleme)",
+                "Fransa — orta (değişken)",
+                "İtalya, Yunanistan, Bulgaristan — düşük-orta (daha temkinli)"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Cascade'dan kimler yararlanabilir?"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Türkiye'de ikamet eden Türk vatandaşları",
+                "Kısa süreli (C tipi) Schengen vizesi başvuru yapanlar",
+                "Güvenilir seyahat geçmişi olanlar (bona fide)",
+                "Tır şoförleri hariç"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Pratik tavsiyeler"
+            },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                "Eski vizelerinizi ve giriş-çıkış kayıtlarınızı eksiksiz toplayın.",
+                "Seyahat amacınızı net belgelerle destekleyin.",
+                "İlk basamaklar için Norveç, Danimarka, İsveç veya Hollanda gibi esnek ülkeleri değerlendirin.",
+                "Dosyanızı profesyonel ve tutarlı hazırlayın; eksik veya çelişkili evrak Cascade avantajını zayıflatır."
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Sonuç"
+            },
+            {
+              "type": "paragraph",
+              "text": "15 Temmuz 2025'te yürürlüğe giren Cascade Kuralı, düzenli Avrupa seyahati yapan Türk vatandaşları için önemli bir fırsat sunuyor. Doğru strateji ve güçlü dosya ile 5 yıla kadar çok girişli Schengen vizesi almak daha mümkün hale geldi."
+            },
+            {
+              "type": "paragraph",
+              "text": "Cascade basamaklarını tırmanmak ve uzun süreli vize dosyanızı hazırlamak için VisaStep ekibi başvuru profilinizi ve evrak listenizi birlikte planlayabilir. Schengen kısa dönem uygunluk testi: visastep.com.tr/degerlendirme/schengen — Randevu ve danışmanlık için ana sitemiz: https://visastep.com.tr/"
+            },
+            {
+              "type": "paragraph",
+              "text": "Önemli uyarı: Bu yazı bilgilendirme amaçlıdır; vize kararı yalnızca yetkili konsolosluk veya başvuru merkezinin takdirindedir. VisaStep resmi bir devlet kurumu değildir ve vize garantisi vermez."
+            }
+          ]
+        },
+        "en": {
+          "title": "What Is the Cascade Rule? Long-Term Schengen Visa Guide 2026",
+          "description": "Cascade (stepped) Schengen visa system for Turkish citizens: 1, 3 and 5-year multiple-entry tiers, EU decision of 15 July 2025, and practical tips.",
+          "excerpt": "The Cascade Rule offers Turkish citizens a path to 1, 3 and 5-year multiple-entry Schengen visas when they travel regularly and comply with visa conditions.",
+          "keywords": [
+            "Cascade rule Schengen",
+            "long-term Schengen visa",
+            "5 year Schengen visa Turkey",
+            "multiple entry Schengen 2026"
+          ],
+          "sections": [
+            {
+              "type": "paragraph",
+              "text": "The Cascade Rule (stepped visa system) allows bona fide travellers who visit the Schengen Area regularly and lawfully to receive longer-validity multiple-entry visas. Turkish citizens can progress step by step to 1, 3 and 5-year visas without breaking their travel record."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "When did the Turkey-specific Cascade rule take effect?"
+            },
+            {
+              "type": "paragraph",
+              "text": "Cascade existed in the Schengen Visa Code for years. The more favourable version for Turkey was formally adopted by the European Commission on 15 July 2025 (Decision C(2025) 4694)."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Tiers for Turkish applicants (2026)"
+            },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                "Two Schengen visas used lawfully in the last 3 years → 1-year multiple-entry visa",
+                "After lawful use of the 1-year visa → 3-year multiple-entry visa",
+                "After lawful use of the 3-year visa → 5-year multiple-entry visa (within passport validity)"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "You must respect the 90/180-day rule and avoid overstays. Cascade is not automatic; consulates retain discretion."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Official sources"
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "https://home-affairs.ec.europa.eu/document/download/7a34579c-120f-4801-b6cb-77a8603c4f9a_en",
+                  "label": "European Commission — Cascade Decision (PDF, 15 July 2025)",
+                  "description": "Official PDF of the Cascade decision adopted on 15 July 2025."
+                },
+                {
+                  "href": "https://home-affairs.ec.europa.eu/news/new-rules-turkish-citizens-applying-schengen-visas-2025-07-29_en",
+                  "label": "European Commission — Official press release",
+                  "description": "Summary and details of the new rules for Turkish citizens applying for Schengen visas."
+                },
+                {
+                  "href": "https://www.eeas.europa.eu/delegations/t%C3%BCrkiye/more-favourable-visa-rules-turkish-citizens-applying-schengen-visas_en",
+                  "label": "EU Delegation to Türkiye (EEAS)",
+                  "description": "Official explanation of more favourable visa rules in the context of people-to-people contact."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "VisaStep helps you prepare a consistent application file. Profile check: visastep.com.tr/degerlendirme/schengen"
+            }
+          ]
+        },
+        "ru": {
+          "title": "Правило Cascade: долгосрочная шенгенская виза — гид 2026",
+          "description": "Каскадная система шенгенских виз для граждан Турции: ступени 1, 3 и 5 лет, решение ЕС от 15 июля 2025.",
+          "excerpt": "Правило Cascade даёт турецким путешественникам путь к многократным визам на 1, 3 и 5 лет при соблюдении правил пребывания.",
+          "keywords": [
+            "Cascade правило",
+            "долгосрочная шенгенская виза",
+            "шенген Турция 2026"
+          ],
+          "sections": [
+            {
+              "type": "paragraph",
+              "text": "Правило Cascade (ступенчатая система виз) позволяет добросовестным путешественникам получать визы с более длительным сроком и многократным въездом. Для граждан Турции предусмотрены ступени 1, 3 и 5 лет."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Ступени для заявителей из Турции"
+            },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                "Две законно использованные шенгенские визы за 3 года → виза на 1 год",
+                "После законного использования визы на 1 год → виза на 3 года",
+                "После законного использования визы на 3 года → виза на 5 лет"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Обязательно соблюдать правило 90/180. Решение принимает консульство. Официальные источники — на сайтах EEAS и Европейской комиссии."
+            }
+          ]
+        }
+      }
+    },
+    {
       "slug": "ds-160-formu-nasil-doldurulur",
       "published": true,
       "publishedAt": "2026-05-20",

@@ -1,11 +1,13 @@
-# Assessment UI bileşenleri
+# Assessment UI
 
-Buraya taşınacaklar:
+## Rota yapısı
 
-- `AssessmentWizard.tsx` — soru adımları
-- `AssessmentResult.tsx` — sonuç + Paylaş / WhatsApp / Forma geç
-- `AssessmentPromo.tsx` — ana sayfa kartı (opsiyonel, PreEvaluationCta yerine)
+| URL | İçerik |
+|-----|--------|
+| `/degerlendirme` | Hub — Schengen kısa dönem \| Uzun dönem |
+| `/degerlendirme/schengen` | Schengen profil testi (`RiskAnaliz`) |
+| `/degerlendirme/uzun-donem` | Ülke seçimi (DE, NL, BE, FR, CH) |
+| `/degerlendirme/uzun-donem/[ulke]` | Aile birleşimi \| Çalışma izni kartları |
+| `/degerlendirme/uzun-donem/almanya/aile-birlesimi` | Almanya eş birleşimi (`GermanyFamilyAssessment`) |
 
-`app/degerlendirme/page.tsx` bu bileşenleri mount eder.
-
-Stil: `app/components/application/form-button-styles.ts` ve `home-styles.ts` ile uyumlu tutun.
+Ülke ve test durumu: `lib/assessment/navigation.ts`

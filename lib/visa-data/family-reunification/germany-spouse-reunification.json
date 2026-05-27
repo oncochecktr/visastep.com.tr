@@ -3,6 +3,7 @@
   "country_code": "de",
   "type": "spouse_reunification",
   "source": "https://tuerkei.diplo.de/tr-tr/service/05-visaeinreise/2769600-2769600",
+  "children_source": "https://tuerkei.diplo.de/tr-de/service/05-VisaEinreise/-/2628566",
   "source_title_tr": "Bilgi Notu 01F: Eşin Yanına Gidebilmek İçin Aile Birleşimi Vizesi",
   "last_updated": "2026-05",
   "fee": {
@@ -294,65 +295,127 @@
         }
       ]
     },
-    "children": [
-      {
-        "id": "child_international_birth_record_formula_a",
-        "title_tr": "Uluslararası Doğum Kayıt Örneği (Formül A)",
-        "title_de": "Internationale Geburtsurkunde (Formular A)",
-        "required": true,
-        "original_required": true,
-        "required_copies": 2,
-        "translation_required": true,
-        "translation_language": "de",
-        "apostille_required": false,
-        "notes": "Çocuklar için. Bu sertifika için apostil gerekli değildir (kaynak metni)."
-      },
-      {
-        "id": "child_full_vital_statistics_record",
-        "title_tr": "Çocuğa ait Tam Tekmil Vukuatlı Nüfus Kayıt Örneği",
-        "required": true,
-        "original_required": true,
-        "required_copies": 2,
-        "translation_required": true,
-        "translation_language": "de",
-        "apostille_required": false,
-        "notes": "«Düşünceler» eksiksiz; medeni hal ile ilgili tüm gelişmeler. Barkodlu çıktıda orijinale gerek yoktur."
-      },
-      {
-        "id": "child_custody_decree_apostille",
-        "title_tr": "Apostil şerhli velayet kararı",
-        "title_de": "Sorgerechtsbeschluss mit Apostille",
-        "required": false,
-        "original_required": true,
-        "required_copies": 2,
-        "translation_required": true,
-        "translation_language": "de",
-        "apostille_required": true,
-        "notes": "Anne baba boşanmış ise."
-      },
-      {
-        "id": "child_parental_consent_notarized",
-        "title_tr": "Noter tasdikli muvafakatname",
-        "title_de": "Notariell beglaubigte Einverständniserklärung",
-        "required": false,
-        "original_required": true,
-        "required_copies": 2,
-        "translation_required": true,
-        "translation_language": "de",
-        "apostille_required": false,
-        "notes": "Anne babadan biri Türkiye'de kalacak ve velayet sahibi ise; çocuğun daimi olarak Almanya'da kalmasına rıza."
-      },
-      {
-        "id": "child_health_insurance_proof",
-        "title_tr": "Yeterli sağlık sigortası kanıtı",
-        "title_de": "Nachweis einer ausreichenden Krankenversicherung",
-        "required": true,
-        "original_required": true,
-        "required_copies": 2,
-        "translation_required": true,
-        "translation_language": "de",
-        "apostille_required": false
+    "children": {
+      "base": [
+        {
+          "id": "child_international_birth_record_formula_a",
+          "title_tr": "Uluslararası Doğum Kayıt Örneği (Formül A)",
+          "title_de": "Internationale Geburtsurkunde (Formular A)",
+          "required": true,
+          "original_required": true,
+          "required_copies": 2,
+          "translation_required": true,
+          "translation_language": "de",
+          "apostille_required": false,
+          "notes": "Aileniz ile birlikte seyahat ediyorsanız — her çocuk için. Bu sertifika için apostil gerekli değildir (kaynak metni)."
+        },
+        {
+          "id": "child_full_vital_statistics_record",
+          "title_tr": "Çocuğa ait Tam Tekmil Vukuatlı Nüfus Kayıt Örneği",
+          "required": true,
+          "original_required": true,
+          "required_copies": 2,
+          "translation_required": true,
+          "translation_language": "de",
+          "apostille_required": false,
+          "notes": "«Düşünceler» eksiksiz; medeni hal ile ilgili tüm gelişmeler. Barkodlu bilgisayar çıktısı ise orijinale gerek yoktur."
+        },
+        {
+          "id": "child_health_insurance_proof",
+          "title_tr": "Yeterli sağlık sigortası kanıtı",
+          "title_de": "Nachweis einer ausreichenden Krankenversicherung",
+          "required": true,
+          "original_required": true,
+          "required_copies": 2,
+          "translation_required": true,
+          "translation_language": "de",
+          "apostille_required": false,
+          "notes": "Kaynak: Bilgi Notu 01F — çocuklar bölümü."
+        }
+      ],
+      "conditional": {
+        "parents_divorced": [
+          {
+            "id": "child_custody_decree_apostille",
+            "title_tr": "Apostil şerhli velayet kararı",
+            "title_de": "Sorgerechtsbeschluss mit Apostille",
+            "required": false,
+            "original_required": true,
+            "required_copies": 2,
+            "translation_required": true,
+            "translation_language": "de",
+            "apostille_required": true,
+            "notes": "Anne baba boşanmış ise — apostil şerhi tatbik edilmiş velayet kararı ve Almanca tercümesi."
+          }
+        ],
+        "parent_deceased": [
+          {
+            "id": "child_death_record_formula_c",
+            "title_tr": "Ölüm Kayıt Örneği (Formül C)",
+            "title_de": "Internationale Sterbeurkunde (Formular C)",
+            "required": false,
+            "original_required": true,
+            "required_copies": 2,
+            "translation_required": true,
+            "translation_language": "de",
+            "apostille_required": false,
+            "notes": "Ölüm durumunda. Bu sertifika için apostil gerekli değildir (kaynak metni)."
+          }
+        ],
+        "parent_remaining_in_turkey": [
+          {
+            "id": "child_parental_consent_notarized",
+            "title_tr": "Noter tasdikli muvafakatname",
+            "title_de": "Notariell beglaubigte Einverständniserklärung",
+            "required": false,
+            "original_required": true,
+            "required_copies": 2,
+            "translation_required": true,
+            "translation_language": "de",
+            "apostille_required": false,
+            "notes": "Anne babadan biri Türkiye'de kalacak ve velayet sahibi ise; çocuğun daimi olarak Almanya'da kalmasına rıza gösterdiğine dair."
+          }
+        ],
+        "parent_is_refugee": [
+          {
+            "id": "child_parent_refugee_bamf_recognition",
+            "title_tr": "Ebeveyn için BAMF mülteci tanıma yazısı",
+            "title_de": "BAMF-Anerkennungsbescheid für den Elternteil",
+            "required": false,
+            "original_required": true,
+            "required_copies": 2,
+            "translation_required": true,
+            "translation_language": "de",
+            "apostille_required": false,
+            "notes": "Ebeveyn mülteci olarak tanınmışsa."
+          },
+          {
+            "id": "child_parent_refugee_fristwahrende_anzeige",
+            "title_tr": "Ebeveyn için süre koruyucu bildirim (fristwahrende Anzeige)",
+            "title_de": "Fristwahrende Anzeige des Elternteils",
+            "required": false,
+            "original_required": true,
+            "required_copies": 2,
+            "translation_required": true,
+            "translation_language": "de",
+            "apostille_required": false,
+            "notes": "Ebeveyn mülteci statüsündeyse — § 29 Abs. 2 AufenthG kapsamında."
+          }
+        ],
+        "child_age_16_18_independent": [
+          {
+            "id": "child_c1_german_language_certificate",
+            "title_tr": "C1 düzeyinde Almanca dil sertifikası",
+            "title_de": "Deutschzertifikat Niveau C1",
+            "required": false,
+            "original_required": true,
+            "required_copies": 0,
+            "translation_required": false,
+            "apostille_required": false,
+            "notes": "16–18 yaş arası çocuğun bağımsız başvuruda — duruma göre C1 Almanca gerekebilir (resmi bilgi notu / çocuklar sayfası)."
+          }
+        ]
       }
-    ]
+    }
   }
 }

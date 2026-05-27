@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { DegerlendirmePageClient } from "@/app/components/assessment/DegerlendirmePageClient";
-import { SiteLayout } from "@/app/components/site/SiteLayout";
+import { DegerlendirmeHub } from "@/app/components/assessment/DegerlendirmeHub";
 import { getSiteUrl } from "@/lib/site";
 import { siteBrand, siteOgImage } from "@/lib/seo";
 
-const title = "Profil analizi — VisaStep";
+const title = "Uygunluk testleri — VisaStep";
 const description =
-  "Başvuru profilinizi cihazınızda analiz edin. Olasılık modeline dayalı hazırlık özeti — resmi vize kararı değildir.";
+  "Schengen kısa dönem ve uzun dönem (çalışma izni, aile birleşimi) uygunluk testleri — resmi kaynaklara dayalı hazırlık özeti.";
 
 export async function generateMetadata(): Promise<Metadata> {
   const base = getSiteUrl();
@@ -29,11 +28,5 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function DegerlendirmePage() {
-  return (
-    <SiteLayout>
-      <div className="mx-auto max-w-2xl px-4 py-12 sm:px-6 sm:py-16">
-        <DegerlendirmePageClient />
-      </div>
-    </SiteLayout>
-  );
+  return <DegerlendirmeHub />;
 }

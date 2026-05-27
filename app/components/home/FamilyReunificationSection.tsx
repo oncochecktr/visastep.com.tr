@@ -168,7 +168,10 @@ export function FamilyReunificationSection({ copy }: { copy: Copy }) {
                   {copy.suitabilityDisclaimer}
                 </p>
               ) : null}
-              <Link href="/degerlendirme" className={`${homeBtnPrimaryClass} mt-3 w-full justify-center`}>
+              <Link
+                href="/degerlendirme/uzun-donem/almanya/aile-birlesimi"
+                className={`${homeBtnPrimaryClass} mt-3 w-full justify-center`}
+              >
                 {copy.suitabilityButton}
               </Link>
             </div>
