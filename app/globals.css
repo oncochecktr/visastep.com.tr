@@ -152,18 +152,19 @@ html.vs-modal-open .wa-float-chrome {
   overflow-x: clip;
 }
 
-/* Tüm genişlikler: marquee — taşma viewport içinde kesilir */
+/* Mobil + geniş ekran: marquee; laptop bandında scroll (taşma riski) */
 .hero-ticker-viewport {
   width: 100%;
   max-width: 100%;
   min-width: 0;
   overflow: hidden;
-  contain: layout style;
 }
 
 .hero-ticker-item {
   flex-shrink: 0;
   white-space: nowrap;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 
 .hero-ticker-quote {
@@ -189,6 +190,32 @@ html.vs-modal-open .wa-float-chrome {
   animation: hero-ticker-scroll 45s linear infinite;
 }
 
+/* Laptop: elle kaydırma — marquee bu bandda layout bozuyor */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .hero-ticker-viewport {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .hero-ticker-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hero-ticker-track--scroll {
+    display: flex;
+  }
+
+  .hero-ticker-track--marquee {
+    display: none !important;
+    animation: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-ticker-viewport {
     overflow-x: auto;
@@ -209,11 +236,6 @@ html.vs-modal-open .wa-float-chrome {
 
   .hero-ticker-track--scroll {
     display: flex !important;
-  }
-
-  .hero-ticker-item {
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
   }
 }
 
