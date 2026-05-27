@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { NetherlandsLongTermCategoryClient } from "@/app/components/application/NetherlandsLongTermCategoryClient";
 import { getSiteUrl } from "@/lib/site";
+import { pageTitle } from "@/lib/seo/page-title";
 import { siteBrand, siteOgImage } from "@/lib/seo";
 import {
   getNetherlandsLongTermCategory,
@@ -17,9 +18,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { kategori } = await params;
   const category = getNetherlandsLongTermCategory(kategori);
-  if (!category) return { title: "Hollanda form — VisaStep" };
+  if (!category) return { title: pageTitle("Hollanda form") };
 
-  const title = `${category.label_tr} — Hollanda form — VisaStep`;
+  const title = pageTitle(`${category.label_tr} — Hollanda form`);
   const description = category.description_tr;
   const base = getSiteUrl();
   const url = new URL(`/basvuru/uzun-donem/hollanda/${kategori}`, base).toString();

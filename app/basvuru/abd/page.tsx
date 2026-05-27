@@ -4,7 +4,9 @@ import { StepFormWizard } from "@/app/components/application/StepFormWizard";
 import { getSiteUrl } from "@/lib/site";
 import { siteBrand, siteOgImage } from "@/lib/seo";
 
-const title = "ABD (DS-160) başvuru formu — VisaStep";
+import { pageTitle } from "@/lib/seo/page-title";
+
+const title = pageTitle("ABD (DS-160) başvuru formu");
 const description =
   "ABD vize başvurusu için adım adım form. Anadil adı, pasaport ve DS-160 alanları.";
 

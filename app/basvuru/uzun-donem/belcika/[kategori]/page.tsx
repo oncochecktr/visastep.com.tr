@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BelgiumLongTermCategoryClient } from "@/app/components/application/BelgiumLongTermCategoryClient";
 import { getSiteUrl } from "@/lib/site";
+import { pageTitle } from "@/lib/seo/page-title";
 import { siteBrand, siteOgImage } from "@/lib/seo";
 import {
   BELGIUM_LONG_TERM_CATEGORIES,
@@ -17,9 +18,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { kategori } = await params;
   const category = getBelgiumLongTermCategory(kategori);
-  if (!category) return { title: "Belçika form — VisaStep" };
+  if (!category) return { title: pageTitle("Belçika form") };
 
-  const title = `${category.label_tr} — Belçika form — VisaStep`;
+  const title = pageTitle(`${category.label_tr} — Belçika form`);
   const description = category.description_tr;
   const base = getSiteUrl();
   const url = new URL(`/basvuru/uzun-donem/belcika/${kategori}`, base).toString();

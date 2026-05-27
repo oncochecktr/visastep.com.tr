@@ -3,7 +3,9 @@ import { SubmissionsDepot } from "@/app/components/application/SubmissionsDepot"
 import { getSiteUrl } from "@/lib/site";
 import { siteBrand, siteOgImage } from "@/lib/seo";
 
-const title = "Kayıtlı formlarım — VisaStep";
+import { pageTitle } from "@/lib/seo/page-title";
+
+const title = pageTitle("Kayıtlı formlarım");
 const description = "Tamamladığınız başvuru özetleri bu cihazda saklanır; görüntüleyin, paylaşın veya düzenleyin.";
 
 export async function generateMetadata(): Promise<Metadata> {

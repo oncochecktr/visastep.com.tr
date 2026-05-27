@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { UzunDonemCountryPage } from "@/app/components/assessment/UzunDonemCountryPage";
 import { getUzunDonemCountry, UZUN_DONEM_COUNTRIES } from "@/lib/assessment/navigation";
 import { getSiteUrl } from "@/lib/site";
+import { pageTitle } from "@/lib/seo/page-title";
 import { siteBrand, siteOgImage } from "@/lib/seo";
 
 type Props = { params: Promise<{ ulke: string }> };
@@ -14,9 +15,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { ulke } = await params;
   const country = getUzunDonemCountry(ulke);
-  if (!country) return { title: "Uygunluk testi — VisaStep" };
+  if (!country) return { title: pageTitle("Uygunluk testi") };
 
-  const title = `${country.name} — uzun dönem uygunluk — VisaStep`;
+  const title = pageTitle(`${country.name} — uzun dönem uygunluk`);
   const description = `${country.name} için çalışma izni ve aile birleşimi uygunluk testleri.`;
   const base = getSiteUrl();
   const url = new URL(`/degerlendirme/uzun-donem/${ulke}`, base).toString();

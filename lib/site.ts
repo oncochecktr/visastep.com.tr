@@ -1,6 +1,9 @@
+import { sitePublicUrl } from "@/lib/seo";
+
 /**
- * Canonical site URL for metadata, sitemap, and robots.
- * Production: set NEXT_PUBLIC_SITE_URL to https://www.visastep.com.tr (no trailing slash).
+ * Canonical site URL for metadata, sitemap, JSON-LD.
+ * Production: NEXT_PUBLIC_SITE_URL=https://www.visastep.com.tr (Vercel env).
+ * VERCEL_URL apex döndürse bile www kullanılır (Cloudflare canonical ile uyumlu).
  */
 export function getSiteUrl(): URL {
   const raw = process.env.NEXT_PUBLIC_SITE_URL;
@@ -12,8 +15,15 @@ export function getSiteUrl(): URL {
       // fall through
     }
   }
-  if (process.env.VERCEL_URL) {
-    return new URL(`https://${process.env.VERCEL_URL}`);
+
+  const vercel = process.env.VERCEL_URL?.toLowerCase();
+  if (vercel) {
+    const bare = vercel.replace(/^www\./, "");
+    if (bare === "visastep.com.tr") {
+      return new URL(sitePublicUrl);
+    }
+    return new URL(`https://${vercel}`);
   }
+
   return new URL("http://localhost:3000");
 }

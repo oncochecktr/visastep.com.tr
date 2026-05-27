@@ -4,7 +4,9 @@ import { getPublishedPosts } from "@/lib/blog";
 import { getSiteUrl } from "@/lib/site";
 import { siteBrand, siteOgImage } from "@/lib/seo";
 
-const title = "ABD DS-160 formu — VisaStep";
+import { pageTitle } from "@/lib/seo/page-title";
+
+const title = pageTitle("ABD DS-160 formu");
 const description =
   "DS-160 formunu birlikte dolduruyoruz. Belge listesi, sık hatalar ve WhatsApp ile hemen başlayın.";
 

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { UzunDonemHubPage } from "@/app/components/assessment/UzunDonemHubPage";
 import { getSiteUrl } from "@/lib/site";
+import { pageTitle } from "@/lib/seo/page-title";
 import { siteBrand, siteOgImage } from "@/lib/seo";
 
-const title = "Uzun dönem uygunluk testleri — VisaStep";
+const title = pageTitle("Uzun dönem uygunluk testleri");
 const description =
   "Almanya, Hollanda, Belçika, Fransa, Avusturya ve İsviçre için çalışma izni ve aile birleşimi uygunluk testleri.";
 

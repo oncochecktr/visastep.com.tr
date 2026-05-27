@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SwitzerlandLongTermCategoryClient } from "@/app/components/application/SwitzerlandLongTermCategoryClient";
 import { getSiteUrl } from "@/lib/site";
+import { pageTitle } from "@/lib/seo/page-title";
 import { siteBrand, siteOgImage } from "@/lib/seo";
 import {
   SWITZERLAND_LONG_TERM_CATEGORIES,
@@ -17,9 +18,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { kategori } = await params;
   const category = getSwitzerlandLongTermCategory(kategori);
-  if (!category) return { title: "İsviçre form — VisaStep" };
+  if (!category) return { title: pageTitle("İsviçre form") };
 
-  const title = `${category.label_tr} — İsviçre form — VisaStep`;
+  const title = pageTitle(`${category.label_tr} — İsviçre form`);
   const description = category.description_tr;
   const base = getSiteUrl();
   const url = new URL(`/basvuru/uzun-donem/isvicre/${kategori}`, base).toString();

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AustriaLongTermCategoryClient } from "@/app/components/application/AustriaLongTermCategoryClient";
 import { getSiteUrl } from "@/lib/site";
+import { pageTitle } from "@/lib/seo/page-title";
 import { siteBrand, siteOgImage } from "@/lib/seo";
 import {
   AUSTRIA_LONG_TERM_CATEGORIES,
@@ -17,9 +18,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { kategori } = await params;
   const category = getAustriaLongTermCategory(kategori);
-  if (!category) return { title: "Avusturya form — VisaStep" };
+  if (!category) return { title: pageTitle("Avusturya form") };
 
-  const title = `${category.label_tr} — Avusturya form — VisaStep`;
+  const title = pageTitle(`${category.label_tr} — Avusturya form`);
   const description = category.description_tr;
   const base = getSiteUrl();
   const url = new URL(`/basvuru/uzun-donem/avusturya/${kategori}`, base).toString();

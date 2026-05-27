@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { ToolsPageClient } from "@/app/components/tools/ToolsPageClient";
 import { SiteLayout } from "@/app/components/site/SiteLayout";
 import { getSiteUrl } from "@/lib/site";
+import { pageTitle } from "@/lib/seo/page-title";
 import { siteBrand, siteOgImage } from "@/lib/seo";
 
-const title = "Araçlar — VisaStep";
+const title = pageTitle("Araçlar");
 const description =
   "Ücretsiz vize başvuru araçları — profil analizi, dilekçe, harçlar ve belge checklist. Sonuçlar cihazınızda üretilir.";
 

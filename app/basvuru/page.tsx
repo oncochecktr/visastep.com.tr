@@ -4,7 +4,9 @@ import { BasvuruLegacyRedirect } from "@/app/components/application/BasvuruLegac
 import { getSiteUrl } from "@/lib/site";
 import { siteBrand, siteOgImage } from "@/lib/seo";
 
-const title = "Başvuru formu — VisaStep";
+import { pageTitle } from "@/lib/seo/page-title";
+
+const title = pageTitle("Başvuru formu");
 const description = "ABD veya Schengen başvuru formunu seçin.";
 
 export async function generateMetadata(): Promise<Metadata> {

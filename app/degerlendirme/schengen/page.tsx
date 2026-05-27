@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { SchengenAssessmentPage } from "@/app/components/assessment/SchengenAssessmentPage";
 import { getSiteUrl } from "@/lib/site";
+import { pageTitle } from "@/lib/seo/page-title";
 import { siteBrand, siteOgImage } from "@/lib/seo";
 
-const title = "Schengen kısa dönem uygunluk testi — VisaStep";
+const title = pageTitle("Schengen kısa dönem uygunluk testi");
 const description =
   "Kısa süreli Schengen başvuruları için profil analizi — olasılık modeline dayalı hazırlık özeti, resmi vize kararı değildir.";
 

@@ -4,7 +4,9 @@ import { SiteLayout } from "@/app/components/site/SiteLayout";
 import { getSiteUrl } from "@/lib/site";
 import { siteBrand, siteOgImage } from "@/lib/seo";
 
-const title = "Sorumluluk reddi — VisaStep";
+import { pageTitle } from "@/lib/seo/page-title";
+
+const title = pageTitle("Sorumluluk reddi");
 const description = "VisaStep profil analizi ve platform kullanımına ilişkin sorumluluk reddi beyanı.";
 
 export async function generateMetadata(): Promise<Metadata> {

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getPostLocale, type BlogPost } from "@/lib/blog";
 import { getSiteUrl } from "@/lib/site";
+import { pageTitle } from "@/lib/seo/page-title";
 import { siteBrand, siteOgImage } from "@/lib/seo";
 import type { Locale } from "@/lib/locales/home";
 
@@ -15,7 +16,7 @@ export function buildBlogIndexMetadata(meta: { title: string; description: strin
   const url = new URL("/blog", base);
 
   return {
-    title: meta.title,
+    title: pageTitle(meta.title),
     description: meta.description,
     robots: { index: true, follow: true },
     alternates: { canonical: url.toString() },
@@ -47,7 +48,7 @@ export function buildBlogPostMetadata(post: BlogPost, primaryLocale: Locale = "t
   const url = new URL(`/blog/${post.slug}`, base);
 
   return {
-    title: content.title,
+    title: pageTitle(content.title),
     description: content.description,
     keywords: content.keywords,
     robots: { index: true, follow: true },

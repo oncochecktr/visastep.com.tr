@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { FranceLongTermCategoryClient } from "@/app/components/application/FranceLongTermCategoryClient";
 import { getSiteUrl } from "@/lib/site";
+import { pageTitle } from "@/lib/seo/page-title";
 import { siteBrand, siteOgImage } from "@/lib/seo";
 import {
   FRANCE_LONG_TERM_CATEGORIES,
@@ -17,9 +18,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { kategori } = await params;
   const category = getFranceLongTermCategory(kategori);
-  if (!category) return { title: "Fransa form — VisaStep" };
+  if (!category) return { title: pageTitle("Fransa form") };
 
-  const title = `${category.label_tr} — Fransa form — VisaStep`;
+  const title = pageTitle(`${category.label_tr} — Fransa form`);
   const description = category.description_tr;
   const base = getSiteUrl();
   const url = new URL(`/basvuru/uzun-donem/fransa/${kategori}`, base).toString();

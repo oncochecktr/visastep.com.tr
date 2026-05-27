@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { FuarTakvimiClient } from "@/app/components/fuar-takvimi/FuarTakvimiClient";
 import { SiteLayout } from "@/app/components/site/SiteLayout";
 import { getSiteUrl } from "@/lib/site";
+import { pageTitle } from "@/lib/seo/page-title";
 import { siteBrand, siteOgImage } from "@/lib/seo";
 
-const title = "Fuar takvimi — Almanya, Fransa, Hollanda | VisaStep";
+const title = pageTitle("Fuar takvimi — Almanya, Fransa, Hollanda");
 const description =
   "Almanya, Fransa ve Hollanda ticaret fuarları — şehir, sektör ve tarihe göre keşfedin. Veriler cihazınızda saklanır.";
 

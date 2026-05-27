@@ -4,6 +4,7 @@ import { HomePage } from "./components/home/HomePage";
 import { SiteLayout } from "./components/site/SiteLayout";
 import { getPublishedPosts } from "@/lib/blog";
 import { getSiteUrl } from "@/lib/site";
+import { pageTitleAbsolute } from "@/lib/seo/page-title";
 import { siteBrand, siteOgImage } from "@/lib/seo";
 import { getFees } from "@/visa-intelligence";
 
@@ -15,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const base = getSiteUrl();
 
   return {
-    title: homeTitle,
+    title: pageTitleAbsolute(homeTitle),
     description: homeDescription,
     alternates: {
       canonical: new URL("/", base).toString(),

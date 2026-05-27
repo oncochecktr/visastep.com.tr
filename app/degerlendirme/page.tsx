@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { DegerlendirmeHub } from "@/app/components/assessment/DegerlendirmeHub";
 import { getSiteUrl } from "@/lib/site";
+import { pageTitle } from "@/lib/seo/page-title";
 import { siteBrand, siteOgImage } from "@/lib/seo";
 
-const title = "Uygunluk testleri — VisaStep";
+const title = pageTitle("Uygunluk testleri");
 const description =
   "Schengen kısa dönem ve uzun dönem (çalışma izni, aile birleşimi) uygunluk testleri — resmi kaynaklara dayalı hazırlık özeti.";
 

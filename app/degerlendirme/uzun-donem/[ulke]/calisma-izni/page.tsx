@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { CalismaIzniAssessmentPage } from "@/app/components/assessment/CalismaIzniAssessmentPage";
 import { getUzunDonemCountry, UZUN_DONEM_COUNTRIES } from "@/lib/assessment/navigation";
 import { getSiteUrl } from "@/lib/site";
+import { pageTitle } from "@/lib/seo/page-title";
 import { siteBrand, siteOgImage } from "@/lib/seo";
 
 type Props = { params: Promise<{ ulke: string }> };
@@ -14,9 +15,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { ulke } = await params;
   const country = getUzunDonemCountry(ulke);
-  if (!country) return { title: "Çalışma izni — VisaStep" };
+  if (!country) return { title: pageTitle("Çalışma izni") };
 
-  const title = `${country.name} — çalışma izni uygunluk — VisaStep`;
+  const title = pageTitle(`${country.name} — çalışma izni uygunluk`);
   const description = `${country.name} çalışma izni başvurusu için uygunluk testi.`;
   const base = getSiteUrl();
   const url = new URL(`/degerlendirme/uzun-donem/${ulke}/calisma-izni`, base).toString();
