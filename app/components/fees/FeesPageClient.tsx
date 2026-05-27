@@ -37,6 +37,14 @@ export function FeesPageClient({ initial, exchangeRates }: FeesPageClientProps) 
   const catalog = useMemo(() => getFeeCountryCatalog(locale), [locale]);
 
   const [selectedCountryId, setSelectedCountryId] = useState(catalog.us.id);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const country = new URLSearchParams(window.location.search).get("country");
+    if (country && findFeeCountry(catalog, country)) {
+      setSelectedCountryId(country);
+    }
+  }, [catalog]);
   const [data, setData] = useState<FeesResult>(initial);
   const [refreshing, setRefreshing] = useState(false);
   const detailRef = useRef<HTMLDivElement>(null);

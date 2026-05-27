@@ -278,6 +278,202 @@
       "Başvuru",
       "Vize sonucu",
       "Oturum kartı"
+    ],
+    "workPermitCrossLink": "Çalışma izni süreçleri →",
+    "workPermitCrossLinkHref": "#calisma-izni"
+  },
+  "workPermit": {
+    "eyebrow": "Uzun dönem — iş",
+    "title": "Çalışma İzni",
+    "subtitle": "Harç listesindeki tüm ülkeler — çalışma izni metrikleri kademeli eklenecek. Önizleme olan ülkelerde özet bilgi; diğerlerinde Yakında.",
+    "countrySelectLabel": "Ülke seçin",
+    "soonBadge": "Yakında",
+    "previewBadge": "Önizleme",
+    "stubBadge": "Yakında",
+    "metricPlaceholder": "Bu metrik yakında eklenecek.",
+    "stubSuitabilityBody": "{country} çalışma izni rehberi, süreç adımları ve resmi metrikler yakında.",
+    "stubSuitabilityButton": "{country} çalışma izni →",
+    "stubDisclaimer": "Veri paketi hazırlanıyor — resmi kaynaklarla doğrulanacak.",
+    "testSoonNote": "Uygunluk testi yakında — şimdilik özet metrikler.",
+    "stubFlowSteps": [
+      "İş teklifi / sözleşme",
+      "Nitelik & evrak",
+      "İşveren / otorite onayı",
+      "Konsolosluk veya MVV",
+      "Vize / giriş",
+      "Oturum izni",
+      "Kayıt işlemleri"
+    ],
+    "countryDetailsTitle": "Ülke metrikleri",
+    "miniChecklistTitle": "Hazırlık checklist",
+    "flowTitle": "Süreç akışı",
+    "suitabilityTitle": "Uygunluk testi",
+    "hubHref": "/degerlendirme/uzun-donem",
+    "hubButton": "Tüm ülkeler →",
+    "labels": {
+      "permitType": "İzin türü",
+      "processingTime": "Ortalama süre",
+      "employer": "İşveren süreci",
+      "qualifications": "Nitelik şartı",
+      "language": "Dil şartı",
+      "channel": "Başvuru kanalı"
+    },
+    "countries": [
+      {
+        "code": "de",
+        "label": "Almanya",
+        "statusBadge": "Metrik önizleme",
+        "permitType": "Ulusal D vizesi / EU Blue Card (niteliğe göre)",
+        "processingTime": "Konsolosluk ve Ausländerbehörde süresi değişken — resmi kaynak doğrulanmalı",
+        "employerRequirement": "Almanya'da işveren; sözleşme ve Bundesagentur süreci (rotaya göre)",
+        "qualificationRequirement": "Mesleki nitelik, denklik veya Blue Card maaş eşiği",
+        "languageRequirement": "Mesleğe göre B1–C1 veya muafiyet",
+        "applicationChannel": "Türkiye'den konsolosluk / iDATA; oturum Almanya'da",
+        "suitabilityBody": "Almanya çalışma izni: iş teklifi, nitelik ve başvuru kanalı özeti (test motoru yakında).",
+        "suitabilityDisclaimer": "Metrik paketi genişletiliyor — karar Ausländerbehörde ve konsolosluğa aittir.",
+        "suitabilityButton": "Almanya çalışma izni →",
+        "flowSteps": [
+          "İş teklifi / sözleşme",
+          "Nitelik & denklik",
+          "İşveren onayı (BA vb.)",
+          "Konsolosluk randevusu",
+          "Vize / giriş",
+          "Oturum kartı",
+          "Kayıt işlemleri"
+        ]
+      },
+      {
+        "code": "nl",
+        "label": "Hollanda",
+        "statusBadge": "Metrik önizleme",
+        "permitType": "MVV + GVVA / TWV (rotaya göre)",
+        "processingTime": "IND hedef süreleri rotaya göre — ind.nl doğrulanmalı",
+        "employerRequirement": "Sponsor işveren; IND başvurusu veya MVV öncesi süreç",
+        "qualificationRequirement": "İş tanımı, maaş ve bazı mesleklerde diploma",
+        "languageRequirement": "Meslek ve entegrasyon kurallarına göre",
+        "applicationChannel": "İşveren IND veya büyükelçilik MVV (Türkiye)",
+        "suitabilityBody": "Hollanda çalışma izni metrikleri ve uygunluk testi hazırlanıyor.",
+        "suitabilityDisclaimer": "TWV/GVVA ayrımı işveren ve IND rehberine göre netleştirilir.",
+        "suitabilityButton": "Hollanda çalışma izni →",
+        "flowSteps": [
+          "İş sözleşmesi",
+          "İşveren IND / MVV",
+          "Evrak & tercüme",
+          "Büyükelçilik (gerekirse)",
+          "IND kararı",
+          "Giriş & kayıt",
+          "Oturum kartı"
+        ]
+      },
+      {
+        "code": "fr",
+        "label": "Fransa",
+        "statusBadge": "Metrik önizleme",
+        "permitType": "Passeport talent / salarié (niteliğe göre)",
+        "processingTime": "Prefecture ve konsolosluk süresi değişken",
+        "employerRequirement": "Fransa'daki işveren; DIRECCTE / OFII süreçleri",
+        "qualificationRequirement": "Diploma, deneyim veya talent kategorisi",
+        "languageRequirement": "Entegrasyon ve mesleğe göre",
+        "applicationChannel": "France-Visas + konsolosluk (Türkiye)",
+        "suitabilityBody": "Fransa çalışma izni metrikleri ve test motoru yakında.",
+        "suitabilityDisclaimer": "Talent pasaportu ve klasik salarié rotaları ayrı değerlendirilir.",
+        "suitabilityButton": "Fransa çalışma izni →",
+        "flowSteps": [
+          "İş teklifi",
+          "İşveren onayı",
+          "France-Visas",
+          "Konsolosluk",
+          "Vize sonucu",
+          "OFII / kayıt",
+          "Oturum"
+        ]
+      },
+      {
+        "code": "be",
+        "label": "Belçika",
+        "statusBadge": "Metrik önizleme",
+        "permitType": "Visa D — çalışma (Type B / Single Permit)",
+        "processingTime": "Bölge ve IBZ incelemesine göre",
+        "employerRequirement": "Belçika işvereni; bölgesel işgücü onayı",
+        "qualificationRequirement": "Mesleki nitelik ve iş tanımı",
+        "languageRequirement": "Bölge ve entegrasyona göre",
+        "applicationChannel": "VOW + VFS (Türkiye)",
+        "suitabilityBody": "Belçika çalışma izni metrikleri hazırlanıyor.",
+        "suitabilityDisclaimer": "Single Permit süreci bölgeye göre değişir.",
+        "suitabilityButton": "Belçika çalışma izni →",
+        "flowSteps": [
+          "İş sözleşmesi",
+          "İşveren onayı",
+          "VOW başvurusu",
+          "VFS randevusu",
+          "Vize",
+          "Kayıt",
+          "Oturum kartı"
+        ]
+      },
+      {
+        "code": "at",
+        "label": "Avusturya",
+        "statusBadge": "Metrik önizleme",
+        "permitType": "RWR / EU Blue Card (Rot-Weiß-Rot)",
+        "processingTime": "Eyalet ve VFS süresi değişken",
+        "employerRequirement": "Avusturya işvereni; AMS süreci",
+        "qualificationRequirement": "Puanlama veya Blue Card eşikleri",
+        "languageRequirement": "Almanca A1+ (çoğu rota)",
+        "applicationChannel": "VFS / konsolosluk (Türkiye)",
+        "suitabilityBody": "Avusturya çalışma izni metrikleri hazırlanıyor.",
+        "suitabilityDisclaimer": "RWR puanlama sistemi resmi tabloyla doğrulanmalı.",
+        "suitabilityButton": "Avusturya çalışma izni →",
+        "flowSteps": [
+          "İş teklifi",
+          "AMS / işveren",
+          "Nitelik puanı",
+          "VFS randevusu",
+          "Vize",
+          "Kayıt",
+          "RWR kartı"
+        ]
+      },
+      {
+        "code": "ch",
+        "label": "İsviçre",
+        "statusBadge": "Metrik önizleme",
+        "permitType": "Kanton çalışma izni (B / L)",
+        "processingTime": "Kanton ve SEM süresi değişken",
+        "employerRequirement": "İsviçre işvereni; kanton onayı ve kotasyon",
+        "qualificationRequirement": "Nitelikli meslek / maaş eşiği",
+        "languageRequirement": "Kanton dilinde A1 veya kurs",
+        "applicationChannel": "EDA / VFS (Türkiye)",
+        "suitabilityBody": "İsviçre çalışma izni metrikleri hazırlanıyor.",
+        "suitabilityDisclaimer": "Kanton ve SEM kuralları birlikte değerlendirilir.",
+        "suitabilityButton": "İsviçre çalışma izni →",
+        "flowSteps": [
+          "İş teklifi",
+          "Kanton onayı",
+          "SEM / evrak",
+          "Büyükelçilik",
+          "Giriş vizesi",
+          "Kayıt",
+          "İkamet izni"
+        ]
+      }
+    ],
+    "miniChecklist": [
+      "İş sözleşmesi / teklif",
+      "Diploma & denklik",
+      "İşveren onayı",
+      "Adli sicil",
+      "Sağlık sigortası",
+      "Randevu / VFS"
+    ],
+    "flowSteps": [
+      "İş teklifi",
+      "Evrak hazırlığı",
+      "İşveren onayı",
+      "Randevu",
+      "Başvuru",
+      "Vize sonucu",
+      "Oturum kartı"
     ]
   },
   "trustStrip": {

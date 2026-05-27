@@ -19,6 +19,7 @@ export function UzunDonemCountryTests({ country }: { country: UzunDonemCountry }
         href={uzunDonemTestPath(country.slug, "calisma-izni")}
         title="Çalışma izni"
         description="İş sözleşmesi, nitelik ve işveren sürecine göre uzun dönem çalışma izni hazırlığı."
+        badge={country.workTestAvailable ? "Metrik önizleme" : undefined}
         disabled={!country.workTestAvailable}
         disabledNote="Yakında"
       />

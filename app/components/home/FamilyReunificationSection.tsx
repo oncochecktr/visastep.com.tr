@@ -77,6 +77,16 @@ export function FamilyReunificationSection({ copy }: { copy: Copy }) {
                 {copy.title}
               </h2>
               <p className={`${homeSubheadingClass}`}>{copy.subtitle}</p>
+              {"workPermitCrossLink" in copy && copy.workPermitCrossLink && "workPermitCrossLinkHref" in copy && copy.workPermitCrossLinkHref ? (
+                <p className="mt-3">
+                  <a
+                    href={copy.workPermitCrossLinkHref}
+                    className="text-sm font-semibold text-sky-700 underline-offset-2 hover:underline dark:text-sky-400"
+                  >
+                    {copy.workPermitCrossLink}
+                  </a>
+                </p>
+              ) : null}
             </header>
 
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
