@@ -8,8 +8,10 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
+  weight: ["600", "700"],
+  display: "optional",
+  preload: true,
+  adjustFontFallback: true,
 });
 
 export function HomeDisplayFont({ children }: { children: React.ReactNode }) {

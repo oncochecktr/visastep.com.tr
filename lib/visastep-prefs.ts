@@ -129,5 +129,10 @@ export const visastepBlockingPrefsScript = `(function(){
     if (localStorage.getItem("${LARGE_TEXT_STORAGE_KEY}") === "1") {
       document.documentElement.classList.add("access-large-text");
     }
+    var loc = localStorage.getItem("${LOCALE_STORAGE_KEY}");
+    if (loc === "en" || loc === "ru" || loc === "tr") document.documentElement.lang = loc;
+    if (!localStorage.getItem("visastep-cookie-consent")) {
+      document.documentElement.classList.add("vs-cookie-pending");
+    }
   } catch (e) {}
 })();`;

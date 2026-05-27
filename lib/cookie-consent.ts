@@ -32,6 +32,7 @@ export function hasCookieConsent(): boolean {
 export function persistCookieConsent(level: CookieConsentLevel): void {
   const record: CookieConsentRecord = { v: 1, level, at: new Date().toISOString() };
   window.localStorage.setItem(COOKIE_CONSENT_STORAGE_KEY, JSON.stringify(record));
+  document.documentElement.classList.remove("vs-cookie-pending");
   window.dispatchEvent(new Event(COOKIE_CONSENT_CHANGE_EVENT));
 }
 

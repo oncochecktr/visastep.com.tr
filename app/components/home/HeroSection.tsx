@@ -30,7 +30,7 @@ export function HeroSection({ copy }: HeroSectionProps) {
     <section className="relative overflow-hidden border-b border-slate-100 bg-gradient-to-b from-slate-50 via-white to-white dark:border-slate-800 dark:from-slate-900 dark:via-slate-950 dark:to-slate-950">
       <DividerBeam />
       <div className="mx-auto max-w-xl px-4 py-16 text-center sm:px-6 sm:py-20 lg:py-24">
-        <h1 className="text-[1.85rem] font-semibold leading-[1.15] tracking-tight text-navy-900 sm:text-4xl lg:text-[2.75rem] dark:text-slate-50">
+        <h1 className="min-h-[2.65rem] text-[1.85rem] font-semibold leading-[1.15] tracking-tight text-navy-900 sm:min-h-[2.85rem] sm:text-4xl lg:min-h-[3.15rem] lg:text-[2.75rem] dark:text-slate-50">
           {title}
         </h1>
 

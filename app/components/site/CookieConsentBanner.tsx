@@ -15,6 +15,9 @@ export function CookieConsentBanner() {
 
   useEffect(() => {
     setMounted(true);
+    if (hasCookieConsent()) {
+      document.documentElement.classList.remove("vs-cookie-pending");
+    }
   }, []);
 
   const t = homeCopy[locale].cookieConsent;

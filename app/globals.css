@@ -87,6 +87,22 @@ html.vs-modal-open .wa-float-chrome {
   .main-with-wa-float {
     padding-bottom: max(6.5rem, calc(env(safe-area-inset-bottom, 0px) + 5rem));
   }
+
+  html.vs-cookie-pending .main-with-wa-float {
+    padding-bottom: max(10.5rem, calc(env(safe-area-inset-bottom, 0px) + 9rem));
+  }
+}
+
+/* Footer — hydrate öncesi yükseklik sıçramasını azalt */
+.site-footer-shell {
+  contain: layout style;
+  min-height: 22rem;
+}
+
+@media (min-width: 1024px) {
+  .site-footer-shell {
+    min-height: 19rem;
+  }
 }
 
 /* Ana sayfa spotlight turu — mobilde alt/üst kesilmesin */

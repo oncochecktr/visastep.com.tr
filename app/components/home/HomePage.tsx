@@ -1,7 +1,7 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
-import { SiteLayout } from "@/app/components/site/SiteLayout";
 import { SiteLogo } from "@/app/components/SiteLogo";
 import { homeCopy } from "@/lib/locales/home";
 import type { Locale } from "@/lib/locales/home";
@@ -16,17 +16,23 @@ import { DilekcePromoStrip } from "./DilekcePromoStrip";
 import { TradeDiscoveryPreview } from "./TradeDiscoveryPreview";
 import { DocumentChecklist } from "./DocumentChecklist";
 import { FaqSection } from "./FaqSection";
-import { HomeOnboardingTour } from "./HomeOnboardingTour";
 import { HeroTicker } from "./HeroTicker";
-import { HeroSection } from "./HeroSection";
 import { HeroTrustStrip } from "./HeroTrustStrip";
 import { OperationalHelpers } from "./OperationalHelpers";
 import { PreEvaluationCta } from "./PreEvaluationCta";
-import { ProductFeedbackSection } from "./ProductFeedbackSection";
 import { PricingSection } from "./PricingSection";
 import { ProcessFlow } from "./ProcessFlow";
 import { TestimonialsStrip } from "./TestimonialsStrip";
 import { TransparencyStrip } from "./TransparencyStrip";
+
+const HomeOnboardingTour = dynamic(
+  () => import("./HomeOnboardingTour").then((m) => ({ default: m.HomeOnboardingTour })),
+  { ssr: false },
+);
+
+const ProductFeedbackSection = dynamic(
+  () => import("./ProductFeedbackSection").then((m) => ({ default: m.ProductFeedbackSection })),
+);
 export function HomePage({
   latestPosts = [],
   feeRecords = [],
@@ -79,8 +85,7 @@ export function HomePage({
   const t = useMemo(() => homeCopy[locale], [locale]);
 
   return (
-    <SiteLayout>
-      <HeroSection copy={t.hero} />
+    <>
       <HomeOnboardingTour copy={t.onboarding} />
 
       <HeroTicker copy={t.heroTicker} feeRecords={feeRecords} />
@@ -212,6 +217,6 @@ export function HomePage({
           </div>
         </div>
       </section>
-    </SiteLayout>
+    </>
   );
 }
