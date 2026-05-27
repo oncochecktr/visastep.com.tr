@@ -1,0 +1,194 @@
+{
+  "country": "switzerland",
+  "country_code": "ch",
+  "type": "spouse_reunification",
+  "process_type": "consulate_driven",
+  "route_groups": ["standard_partner"],
+  "authority": {
+    "primary": "SEM / kantonel göç makamı",
+    "secondary": "sem.admin.ch",
+    "embassy_tr": "https://www.eda.admin.ch/ankara",
+    "notes": "Giriş şartları büyükelçilik/VFS; oturma izni kanton tarafından verilir."
+  },
+  "timeline": {
+    "notes": "Eş birleşimi genelde 5 yıl içinde başvurulmalı; 12+ yaş çocuklar 12 ay içinde (SEM SSS)."
+  },
+  "source": "https://www.sem.admin.ch/sem/en/home/themen/familiennachzug.html",
+  "source_title_tr": "SEM — aile birleşimi",
+  "last_updated": "2026-05",
+  "fee": {
+    "adult": 150,
+    "child": 150,
+    "currency": "EUR",
+    "notes": "Harçlar CHF olarak tahsil edilebilir — kanton/güncel tablo doğrulanmalı."
+  },
+  "originals_and_two_copies_rule": true,
+  "general_notes_tr": [
+    "Eş genelde B oturma izni alır — sponsor B/C izni veya İsviçre vatandaşı olmalı.",
+    "B/C izinli yabancının eşi: kanton dilinde sözlü A1 veya dil kursu kaydı (2019 sonrası).",
+    "İsviçre vatandaşı eşinde giriş için dil şartı genelde aranmaz.",
+    "Sosyal yardıma bağımlılık engel; yeterli konut şartı."
+  ],
+  "language_requirement": {
+    "required": true,
+    "level": "A1 (sözlü, kanton dili)",
+    "accepted_providers": ["Goethe / fide / kanton onaylı kurslar"],
+    "notes": "Dil kursuna kayıt ilk izin için yeterli olabilir; yenilemede A1 sertifikası zorunlu."
+  },
+  "income_requirement": {
+    "notes": "Sponsor sosyal yardıma bağımlı olmamalı; yeterli gelir ve konut."
+  },
+  "application_channel": {
+    "primary": "embassy_vfs",
+    "appointment_portal": "https://visa.vfsglobal.com/tur/en/che",
+    "notes": "EDA Ankara veya VFS — randevu zorunlu."
+  },
+  "documents": {
+    "base": [
+      {
+        "id": "residence_application",
+        "title_tr": "Oturma / aile birleşimi başvuru formu",
+        "required": true,
+        "original_required": true,
+        "required_copies": 2,
+        "translation_required": false,
+        "apostille_required": false,
+        "notes": "Konsolosluk / kanton formu."
+      },
+      {
+        "id": "valid_passport",
+        "title_tr": "Geçerli pasaport",
+        "required": true,
+        "original_required": true,
+        "required_copies": 2,
+        "translation_required": false,
+        "apostille_required": false
+      },
+      {
+        "id": "passport_photos",
+        "title_tr": "Biyometrik fotoğraf",
+        "required": true,
+        "original_required": true,
+        "required_copies": 0,
+        "translation_required": false,
+        "apostille_required": false
+      }
+    ],
+    "marriage": [
+      {
+        "id": "marriage_certificate",
+        "title_tr": "Evlilik belgesi",
+        "required": true,
+        "original_required": true,
+        "required_copies": 2,
+        "translation_required": true,
+        "translation_language": "de",
+        "apostille_required": true,
+        "notes": "Kanton dili DE/FR/IT — ikamet kantonuna göre."
+      },
+      {
+        "id": "language_a1_or_course",
+        "title_tr": "Kanton dili A1 sertifikası veya dil kursu kaydı",
+        "required": true,
+        "original_required": true,
+        "required_copies": 2,
+        "translation_required": false,
+        "apostille_required": false,
+        "notes": "B/C izinli sponsorun eşi için — İsviçre vatandaşı eşinde genelde gerekmez."
+      },
+      {
+        "id": "birth_certificate_applicant",
+        "title_tr": "Doğum belgesi (başvuru sahibi)",
+        "required": true,
+        "original_required": true,
+        "required_copies": 2,
+        "translation_required": true,
+        "translation_language": "de",
+        "apostille_required": true
+      }
+    ],
+    "conditional": {
+      "spouse_is_swiss": [
+        {
+          "id": "swiss_spouse_passport",
+          "title_tr": "İsviçre vatandaşı eş — pasaport / kimlik",
+          "required": true,
+          "original_required": false,
+          "required_copies": 2,
+          "translation_required": false,
+          "apostille_required": false
+        }
+      ],
+      "spouse_has_permit_bc": [
+        {
+          "id": "sponsor_permit_bc",
+          "title_tr": "Sponsor B veya C izni kopyası",
+          "required": true,
+          "original_required": false,
+          "required_copies": 2,
+          "translation_required": false,
+          "apostille_required": false
+        },
+        {
+          "id": "sponsor_income",
+          "title_tr": "Sponsor gelir belgeleri",
+          "required": true,
+          "original_required": false,
+          "required_copies": 2,
+          "translation_required": false,
+          "apostille_required": false
+        },
+        {
+          "id": "sponsor_housing",
+          "title_tr": "İsviçre'de uygun konut (kira / tapu)",
+          "required": true,
+          "original_required": false,
+          "required_copies": 2,
+          "translation_required": false,
+          "apostille_required": false,
+          "notes": "Oda sayısı kuralı — SEM / kanton rehberi."
+        }
+      ],
+      "previous_marriage_or_death": [
+        {
+          "id": "divorce_or_death",
+          "title_tr": "Önceki evlilik — boşanma / vefat belgesi",
+          "required": true,
+          "original_required": true,
+          "required_copies": 2,
+          "translation_required": true,
+          "translation_language": "de",
+          "apostille_required": true
+        }
+      ]
+    },
+    "children": {
+      "base": [
+        {
+          "id": "child_birth_certificate",
+          "title_tr": "Çocuk doğum belgesi",
+          "required": true,
+          "original_required": true,
+          "required_copies": 2,
+          "translation_required": true,
+          "translation_language": "de",
+          "apostille_required": true
+        }
+      ],
+      "conditional": {
+        "sole_custody": [
+          {
+            "id": "custody_proof",
+            "title_tr": "Velayet belgesi",
+            "required": true,
+            "original_required": true,
+            "required_copies": 2,
+            "translation_required": true,
+            "translation_language": "de",
+            "apostille_required": true
+          }
+        ]
+      }
+    }
+  }
+}

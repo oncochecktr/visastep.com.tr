@@ -3,9 +3,9 @@ import { NetherlandsLongTermHub } from "@/app/components/application/Netherlands
 import { getSiteUrl } from "@/lib/site";
 import { siteBrand, siteOgImage } from "@/lib/seo";
 
-const title = "Hollanda oturma izni formu — VisaStep";
+const title = "Hollanda aile birleşimi — yol haritası";
 const description =
-  "Hollanda IND formları için kategori seçimi ve rehberli doldurma — partner, çocuk, AB yasası ve diğer aile rotaları.";
+  "Hollanda evli eş birleşimi: MVV, Form 9511 ve IND süreci — adım adım işaretlenebilir yol haritası.";
 
 export async function generateMetadata(): Promise<Metadata> {
   const base = getSiteUrl();

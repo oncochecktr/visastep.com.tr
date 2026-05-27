@@ -1,6 +1,9 @@
 /** Aile birleşimi — ülke bazlı canonical belge şeması */
 
-export type FamilyReunificationProcessType = "consulate_driven" | "ind_driven";
+export type FamilyReunificationProcessType =
+  | "consulate_driven"
+  | "ind_driven"
+  | "ofii_driven";
 
 /** İleride UI / motor dallanması için rota grupları */
 export type FamilyReunificationRouteGroup =
@@ -16,6 +19,12 @@ export type FamilyReunificationTimeline = {
   mvv_collection_months?: number;
   /** Mülteci ailesi — IND işlem süresi hedefi (ay) */
   refugee_family_months?: number;
+  /** Fransa — belediye görüşü (ay) */
+  mayor_opinion_months?: number;
+  /** Fransa — valilik kararı üst sınırı (ay) */
+  prefecture_decision_months?: number;
+  /** VLS-TS — girişten sonra doğrulama (ay) */
+  vls_ts_validation_months?: number;
   notes?: string;
 };
 
@@ -32,11 +41,12 @@ export type FamilyReunificationDoc = {
   title_tr: string;
   title_de?: string;
   title_nl?: string;
+  title_fr?: string;
   required: boolean;
   original_required: boolean;
   required_copies: number;
   translation_required: boolean;
-  translation_language?: "de" | "nl" | "en";
+  translation_language?: "de" | "nl" | "en" | "fr";
   apostille_required: boolean;
   notes?: string;
 };
@@ -78,6 +88,36 @@ export type GermanyFamilyConditionalDocs = {
   previous_marriage_or_death?: FamilyReunificationDoc[];
 };
 
+/** Fransa — eşin statüsüne göre */
+export type FranceFamilyConditionalDocs = {
+  spouse_is_french_citizen?: FamilyReunificationDoc[];
+  spouse_is_eu_eea?: FamilyReunificationDoc[];
+  spouse_has_titre_regroupement?: FamilyReunificationDoc[];
+  spouse_is_refugee?: FamilyReunificationDoc[];
+  previous_marriage_or_death?: FamilyReunificationDoc[];
+};
+
+/** Belçika — eş / sponsor statüsü */
+export type BelgiumFamilyConditionalDocs = {
+  spouse_is_belgian?: FamilyReunificationDoc[];
+  spouse_has_residence?: FamilyReunificationDoc[];
+  previous_marriage_or_death?: FamilyReunificationDoc[];
+};
+
+/** Avusturya — eş / sponsor statüsü */
+export type AustriaFamilyConditionalDocs = {
+  spouse_is_austrian?: FamilyReunificationDoc[];
+  spouse_has_rwr?: FamilyReunificationDoc[];
+  previous_marriage_or_death?: FamilyReunificationDoc[];
+};
+
+/** İsviçre — eş / sponsor statüsü */
+export type SwitzerlandFamilyConditionalDocs = {
+  spouse_is_swiss?: FamilyReunificationDoc[];
+  spouse_has_permit_bc?: FamilyReunificationDoc[];
+  previous_marriage_or_death?: FamilyReunificationDoc[];
+};
+
 /** Hollanda — sponsor / süreç odaklı */
 export type NetherlandsFamilyConditionalDocs = {
   sponsor_is_dutch_citizen?: FamilyReunificationDoc[];
@@ -88,7 +128,11 @@ export type NetherlandsFamilyConditionalDocs = {
 };
 
 export type FamilyReunificationConditionalDocs = GermanyFamilyConditionalDocs &
-  NetherlandsFamilyConditionalDocs;
+  NetherlandsFamilyConditionalDocs &
+  FranceFamilyConditionalDocs &
+  BelgiumFamilyConditionalDocs &
+  AustriaFamilyConditionalDocs &
+  SwitzerlandFamilyConditionalDocs;
 
 export type FamilyReunificationChildrenDocs = {
   base: FamilyReunificationDoc[];
@@ -98,6 +142,7 @@ export type FamilyReunificationChildrenDocs = {
     parent_remaining_in_turkey?: FamilyReunificationDoc[];
     parent_is_refugee?: FamilyReunificationDoc[];
     child_age_16_18_independent?: FamilyReunificationDoc[];
+    sole_custody?: FamilyReunificationDoc[];
   };
 };
 

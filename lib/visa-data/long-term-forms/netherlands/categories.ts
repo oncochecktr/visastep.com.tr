@@ -1,4 +1,6 @@
 import type { LongTermFormRouteType } from "../types";
+import type { NetherlandsOfficialSource } from "./official-sources";
+import { NL_FORM_9511_SOURCES } from "./official-sources";
 
 export type NetherlandsLongTermCategory = {
   slug: string;
@@ -12,6 +14,8 @@ export type NetherlandsLongTermCategory = {
   form_available: boolean;
   /** Resmi IND rota kodu (dokümantasyon) */
   ind_route_note?: string;
+  /** Resmi PDF / IND sayfa linkleri (kart altında) */
+  official_sources?: NetherlandsOfficialSource[];
 };
 
 /** Hollanda uzun dönem — aile / oturum kategorileri (IND) */
@@ -19,13 +23,15 @@ export const NETHERLANDS_LONG_TERM_CATEGORIES: NetherlandsLongTermCategory[] = [
   {
     slug: "partner",
     order: 1,
-    label_tr: "Partner için oturma izni",
+    label_tr: "Evli eş birleşimi (Türkiye'den başvuru)",
     label_en: "Residence permit for partner",
-    description_tr: "Evli veya kayıtlı ortaklık — Form 9511 (MVV + oturum). Evlilik dışı partner ayrı ekler gerektirir.",
+    description_tr:
+      "Yasal evlilik: eşiniz Hollanda'da yaşıyor, siz Türkiye'den başvuruyorsunuz. Önce büyükelçilikte MVV randevusu, sonra Form 9511 ile IND'ye evrak. Nişanlı veya evlilik dışı birliktelik bu rota değil.",
     description_en: "Married or registered partnership — Form 9511 (MVV + residence permit).",
     route_type: "family_mvv_9511",
     form_available: true,
     ind_route_note: "320–340 / 322–342",
+    official_sources: NL_FORM_9511_SOURCES,
   },
   {
     slug: "cocuk-ebeveyn",

@@ -1,0 +1,114 @@
+{
+  "country": "switzerland",
+  "country_code": "ch",
+  "form_id": "sem-family-spouse",
+  "form_version": "2026",
+  "form_title_tr": "İsviçre aile birleşimi — başvuru hazırlığı",
+  "form_title_en": "Switzerland family reunification — application prep",
+  "route_type": "family_sem_ch",
+  "process_type": "consulate_driven",
+  "source_form_url": "https://www.sem.admin.ch/sem/en/home/themen/familiennachzug.html",
+  "source_process_url": "https://www.eda.admin.ch/ankara",
+  "last_updated": "2026-05",
+  "authority": {
+    "primary": "SEM / kanton",
+    "secondary": "EDA Ankara",
+    "embassy_tr": "https://www.eda.admin.ch/ankara"
+  },
+  "submission_notes_tr": [
+    "VisaStep'te hazırladığınız bilgiler tarayıcıda saklanır; resmi başvuru büyükelçilik/VFS'te şahsen tamamlanır.",
+    "Belgeler kanton dilinde (Almanca/Fransızca/İtalyanca) yeminli tercüme.",
+    "Oturma kararı kanton göç makamı verir."
+  ],
+  "steps": [
+    {
+      "id": "applicant_personal",
+      "title_tr": "Başvuru sahibi — kişisel bilgiler",
+      "fields": [
+        { "id": "surname", "label_tr": "Soyadı (pasaport)", "type": "text", "required": true },
+        { "id": "first_names", "label_tr": "Ad(lar)", "type": "text", "required": true },
+        {
+          "id": "sex",
+          "label_tr": "Cinsiyet",
+          "type": "radio",
+          "required": true,
+          "options": [
+            { "value": "male", "label_tr": "Erkek" },
+            { "value": "female", "label_tr": "Kadın" }
+          ]
+        },
+        { "id": "birth_date", "label_tr": "Doğum tarihi", "type": "date_dmy", "required": true },
+        { "id": "birth_place", "label_tr": "Doğum yeri", "type": "text", "required": true },
+        { "id": "nationality", "label_tr": "Uyruk", "type": "text", "required": true },
+        { "id": "passport_number", "label_tr": "Pasaport numarası", "type": "text", "required": true }
+      ]
+    },
+    {
+      "id": "applicant_contact",
+      "title_tr": "İletişim (Türkiye)",
+      "fields": [
+        { "id": "address_tr", "label_tr": "Türkiye adresi", "type": "textarea", "required": true },
+        { "id": "phone", "label_tr": "Telefon", "type": "phone", "required": true },
+        { "id": "email", "label_tr": "E-posta", "type": "email", "required": true }
+      ]
+    },
+    {
+      "id": "sponsor_switzerland",
+      "title_tr": "İsviçre'deki eş (sponsor)",
+      "fields": [
+        { "id": "sponsor_surname", "label_tr": "Eş — soyadı", "type": "text", "required": true },
+        { "id": "sponsor_first_names", "label_tr": "Eş — ad(lar)", "type": "text", "required": true },
+        {
+          "id": "sponsor_status",
+          "label_tr": "Sponsor statüsü",
+          "type": "select",
+          "required": true,
+          "options": [
+            { "value": "swiss", "label_tr": "İsviçre vatandaşı" },
+            { "value": "permit_b", "label_tr": "B izni" },
+            { "value": "permit_c", "label_tr": "C izni" },
+            { "value": "other", "label_tr": "Diğer" }
+          ]
+        },
+        { "id": "canton", "label_tr": "İkamet kantonu", "type": "text", "required": true },
+        { "id": "sponsor_address_ch", "label_tr": "İsviçre adresi", "type": "textarea", "required": true },
+        { "id": "marriage_date", "label_tr": "Evlilik tarihi", "type": "date_dmy", "required": true }
+      ]
+    },
+    {
+      "id": "language_travel",
+      "title_tr": "Dil ve seyahat",
+      "fields": [
+        {
+          "id": "canton_language",
+          "label_tr": "Kanton dili",
+          "type": "select",
+          "required": true,
+          "options": [
+            { "value": "de", "label_tr": "Almanca" },
+            { "value": "fr", "label_tr": "Fransızca" },
+            { "value": "it", "label_tr": "İtalyanca" }
+          ]
+        },
+        {
+          "id": "language_proof",
+          "label_tr": "Dil kanıtı",
+          "type": "select",
+          "required": true,
+          "options": [
+            { "value": "a1_cert", "label_tr": "A1 sertifikası" },
+            { "value": "course", "label_tr": "Dil kursu kaydı" },
+            { "value": "exempt", "label_tr": "Muaf (İsviçre vatandaşı eş)" },
+            { "value": "planned", "label_tr": "Planlıyorum" }
+          ]
+        },
+        {
+          "id": "intended_travel_date",
+          "label_tr": "Planlanan giriş tarihi",
+          "type": "date_dmy",
+          "required": false
+        }
+      ]
+    }
+  ]
+}

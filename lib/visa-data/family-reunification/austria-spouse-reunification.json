@@ -1,0 +1,196 @@
+{
+  "country": "austria",
+  "country_code": "at",
+  "type": "spouse_reunification",
+  "process_type": "consulate_driven",
+  "route_groups": ["standard_partner"],
+  "authority": {
+    "primary": "Landesbehörde (via BMEIA)",
+    "secondary": "migration.gv.at",
+    "embassy_tr": "https://www.bmeia.gv.at/en/embassy/consulate-general-istanbul/",
+    "notes": "İlk başvuru Türkiye'de konsolosluk/VFS; karar Avusturya eyalet oturma makamında."
+  },
+  "timeline": {
+    "notes": "Süre dosyaya ve eyalet makamına göre değişir — konsolosluk güncel bilgi verir."
+  },
+  "source": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/family-reunification/",
+  "source_title_tr": "migration.gv.at — aile birleşimi",
+  "last_updated": "2026-05",
+  "fee": {
+    "adult": 120,
+    "child": 120,
+    "currency": "EUR",
+    "notes": "Vize + oturma harçları ayrı — VFS hizmet bedeli eklenir."
+  },
+  "originals_and_two_copies_rule": true,
+  "general_notes_tr": [
+    "Aile üyesi genelde Rot-Weiß-Rot Karte Plus (RWR+) alır — sponsor RWR kartı veya AB Mavi Kart sahibiyse.",
+    "İlk başvuru Avusturya'ya girmeden önce Türkiye'deki temsilcilikte şahsen yapılır.",
+    "İlk başvuruda A1 Almanca (CEFR) çoğu rotada zorunludur.",
+    "Yabancı belgeler apostil + yeminli Almanca tercüme."
+  ],
+  "language_requirement": {
+    "required": true,
+    "level": "A1",
+    "accepted_providers": ["Goethe-Institut Start Deutsch 1", "ÖSD Grundstufe Deutsch 1"],
+    "certificate_max_age_months": 12,
+    "notes": "Muafiyetler migration.gv.at listesinden doğrulanmalı."
+  },
+  "income_requirement": {
+    "monthly_minimum_eur": 1921,
+    "notes": "Asgari geçim — güncel tutar migration.gv.at / konsolosluk notundan doğrulanmalı (ör. ~1.921 EUR/ay referans)."
+  },
+  "application_channel": {
+    "primary": "embassy_vfs",
+    "appointment_portal": "https://visa.vfsglobal.com/tur/en/aut",
+    "notes": "BMEIA İstanbul GK veya VFS — randevu zorunlu."
+  },
+  "documents": {
+    "base": [
+      {
+        "id": "residence_application",
+        "title_tr": "Oturma başvuru formu (RWR+ / aile birleşimi)",
+        "required": true,
+        "original_required": true,
+        "required_copies": 2,
+        "translation_required": false,
+        "apostille_required": false,
+        "notes": "Konsolosluk formu — şahsen teslim."
+      },
+      {
+        "id": "valid_passport",
+        "title_tr": "Geçerli pasaport",
+        "required": true,
+        "original_required": true,
+        "required_copies": 2,
+        "translation_required": false,
+        "apostille_required": false
+      },
+      {
+        "id": "passport_photos",
+        "title_tr": "Biyometrik fotoğraf",
+        "required": true,
+        "original_required": true,
+        "required_copies": 0,
+        "translation_required": false,
+        "apostille_required": false
+      }
+    ],
+    "marriage": [
+      {
+        "id": "marriage_certificate",
+        "title_tr": "Evlilik belgesi",
+        "required": true,
+        "original_required": true,
+        "required_copies": 2,
+        "translation_required": true,
+        "translation_language": "de",
+        "apostille_required": true
+      },
+      {
+        "id": "a1_german_certificate",
+        "title_tr": "A1 Almanca sertifikası",
+        "title_de": "Deutschkenntnisse A1",
+        "required": true,
+        "original_required": true,
+        "required_copies": 2,
+        "translation_required": false,
+        "apostille_required": false,
+        "notes": "Goethe Start Deutsch 1 veya ÖSD — ilk başvuru."
+      },
+      {
+        "id": "birth_certificate_applicant",
+        "title_tr": "Doğum belgesi (başvuru sahibi)",
+        "required": true,
+        "original_required": true,
+        "required_copies": 2,
+        "translation_required": true,
+        "translation_language": "de",
+        "apostille_required": true
+      }
+    ],
+    "conditional": {
+      "spouse_is_austrian": [
+        {
+          "id": "austrian_spouse_citizenship",
+          "title_tr": "Avusturya vatandaşı eş — vatandaşlık / kimlik",
+          "required": true,
+          "original_required": false,
+          "required_copies": 2,
+          "translation_required": false,
+          "apostille_required": false,
+          "notes": "Bazı rotalarda D vizesi + aile birleşimi — GK İstanbul notuna göre."
+        }
+      ],
+      "spouse_has_rwr": [
+        {
+          "id": "sponsor_rwr_card",
+          "title_tr": "Sponsor RWR kartı veya AB Mavi Kart kopyası",
+          "required": true,
+          "original_required": false,
+          "required_copies": 2,
+          "translation_required": false,
+          "apostille_required": false
+        },
+        {
+          "id": "sponsor_income",
+          "title_tr": "Sponsor gelir belgeleri (son 3 ay)",
+          "required": true,
+          "original_required": false,
+          "required_copies": 2,
+          "translation_required": false,
+          "apostille_required": false
+        },
+        {
+          "id": "sponsor_housing",
+          "title_tr": "Avusturya'da konut (kira / tapu)",
+          "required": true,
+          "original_required": false,
+          "required_copies": 2,
+          "translation_required": false,
+          "apostille_required": false
+        }
+      ],
+      "previous_marriage_or_death": [
+        {
+          "id": "divorce_or_death",
+          "title_tr": "Önceki evlilik — boşanma / vefat belgesi",
+          "required": true,
+          "original_required": true,
+          "required_copies": 2,
+          "translation_required": true,
+          "translation_language": "de",
+          "apostille_required": true
+        }
+      ]
+    },
+    "children": {
+      "base": [
+        {
+          "id": "child_birth_certificate",
+          "title_tr": "Çocuk doğum belgesi",
+          "required": true,
+          "original_required": true,
+          "required_copies": 2,
+          "translation_required": true,
+          "translation_language": "de",
+          "apostille_required": true
+        }
+      ],
+      "conditional": {
+        "sole_custody": [
+          {
+            "id": "custody_proof",
+            "title_tr": "Velayet belgesi",
+            "required": true,
+            "original_required": true,
+            "required_copies": 2,
+            "translation_required": true,
+            "translation_language": "de",
+            "apostille_required": true
+          }
+        ]
+      }
+    }
+  }
+}

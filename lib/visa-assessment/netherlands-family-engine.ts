@@ -1,3 +1,4 @@
+import { nlTerm } from "@/lib/locales/netherlands-glossary-tr";
 import { getFamilyReunificationPack } from "@/lib/visa-data/family-reunification";
 import type { FamilyReunificationDoc } from "@/lib/visa-data/family-reunification/types";
 import type {
@@ -9,7 +10,7 @@ import type {
 const PACK = () => getFamilyReunificationPack("nl");
 
 const DISCLAIMER_TR =
-  "Bu değerlendirme IND ve Netherlands Worldwide resmi kaynaklarına göre hazırlanmıştır; nihai karar IND ve büyükelçiliktedir. AB-Türkiye Ortaklık rejimi ayrı doğrulama gerektirebilir.";
+  `Bu değerlendirme ${nlTerm("ind")} ve ${nlTerm("nww")} resmi kaynaklarına göre hazırlanmıştır; nihai karar ${nlTerm("ind")} ve büyükelçiliktedir. AB-Türkiye Ortaklık rejimi ayrı doğrulama gerektirebilir.`;
 
 function withReason(
   doc: FamilyReunificationDoc,
@@ -52,7 +53,7 @@ function collectStandardPartnerDocuments(
 
   for (const doc of pack.documents.base) {
     if (doc.id === "ind_application_fee") continue;
-    pushUnique(docs, withReason(doc, "IND — Form 9511 temel başvuru"));
+    pushUnique(docs, withReason(doc, `${nlTerm("ind")} — Form 9511 temel başvuru`));
   }
 
   if (input.relationship_type !== "married") {
@@ -80,14 +81,18 @@ function evaluateInburgering(
   switch (input.inburgering) {
     case "not_yet":
       warnings.push(
-        "Inburgeringsexamen A1 (yurtdışı) henüz yok — standart aile birleşimi yolunda genellikle başvuru öncesi gerekir (muafiyetler IND'den doğrulanmalı).",
+        `${nlTerm("inburgeringExam")} henüz yok — standart aile birleşimi yolunda genellikle başvuru öncesi gerekir (muafiyetler ${nlTerm("ind")} üzerinden doğrulanmalı).`,
       );
       break;
     case "unknown":
-      warnings.push("A1 / inburgering durumu belirsiz — IND muafiyet listesini kontrol edin.");
+      warnings.push(
+        `${nlTerm("inburgering")} durumu belirsiz — ${nlTerm("ind")} muafiyet listesini kontrol edin.`,
+      );
       break;
     case "exempt":
-      warnings.push("Inburgering muafiyeti beyan edildi — resmi muafiyet şartlarını IND'den doğrulayın.");
+      warnings.push(
+        `${nlTerm("inburgering")} muafiyeti beyan edildi — resmi muafiyet şartlarını ${nlTerm("ind")} üzerinden doğrulayın.`,
+      );
       break;
     case "passed":
       break;
@@ -103,10 +108,12 @@ function evaluateIncome(
 
   if (input.sponsor_income === "no") {
     blocking.push(
-      "Sponsor geliri IND asgari eşiğinin altında — standart aile birleşimi yolu için gelir şartı karşılanmalıdır.",
+      `Sponsor geliri ${nlTerm("ind")} asgari eşiğinin altında — standart aile birleşimi yolu için gelir şartı karşılanmalıdır.`,
     );
   } else if (input.sponsor_income === "not_applicable") {
-    warnings.push("Gelir durumu uygulanamaz olarak işaretlendi — sponsor statüsünü ve IND gelir tablosunu doğrulayın.");
+    warnings.push(
+      `Gelir durumu uygulanamaz olarak işaretlendi — sponsor statüsünü ve ${nlTerm("ind")} gelir tablosunu doğrulayın.`,
+    );
   }
 }
 
@@ -171,16 +178,18 @@ export function runNetherlandsFamilyAssessment(
 
   if (input.sponsor_status === "eu_eea_citizen") {
     warnings.push(
-      "AB/AEA sponsor — Verification EU Law veya ayrı süreç gerekebilir; standart Form 9511 listesi yeterli olmayabilir (route_groups: eu_law — v2).",
+      `${nlTerm("euEea")} sponsor — Verification EU Law veya ayrı süreç gerekebilir; standart Form 9511 listesi yeterli olmayabilir (route_groups: eu_law — v2).`,
     );
   }
   if (input.sponsor_status === "refugee_status") {
     warnings.push(
-      "Mülteci sponsor — muafiyetler ve süre farklı olabilir (timeline.refugee_family_months); IND mülteci aile sayfasını doğrulayın.",
+      `Mülteci sponsor — muafiyetler ve süre farklı olabilir; ${nlTerm("ind")} mülteci aile sayfasını doğrulayın.`,
     );
   }
   if (input.mvv_status === "unsure") {
-    warnings.push("MVV gerekliliği belirsiz — pasaport uyruğu ve ikamet geçmişine göre muafiyet olabilir.");
+    warnings.push(
+      `${nlTerm("mvv")} gerekliliği belirsiz — pasaport uyruğu ve ikamet geçmişine göre muafiyet olabilir.`,
+    );
   }
   if (input.children_traveling === "yes") {
     warnings.push(

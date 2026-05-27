@@ -84,6 +84,46 @@ function stepShortLabel(title: string): string {
   return first.length > 12 ? `${first.slice(0, 11)}…` : first;
 }
 
+function FormOfficialSources({ pack }: { pack: LongTermFormPack }) {
+  const links = [
+    pack.source_pdf_url
+      ? { label: `Resmi Form ${pack.form_id} (PDF — ind.nl)`, href: pack.source_pdf_url }
+      : null,
+    pack.source_process_url
+      ? { label: "IND — MVV ve oturum başvuru rehberi", href: pack.source_process_url }
+      : null,
+    pack.authority.embassy_tr
+      ? { label: "Randevu — Netherlands Worldwide (Türkiye)", href: pack.authority.embassy_tr }
+      : null,
+    { label: "IND — tüm formlar", href: pack.source_form_url },
+  ].filter((item): item is { label: string; href: string } => item !== null);
+
+  return (
+    <div className="mt-6 rounded-lg border border-slate-100 bg-slate-50/80 px-3 py-3 dark:border-slate-800 dark:bg-slate-900/30">
+      <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+        Resmi kaynaklar
+      </p>
+      <ul className="mt-2 flex flex-col gap-1.5">
+        {links.map((link) => (
+          <li key={link.href}>
+            <Link
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-medium text-sky-700 underline decoration-sky-600/40 underline-offset-2 dark:text-sky-400"
+            >
+              {link.label} →
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-[10px] text-slate-500 dark:text-slate-500">
+        Sürüm {pack.form_version} — ind.nl üzerinden güncel PDF kontrol edin.
+      </p>
+    </div>
+  );
+}
+
 function FieldRenderer({
   field,
   value,
@@ -582,17 +622,7 @@ export function LongTermFormWizard({
             </p>
           ) : null}
 
-          <p className="mt-6 text-center text-[11px] text-slate-500">
-            Resmi form:{" "}
-            <Link
-              href={pack.source_form_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sky-700 underline dark:text-sky-400"
-            >
-              IND Form {pack.form_id}
-            </Link>
-          </p>
+          <FormOfficialSources pack={pack} />
         </div>
 
         <div className="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between lg:mt-10">

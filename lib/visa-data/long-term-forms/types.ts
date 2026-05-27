@@ -56,6 +56,10 @@ export type LongTermFormStep = {
 
 export type LongTermFormRouteType =
   | "family_mvv_9511"
+  | "family_ofii_11436"
+  | "family_vow_d"
+  | "family_rwr_plus_at"
+  | "family_sem_ch"
   | "work_permit"
   | "family_9512";
 
@@ -67,9 +71,11 @@ export type LongTermFormPack = {
   form_title_tr: string;
   form_title_en?: string;
   route_type: LongTermFormRouteType;
-  process_type: "ind_driven" | "consulate_driven";
+  process_type: "ind_driven" | "consulate_driven" | "ofii_driven";
   source_pdf_url?: string;
   source_form_url: string;
+  /** IND süreç / rehber sayfası (MVV yurtdışından) */
+  source_process_url?: string;
   last_updated: string;
   /** IND postası — büyükelçilik tarihinden itibaren hafta */
   submission_deadline_weeks?: number;

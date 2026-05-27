@@ -3,11 +3,13 @@
   "country_code": "nl",
   "form_id": "9511",
   "form_version": "2025/8",
-  "form_title_tr": "Form 9511 — aile üyesi yanında kalış (MVV + oturum)",
+  "form_title_tr": "Form 9511 — aile üyesi yanında kalış (MVV + oturum: geçici giriş vizesi ve oturma izni)",
   "form_title_en": "Form 9511 — admission and residence to stay with a family member",
   "route_type": "family_mvv_9511",
   "process_type": "ind_driven",
+  "source_pdf_url": "https://ind.nl/en/forms/9511.pdf",
   "source_form_url": "https://ind.nl/en/forms",
+  "source_process_url": "https://ind.nl/en/apply-for-mvv-and-residence-permit-from-abroad",
   "last_updated": "2026-05",
   "submission_deadline_weeks": 3,
   "authority": {
@@ -16,9 +18,9 @@
     "embassy_tr": "https://www.netherlandsworldwide.nl/country/turkiye/tr"
   },
   "submission_notes_tr": [
-    "Büyükelçilik randevusunda V-numarası alınır; form üst kısmı konsolosluk tarafından doldurulur.",
-    "Tamamlanan form + ekler 3 hafta içinde IND'ye postalanır (Ter Apel). Orijinal belge göndermeyin — okunaklı kopya.",
-    "Harç: IBAN NL31INGB0705005356, ödeme referansı V-numarası."
+    "Büyükelçilik randevusunda V-numarası (IND dosya numarası) alınır; form üst kısmı konsolosluk tarafından doldurulur.",
+    "Tamamlanan form + ekler 3 hafta içinde IND'ye (Hollanda Göç Dairesi) postalanır — Ter Apel posta merkezi. Orijinal belge göndermeyin — okunaklı kopya.",
+    "Harç: IBAN NL31INGB0705005356; ödeme referansı: V-numarası."
   ],
   "assessment_prefill_map": {
     "relationship_type": "evidence_relationship",
@@ -32,7 +34,7 @@
       "title_tr": "Büyükelçilik kaydı",
       "title_en": "Embassy registration",
       "official_sections": ["header"],
-      "description_tr": "Randevuda büyükelçilik/konsolosluk doldurur. V-numarasını not alın.",
+      "description_tr": "Randevuda büyükelçilik/konsolosluk doldurur. V-numarasını (IND dosya numarası) not alın.",
       "fields": [
         {
           "id": "embassy_location",
@@ -52,11 +54,11 @@
         {
           "id": "v_number",
           "section_ref": "1.1",
-          "label_tr": "V-numarası",
+          "label_tr": "V-numarası — IND başvuru numarası",
           "label_nl": "V-nummer",
           "type": "text",
           "required": true,
-          "help_tr": "Randevu onay mektubunda — IND'ye gönderim ve harç ödemesi için zorunlu."
+          "help_tr": "Randevu onay mektubunda yazar. IND'ye (Göç Dairesi) posta ve harç ödemesi için zorunludur."
         }
       ]
     },
@@ -69,7 +71,7 @@
         {
           "id": "bsn_applicant",
           "section_ref": "1.2",
-          "label_tr": "Hollanda vatandaşlık numarası (BSN) — varsa",
+          "label_tr": "BSN — sosyal güvenlik numarası (varsa)",
           "type": "text",
           "required": false
         },
@@ -323,14 +325,14 @@
         {
           "id": "sponsor_v_number",
           "section_ref": "3.1",
-          "label_tr": "Sponsor V-numarası",
+          "label_tr": "Sponsor V-numarası — IND dosya numarası",
           "type": "text",
           "show_when": "sponsor_lives_in_nl=yes"
         },
         {
           "id": "sponsor_bsn",
           "section_ref": "3.2",
-          "label_tr": "Sponsor BSN",
+          "label_tr": "Sponsor BSN — sosyal güvenlik numarası",
           "type": "text",
           "show_when": "sponsor_lives_in_nl=yes"
         },
@@ -425,17 +427,17 @@
     },
     {
       "id": "civic_integration",
-      "title_tr": "Yurtdışı inburgering sınavı (A1)",
+      "title_tr": "Inburgeringsexamen A1 — yurtdışı entegrasyon sınavı",
       "official_sections": ["5"],
       "fields": [
         {
           "id": "civic_integration",
           "section_ref": "5",
-          "label_tr": "Inburgering durumu",
+          "label_tr": "Inburgering — entegrasyon durumu",
           "type": "radio",
           "required": true,
           "options": [
-            { "value": "passed", "label_tr": "Tüm bölümleri geçtim (DUO sonucu ekleyeceğim)" },
+            { "value": "passed", "label_tr": "Tüm bölümleri geçtim (DUO — sınav kurumu sonucu ekleyeceğim)" },
             { "value": "exempt", "label_tr": "Muafım (ek + kanıt)" },
             { "value": "seek_exemption", "label_tr": "Muafiyet almak istiyorum (ek + kanıt)" }
           ]
@@ -444,17 +446,17 @@
     },
     {
       "id": "tb_test",
-      "title_tr": "Tüberküloz (TB) testi beyanı",
+      "title_tr": "TB — tüberküloz (verem) taraması beyanı",
       "official_sections": ["6"],
       "fields": [
         {
           "id": "tb_declaration",
           "section_ref": "6",
-          "label_tr": "TB testi",
+          "label_tr": "TB — tüberküloz taraması",
           "type": "radio",
           "required": true,
           "options": [
-            { "value": "will_cooperate", "label_tr": "Test ve tedaviye hazırım (3 ay içinde GGD)" },
+            { "value": "will_cooperate", "label_tr": "Test ve tedaviye hazırım (3 ay içinde GGD — halk sağlığı)" },
             { "value": "exempt_country", "label_tr": "Muaf ülke vatandaşıyım (ek listeye bakın)" }
           ]
         }
@@ -482,13 +484,13 @@
     },
     {
       "id": "communication",
-      "title_tr": "İletişim tercihi ve MVV",
+      "title_tr": "İletişim tercihi ve MVV — geçici giriş vizesi",
       "official_sections": ["9", "11"],
       "fields": [
         {
           "id": "ind_email_consent",
           "section_ref": "9",
-          "label_tr": "IND ile e-posta iletişimi",
+          "label_tr": "IND — Göç Dairesi ile e-posta iletişimi",
           "type": "radio",
           "options": [
             { "value": "yes", "label_tr": "E-posta ile iletişim kabul ediyorum (1.13 adresi)" },
@@ -581,9 +583,9 @@
         {
           "id": "submission_info",
           "section_ref": "14",
-          "label_tr": "IND posta adresi",
+          "label_tr": "IND — Göç Dairesi posta adresi",
           "type": "info",
-          "help_tr": "IND, P.O. Box 5, 9560 AA TER APEL, The Netherlands — veya Zivver ile e-posta (ind.nl/en/send-documents)."
+          "help_tr": "IND, P.O. Box 5, 9560 AA Ter Apel (posta merkezi), Hollanda — veya Zivver (güvenli e-posta) ile ind.nl/en/send-documents."
         }
       ]
     }

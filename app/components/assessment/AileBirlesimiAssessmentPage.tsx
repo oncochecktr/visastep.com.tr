@@ -3,16 +3,29 @@
 import { AssessmentComingSoon } from "@/app/components/assessment/AssessmentComingSoon";
 import { AssessmentShell } from "@/app/components/assessment/AssessmentShell";
 import { GermanyFamilyAssessment } from "@/app/components/assessment/GermanyFamilyAssessment";
+import { AustriaFamilyAssessment } from "@/app/components/assessment/AustriaFamilyAssessment";
+import { SwitzerlandFamilyAssessment } from "@/app/components/assessment/SwitzerlandFamilyAssessment";
+import { BelgiumFamilyAssessment } from "@/app/components/assessment/BelgiumFamilyAssessment";
+import { FranceFamilyAssessment } from "@/app/components/assessment/FranceFamilyAssessment";
 import { NetherlandsFamilyAssessment } from "@/app/components/assessment/NetherlandsFamilyAssessment";
+import { atTerm } from "@/lib/locales/austria-glossary-tr";
+import { chTerm } from "@/lib/locales/switzerland-glossary-tr";
+import { beTerm } from "@/lib/locales/belgium-glossary-tr";
 import {
   DEGERLENDIRME_PATHS,
   uzunDonemCountryPath,
   type UzunDonemCountry,
 } from "@/lib/assessment/navigation";
+import { frTerm } from "@/lib/locales/france-glossary-tr";
+import { nlTerm } from "@/lib/locales/netherlands-glossary-tr";
 
 const SUBTITLES: Partial<Record<UzunDonemCountry["code"], string>> = {
   de: "Yanıtlarınız Alman Dışişleri Bakanlığı Türkiye temsilciliğinin resmi bilgi notlarına göre değerlendirilir; nihai karar yetkili makamdadır.",
-  nl: "Yanıtlarınız IND ve Netherlands Worldwide resmi kaynaklarına göre değerlendirilir; MVV + oturum süreci IND odaklıdır. Nihai karar IND ve büyükelçiliktedir.",
+  nl: `Yanıtlarınız ${nlTerm("ind")} ve ${nlTerm("nww")} resmi kaynaklarına göre değerlendirilir; ${nlTerm("mvvResidence")} süreci ${nlTerm("ind")} odaklıdır. Nihai karar ${nlTerm("ind")} ve büyükelçiliktedir.`,
+  fr: `Yanıtlarınız ${frTerm("ofii")} ve ${frTerm("franceVisas")} resmi kaynaklarına göre değerlendirilir. Form çevrimiçidir; nihai karar valilik ve konsolosluktadır.`,
+  be: `Yanıtlarınız ${beTerm("ibz")}, ${beTerm("vow")} ve ${beTerm("vfs")} resmi kaynaklarına göre değerlendirilir. Nihai karar konsolosluk ve Göç Dairesi'ndedir.`,
+  at: `Yanıtlarınız migration.gv.at ve ${atTerm("bmeia")} resmi kaynaklarına göre değerlendirilir. İlk başvuru VFS/konsoloslukta şahsendir; nihai karar ${atTerm("landesbehoerde")} ve konsolosluktadır.`,
+  ch: `Yanıtlarınız ${chTerm("sem")} ve ${chTerm("eda")} resmi kaynaklarına göre değerlendirilir. Dil ve konut kuralları ${chTerm("kanton")}a göre değişir; nihai karar kanton göç makamı ve konsolosluktadır.`,
 };
 
 export function AileBirlesimiAssessmentPage({ country }: { country: UzunDonemCountry }) {
@@ -49,7 +62,19 @@ export function AileBirlesimiAssessmentPage({ country }: { country: UzunDonemCou
       title={`${country.name} — eş birleşimi uygunluk testi`}
       subtitle={SUBTITLES[country.code]}
     >
-      {country.code === "nl" ? <NetherlandsFamilyAssessment /> : <GermanyFamilyAssessment />}
+      {country.code === "nl" ? (
+        <NetherlandsFamilyAssessment />
+      ) : country.code === "fr" ? (
+        <FranceFamilyAssessment />
+      ) : country.code === "be" ? (
+        <BelgiumFamilyAssessment />
+      ) : country.code === "at" ? (
+        <AustriaFamilyAssessment />
+      ) : country.code === "ch" ? (
+        <SwitzerlandFamilyAssessment />
+      ) : (
+        <GermanyFamilyAssessment />
+      )}
     </AssessmentShell>
   );
 }

@@ -1,0 +1,188 @@
+{
+  "country": "belgium",
+  "country_code": "be",
+  "type": "spouse_reunification",
+  "process_type": "consulate_driven",
+  "route_groups": ["standard_partner"],
+  "authority": {
+    "primary": "IBZ (Immigration Office)",
+    "secondary": "FPS Foreign Affairs / VFS",
+    "embassy_tr": "https://turkiye.diplomatie.belgium.be/en/belgium-turkiye",
+    "notes": "Türkiye'deki eş Visa D (VOW + VFS) başvurur; sponsor Belçika'da şartları karşılar ve idari harcı öder."
+  },
+  "timeline": {
+    "notes": "VFS standart işlem ~15 gün olabilir; IBZ incelemesi gereken dosyalarda süre uzar — güncel bilgi konsolosluktan doğrulanmalı."
+  },
+  "source": "https://dofi.ibz.be/en/themes/ressortissants-dun-pays-tiers/regroupement-familial/visa-d-application-family-reunification",
+  "source_title_tr": "IBZ — Visa D aile birleşimi başvurusu",
+  "last_updated": "2026-05",
+  "fee": {
+    "adult": 180,
+    "child": 180,
+    "currency": "EUR",
+    "notes": "Vize harcı + IBZ idari katkı payı (retribution) ayrı — güncel tablo dofi.ibz.be"
+  },
+  "originals_and_two_copies_rule": true,
+  "general_notes_tr": [
+    "Belçika aile birleşimi: Türkiye'deki eş Visa On Web (VOW) ile başvurur, VFS'te teslim eder.",
+    "Sponsor Belçika'da geçerli oturum, yeterli gelir ve uygun konut kanıtlamalıdır.",
+    "Yabancı belgeler apostil + Fransızca/Hollandaca/Almanca yeminli tercüme.",
+    "Orijinal + 2 fotokopi kuralı — konsolosluk listesine göre."
+  ],
+  "income_requirement": {
+    "monthly_minimum_eur": 2323,
+    "notes": "Net asgari gelir eşiği — güncel tutar IBZ'den doğrulanmalı (2025–2026 endeksli)."
+  },
+  "application_channel": {
+    "primary": "visa_on_web_vfs",
+    "appointment_portal": "https://visa.vfsglobal.com/tur/tr/bel",
+    "notes": "visaonweb.diplomatie.be → VFS randevu → şahsen teslim."
+  },
+  "documents": {
+    "base": [
+      {
+        "id": "vow_application_form",
+        "title_tr": "Visa On Web (VOW) — Visa D başvuru formu (yazdırılmış, imzalı)",
+        "required": true,
+        "original_required": true,
+        "required_copies": 2,
+        "translation_required": false,
+        "apostille_required": false,
+        "notes": "visaonweb.diplomatie.be — aile birleşimi / Visa D."
+      },
+      {
+        "id": "valid_passport",
+        "title_tr": "Geçerli pasaport",
+        "required": true,
+        "original_required": true,
+        "required_copies": 2,
+        "translation_required": false,
+        "apostille_required": false
+      },
+      {
+        "id": "passport_photos",
+        "title_tr": "Biyometrik fotoğraf",
+        "required": true,
+        "original_required": true,
+        "required_copies": 0,
+        "translation_required": false,
+        "apostille_required": false
+      },
+      {
+        "id": "visa_fee_receipt",
+        "title_tr": "Vize harcı + idari katkı ödeme belgeleri",
+        "required": true,
+        "original_required": false,
+        "required_copies": 2,
+        "translation_required": false,
+        "apostille_required": false,
+        "notes": "IBZ retribution sponsor tarafından Belçika'da; vize harcı başvuru sürecinde."
+      }
+    ],
+    "marriage": [
+      {
+        "id": "marriage_certificate",
+        "title_tr": "Evlilik cüzdanı / evlilik kayıt örneği",
+        "required": true,
+        "original_required": true,
+        "required_copies": 2,
+        "translation_required": true,
+        "translation_language": "fr",
+        "apostille_required": true
+      },
+      {
+        "id": "birth_certificate_applicant",
+        "title_tr": "Doğum kayıt örneği (başvuru sahibi)",
+        "required": true,
+        "original_required": true,
+        "required_copies": 2,
+        "translation_required": true,
+        "translation_language": "fr",
+        "apostille_required": true
+      }
+    ],
+    "conditional": {
+      "spouse_is_belgian": [
+        {
+          "id": "belgian_spouse_id",
+          "title_tr": "Belçikalı eş — kimlik kartı kopyası",
+          "required": true,
+          "original_required": false,
+          "required_copies": 2,
+          "translation_required": false,
+          "apostille_required": false
+        }
+      ],
+      "spouse_has_residence": [
+        {
+          "id": "sponsor_residence_card",
+          "title_tr": "Belçika'daki eşin oturma belgesi (A/B/C kartı)",
+          "required": true,
+          "original_required": false,
+          "required_copies": 2,
+          "translation_required": false,
+          "apostille_required": false
+        },
+        {
+          "id": "sponsor_income_proof",
+          "title_tr": "Sponsor gelir belgeleri",
+          "required": true,
+          "original_required": false,
+          "required_copies": 2,
+          "translation_required": false,
+          "apostille_required": false,
+          "notes": "Son aylar maaş, vergi, iş sözleşmesi — asgari gelir eşiği."
+        },
+        {
+          "id": "sponsor_housing_proof",
+          "title_tr": "Belçika'da konut belgesi",
+          "required": true,
+          "original_required": false,
+          "required_copies": 2,
+          "translation_required": false,
+          "apostille_required": false
+        }
+      ],
+      "previous_marriage_or_death": [
+        {
+          "id": "divorce_or_death_certificate",
+          "title_tr": "Önceki evlilik — boşanma veya vefat belgesi",
+          "required": true,
+          "original_required": true,
+          "required_copies": 2,
+          "translation_required": true,
+          "translation_language": "fr",
+          "apostille_required": true
+        }
+      ]
+    },
+    "children": {
+      "base": [
+        {
+          "id": "child_birth_certificate",
+          "title_tr": "Çocuk doğum belgesi",
+          "required": true,
+          "original_required": true,
+          "required_copies": 2,
+          "translation_required": true,
+          "translation_language": "fr",
+          "apostille_required": true
+        }
+      ],
+      "conditional": {
+        "sole_custody": [
+          {
+            "id": "custody_document",
+            "title_tr": "Velayet belgesi",
+            "required": true,
+            "original_required": true,
+            "required_copies": 2,
+            "translation_required": true,
+            "translation_language": "fr",
+            "apostille_required": true
+          }
+        ]
+      }
+    }
+  }
+}

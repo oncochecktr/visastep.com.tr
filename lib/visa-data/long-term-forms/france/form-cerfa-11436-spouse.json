@@ -1,0 +1,399 @@
+{
+  "country": "france",
+  "country_code": "fr",
+  "form_id": "11436",
+  "form_version": "05",
+  "form_title_tr": "Cerfa 11436*05 — aile birleşimi (regroupement familial)",
+  "form_title_en": "Cerfa 11436*05 — family reunification",
+  "route_type": "family_ofii_11436",
+  "process_type": "ofii_driven",
+  "source_pdf_url": "https://www.formulaires.service-public.gouv.fr/gf/cerfa_11436.do",
+  "source_form_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/R1251",
+  "source_process_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F11166",
+  "last_updated": "2026-05",
+  "authority": {
+    "primary": "OFII",
+    "secondary": "Préfecture",
+    "embassy_tr": "https://tr.ambafrance.org/"
+  },
+  "submission_notes_tr": [
+    "VisaStep'te doldurduğunuz bilgiler tarayıcınızda taslak olarak saklanır; resmi başvuru OFII / Service Public üzerinden siz tamamlarsınız.",
+    "Cerfa 11436*05 ve ekler, ikamet ettiğiniz departmanın OFII bölge müdürlüğüne posta ile gönderilir (tavsiye: taahhütlü).",
+    "Dosya alındı belgesi Türkiye'deki eşe iletilir; eş France-Visas üzerinden uzun süreli vize başvurur.",
+    "Yabancı belgeler: yeminli Fransızca tercüme + apostil (liste OFII ekine göre)."
+  ],
+  "assessment_prefill_map": {
+    "spouse_status": "sponsor_status_note",
+    "marriage_status": "marriage_type",
+    "children_traveling": "includes_minor_children"
+  },
+  "steps": [
+    {
+      "id": "sponsor_civil",
+      "title_tr": "Başvuru sahibi — kimlik (Fransa'daki eş)",
+      "official_sections": ["6"],
+      "description_tr": "Cerfa Bölüm 6 — demandeur (sponsor) état civil.",
+      "fields": [
+        {
+          "id": "sponsor_surname",
+          "section_ref": "6",
+          "label_tr": "Soyadı",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "sponsor_first_names",
+          "section_ref": "6",
+          "label_tr": "Ad(lar)",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "sponsor_sex",
+          "section_ref": "6",
+          "label_tr": "Cinsiyet",
+          "type": "radio",
+          "required": true,
+          "options": [
+            { "value": "male", "label_tr": "Erkek" },
+            { "value": "female", "label_tr": "Kadın" }
+          ]
+        },
+        {
+          "id": "sponsor_birth_date",
+          "section_ref": "6",
+          "label_tr": "Doğum tarihi",
+          "type": "date_dmy",
+          "required": true
+        },
+        {
+          "id": "sponsor_birth_place",
+          "section_ref": "6",
+          "label_tr": "Doğum yeri",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "sponsor_nationality",
+          "section_ref": "6",
+          "label_tr": "Uyruk",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "sponsor_titre_type",
+          "section_ref": "6",
+          "label_tr": "Oturma belgesi türü",
+          "type": "radio",
+          "required": true,
+          "options": [
+            { "value": "carte_sejour", "label_tr": "Carte de séjour (1 yıl+)" },
+            { "value": "carte_resident", "label_tr": "Carte de résident" },
+            { "value": "recepisse", "label_tr": "Récépissé (yenileme)" },
+            { "value": "other", "label_tr": "Diğer" }
+          ]
+        },
+        {
+          "id": "sponsor_titre_number",
+          "section_ref": "6",
+          "label_tr": "Oturma belgesi numarası",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "sponsor_titre_expiry",
+          "section_ref": "6",
+          "label_tr": "Oturma belgesi son geçerlilik",
+          "type": "date_dmy",
+          "required": true
+        },
+        {
+          "id": "sponsor_residence_since",
+          "section_ref": "6",
+          "label_tr": "Fransa'da düzenli ikamet başlangıcı (18 ay şartı)",
+          "type": "date_dmy",
+          "required": true,
+          "help_tr": "En az 18 ay (Cezayir vatandaşları için 12 ay — franco-algérien)."
+        }
+      ]
+    },
+    {
+      "id": "sponsor_address",
+      "title_tr": "Fransa'daki adres ve OFII",
+      "official_sections": ["5"],
+      "fields": [
+        {
+          "id": "sponsor_street",
+          "section_ref": "5",
+          "label_tr": "Sokak / numara",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "sponsor_postal_code",
+          "section_ref": "5",
+          "label_tr": "Posta kodu",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "sponsor_city",
+          "section_ref": "5",
+          "label_tr": "Şehir",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "sponsor_department",
+          "section_ref": "5",
+          "label_tr": "Departman (ör. 75, 93)",
+          "type": "text",
+          "required": true,
+          "help_tr": "OFII bölge müdürlüğü departmana göre belirlenir."
+        },
+        {
+          "id": "sponsor_phone",
+          "section_ref": "5",
+          "label_tr": "Telefon",
+          "type": "phone",
+          "required": true
+        },
+        {
+          "id": "sponsor_email",
+          "section_ref": "5",
+          "label_tr": "E-posta",
+          "type": "email",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "family_composition",
+      "title_tr": "Aile yapısı — eş ve çocuklar",
+      "official_sections": ["3"],
+      "fields": [
+        {
+          "id": "includes_spouse",
+          "section_ref": "3",
+          "label_tr": "Eş birleşimi talep ediliyor",
+          "type": "radio",
+          "required": true,
+          "options": [
+            { "value": "yes", "label_tr": "Evet — evli eş (18+)" },
+            { "value": "no", "label_tr": "Hayır" }
+          ]
+        },
+        {
+          "id": "marriage_date",
+          "section_ref": "3",
+          "label_tr": "Evlilik tarihi",
+          "type": "date_dmy",
+          "required": true,
+          "show_when": "includes_spouse=yes"
+        },
+        {
+          "id": "marriage_place",
+          "section_ref": "3",
+          "label_tr": "Evlilik yeri",
+          "type": "text",
+          "required": true,
+          "show_when": "includes_spouse=yes"
+        },
+        {
+          "id": "includes_minor_children",
+          "section_ref": "3",
+          "label_tr": "18 yaş altı çocuk(lar) da gelecek mi?",
+          "type": "radio",
+          "required": true,
+          "options": [
+            { "value": "yes", "label_tr": "Evet" },
+            { "value": "no", "label_tr": "Hayır" }
+          ]
+        },
+        {
+          "id": "children_count",
+          "section_ref": "3",
+          "label_tr": "Çocuk sayısı",
+          "type": "text",
+          "required": true,
+          "show_when": "includes_minor_children=yes"
+        },
+        {
+          "id": "children_names",
+          "section_ref": "3",
+          "label_tr": "Çocukların ad soyad ve doğum tarihleri",
+          "type": "textarea",
+          "required": true,
+          "show_when": "includes_minor_children=yes",
+          "help_tr": "Her çocuk için ayrı satır: Ad Soyad — GG/AA/YYYY"
+        }
+      ]
+    },
+    {
+      "id": "beneficiaries_abroad",
+      "title_tr": "Türkiye'deki eş — kimlik ve adres",
+      "official_sections": ["4"],
+      "description_tr": "Cerfa Bölüm 4 — bénéficiaires à l'étranger (eş).",
+      "fields": [
+        {
+          "id": "spouse_surname",
+          "section_ref": "4",
+          "label_tr": "Eş — soyadı (pasaport)",
+          "type": "text",
+          "required": true,
+          "show_when": "includes_spouse=yes"
+        },
+        {
+          "id": "spouse_first_names",
+          "section_ref": "4",
+          "label_tr": "Eş — ad(lar)",
+          "type": "text",
+          "required": true,
+          "show_when": "includes_spouse=yes"
+        },
+        {
+          "id": "spouse_birth_date",
+          "section_ref": "4",
+          "label_tr": "Eş — doğum tarihi",
+          "type": "date_dmy",
+          "required": true,
+          "show_when": "includes_spouse=yes"
+        },
+        {
+          "id": "spouse_birth_place",
+          "section_ref": "4",
+          "label_tr": "Eş — doğum yeri",
+          "type": "text",
+          "required": true,
+          "show_when": "includes_spouse=yes"
+        },
+        {
+          "id": "spouse_nationality",
+          "section_ref": "4",
+          "label_tr": "Eş — uyruk",
+          "type": "text",
+          "required": true,
+          "show_when": "includes_spouse=yes"
+        },
+        {
+          "id": "spouse_passport_number",
+          "section_ref": "4",
+          "label_tr": "Eş — pasaport numarası",
+          "type": "text",
+          "required": true,
+          "show_when": "includes_spouse=yes"
+        },
+        {
+          "id": "spouse_address_tr",
+          "section_ref": "4",
+          "label_tr": "Eş — Türkiye'deki adres",
+          "type": "textarea",
+          "required": true,
+          "show_when": "includes_spouse=yes"
+        }
+      ]
+    },
+    {
+      "id": "income_housing",
+      "title_tr": "Gelir ve konut",
+      "official_sections": ["annexe"],
+      "description_tr": "SMIC üzeri istikrarlı gelir ve aileye uygun konut — OFII ek listesi.",
+      "fields": [
+        {
+          "id": "income_stable",
+          "label_tr": "Son 12 ay istikrarlı gelir (SMIC üzeri)",
+          "type": "radio",
+          "required": true,
+          "options": [
+            { "value": "yes", "label_tr": "Evet" },
+            { "value": "no", "label_tr": "Hayır" }
+          ]
+        },
+        {
+          "id": "income_notes",
+          "label_tr": "Gelir kaynağı (iş, serbest, emekli vb.)",
+          "type": "textarea",
+          "required": false
+        },
+        {
+          "id": "housing_type",
+          "label_tr": "Konut durumu",
+          "type": "radio",
+          "required": true,
+          "options": [
+            { "value": "owner", "label_tr": "Mal sahibi / kiracı (sözleşme)" },
+            { "value": "hosted", "label_tr": "Misafir / barınma" },
+            { "value": "pending", "label_tr": "Henüz yok — Cerfa 11437*04 gerekir" }
+          ],
+          "help_tr": "Konut yoksa Cerfa 11437*04 (logement) eklenmelidir."
+        },
+        {
+          "id": "housing_surface",
+          "label_tr": "Konut metrekare (yaklaşık)",
+          "type": "text",
+          "required": false,
+          "show_when": "housing_type=owner"
+        }
+      ]
+    },
+    {
+      "id": "declarations",
+      "title_tr": "Taahhütler ve beyanlar",
+      "official_sections": ["1"],
+      "fields": [
+        {
+          "id": "polygamy_declaration",
+          "section_ref": "1",
+          "label_tr": "Tek eş taahhüdü (poligami yok)",
+          "type": "checkbox",
+          "required": true,
+          "help_tr": "Cerfa Bölüm 1 — monogamie; gerekirse ayrı attestation de non-polygamie."
+        },
+        {
+          "id": "info_accurate",
+          "label_tr": "Verdiğim bilgilerin doğru olduğunu beyan ederim",
+          "type": "checkbox",
+          "required": true
+        },
+        {
+          "id": "previous_marriage_divorce",
+          "label_tr": "Önceki evlilik / boşanma var mı?",
+          "type": "radio",
+          "required": true,
+          "options": [
+            { "value": "no", "label_tr": "Hayır" },
+            { "value": "yes", "label_tr": "Evet — boşanma kararı / ölüm belgesi eklenecek" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "signing",
+      "title_tr": "İmza ve gönderim",
+      "official_sections": ["2"],
+      "description_tr": "Özeti yazdırın; Cerfa üzerinde elle imzalayın. OFII'ye posta veya Service Public çevrimiçi sürecine göre iletin.",
+      "fields": [
+        {
+          "id": "signing_place",
+          "section_ref": "2",
+          "label_tr": "İmza yeri (şehir)",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "signing_date",
+          "section_ref": "2",
+          "label_tr": "İmza tarihi",
+          "type": "date_dmy",
+          "required": true
+        },
+        {
+          "id": "ofii_submission_reminder",
+          "type": "info",
+          "label_tr": "Gönderim hatırlatması",
+          "help_tr": "Tamamlanan Cerfa + ekler → departmanınızdaki OFII. Dosya alındı belgesini Türkiye'deki eşe gönderin; eş France-Visas'tan vize başvurur."
+        }
+      ]
+    }
+  ]
+}

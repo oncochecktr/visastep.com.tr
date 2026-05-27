@@ -1,0 +1,65 @@
+"use client";
+
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import { AssessmentComingSoon } from "@/app/components/assessment/AssessmentComingSoon";
+import {
+  LongTermFormWizard,
+  getLongTermPackForCategory,
+} from "@/app/components/application/LongTermFormWizard";
+import { SiteLayout } from "@/app/components/site/SiteLayout";
+import { getFranceLongTermCategory } from "@/lib/visa-data/long-term-forms/france/categories";
+
+export function FranceLongTermCategoryClient({ kategori }: { kategori: string }) {
+  const category = getFranceLongTermCategory(kategori);
+
+  if (!category) {
+    notFound();
+  }
+
+  const hubHref = "/basvuru/uzun-donem/fransa";
+
+  if (!category.form_available || !category.route_type) {
+    return (
+      <SiteLayout>
+        <main className="mx-auto max-w-2xl px-4 py-10 sm:px-6 sm:py-14">
+          <nav className="mb-6 text-sm text-slate-500">
+            <Link href={hubHref} className="hover:text-sky-700">
+              ← Fransa kategorileri
+            </Link>
+          </nav>
+          <AssessmentComingSoon
+            title={`${category.label_tr} — hazırlanıyor`}
+            body="Bu rota için rehberli form paketi henüz eklenmedi. Cerfa 11436 veya uygunluk testine bakabilirsiniz."
+            backHref={hubHref}
+            backLabel="← Kategori listesi"
+          />
+          <p className="mt-6 text-center text-sm">
+            <Link
+              href="/degerlendirme/uzun-donem/fransa/aile-birlesimi"
+              className="font-medium text-sky-700 underline dark:text-sky-400"
+            >
+              Uygunluk testine git →
+            </Link>
+          </p>
+        </main>
+      </SiteLayout>
+    );
+  }
+
+  const pack = getLongTermPackForCategory("fr", category.route_type);
+  if (!pack) {
+    notFound();
+  }
+
+  const storageKey = `visastep-longterm-draft-v1-fr-${category.slug}`;
+
+  return (
+    <LongTermFormWizard
+      pack={pack}
+      storageKey={storageKey}
+      pageTitle={category.label_tr}
+      breadcrumb={{ hubHref, hubLabel: "Fransa" }}
+    />
+  );
+}

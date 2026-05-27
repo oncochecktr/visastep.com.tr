@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ResultDisclaimer } from "@/app/components/assessment/AssessmentDisclaimers";
+import { RoadmapBanner } from "@/app/components/assessment/RoadmapBanner";
 import { runGermanyFamilyAssessment } from "@/lib/visa-assessment/germany-family-engine";
 import type {
   GermanyA1CertificateStatus,
@@ -169,6 +170,7 @@ export function GermanyFamilyAssessment() {
 
     return (
       <div className="py-2">
+        <RoadmapBanner countryName="Almanya" countryCode="de" href="/basvuru/uzun-donem/almanya" />
         <div className="mb-5 text-center">
           <span
             className={`inline-block rounded-full px-4 py-1.5 text-sm font-medium ${badge.className}`}
@@ -323,6 +325,9 @@ export function GermanyFamilyAssessment() {
 
   return (
     <div className="py-2">
+      {step === 1 ? (
+        <RoadmapBanner countryName="Almanya" countryCode="de" href="/basvuru/uzun-donem/almanya" />
+      ) : null}
       <Progress />
 
       {step === 1 && (

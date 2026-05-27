@@ -3,6 +3,7 @@ export type UzunDonemCountrySlug =
   | "hollanda"
   | "belcika"
   | "fransa"
+  | "avusturya"
   | "isvicre";
 
 export type UzunDonemTestKind = "aile-birlesimi" | "calisma-izni";
@@ -35,21 +36,28 @@ export const UZUN_DONEM_COUNTRIES: UzunDonemCountry[] = [
     slug: "belcika",
     name: "Belçika",
     code: "be",
-    familyTestAvailable: false,
+    familyTestAvailable: true,
     workTestAvailable: false,
   },
   {
     slug: "fransa",
     name: "Fransa",
     code: "fr",
-    familyTestAvailable: false,
+    familyTestAvailable: true,
+    workTestAvailable: false,
+  },
+  {
+    slug: "avusturya",
+    name: "Avusturya",
+    code: "at",
+    familyTestAvailable: true,
     workTestAvailable: false,
   },
   {
     slug: "isvicre",
     name: "İsviçre",
     code: "ch",
-    familyTestAvailable: false,
+    familyTestAvailable: true,
     workTestAvailable: false,
   },
 ];

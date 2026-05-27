@@ -1,0 +1,103 @@
+{
+  "country": "austria",
+  "country_code": "at",
+  "form_id": "rwr-plus-spouse",
+  "form_version": "2026",
+  "form_title_tr": "RWR+ aile birleşimi — başvuru hazırlığı",
+  "form_title_en": "RWR+ family reunification — application prep",
+  "route_type": "family_rwr_plus_at",
+  "process_type": "consulate_driven",
+  "source_form_url": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/family-reunification/",
+  "source_process_url": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration-red-white-red-card/red-white-red-card-plus.html",
+  "last_updated": "2026-05",
+  "authority": {
+    "primary": "Landesbehörde (via BMEIA)",
+    "secondary": "migration.gv.at",
+    "embassy_tr": "https://www.bmeia.gv.at/en/embassy/consulate-general-istanbul/"
+  },
+  "submission_notes_tr": [
+    "VisaStep'te hazırladığınız bilgiler tarayıcıda saklanır; resmi başvuru konsolosluk/VFS'te şahsen tamamlanır.",
+    "Orijinal + 2 kopya; yabancı belgeler apostil + yeminli Almanca tercüme.",
+    "Randevu: VFS Global Türkiye veya BMEIA İstanbul GK."
+  ],
+  "steps": [
+    {
+      "id": "applicant_personal",
+      "title_tr": "Başvuru sahibi — kişisel bilgiler",
+      "fields": [
+        { "id": "surname", "label_tr": "Soyadı (pasaport)", "type": "text", "required": true },
+        { "id": "first_names", "label_tr": "Ad(lar)", "type": "text", "required": true },
+        {
+          "id": "sex",
+          "label_tr": "Cinsiyet",
+          "type": "radio",
+          "required": true,
+          "options": [
+            { "value": "male", "label_tr": "Erkek" },
+            { "value": "female", "label_tr": "Kadın" }
+          ]
+        },
+        { "id": "birth_date", "label_tr": "Doğum tarihi", "type": "date_dmy", "required": true },
+        { "id": "birth_place", "label_tr": "Doğum yeri", "type": "text", "required": true },
+        { "id": "nationality", "label_tr": "Uyruk", "type": "text", "required": true },
+        { "id": "passport_number", "label_tr": "Pasaport numarası", "type": "text", "required": true }
+      ]
+    },
+    {
+      "id": "applicant_contact",
+      "title_tr": "İletişim (Türkiye)",
+      "fields": [
+        { "id": "address_tr", "label_tr": "Türkiye adresi", "type": "textarea", "required": true },
+        { "id": "phone", "label_tr": "Telefon", "type": "phone", "required": true },
+        { "id": "email", "label_tr": "E-posta", "type": "email", "required": true }
+      ]
+    },
+    {
+      "id": "sponsor_austria",
+      "title_tr": "Avusturya'daki eş (sponsor)",
+      "fields": [
+        { "id": "sponsor_surname", "label_tr": "Eş — soyadı", "type": "text", "required": true },
+        { "id": "sponsor_first_names", "label_tr": "Eş — ad(lar)", "type": "text", "required": true },
+        {
+          "id": "sponsor_status",
+          "label_tr": "Sponsor statüsü",
+          "type": "select",
+          "required": true,
+          "options": [
+            { "value": "rwr", "label_tr": "RWR kartı" },
+            { "value": "eu_blue_card", "label_tr": "AB Mavi Kart" },
+            { "value": "austrian_citizen", "label_tr": "Avusturya vatandaşı" },
+            { "value": "other", "label_tr": "Diğer oturum" }
+          ]
+        },
+        { "id": "sponsor_address_at", "label_tr": "Avusturya adresi", "type": "textarea", "required": true },
+        { "id": "marriage_date", "label_tr": "Evlilik tarihi", "type": "date_dmy", "required": true },
+        { "id": "marriage_place", "label_tr": "Evlilik yeri", "type": "text", "required": true }
+      ]
+    },
+    {
+      "id": "language_travel",
+      "title_tr": "Dil ve seyahat",
+      "fields": [
+        {
+          "id": "a1_certificate",
+          "label_tr": "A1 Almanca sertifikası",
+          "type": "select",
+          "required": true,
+          "options": [
+            { "value": "goethe", "label_tr": "Goethe Start Deutsch 1" },
+            { "value": "osd", "label_tr": "ÖSD Grundstufe Deutsch 1" },
+            { "value": "planned", "label_tr": "Henüz yok — planlıyorum" },
+            { "value": "exempt", "label_tr": "Muafiyet (resmi listeden doğrulanacak)" }
+          ]
+        },
+        {
+          "id": "intended_travel_date",
+          "label_tr": "Planlanan Avusturya'ya giriş tarihi",
+          "type": "date_dmy",
+          "required": false
+        }
+      ]
+    }
+  ]
+}

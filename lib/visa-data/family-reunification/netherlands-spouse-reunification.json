@@ -17,7 +17,7 @@
     "notes": "refugee_family_months mülteci sponsor yolu için hedef süre — IND güncel işlem sürelerinden doğrulanmalı."
   },
   "source": "https://ind.nl/en/apply-for-mvv-and-residence-permit-from-abroad",
-  "source_title_tr": "IND — yurtdışından MVV ve oturum izni (Form 9511 — evli partner)",
+  "source_title_tr": "IND — Göç Dairesi: yurtdışından MVV (geçici giriş vizesi) ve oturum (Form 9511 — evli partner)",
   "children_source": "https://ind.nl/en/family",
   "last_updated": "2026-05",
   "fee": {
@@ -28,7 +28,7 @@
   },
   "originals_and_two_copies_rule": false,
   "general_notes_tr": [
-    "Hollanda süreci IND odaklıdır: önce büyükelçilik/konsoloslukta randevu (MVV), ardından tamamlanmış Form 9511 ve belgeler 3 hafta içinde IND'ye gönderilir.",
+    "Hollanda süreci IND (Göç Dairesi) odaklıdır: önce büyükelçilikte MVV (geçici giriş vizesi) randevusu, ardından Form 9511 ve belgeler 3 hafta içinde IND'ye postalanır.",
     "Bu paket v1 yalnızca evli partner — standart aile birleşimi (Form 9511) yolunu kapsar. AB hukuku, mülteci sponsor ve çocuk rotaları JSON v2'de genişletilecek.",
     "Türk vatandaşları için AB-Türkiye Ortaklık rejimi ayrı rota olabilir (eu_law) — motor v2."
   ],
@@ -97,7 +97,7 @@
       },
       {
         "id": "ind_application_fee",
-        "title_tr": "IND başvuru harcı",
+        "title_tr": "IND — Göç Dairesi başvuru harcı",
         "required": true,
         "original_required": false,
         "required_copies": 0,
@@ -121,7 +121,7 @@
       },
       {
         "id": "inburgering_a1_abroad",
-        "title_tr": "Yurtdışı temel inburgering sınavı (A1) sertifikası",
+        "title_tr": "Inburgeringsexamen A1 — yurtdışı temel entegrasyon sınavı sertifikası",
         "title_nl": "Inburgeringsexamen A1 in het buitenland",
         "required": true,
         "original_required": true,

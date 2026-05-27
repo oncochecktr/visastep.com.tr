@@ -1,0 +1,123 @@
+{
+  "country": "belgium",
+  "country_code": "be",
+  "form_id": "vow-d",
+  "form_version": "2026",
+  "form_title_tr": "Visa On Web — Visa D aile birleşimi (eş)",
+  "form_title_en": "Visa On Web — family reunification Visa D",
+  "route_type": "family_vow_d",
+  "process_type": "consulate_driven",
+  "source_form_url": "https://visaonweb.diplomatie.be/",
+  "source_process_url": "https://dofi.ibz.be/en/themes/ressortissants-dun-pays-tiers/regroupement-familial/visa-d-application-family-reunification",
+  "last_updated": "2026-05",
+  "authority": {
+    "primary": "IBZ",
+    "secondary": "FPS Foreign Affairs / VFS",
+    "embassy_tr": "https://turkiye.diplomatie.belgium.be/en/belgium-turkiye"
+  },
+  "submission_notes_tr": [
+    "VisaStep'te hazırladığınız bilgiler tarayıcıda saklanır; resmi başvuru Visa On Web ve VFS üzerinden tamamlanır.",
+    "Form yazdırılıp imzalanmalı; VFS randevusunda orijinal + 2 kopya.",
+    "Sponsor Belçika'da idari harcı (retribution) ödemiş olmalı — IBZ."
+  ],
+  "steps": [
+    {
+      "id": "applicant_personal",
+      "title_tr": "Başvuru sahibi — kişisel bilgiler",
+      "fields": [
+        { "id": "surname", "label_tr": "Soyadı (pasaport)", "type": "text", "required": true },
+        { "id": "first_names", "label_tr": "Ad(lar)", "type": "text", "required": true },
+        {
+          "id": "sex",
+          "label_tr": "Cinsiyet",
+          "type": "radio",
+          "required": true,
+          "options": [
+            { "value": "male", "label_tr": "Erkek" },
+            { "value": "female", "label_tr": "Kadın" }
+          ]
+        },
+        { "id": "birth_date", "label_tr": "Doğum tarihi", "type": "date_dmy", "required": true },
+        { "id": "birth_place", "label_tr": "Doğum yeri", "type": "text", "required": true },
+        { "id": "nationality", "label_tr": "Uyruk", "type": "text", "required": true },
+        { "id": "passport_number", "label_tr": "Pasaport numarası", "type": "text", "required": true }
+      ]
+    },
+    {
+      "id": "applicant_contact",
+      "title_tr": "İletişim ve adres (Türkiye)",
+      "fields": [
+        { "id": "address_tr", "label_tr": "Türkiye adresi", "type": "textarea", "required": true },
+        { "id": "phone", "label_tr": "Telefon (tire kullanmayın)", "type": "phone", "required": true },
+        { "id": "email", "label_tr": "E-posta", "type": "email", "required": true }
+      ]
+    },
+    {
+      "id": "sponsor_belgium",
+      "title_tr": "Belçika'daki eş (davet eden)",
+      "description_tr": "VOW soru 30: davet eden kişi bilgileri.",
+      "fields": [
+        { "id": "sponsor_surname", "label_tr": "Eş — soyadı", "type": "text", "required": true },
+        { "id": "sponsor_first_names", "label_tr": "Eş — ad(lar)", "type": "text", "required": true },
+        { "id": "sponsor_address_be", "label_tr": "Eş — Belçika adresi", "type": "textarea", "required": true },
+        {
+          "id": "sponsor_status",
+          "label_tr": "Eşin statüsü",
+          "type": "radio",
+          "required": true,
+          "options": [
+            { "value": "belgian", "label_tr": "Belçika vatandaşı" },
+            { "value": "residence", "label_tr": "Oturma belgeli" },
+            { "value": "eu", "label_tr": "AB vatandaşı" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "marriage",
+      "title_tr": "Evlilik",
+      "fields": [
+        { "id": "marriage_date", "label_tr": "Evlilik tarihi", "type": "date_dmy", "required": true },
+        { "id": "marriage_place", "label_tr": "Evlilik yeri", "type": "text", "required": true },
+        {
+          "id": "previous_marriage",
+          "label_tr": "Önceki evlilik var mı?",
+          "type": "radio",
+          "required": true,
+          "options": [
+            { "value": "no", "label_tr": "Hayır" },
+            { "value": "yes", "label_tr": "Evet" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "travel",
+      "title_tr": "Seyahat planı",
+      "fields": [
+        {
+          "id": "visa_type",
+          "label_tr": "Vize tipi",
+          "type": "radio",
+          "required": true,
+          "options": [{ "value": "visa_d", "label_tr": "Visa D — uzun süreli (90+ gün)" }]
+        },
+        { "id": "intended_arrival", "label_tr": "Planlanan varış tarihi", "type": "date_dmy", "required": true }
+      ]
+    },
+    {
+      "id": "signing",
+      "title_tr": "İmza ve VFS",
+      "fields": [
+        { "id": "signing_place", "label_tr": "İmza yeri", "type": "text", "required": true },
+        { "id": "signing_date", "label_tr": "İmza tarihi", "type": "date_dmy", "required": true },
+        {
+          "id": "vow_reminder",
+          "type": "info",
+          "label_tr": "Sonraki adım",
+          "help_tr": "Formu visaonweb.diplomatie.be'de tamamlayın → yazdır → VFS randevusu (visa.vfsglobal.com/tur/tr/bel)."
+        }
+      ]
+    }
+  ]
+}

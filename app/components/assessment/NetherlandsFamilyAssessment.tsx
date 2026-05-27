@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ResultDisclaimer } from "@/app/components/assessment/AssessmentDisclaimers";
+import { RoadmapBanner } from "@/app/components/assessment/RoadmapBanner";
 import { runNetherlandsFamilyAssessment } from "@/lib/visa-assessment/netherlands-family-engine";
 import type {
   NetherlandsChildrenTraveling,
@@ -14,20 +15,21 @@ import type {
   NetherlandsSoleCustody,
   NetherlandsSponsorStatus,
 } from "@/lib/visa-assessment/netherlands-family-types";
+import { nlTerm } from "@/lib/locales/netherlands-glossary-tr";
 
 const OFFICIAL_SOURCE = "https://ind.nl/en/apply-for-mvv-and-residence-permit-from-abroad";
 
 const CHANNEL_LINKS = {
   embassy_mvv_then_ind: {
-    label: "Netherlands Worldwide (Türkiye) → büyükelçilik MVV → IND postası",
+    label: `${nlTerm("nww")} → büyükelçilik ${nlTerm("mvv")} → ${nlTerm("ind")} postası`,
     href: "https://www.netherlandsworldwide.nl/country/turkiye/tr",
   },
   ind_sponsor: {
-    label: "IND — tanınmış sponsor başvurusu",
+    label: `${nlTerm("ind")} — tanınmış sponsor başvurusu`,
     href: "https://ind.nl/en",
   },
   eu_verification: {
-    label: "AB hukuku doğrulaması (Verification EU Law)",
+    label: `${nlTerm("euEea")} hukuku doğrulaması (Verification EU Law)`,
     href: "https://ind.nl/en/family",
   },
 } as const;
@@ -181,6 +183,7 @@ export function NetherlandsFamilyAssessment() {
 
     return (
       <div className="py-2">
+        <RoadmapBanner countryName="Hollanda" countryCode="nl" href="/basvuru/uzun-donem/hollanda" />
         <div className="mb-5 text-center">
           <span
             className={`inline-block rounded-full px-4 py-1.5 text-sm font-medium ${badge.className}`}
@@ -188,7 +191,7 @@ export function NetherlandsFamilyAssessment() {
             {badge.label}
           </span>
           <p className="mt-2 text-[11px] uppercase tracking-wide text-slate-500">
-            {result.process_type === "ind_driven" ? "IND odaklı süreç" : null}
+            {result.process_type === "ind_driven" ? `${nlTerm("ind")} odaklı süreç` : null}
           </p>
           {result.disclaimer_tr && (
             <p className="mt-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
@@ -309,7 +312,7 @@ export function NetherlandsFamilyAssessment() {
             rel="noopener noreferrer"
             className="font-medium text-sky-700 underline underline-offset-2 dark:text-sky-400"
           >
-            ind.nl — MVV ve oturum (Form 9511)
+            ind.nl — {nlTerm("mvvResidence")} (Form 9511)
           </a>
         </p>
 
@@ -324,6 +327,9 @@ export function NetherlandsFamilyAssessment() {
 
   return (
     <div className="py-2">
+      {step === 1 ? (
+        <RoadmapBanner countryName="Hollanda" countryCode="nl" href="/basvuru/uzun-donem/hollanda" />
+      ) : null}
       <Progress />
 
       {step === 1 && (
@@ -339,7 +345,7 @@ export function NetherlandsFamilyAssessment() {
               options={[
                 { v: "dutch_citizen", l: "Hollanda vatandaşı" },
                 { v: "residence_permit_holder", l: "Oturum izni sahibi" },
-                { v: "eu_eea_citizen", l: "AB/AEA vatandaşı" },
+                { v: "eu_eea_citizen", l: `${nlTerm("euEea")} vatandaşı` },
                 { v: "refugee_status", l: "Mülteci statüsü" },
               ]}
               value={form.sponsor_status}
@@ -390,15 +396,15 @@ export function NetherlandsFamilyAssessment() {
       {step === 3 && (
         <>
           <p className="mb-3 text-[11px] font-semibold uppercase tracking-widest text-gray-400">
-            Adım 3 / {totalSteps} — Inburgering A1
+            Adım 3 / {totalSteps} — {nlTerm("inburgeringExam")}
           </p>
           <div className={card}>
             <p className="mb-2 text-sm font-medium text-gray-800 dark:text-slate-200">
-              Yurtdışı temel inburgering sınavı (A1)?
+              {nlTerm("inburgeringExam")} — geçtiniz mi?
             </p>
             <ChipSingle<NetherlandsInburgeringStatus>
               options={[
-                { v: "passed", l: "Geçtim (DUO A1)" },
+                { v: "passed", l: `Geçtim (${nlTerm("duo")})` },
                 { v: "exempt", l: "Muafım" },
                 { v: "not_yet", l: "Henüz yok" },
                 { v: "unknown", l: "Bilmiyorum" },
@@ -425,7 +431,7 @@ export function NetherlandsFamilyAssessment() {
           </p>
           <div className={card}>
             <p className="mb-2 text-sm font-medium text-gray-800 dark:text-slate-200">
-              Sponsor geliri IND eşiğini karşılıyor mu?
+              Sponsor geliri {nlTerm("ind")} asgari eşiğini karşılıyor mu?
             </p>
             <ChipSingle<NetherlandsIncomeStatus>
               options={[
@@ -451,11 +457,11 @@ export function NetherlandsFamilyAssessment() {
       {step === 5 && (
         <>
           <p className="mb-3 text-[11px] font-semibold uppercase tracking-widest text-gray-400">
-            Adım 5 / {totalSteps} — MVV
+            Adım 5 / {totalSteps} — {nlTerm("mvv")}
           </p>
           <div className={card}>
             <p className="mb-2 text-sm font-medium text-gray-800 dark:text-slate-200">
-              MVV (geçici oturum izni) gerekli mi?
+              {nlTerm("mvv")} gerekli mi?
             </p>
             <ChipSingle<NetherlandsMvvStatus>
               options={[

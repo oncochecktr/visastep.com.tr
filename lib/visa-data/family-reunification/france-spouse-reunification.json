@@ -1,0 +1,234 @@
+{
+  "country": "france",
+  "country_code": "fr",
+  "type": "spouse_reunification",
+  "process_type": "ofii_driven",
+  "route_groups": ["standard_partner"],
+  "authority": {
+    "primary": "OFII",
+    "secondary": "Préfecture / France-Visas",
+    "embassy_tr": "https://tr.ambafrance.org/",
+    "notes": "Sponsor Fransa'da OFII'ye başvurur; eş Türkiye'den France-Visas ile uzun süreli vize alır."
+  },
+  "timeline": {
+    "mayor_opinion_months": 2,
+    "prefecture_decision_months": 6,
+    "vls_ts_validation_months": 3,
+    "notes": "Valilik 6 ay içinde yanıt vermezse ret sayılır (silence vaut rejet). VLS-TS girişten sonra 3 ay içinde online doğrulanmalı."
+  },
+  "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F11166",
+  "source_title_tr": "Service Public — regroupement familial (aile birleşimi)",
+  "children_source": "https://www.info-droits-etrangers.org/venir-en-france/le-regroupement-familial/",
+  "last_updated": "2026-05",
+  "fee": {
+    "adult": 99,
+    "child": 99,
+    "currency": "EUR",
+    "notes": "Vize harcı değişebilir — France-Visas ve konsolosluk güncel tablosundan doğrulanmalı."
+  },
+  "originals_and_two_copies_rule": false,
+  "general_notes_tr": [
+    "Fransa aile birleşimi iki aşamalıdır: (1) Fransa'daki eş/sponsor OFII'ye Cerfa 11436*05 ile başvurur — çevrimiçi. (2) Onay veya dosya alındı belgesi sonrası Türkiye'deki eş France-Visas üzerinden uzun süreli vize başvurur.",
+    "Regroupement familial: eşin Fransa'da en az 18 ay düzenli ikamet ve geçerli oturma belgesi olmalıdır (Fransız vatandaşı eş için farklı 'vie privée et familiale' yolu).",
+    "Yabancı belgeler genelde yeminli Fransızca tercüme + apostil gerektirir.",
+    "VisaStep Cerfa hazırlığı ve France-Visas süreç rehberi sunar; resmi gönderim OFII ve France-Visas üzerinden yapılır."
+  ],
+  "income_requirement": {
+    "notes": "Sponsor geliri SMIC düzeyinin üzerinde ve istikrarlı olmalıdır — güncel tutar service-public.gouv.fr / OFII'den doğrulanmalı."
+  },
+  "application_channel": {
+    "primary": "ofii_then_france_visas",
+    "appointment_portal": "https://france-visas.gouv.fr/web/france-visas/motif-familial",
+    "notes": "Cerfa: service-public.fr. Vize: France-Visas + konsolosluk randevusu."
+  },
+  "documents": {
+    "base": [
+      {
+        "id": "france_visas_application",
+        "title_tr": "France-Visas — uzun süreli vize başvurusu (çevrimiçi)",
+        "title_fr": "Demande France-Visas — visa long séjour",
+        "required": true,
+        "original_required": false,
+        "required_copies": 0,
+        "translation_required": false,
+        "apostille_required": false,
+        "notes": "Türkiye'deki eş başvurur — motif familial / regroupement familial."
+      },
+      {
+        "id": "valid_passport",
+        "title_tr": "Geçerli pasaport",
+        "required": true,
+        "original_required": true,
+        "required_copies": 1,
+        "translation_required": false,
+        "apostille_required": false
+      },
+      {
+        "id": "passport_photos",
+        "title_tr": "Biyometrik fotoğraf",
+        "required": true,
+        "original_required": true,
+        "required_copies": 0,
+        "translation_required": false,
+        "apostille_required": false,
+        "notes": "France-Visas ve konsolosluk formatına uygun."
+      },
+      {
+        "id": "ofii_prefecture_authorization",
+        "title_tr": "OFII dosya alındı belgesi veya valilik onayı",
+        "title_fr": "Attestation de dépôt OFII ou autorisation préfectorale",
+        "required": true,
+        "original_required": true,
+        "required_copies": 1,
+        "translation_required": false,
+        "apostille_required": false,
+        "notes": "Sponsor Fransa'da başvurduktan sonra alınır; vize öncesi veya onay sonrası konsolosluğa sunulur."
+      },
+      {
+        "id": "visa_fee",
+        "title_tr": "Vize harcı",
+        "required": true,
+        "original_required": false,
+        "required_copies": 0,
+        "translation_required": false,
+        "apostille_required": false
+      }
+    ],
+    "marriage": [
+      {
+        "id": "marriage_certificate",
+        "title_tr": "Evlilik cüzdanı / evlilik kayıt örneği",
+        "title_fr": "Acte de mariage",
+        "required": true,
+        "original_required": true,
+        "required_copies": 1,
+        "translation_required": true,
+        "translation_language": "fr",
+        "apostille_required": true,
+        "notes": "Yeminli Fransızca tercüme; konsolosluk OFII listesine göre ek belge isteyebilir."
+      },
+      {
+        "id": "birth_certificate_applicant",
+        "title_tr": "Doğum kayıt örneği (başvuru sahibi)",
+        "title_fr": "Acte de naissance du demandeur",
+        "required": true,
+        "original_required": true,
+        "required_copies": 1,
+        "translation_required": true,
+        "translation_language": "fr",
+        "apostille_required": true
+      }
+    ],
+    "conditional": {
+      "spouse_is_french_citizen": [
+        {
+          "id": "french_spouse_id",
+          "title_tr": "Fransız eş — kimlik / pasaport kopyası",
+          "required": true,
+          "original_required": false,
+          "required_copies": 1,
+          "translation_required": false,
+          "apostille_required": false,
+          "notes": "Vie privée et familiale yolu — OFII regroupement değil; France-Visas'ta eş vatandaşı seçilir."
+        }
+      ],
+      "spouse_has_titre_regroupement": [
+        {
+          "id": "sponsor_titre_sejour",
+          "title_tr": "Fransa'daki eşin oturma belgesi (titre de séjour)",
+          "title_fr": "Titre de séjour du conjoint en France",
+          "required": true,
+          "original_required": false,
+          "required_copies": 1,
+          "translation_required": false,
+          "apostille_required": false,
+          "notes": "En az 18 ay ikamet şartı — regroupement familial."
+        },
+        {
+          "id": "sponsor_income_proof",
+          "title_tr": "Sponsor gelir belgeleri (son 12 ay)",
+          "title_fr": "Justificatifs de ressources",
+          "required": true,
+          "original_required": false,
+          "required_copies": 1,
+          "translation_required": false,
+          "apostille_required": false,
+          "notes": "Bordrolar, vergi beyanı vb. — SMIC üzeri istikrarlı gelir."
+        },
+        {
+          "id": "sponsor_housing_proof",
+          "title_tr": "Fransa'da konut belgesi",
+          "title_fr": "Justificatif de logement",
+          "required": true,
+          "original_required": false,
+          "required_copies": 1,
+          "translation_required": false,
+          "apostille_required": false,
+          "notes": "Kira sözleşmesi, tapu veya barınma taahhüdü — aile boyutuna uygun."
+        },
+        {
+          "id": "cerfa_11436_sponsor",
+          "title_tr": "Cerfa 11436*05 — sponsor tarafından doldurulmuş (OFII)",
+          "required": true,
+          "original_required": true,
+          "required_copies": 1,
+          "translation_required": false,
+          "apostille_required": false,
+          "notes": "service-public.gouv.fr üzerinden çevrimiçi — OFII'ye gönderilir."
+        },
+        {
+          "id": "non_polygamy_attestation",
+          "title_tr": "Çok eşlilik yapılmadığına dair beyan",
+          "title_fr": "Attestation de non-polygamie",
+          "required": true,
+          "original_required": true,
+          "required_copies": 1,
+          "translation_required": true,
+          "translation_language": "fr",
+          "apostille_required": false
+        }
+      ],
+      "spouse_is_eu_eea": [
+        {
+          "id": "eu_family_directive_note",
+          "title_tr": "AB/AEA vatandaşı eş — ayrı süreç (Serment EU)",
+          "required": true,
+          "original_required": false,
+          "required_copies": 0,
+          "translation_required": false,
+          "apostille_required": false,
+          "notes": "Standart regroupement familial dışında — préfecture / France-Visas AB aile direktifi rotası."
+        }
+      ],
+      "spouse_is_refugee": [
+        {
+          "id": "refugee_status_proof",
+          "title_tr": "Mülteci statüsü belgesi (eş)",
+          "required": true,
+          "original_required": false,
+          "required_copies": 1,
+          "translation_required": false,
+          "apostille_required": false,
+          "notes": "Muafiyetler ve süreler farklı olabilir — OFII mülteci aile sayfasından doğrulanmalı."
+        }
+      ],
+      "previous_marriage_or_death": [
+        {
+          "id": "divorce_decree",
+          "title_tr": "Boşanma kararı (önceki evlilik varsa)",
+          "title_fr": "Jugement de divorce",
+          "required": true,
+          "original_required": true,
+          "required_copies": 1,
+          "translation_required": true,
+          "translation_language": "fr",
+          "apostille_required": true
+        }
+      ]
+    },
+    "children": {
+      "base": [],
+      "conditional": {}
+    }
+  }
+}
