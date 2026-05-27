@@ -7,7 +7,7 @@ type Copy = HomeCopy["tradeDiscoveryPreview"];
 
 function PreviewCard({ fair }: { fair: (typeof HOME_PREVIEW_FAIRS)[number] }) {
   return (
-    <article className="trade-discovery-card w-[148px] shrink-0 rounded-lg border border-slate-200/90 bg-white px-3 py-2.5 shadow-sm shadow-slate-900/[0.03] transition duration-300 will-change-transform hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md dark:border-slate-700 dark:bg-slate-900/80 dark:hover:border-slate-600">
+    <article className="trade-discovery-card w-[148px] shrink-0 snap-start rounded-lg border border-slate-200/90 bg-white px-3 py-2.5 shadow-sm shadow-slate-900/[0.03] transition duration-300 will-change-transform hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md dark:border-slate-700 dark:bg-slate-900/80 dark:hover:border-slate-600">
       <p className="truncate text-[0.7rem] font-bold uppercase tracking-wide text-navy-900 dark:text-slate-100">
         {fair.title}
       </p>
@@ -19,7 +19,7 @@ function PreviewCard({ fair }: { fair: (typeof HOME_PREVIEW_FAIRS)[number] }) {
 }
 
 export function TradeDiscoveryPreview({ copy }: { copy: Copy }) {
-  const track = [...HOME_PREVIEW_FAIRS, ...HOME_PREVIEW_FAIRS];
+  const marqueeFairs = [...HOME_PREVIEW_FAIRS, ...HOME_PREVIEW_FAIRS];
 
   return (
     <section
@@ -27,7 +27,7 @@ export function TradeDiscoveryPreview({ copy }: { copy: Copy }) {
       aria-labelledby="trade-discovery-title"
     >
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
-        <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] xl:items-center xl:gap-10">
+        <div className="grid grid-cols-1 gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] xl:items-center xl:gap-10">
           <div className="min-w-0">
             <p className="text-xs font-semibold uppercase tracking-widest text-sky-800 dark:text-sky-400">
               {copy.eyebrow}
@@ -63,8 +63,13 @@ export function TradeDiscoveryPreview({ copy }: { copy: Copy }) {
               aria-hidden
             >
               <div className="trade-discovery-viewport overflow-hidden">
-                <div className="trade-discovery-track items-stretch gap-3 px-3">
-                  {track.map((fair, i) => (
+                <div className="trade-discovery-track trade-discovery-track--snap items-stretch gap-3">
+                  {HOME_PREVIEW_FAIRS.map((fair) => (
+                    <PreviewCard key={fair.id} fair={fair} />
+                  ))}
+                </div>
+                <div className="trade-discovery-track trade-discovery-track--marquee hidden items-stretch gap-3 px-3 xl:flex">
+                  {marqueeFairs.map((fair, i) => (
                     <PreviewCard key={`${fair.id}-${i}`} fair={fair} />
                   ))}
                 </div>

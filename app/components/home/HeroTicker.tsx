@@ -26,10 +26,12 @@ function QuoteItem({
   return (
     <Link
       href={copy.viewAllHref}
-      className="inline-flex items-center gap-2 rounded-sm transition-colors hover:text-sky-200"
+      className="hero-ticker-quote inline-flex min-w-0 max-w-full items-center gap-2.5 rounded-sm transition-colors hover:text-sky-200"
     >
-      <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-amber-300/95">{copy.badge}</span>
-      <span className="font-semibold text-white">{quote.countryLabel}</span>
+      <span className="shrink-0 text-[10px] font-bold uppercase tracking-[0.14em] text-amber-300/95">
+        {copy.badge}
+      </span>
+      <span className="shrink-0 font-semibold text-white">{quote.countryLabel}</span>
       <span className="font-mono text-sm font-semibold tabular-nums text-emerald-300">
         {formatAmount(quote.amount, quote.currency)}
       </span>
@@ -49,7 +51,8 @@ export function HeroTicker({ copy, feeRecords }: HeroTickerProps) {
   }, [feeRecords, locale]);
 
   const hasQuotes = quotes.length > 0;
-  const durationSec = Math.max(40, quotes.length * 3.5);
+  /** %60 hız (daha yavaş kaydırma) — süre uzar */
+  const durationSec = Math.max(40, quotes.length * 3.5) / 0.6;
   const quoteStream = hasQuotes ? [...quotes, ...quotes] : [];
 
   return (
@@ -67,14 +70,17 @@ export function HeroTicker({ copy, feeRecords }: HeroTickerProps) {
       />
 
       <div
-        className="hero-ticker-track relative z-[1] mx-auto flex w-max max-w-full items-center gap-8 whitespace-nowrap px-4 xl:mx-0"
+        className="hero-ticker-track relative z-[1] mx-auto flex w-max max-w-full items-center gap-10 whitespace-nowrap px-4 xl:mx-0"
         style={{ animationDuration: `${durationSec}s` }}
       >
         {hasQuotes
           ? quoteStream.map((quote, index) => (
-              <span key={`${quote.countryId}-${index}`} className="inline-flex items-center gap-3 text-sm">
+              <span
+                key={`${quote.countryId}-${index}`}
+                className="hero-ticker-item inline-flex shrink-0 items-center gap-4 text-sm"
+              >
                 <QuoteItem quote={quote} copy={copy} />
-                <span className="text-white/25" aria-hidden>
+                <span className="shrink-0 text-white/25" aria-hidden>
                   |
                 </span>
               </span>

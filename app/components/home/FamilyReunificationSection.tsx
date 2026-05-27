@@ -64,7 +64,7 @@ export function FamilyReunificationSection({ copy }: { copy: Copy }) {
       aria-labelledby="family-reunification-title"
     >
       <div className={homeSectionInnerClass}>
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.92fr)] lg:items-start">
+        <div className="grid grid-cols-1 gap-10 xl:grid-cols-[minmax(0,1fr)_minmax(0,0.92fr)] xl:items-start">
           <div className="space-y-6">
             <header>
               <p className="text-xs font-semibold uppercase tracking-widest text-sky-800 dark:text-sky-400">
@@ -123,7 +123,7 @@ export function FamilyReunificationSection({ copy }: { copy: Copy }) {
             </div>
           </div>
 
-          <div className="space-y-6">
+          <div className="flex w-full min-w-0 flex-col gap-6">
             <div className="rounded-2xl border border-slate-200/90 bg-white p-4 dark:border-slate-800/90 dark:bg-slate-950/10">
               <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                 {copy.flowTitle}
@@ -160,7 +160,7 @@ export function FamilyReunificationSection({ copy }: { copy: Copy }) {
               </ol>
             </div>
 
-            <div className="rounded-2xl border border-emerald-200/90 bg-emerald-50/50 p-4 dark:border-emerald-900/40">
+            <div className="w-full rounded-2xl border border-emerald-200/90 bg-emerald-50/50 p-4 dark:border-emerald-900/40">
               <p className="text-sm font-semibold text-navy-900 dark:text-slate-50">{copy.suitabilityTitle}</p>
               <p className="mt-1 text-sm text-slate-700 dark:text-slate-200">{copy.suitabilityBody}</p>
               {"suitabilityDisclaimer" in copy && copy.suitabilityDisclaimer ? (
@@ -174,72 +174,6 @@ export function FamilyReunificationSection({ copy }: { copy: Copy }) {
               >
                 {copy.suitabilityButton}
               </Link>
-            </div>
-
-            <div className="rounded-2xl border border-slate-200/90 bg-white p-4 dark:border-slate-800/90 dark:bg-slate-950/10">
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                {copy.formTitle}
-              </p>
-              <form
-                className="mt-3 space-y-3"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                }}
-              >
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <label className="block text-xs text-slate-500">
-                    {copy.formFields.spouseCountry}
-                    <input
-                      type="text"
-                      disabled
-                      className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
-                    />
-                  </label>
-                  <label className="block text-xs text-slate-500">
-                    {copy.formFields.citizenshipType}
-                    <input
-                      type="text"
-                      disabled
-                      className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
-                    />
-                  </label>
-                  <label className="block text-xs text-slate-500">
-                    {copy.formFields.marriageStatus}
-                    <input
-                      type="text"
-                      disabled
-                      className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
-                    />
-                  </label>
-                  <label className="block text-xs text-slate-500">
-                    {copy.formFields.hasChildren}
-                    <input
-                      type="text"
-                      disabled
-                      className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
-                    />
-                  </label>
-                </div>
-
-                <label className="block text-xs text-slate-500">
-                  {copy.formFields.languageCertificate}
-                  <input
-                    type="text"
-                    disabled
-                    className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
-                  />
-                </label>
-
-                <button
-                  type="submit"
-                  disabled
-                  className={`${homeBtnPrimaryClass} w-full justify-center opacity-60 cursor-not-allowed`}
-                >
-                  {copy.formButton}
-                </button>
-
-                <p className="text-xs leading-relaxed text-slate-400">{copy.formNote}</p>
-              </form>
             </div>
           </div>
         </div>
