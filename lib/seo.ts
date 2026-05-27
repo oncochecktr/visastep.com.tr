@@ -34,6 +34,11 @@ export const siteKeywords = [
   "vize randevu",
   "DS-160",
   "Schengen vizesi",
+  "aile birleşimi",
+  "Almanya aile birleşimi",
+  "Hollanda MVV",
+  "uzun dönem vize",
+  "vize uygunluk testi",
   "vize blog",
   "vize rehberi",
 ] as const;

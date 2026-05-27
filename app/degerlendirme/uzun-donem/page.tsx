@@ -5,7 +5,7 @@ import { siteBrand, siteOgImage } from "@/lib/seo";
 
 const title = "Uzun dönem uygunluk testleri — VisaStep";
 const description =
-  "Almanya, Hollanda, Belçika, Fransa ve İsviçre için çalışma izni ve aile birleşimi uygunluk testleri.";
+  "Almanya, Hollanda, Belçika, Fransa, Avusturya ve İsviçre için çalışma izni ve aile birleşimi uygunluk testleri.";
 
 export async function generateMetadata(): Promise<Metadata> {
   const base = getSiteUrl();
@@ -15,6 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: url },
+    robots: { index: true, follow: true },
     openGraph: {
       type: "website",
       locale: "tr_TR",

@@ -3,7 +3,6 @@ import { getPostLocale, type BlogPost } from "@/lib/blog";
 import { getSiteUrl } from "@/lib/site";
 import { siteBrand, siteOgImage } from "@/lib/seo";
 import type { Locale } from "@/lib/locales/home";
-import { locales } from "@/lib/locales/home";
 
 const ogLocaleMap: Record<Locale, string> = {
   tr: "tr_TR",
@@ -47,13 +46,6 @@ export function buildBlogPostMetadata(post: BlogPost, primaryLocale: Locale = "t
   const base = getSiteUrl();
   const url = new URL(`/blog/${post.slug}`, base);
 
-  const languages: Record<string, string> = {};
-  for (const loc of locales) {
-    if (post.locales[loc]) {
-      languages[loc] = new URL(`/blog/${post.slug}`, base).toString();
-    }
-  }
-
   return {
     title: content.title,
     description: content.description,
@@ -61,7 +53,6 @@ export function buildBlogPostMetadata(post: BlogPost, primaryLocale: Locale = "t
     robots: { index: true, follow: true },
     alternates: {
       canonical: url.toString(),
-      languages,
     },
     openGraph: {
       type: "article",

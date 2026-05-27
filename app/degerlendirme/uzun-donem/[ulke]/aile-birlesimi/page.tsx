@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AileBirlesimiAssessmentPage } from "@/app/components/assessment/AileBirlesimiAssessmentPage";
 import { getUzunDonemCountry, UZUN_DONEM_COUNTRIES } from "@/lib/assessment/navigation";
-import { getSiteUrl } from "@/lib/site";
+import { FAMILY_ASSESSMENT_SEO } from "@/lib/seo/family-assessment-seo";
+import { canonicalAlternates, pageOpenGraphUrl } from "@/lib/seo/canonical";
 import { siteBrand, siteOgImage } from "@/lib/seo";
 
 type Props = { params: Promise<{ ulke: string }> };
@@ -16,19 +17,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const country = getUzunDonemCountry(ulke);
   if (!country) return { title: "Aile birleşimi — VisaStep" };
 
-  const title = `${country.name} — aile birleşimi uygunluk — VisaStep`;
-  const description = `${country.name} aile birleşimi başvurusu için evrak ve kanal özeti.`;
-  const base = getSiteUrl();
-  const url = new URL(`/degerlendirme/uzun-donem/${ulke}/aile-birlesimi`, base).toString();
+  const seo = FAMILY_ASSESSMENT_SEO[country.slug];
+  const pathname = `/degerlendirme/uzun-donem/${ulke}/aile-birlesimi`;
+  const title = seo?.title ?? `${country.name} — aile birleşimi uygunluk`;
+  const description =
+    seo?.description ?? `${country.name} aile birleşimi başvurusu için evrak ve kanal özeti.`;
 
   return {
     title,
     description,
-    alternates: { canonical: url },
+    alternates: canonicalAlternates(pathname),
+    robots: { index: true, follow: true },
     openGraph: {
       type: "website",
       locale: "tr_TR",
-      url,
+      url: pageOpenGraphUrl(pathname),
       siteName: siteBrand,
       title,
       description,

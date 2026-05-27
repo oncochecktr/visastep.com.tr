@@ -19,7 +19,7 @@ export function SiteJsonLd() {
     name: siteBrand,
     url: origin,
     description: siteDescription,
-    inLanguage: ["tr-TR", "en-US", "ru-RU"],
+    inLanguage: "tr-TR",
     publisher: { "@type": "Organization", name: siteBrand, url: origin },
   };
   return (
