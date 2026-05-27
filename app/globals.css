@@ -152,9 +152,27 @@ html.vs-modal-open .wa-float-chrome {
   overflow-x: clip;
 }
 
+.hero-ticker-viewport {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hero-ticker-viewport::-webkit-scrollbar {
+  display: none;
+}
+
 .hero-ticker-item {
   flex-shrink: 0;
-  min-width: 11.5rem;
+  white-space: nowrap;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 
 .hero-ticker-quote {
@@ -162,38 +180,61 @@ html.vs-modal-open .wa-float-chrome {
 }
 
 .hero-ticker-track {
-  /* ~%60 hız: 45s → 75s (JS ile de override edilir) */
-  animation: hero-ticker-scroll 75s linear infinite;
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  gap: 1.5rem;
+  white-space: nowrap;
+  padding-inline: 1rem;
 }
 
-/* Laptop / tablet: sarılı liste — içerik kırpılmasın */
+.hero-ticker-track--scroll {
+  display: flex;
+}
+
+.hero-ticker-track--marquee {
+  display: none;
+  animation: hero-ticker-scroll 45s linear infinite;
+}
+
 @media (max-width: 1279px) {
-  .hero-ticker-track {
-    animation: none;
-    flex-wrap: wrap;
-    width: 100%;
-    max-width: 100%;
-    justify-content: center;
-    white-space: normal;
-    gap: 0.65rem 1.25rem;
-    padding-block: 0.35rem;
+  .hero-ticker-track--scroll {
+    display: flex;
   }
 
-  .hero-ticker-item {
-    min-width: 10.5rem;
+  .hero-ticker-track--marquee {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero-ticker-viewport {
+    overflow: hidden;
+    scroll-snap-type: none;
+  }
+
+  .hero-ticker-track--scroll {
+    display: none !important;
+  }
+
+  .hero-ticker-track--marquee {
+    display: flex;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-ticker-track {
+  .hero-ticker-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .hero-ticker-track--marquee {
+    display: none !important;
     animation: none;
-    flex-wrap: wrap;
-    width: 100%;
-    max-width: 100%;
-    justify-content: center;
-    white-space: normal;
-    gap: 0.5rem 1.5rem;
-    padding-block: 0.25rem;
+  }
+
+  .hero-ticker-track--scroll {
+    display: flex !important;
   }
 }
 
