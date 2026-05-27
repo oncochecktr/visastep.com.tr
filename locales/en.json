@@ -100,6 +100,7 @@
     "flowTitle": "Process flow",
     "suitabilityTitle": "Suitability Check",
     "suitabilityBody": "Run a quick analysis to check your suitability for family reunification.",
+    "suitabilityDisclaimer": "Note: The current analysis is for Schengen / general profiles. Country-specific family reunification checks will follow.",
     "suitabilityButton": "Start suitability check →",
     "formTitle": "Online form (placeholder)",
     "formButton": "Start the quick check (coming soon)",

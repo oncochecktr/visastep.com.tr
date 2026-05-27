@@ -1,0 +1,358 @@
+{
+  "country": "germany",
+  "country_code": "de",
+  "type": "spouse_reunification",
+  "source": "https://tuerkei.diplo.de/tr-tr/service/05-visaeinreise/2769600-2769600",
+  "source_title_tr": "Bilgi Notu 01F: Eşin Yanına Gidebilmek İçin Aile Birleşimi Vizesi",
+  "last_updated": "2026-05",
+  "fee": {
+    "adult": 75,
+    "child": 40,
+    "currency": "EUR"
+  },
+  "originals_and_two_copies_rule": true,
+  "general_notes_tr": [
+    "Aşağıdaki belgelerin orijinali ve iki adet fotokopisi ibraz edilmelidir (kaynak metni).",
+    "Türkçe belgeler için Almanca tercüme gereklidir.",
+    "Barkodlu bilgisayar çıktısı ibraz edilen Tam Tekmil Vukuatlı Nüfus Kayıt Örneği için orijinale gerek yoktur."
+  ],
+  "language_requirement": {
+    "required": true,
+    "level": "A1",
+    "accepted_providers": [
+      "Goethe-Institut Start Deutsch 1",
+      "ÖSD Grundstufe Deutsch 1"
+    ],
+    "certificate_max_age_months": 12,
+    "notes": "A1 dil sertifikası yetkili bir kurum tarafından düzenlenmiş olmalıdır; aslı ibraz edilmelidir. Türkiye'deki diğer sağlayıcılar kabul edilmez (kaynak: yalnızca Goethe Start Deutsch 1 ve ÖSD Grundstufe Deutsch 1 belirtilmiştir)."
+  },
+  "documents": {
+    "base": [
+      {
+        "id": "application_form",
+        "title_tr": "Başvuru formu",
+        "title_de": "Antragsformular",
+        "required": true,
+        "original_required": true,
+        "required_copies": 0,
+        "translation_required": false,
+        "apostille_required": false,
+        "notes": "18 yaşını doldurmuş başvuru sahibi formu bizzat imzalar; çocukların formunu velayet sahibi imzalar."
+      },
+      {
+        "id": "visa_fee",
+        "title_tr": "Vize ücreti",
+        "required": true,
+        "original_required": false,
+        "required_copies": 0,
+        "translation_required": false,
+        "apostille_required": false,
+        "notes": "Genel vize ücreti 75,00 €; 0–17 yaş arası çocuklar için 40,00 €."
+      },
+      {
+        "id": "valid_passport",
+        "title_tr": "Geçerli pasaport",
+        "title_de": "Gültiger Reisepass",
+        "required": true,
+        "original_required": true,
+        "required_copies": 0,
+        "translation_required": false,
+        "apostille_required": false,
+        "notes": "Pasaportta kişisel bilgilerin bulunduğu (fotoğraflı) sayfanın 1 adet fotokopisi ile birlikte."
+      },
+      {
+        "id": "passport_bio_page_photocopy",
+        "title_tr": "Pasaport fotoğraflı sayfa fotokopisi",
+        "required": true,
+        "original_required": false,
+        "required_copies": 1,
+        "translation_required": false,
+        "apostille_required": false
+      },
+      {
+        "id": "biometric_photos",
+        "title_tr": "Biyometrik vesikalık fotoğraf",
+        "title_de": "Biometrisches Passfoto",
+        "required": true,
+        "original_required": true,
+        "required_copies": 0,
+        "translation_required": false,
+        "apostille_required": false,
+        "notes": "6 aydan eski olmamalı; 35×45 mm; biyometrik standartlara uygun olmalıdır."
+      },
+      {
+        "id": "ups_and_contact_form",
+        "title_tr": "Doldurulmuş UPS ve iletişim formu",
+        "required": true,
+        "original_required": true,
+        "required_copies": 0,
+        "translation_required": false,
+        "apostille_required": false
+      }
+    ],
+    "marriage": [
+      {
+        "id": "international_marriage_record_formula_b",
+        "title_tr": "Uluslararası Evlenme Kayıt Örneği (Formül B)",
+        "title_de": "Internationale Heiratsurkunde (Formular B)",
+        "required": true,
+        "original_required": true,
+        "required_copies": 2,
+        "translation_required": true,
+        "translation_language": "de",
+        "apostille_required": false,
+        "notes": "Her iki eşin eksiksiz nüfus bilgilerini içermelidir. Bu sertifika için apostil gerekli değildir (kaynak metni)."
+      },
+      {
+        "id": "applicant_full_vital_statistics_record",
+        "title_tr": "Başvuru sahibi Tam Tekmil Vukuatlı Nüfus Kayıt Örneği",
+        "required": true,
+        "original_required": true,
+        "required_copies": 2,
+        "translation_required": true,
+        "translation_language": "de",
+        "apostille_required": false,
+        "notes": "Belgedeki «Düşünceler» kısmı eksiksiz doldurulmalı; önceki evlilik, boşanma, çocuk, ebeveyn ve vatandaşlık gelişmeleri dahil tüm medeni hal olayları yer almalıdır. Barkodlu bilgisayar çıktısı ise orijinale gerek yoktur."
+      },
+      {
+        "id": "spouse_residence_registration_germany",
+        "title_tr": "Almanya'daki eşin güncel İkamet Kaydı Belgesi",
+        "title_de": "Aktuelle Meldebescheinigung des Ehegatten in Deutschland",
+        "required": true,
+        "original_required": true,
+        "required_copies": 2,
+        "translation_required": true,
+        "translation_language": "de",
+        "apostille_required": false,
+        "notes": "6 aydan eski olmamalıdır."
+      },
+      {
+        "id": "a1_german_language_certificate",
+        "title_tr": "Temel seviye (A1) Almanca dil sertifikası",
+        "title_de": "Deutschzertifikat Niveau A1",
+        "required": true,
+        "original_required": true,
+        "required_copies": 0,
+        "translation_required": false,
+        "apostille_required": false,
+        "notes": "En az CEFR A1; aslı ibraz edilmeli; veriliş tarihi başvuru anında 12 aydan eski olmamalıdır."
+      }
+    ],
+    "conditional": {
+      "previous_marriage_or_death": [
+        {
+          "id": "previous_marriage_divorce_decree",
+          "title_tr": "Önceki evliliklere ilişkin boşanma kararı",
+          "title_de": "Scheidungsurteil bei früheren Ehen",
+          "required": false,
+          "original_required": true,
+          "required_copies": 2,
+          "translation_required": true,
+          "translation_language": "de",
+          "apostille_required": true,
+          "notes": "Duruma göre: Üzerinde kesinleşme ve apostil şerhi bulunan eksiksiz boşanma kararı ve Almanca tercümesi."
+        },
+        {
+          "id": "germany_recognition_and_enforcement_decree",
+          "title_tr": "Almanya'da alınan tanıma ve tenfiz kararı",
+          "title_de": "Anerkennungs- und Vollstreckungsbeschluss in Deutschland",
+          "required": false,
+          "original_required": true,
+          "required_copies": 2,
+          "translation_required": true,
+          "translation_language": "de",
+          "apostille_required": false,
+          "notes": "Duruma göre (önceki evlilik/boşanma bağlamında)."
+        },
+        {
+          "id": "death_record_formula_c",
+          "title_tr": "Ölüm Kayıt Örneği (Formül C)",
+          "title_de": "Internationale Sterbeurkunde (Formular C)",
+          "required": false,
+          "original_required": true,
+          "required_copies": 2,
+          "translation_required": true,
+          "translation_language": "de",
+          "apostille_required": false,
+          "notes": "Duruma göre. Bu sertifika için apostil gerekli değildir (kaynak metni)."
+        }
+      ],
+      "spouse_is_turkish_national": [
+        {
+          "id": "spouse_full_vital_statistics_record",
+          "title_tr": "Almanya'daki eşin Tam Tekmil Vukuatlı Nüfus Kayıt Örneği",
+          "required": true,
+          "original_required": true,
+          "required_copies": 2,
+          "translation_required": true,
+          "translation_language": "de",
+          "apostille_required": false,
+          "notes": "Almanya'da yaşayan eş Türk vatandaşı ise. «Düşünceler» eksiksiz; barkodlu çıktıda orijinale gerek yoktur."
+        }
+      ],
+      "spouse_is_german": [
+        {
+          "id": "german_spouse_passport_or_id_copy",
+          "title_tr": "Alman eşin pasaport veya kimlik fotokopisi",
+          "title_de": "Kopie Reisepass oder Personalausweis des deutschen Ehegatten",
+          "required": true,
+          "original_required": false,
+          "required_copies": 2,
+          "translation_required": false,
+          "apostille_required": false
+        },
+        {
+          "id": "german_spouse_birth_certificate",
+          "title_tr": "Alman doğum belgesi",
+          "title_de": "Deutsche Geburtsurkunde",
+          "required": false,
+          "original_required": true,
+          "required_copies": 2,
+          "translation_required": true,
+          "translation_language": "de",
+          "apostille_required": false,
+          "notes": "Almanya'da yaşayan eş daha önce hiç Türk vatandaşlığına sahip olmadıysa."
+        },
+        {
+          "id": "german_spouse_blue_card_copy",
+          "title_tr": "Mavi Kart fotokopisi (varsa)",
+          "title_de": "Kopie der Blauen Karte (falls vorhanden)",
+          "required": false,
+          "original_required": false,
+          "required_copies": 2,
+          "translation_required": false,
+          "apostille_required": false,
+          "notes": "Var ise."
+        }
+      ],
+      "spouse_is_foreign_national": [
+        {
+          "id": "foreign_spouse_passport_copy",
+          "title_tr": "Yabancı uyruklu eşin pasaport fotokopisi",
+          "title_de": "Kopie des Reisepasses des ausländischen Ehegatten",
+          "required": true,
+          "original_required": false,
+          "required_copies": 2,
+          "translation_required": false,
+          "apostille_required": false
+        },
+        {
+          "id": "foreign_spouse_residence_permit_copy",
+          "title_tr": "Yabancı uyruklu eşin oturum izni (ikamet) fotokopisi",
+          "title_de": "Kopie der Aufenthaltserlaubnis",
+          "required": true,
+          "original_required": false,
+          "required_copies": 2,
+          "translation_required": false,
+          "apostille_required": false
+        }
+      ],
+      "spouse_is_refugee": [
+        {
+          "id": "refugee_spouse_passport_copy",
+          "title_tr": "Mülteci eşin pasaport fotokopisi",
+          "title_de": "Kopie des Reisepasses des anerkannten Flüchtlingsehegatten",
+          "required": true,
+          "original_required": false,
+          "required_copies": 2,
+          "translation_required": false,
+          "apostille_required": false
+        },
+        {
+          "id": "refugee_spouse_residence_permit_copy",
+          "title_tr": "Mülteci eşin oturum izni fotokopisi",
+          "title_de": "Kopie der Aufenthaltserlaubnis",
+          "required": true,
+          "original_required": false,
+          "required_copies": 2,
+          "translation_required": false,
+          "apostille_required": false
+        },
+        {
+          "id": "refugee_bamf_recognition_letter",
+          "title_tr": "BAMF mülteci sıfatı tanıma yazısı",
+          "title_de": "Anerkennungsbescheid des BAMF",
+          "required": true,
+          "original_required": true,
+          "required_copies": 2,
+          "translation_required": true,
+          "translation_language": "de",
+          "apostille_required": false,
+          "notes": "Federal Göçmen ve Mülteci Dairesi (BAMF) onay yazısı — mülteci sıfatının tanındığına dair."
+        },
+        {
+          "id": "refugee_fristwahrende_anzeige",
+          "title_tr": "Süre koruyucu bildirim (fristwahrende Anzeige)",
+          "title_de": "Fristwahrende Anzeige gemäß § 29 Abs. 2 AufenthG",
+          "required": true,
+          "original_required": true,
+          "required_copies": 2,
+          "translation_required": true,
+          "translation_language": "de",
+          "apostille_required": false,
+          "notes": "Aile birleşimi başvurusu için İkamet Yasası § 29 Abs. 2 uyarınca verilen süre içinde yapılması gereken bildirim."
+        }
+      ]
+    },
+    "children": [
+      {
+        "id": "child_international_birth_record_formula_a",
+        "title_tr": "Uluslararası Doğum Kayıt Örneği (Formül A)",
+        "title_de": "Internationale Geburtsurkunde (Formular A)",
+        "required": true,
+        "original_required": true,
+        "required_copies": 2,
+        "translation_required": true,
+        "translation_language": "de",
+        "apostille_required": false,
+        "notes": "Çocuklar için. Bu sertifika için apostil gerekli değildir (kaynak metni)."
+      },
+      {
+        "id": "child_full_vital_statistics_record",
+        "title_tr": "Çocuğa ait Tam Tekmil Vukuatlı Nüfus Kayıt Örneği",
+        "required": true,
+        "original_required": true,
+        "required_copies": 2,
+        "translation_required": true,
+        "translation_language": "de",
+        "apostille_required": false,
+        "notes": "«Düşünceler» eksiksiz; medeni hal ile ilgili tüm gelişmeler. Barkodlu çıktıda orijinale gerek yoktur."
+      },
+      {
+        "id": "child_custody_decree_apostille",
+        "title_tr": "Apostil şerhli velayet kararı",
+        "title_de": "Sorgerechtsbeschluss mit Apostille",
+        "required": false,
+        "original_required": true,
+        "required_copies": 2,
+        "translation_required": true,
+        "translation_language": "de",
+        "apostille_required": true,
+        "notes": "Anne baba boşanmış ise."
+      },
+      {
+        "id": "child_parental_consent_notarized",
+        "title_tr": "Noter tasdikli muvafakatname",
+        "title_de": "Notariell beglaubigte Einverständniserklärung",
+        "required": false,
+        "original_required": true,
+        "required_copies": 2,
+        "translation_required": true,
+        "translation_language": "de",
+        "apostille_required": false,
+        "notes": "Anne babadan biri Türkiye'de kalacak ve velayet sahibi ise; çocuğun daimi olarak Almanya'da kalmasına rıza."
+      },
+      {
+        "id": "child_health_insurance_proof",
+        "title_tr": "Yeterli sağlık sigortası kanıtı",
+        "title_de": "Nachweis einer ausreichenden Krankenversicherung",
+        "required": true,
+        "original_required": true,
+        "required_copies": 2,
+        "translation_required": true,
+        "translation_language": "de",
+        "apostille_required": false
+      }
+    ]
+  }
+}

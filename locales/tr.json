@@ -100,6 +100,7 @@
     "flowTitle": "Süreç akışı",
     "suitabilityTitle": "Uygunluk Kontrolü",
     "suitabilityBody": "Kısa analiz ile aile birleşimine uygunluğunuzu kontrol edin",
+    "suitabilityDisclaimer": "Not: Mevcut analiz Schengen / genel profil içindir. Aile birleşimi uygunluk motoru ülke bazlı ayrı geliştirilecektir.",
     "suitabilityButton": "Uygunluk Kontrolü →",
     "formTitle": "Online form (placeholder)",
     "formButton": "Kısa analizi başlat (yakında)",

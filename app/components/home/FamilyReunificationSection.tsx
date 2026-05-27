@@ -163,6 +163,11 @@ export function FamilyReunificationSection({ copy }: { copy: Copy }) {
             <div className="rounded-2xl border border-emerald-200/90 bg-emerald-50/50 p-4 dark:border-emerald-900/40">
               <p className="text-sm font-semibold text-navy-900 dark:text-slate-50">{copy.suitabilityTitle}</p>
               <p className="mt-1 text-sm text-slate-700 dark:text-slate-200">{copy.suitabilityBody}</p>
+              {"suitabilityDisclaimer" in copy && copy.suitabilityDisclaimer ? (
+                <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                  {copy.suitabilityDisclaimer}
+                </p>
+              ) : null}
               <Link href="/degerlendirme" className={`${homeBtnPrimaryClass} mt-3 w-full justify-center`}>
                 {copy.suitabilityButton}
               </Link>
