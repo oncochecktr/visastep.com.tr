@@ -59,6 +59,8 @@ export function FamilyReunificationSection({ copy }: { copy: Copy }) {
     [activeCode, copy.countries],
   );
 
+  const flowSteps = active?.flowSteps ?? copy.flowSteps;
+
   return (
     <section
       className={`${homeSectionClass} bg-white dark:bg-slate-950`}
@@ -131,8 +133,8 @@ export function FamilyReunificationSection({ copy }: { copy: Copy }) {
               </p>
 
               <ol className="mt-3 space-y-4">
-                {copy.flowSteps.map((step, i) => (
-                  <li key={step} className="flex items-start gap-3">
+                {flowSteps.map((step, i) => (
+                  <li key={`${activeCode}-${i}`} className="flex items-start gap-3">
                     <span
                       className={[
                         "mt-0.5 grid h-6 w-6 place-items-center rounded-full border text-xs font-semibold",
@@ -147,7 +149,7 @@ export function FamilyReunificationSection({ copy }: { copy: Copy }) {
 
                     <div className="min-w-0">
                       <p className="text-sm font-medium text-slate-900 dark:text-slate-50">{step}</p>
-                      {i < copy.flowSteps.length - 1 ? (
+                      {i < flowSteps.length - 1 ? (
                         <div
                           className="mt-2 text-sm leading-none text-slate-300 dark:text-slate-700"
                           aria-hidden

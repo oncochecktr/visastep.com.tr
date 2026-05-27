@@ -130,7 +130,16 @@
         "suitabilityButton": "Start Germany test →",
         "suitabilityHref": "/degerlendirme/uzun-donem/almanya/aile-birlesimi",
         "suitabilitySecondaryButton": "Roadmap →",
-        "suitabilitySecondaryHref": "/basvuru/uzun-donem/almanya"
+        "suitabilitySecondaryHref": "/basvuru/uzun-donem/almanya",
+        "flowSteps": [
+          "Marriage",
+          "A1 German certificate",
+          "Sponsor documents (Germany)",
+          "Appointment (digital.diplo / iDATA)",
+          "Consulate application",
+          "Visa decision",
+          "Registration / residence in Germany"
+        ]
       },
       {
         "code": "nl",
@@ -145,7 +154,16 @@
         "suitabilityButton": "Start Netherlands test →",
         "suitabilityHref": "/degerlendirme/uzun-donem/hollanda/aile-birlesimi",
         "suitabilitySecondaryButton": "Roadmap →",
-        "suitabilitySecondaryHref": "/basvuru/uzun-donem/hollanda"
+        "suitabilitySecondaryHref": "/basvuru/uzun-donem/hollanda",
+        "flowSteps": [
+          "Marriage",
+          "Document preparation",
+          "A1 inburgering (DUO)",
+          "MVV appointment (embassy)",
+          "Form 9511 → post to IND",
+          "IND / MVV decision",
+          "Residence permit card"
+        ]
       },
       {
         "code": "fr",
@@ -160,7 +178,16 @@
         "suitabilityButton": "Start France test →",
         "suitabilityHref": "/degerlendirme/uzun-donem/fransa/aile-birlesimi",
         "suitabilitySecondaryButton": "Roadmap →",
-        "suitabilitySecondaryHref": "/basvuru/uzun-donem/fransa"
+        "suitabilitySecondaryHref": "/basvuru/uzun-donem/fransa",
+        "flowSteps": [
+          "Marriage",
+          "Cerfa 11436 (spouse in France)",
+          "OFII application & approval",
+          "France-Visas + documents (Turkey)",
+          "Consulate appointment",
+          "Visa decision",
+          "VLS-TS validation / residence"
+        ]
       },
       {
         "code": "be",
@@ -175,7 +202,16 @@
         "suitabilityButton": "Start Belgium test →",
         "suitabilityHref": "/degerlendirme/uzun-donem/belcika/aile-birlesimi",
         "suitabilitySecondaryButton": "Roadmap →",
-        "suitabilitySecondaryHref": "/basvuru/uzun-donem/belcika"
+        "suitabilitySecondaryHref": "/basvuru/uzun-donem/belcika",
+        "flowSteps": [
+          "Marriage",
+          "Sponsor requirements + admin fee",
+          "Translation / apostille",
+          "Visa On Web (VOW)",
+          "VFS appointment & application",
+          "Visa decision",
+          "Registration / residence in Belgium"
+        ]
       },
       {
         "code": "at",
@@ -190,7 +226,16 @@
         "suitabilityButton": "Start Austria test →",
         "suitabilityHref": "/degerlendirme/uzun-donem/avusturya/aile-birlesimi",
         "suitabilitySecondaryButton": "Roadmap →",
-        "suitabilitySecondaryHref": "/basvuru/uzun-donem/avusturya"
+        "suitabilitySecondaryHref": "/basvuru/uzun-donem/avusturya",
+        "flowSteps": [
+          "Marriage",
+          "A1 German + documents",
+          "Sworn German translation",
+          "VFS / consulate appointment",
+          "RWR+ application",
+          "Visa decision",
+          "Red-White-Red Card Plus"
+        ]
       },
       {
         "code": "ch",
@@ -205,7 +250,16 @@
         "suitabilityButton": "Start Switzerland test →",
         "suitabilityHref": "/degerlendirme/uzun-donem/isvicre/aile-birlesimi",
         "suitabilitySecondaryButton": "Roadmap →",
-        "suitabilitySecondaryHref": "/basvuru/uzun-donem/isvicre"
+        "suitabilitySecondaryHref": "/basvuru/uzun-donem/isvicre",
+        "flowSteps": [
+          "Marriage",
+          "Document preparation",
+          "Canton language / A1 + translation",
+          "Embassy / VFS appointment",
+          "SEM / canton application",
+          "Visa decision",
+          "Residence permit (B/C)"
+        ]
       }
     ],
     "miniChecklist": [

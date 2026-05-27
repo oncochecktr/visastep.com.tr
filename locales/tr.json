@@ -130,7 +130,16 @@
         "suitabilityButton": "Almanya testine başla →",
         "suitabilityHref": "/degerlendirme/uzun-donem/almanya/aile-birlesimi",
         "suitabilitySecondaryButton": "Yol haritası →",
-        "suitabilitySecondaryHref": "/basvuru/uzun-donem/almanya"
+        "suitabilitySecondaryHref": "/basvuru/uzun-donem/almanya",
+        "flowSteps": [
+          "Evlilik",
+          "A1 Almanca sertifikası",
+          "Sponsor evrakları (Almanya)",
+          "Randevu (digital.diplo / iDATA)",
+          "Konsoloslukta başvuru",
+          "Vize sonucu",
+          "Almanya'da kayıt / oturum"
+        ]
       },
       {
         "code": "nl",
@@ -145,7 +154,16 @@
         "suitabilityButton": "Hollanda testine başla →",
         "suitabilityHref": "/degerlendirme/uzun-donem/hollanda/aile-birlesimi",
         "suitabilitySecondaryButton": "Yol haritası →",
-        "suitabilitySecondaryHref": "/basvuru/uzun-donem/hollanda"
+        "suitabilitySecondaryHref": "/basvuru/uzun-donem/hollanda",
+        "flowSteps": [
+          "Evlilik",
+          "Evrak hazırlığı",
+          "A1 inburgering (DUO)",
+          "MVV randevusu (büyükelçilik)",
+          "Form 9511 → IND posta",
+          "IND / MVV kararı",
+          "Oturum kartı"
+        ]
       },
       {
         "code": "fr",
@@ -160,7 +178,16 @@
         "suitabilityButton": "Fransa testine başla →",
         "suitabilityHref": "/degerlendirme/uzun-donem/fransa/aile-birlesimi",
         "suitabilitySecondaryButton": "Yol haritası →",
-        "suitabilitySecondaryHref": "/basvuru/uzun-donem/fransa"
+        "suitabilitySecondaryHref": "/basvuru/uzun-donem/fransa",
+        "flowSteps": [
+          "Evlilik",
+          "Cerfa 11436 (Fransa'daki eş)",
+          "OFII başvurusu & onay",
+          "France-Visas + evrak (Türkiye)",
+          "Konsolosluk randevusu",
+          "Vize sonucu",
+          "VLS-TS doğrulama / oturum"
+        ]
       },
       {
         "code": "be",
@@ -175,7 +202,16 @@
         "suitabilityButton": "Belçika testine başla →",
         "suitabilityHref": "/degerlendirme/uzun-donem/belcika/aile-birlesimi",
         "suitabilitySecondaryButton": "Yol haritası →",
-        "suitabilitySecondaryHref": "/basvuru/uzun-donem/belcika"
+        "suitabilitySecondaryHref": "/basvuru/uzun-donem/belcika",
+        "flowSteps": [
+          "Evlilik",
+          "Sponsor şartları + idari harç",
+          "Çeviri / apostil",
+          "Visa On Web (VOW)",
+          "VFS randevusu & başvuru",
+          "Vize sonucu",
+          "Belçika'da kayıt / oturum"
+        ]
       },
       {
         "code": "at",
@@ -190,7 +226,16 @@
         "suitabilityButton": "Avusturya testine başla →",
         "suitabilityHref": "/degerlendirme/uzun-donem/avusturya/aile-birlesimi",
         "suitabilitySecondaryButton": "Yol haritası →",
-        "suitabilitySecondaryHref": "/basvuru/uzun-donem/avusturya"
+        "suitabilitySecondaryHref": "/basvuru/uzun-donem/avusturya",
+        "flowSteps": [
+          "Evlilik",
+          "A1 Almanca + evrak",
+          "Yeminli Almanca tercüme",
+          "VFS / konsolosluk randevusu",
+          "RWR+ başvurusu",
+          "Vize sonucu",
+          "Rot-Weiß-Rot Plus (oturum)"
+        ]
       },
       {
         "code": "ch",
@@ -205,7 +250,16 @@
         "suitabilityButton": "İsviçre testine başla →",
         "suitabilityHref": "/degerlendirme/uzun-donem/isvicre/aile-birlesimi",
         "suitabilitySecondaryButton": "Yol haritası →",
-        "suitabilitySecondaryHref": "/basvuru/uzun-donem/isvicre"
+        "suitabilitySecondaryHref": "/basvuru/uzun-donem/isvicre",
+        "flowSteps": [
+          "Evlilik",
+          "Evrak hazırlığı",
+          "Kanton dili / A1 + tercüme",
+          "Büyükelçilik / VFS randevusu",
+          "SEM / kanton başvurusu",
+          "Vize sonucu",
+          "İkamet izni (B/C)"
+        ]
       }
     ],
     "miniChecklist": [

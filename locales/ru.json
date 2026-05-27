@@ -130,7 +130,16 @@
         "suitabilityButton": "Тест для Германии →",
         "suitabilityHref": "/degerlendirme/uzun-donem/almanya/aile-birlesimi",
         "suitabilitySecondaryButton": "Дорожная карта →",
-        "suitabilitySecondaryHref": "/basvuru/uzun-donem/almanya"
+        "suitabilitySecondaryHref": "/basvuru/uzun-donem/almanya",
+        "flowSteps": [
+          "Брак",
+          "Сертификат A1 (немецкий)",
+          "Документы спонсора (Германия)",
+          "Запись (digital.diplo / iDATA)",
+          "Подача в консульстве",
+          "Решение по визе",
+          "Регистрация / ВНЖ в Германии"
+        ]
       },
       {
         "code": "nl",
@@ -145,7 +154,16 @@
         "suitabilityButton": "Тест для Нидерландов →",
         "suitabilityHref": "/degerlendirme/uzun-donem/hollanda/aile-birlesimi",
         "suitabilitySecondaryButton": "Дорожная карта →",
-        "suitabilitySecondaryHref": "/basvuru/uzun-donem/hollanda"
+        "suitabilitySecondaryHref": "/basvuru/uzun-donem/hollanda",
+        "flowSteps": [
+          "Брак",
+          "Подготовка документов",
+          "A1 inburgering (DUO)",
+          "Запись MVV (посольство)",
+          "Форма 9511 → почта в IND",
+          "Решение IND / MVV",
+          "Карта ВНЖ"
+        ]
       },
       {
         "code": "fr",
@@ -160,7 +178,16 @@
         "suitabilityButton": "Начать тест (Франция) →",
         "suitabilityHref": "/degerlendirme/uzun-donem/fransa/aile-birlesimi",
         "suitabilitySecondaryButton": "Дорожная карта →",
-        "suitabilitySecondaryHref": "/basvuru/uzun-donem/fransa"
+        "suitabilitySecondaryHref": "/basvuru/uzun-donem/fransa",
+        "flowSteps": [
+          "Брак",
+          "Cerfa 11436 (супруг во Франции)",
+          "Заявление OFII и одобрение",
+          "France-Visas + документы (Турция)",
+          "Запись в консульство",
+          "Решение по визе",
+          "Подтверждение VLS-TS / ВНЖ"
+        ]
       },
       {
         "code": "be",
@@ -175,7 +202,16 @@
         "suitabilityButton": "Тест (Бельгия) →",
         "suitabilityHref": "/degerlendirme/uzun-donem/belcika/aile-birlesimi",
         "suitabilitySecondaryButton": "Дорожная карта →",
-        "suitabilitySecondaryHref": "/basvuru/uzun-donem/belcika"
+        "suitabilitySecondaryHref": "/basvuru/uzun-donem/belcika",
+        "flowSteps": [
+          "Брак",
+          "Требования спонсора + адм. сбор",
+          "Перевод / апостиль",
+          "Visa On Web (VOW)",
+          "Запись VFS и подача",
+          "Решение по визе",
+          "Регистрация / ВНЖ в Бельгии"
+        ]
       },
       {
         "code": "at",
@@ -190,7 +226,16 @@
         "suitabilityButton": "Тест по Австрии →",
         "suitabilityHref": "/degerlendirme/uzun-donem/avusturya/aile-birlesimi",
         "suitabilitySecondaryButton": "Дорожная карта →",
-        "suitabilitySecondaryHref": "/basvuru/uzun-donem/avusturya"
+        "suitabilitySecondaryHref": "/basvuru/uzun-donem/avusturya",
+        "flowSteps": [
+          "Брак",
+          "A1 немецкий + документы",
+          "Присяжный перевод на немецкий",
+          "Запись VFS / консульство",
+          "Заявление RWR+",
+          "Решение по визе",
+          "Rot-Weiß-Rot Karte Plus"
+        ]
       },
       {
         "code": "ch",
@@ -205,7 +250,16 @@
         "suitabilityButton": "Тест по Швейцарии →",
         "suitabilityHref": "/degerlendirme/uzun-donem/isvicre/aile-birlesimi",
         "suitabilitySecondaryButton": "Дорожная карта →",
-        "suitabilitySecondaryHref": "/basvuru/uzun-donem/isvicre"
+        "suitabilitySecondaryHref": "/basvuru/uzun-donem/isvicre",
+        "flowSteps": [
+          "Брак",
+          "Подготовка документов",
+          "Язык кантона / A1 + перевод",
+          "Запись в посольство / VFS",
+          "Заявление SEM / кантон",
+          "Решение по визе",
+          "Разрешение на проживание (B/C)"
+        ]
       }
     ],
     "miniChecklist": [
