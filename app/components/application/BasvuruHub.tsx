@@ -92,7 +92,15 @@ export function BasvuruHub() {
               </Link>
             </li>
           </ul>
-          <p className="mt-4 text-center text-sm text-slate-600 dark:text-slate-400">{g.selectHint}</p>
+          <p className="mt-4 text-center text-sm text-slate-600 dark:text-slate-400">
+            {g.selectHint}{" "}
+            <Link
+              href="/degerlendirme"
+              className="font-medium text-sky-700 underline decoration-sky-600/40 underline-offset-2 dark:text-sky-400"
+            >
+              {g.longTermLink}
+            </Link>
+          </p>
         </section>
 
         <section className="mt-10 space-y-4">

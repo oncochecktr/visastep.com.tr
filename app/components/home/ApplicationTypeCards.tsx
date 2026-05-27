@@ -140,6 +140,16 @@ export function ApplicationTypeCards({ copy }: Props) {
       <div className={homeSectionInnerClass}>
         <h2 className={homeHeadingClass}>{copy.title}</h2>
         <p className={homeSubheadingClass}>{copy.subtitle}</p>
+        {"assessmentLink" in copy && copy.assessmentLink ? (
+          <p className="mt-2">
+            <Link
+              href="/degerlendirme"
+              className="text-sm font-medium text-sky-700 underline decoration-sky-600/40 underline-offset-2 dark:text-sky-400"
+            >
+              {copy.assessmentLink}
+            </Link>
+          </p>
+        ) : null}
 
         <ul data-tour="tour-application-cards" className="mt-8 grid list-none gap-6 lg:grid-cols-2">
           <ApplicationCard

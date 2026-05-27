@@ -95,13 +95,13 @@
     "eyebrow": "Step-by-step guide",
     "title": "Family Reunification",
     "subtitle": "Country-specific reunification processes, required documents, and appointment guidance.",
-    "countryDetailsTitle": "Country requirements (data coming soon)",
+    "countryDetailsTitle": "Country requirements",
     "miniChecklistTitle": "Mini checklist",
     "flowTitle": "Process flow",
-    "suitabilityTitle": "Suitability Check",
-    "suitabilityBody": "Run a quick analysis to check your suitability for family reunification.",
-    "suitabilityDisclaimer": "Note: The current analysis is for Schengen / general profiles. Country-specific family reunification checks will follow.",
-    "suitabilityButton": "Start suitability check →",
+    "suitabilityTitle": "Eligibility check",
+    "suitabilityBody": "Germany spouse reunification: 5-step test for documents, application channel, warnings, and blockers.",
+    "suitabilityDisclaimer": "Germany test is live — based on official tuerkei.diplo.de data. Other countries coming soon. Schengen profile analysis (/degerlendirme/schengen) is separate.",
+    "suitabilityButton": "Start Germany test →",
     "formTitle": "Online form (placeholder)",
     "formButton": "Start the quick check (coming soon)",
     "formNote": "This section is a preview right now — it will become interactive once data is connected.",
@@ -123,11 +123,11 @@
       {
         "code": "de",
         "label": "Germany",
-        "avgWaiting": "Average: data coming soon",
-        "languageRequirement": "Language: data coming soon",
-        "sponsorRequirement": "Sponsor: data coming soon",
-        "documentRequirement": "Documents: data coming soon",
-        "appointmentSystem": "Appointments: data coming soon"
+        "avgWaiting": "Waiting times vary — verify on the consulate website",
+        "languageRequirement": "A1 German (Goethe Start Deutsch 1 or ÖSD; max. 12 months old)",
+        "sponsorRequirement": "Depends on spouse status in Germany (citizen, residence, refugee, etc.)",
+        "documentRequirement": "Spouse reunification document pack — official info note 01F",
+        "appointmentSystem": "digital.diplo.de or iDATA (by spouse status)"
       },
       {
         "code": "nl",
@@ -197,7 +197,7 @@
     "ariaLabel": "Operations summary",
     "items": [
       { "label": "Since 2021", "desc": "Form and appointment operations support" },
-      { "label": "US & Schengen", "desc": "Guided form and document flow" },
+      { "label": "Short & long stay", "desc": "Forms, eligibility tests, and documents" },
       { "label": "WhatsApp", "desc": "Step-by-step communication" },
       { "label": "TR · EN · RU", "desc": "Multilingual support" }
     ]
@@ -294,8 +294,8 @@
       },
       {
         "target": "tour-application-cards",
-        "title": "US & Schengen",
-        "body": "Scroll down — pick your purpose and we'll route you to the right form."
+        "title": "Application types",
+        "body": "Scroll down — pick your purpose; we'll route you to the short-stay form or long-stay eligibility test."
       }
     ]
   },
@@ -316,7 +316,7 @@
     "lead": "See strengths, close gaps, and apply prepared.",
     "ctaAnalysis": "Start free analysis",
     "ctaAnalysisHref": "/degerlendirme",
-    "trustLine": "Since 2021 · US & Schengen · No outcome guarantee",
+    "trustLine": "Since 2021 · Short & long stay · No outcome guarantee",
     "howItWorksLabel": "How it works",
     "howItWorksHref": "#surec",
     "proofBullets": [
@@ -357,7 +357,8 @@
   },
   "applicationTypes": {
     "title": "Which applications?",
-    "subtitle": "Choose your purpose first — we'll guide you to the right flow.",
+    "subtitle": "Choose your purpose first. Short-stay application forms (US, Schengen) are below.",
+    "assessmentLink": "Long-stay eligibility tests →",
     "purposeLabel": "Travel / application purpose",
     "purposePlaceholder": "— Please select —",
     "purposeHint": "Choose your travel purpose from the list",

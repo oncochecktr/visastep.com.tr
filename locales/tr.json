@@ -95,13 +95,13 @@
     "eyebrow": "Adım adım rehber",
     "title": "Aile Birleşimi",
     "subtitle": "Ülkeye özel aile birleşimi süreçleri, gerekli evraklar ve randevu rehberleri.",
-    "countryDetailsTitle": "Ülke gereksinimleri (veri yakında)",
+    "countryDetailsTitle": "Ülke gereksinimleri",
     "miniChecklistTitle": "Mini checklist",
     "flowTitle": "Süreç akışı",
-    "suitabilityTitle": "Uygunluk Kontrolü",
-    "suitabilityBody": "Kısa analiz ile aile birleşimine uygunluğunuzu kontrol edin",
-    "suitabilityDisclaimer": "Not: Mevcut analiz Schengen / genel profil içindir. Aile birleşimi uygunluk motoru ülke bazlı ayrı geliştirilecektir.",
-    "suitabilityButton": "Uygunluk Kontrolü →",
+    "suitabilityTitle": "Uygunluk kontrolü",
+    "suitabilityBody": "Almanya eş birleşimi için 5 soruluk test: evrak listesi, başvuru kanalı, uyarılar ve olası engeller.",
+    "suitabilityDisclaimer": "Almanya testi yayında — tuerkei.diplo.de resmi verisine dayanır. Hollanda, Fransa ve diğer ülkeler yakında. Schengen profil analizi (/degerlendirme/schengen) ayrıdır.",
+    "suitabilityButton": "Almanya testine başla →",
     "formTitle": "Online form (placeholder)",
     "formButton": "Kısa analizi başlat (yakında)",
     "formNote": "Bu alan şu an önizleme amaçlıdır — veri bağlanınca etkileşimli olacak.",
@@ -123,11 +123,11 @@
       {
         "code": "de",
         "label": "Almanya",
-        "avgWaiting": "Ortalama: veri eklenecek",
-        "languageRequirement": "Dil şartı: veri eklenecek",
-        "sponsorRequirement": "Sponsor şartı: veri eklenecek",
-        "documentRequirement": "Evrak gereksinimi: veri eklenecek",
-        "appointmentSystem": "Randevu: veri eklenecek"
+        "avgWaiting": "Bekleme süresi konsolosluğa göre değişir — resmi kaynaktan doğrulayın",
+        "languageRequirement": "A1 Almanca (Goethe Start Deutsch 1 veya ÖSD; en fazla 12 ay)",
+        "sponsorRequirement": "Almanya'daki eşin statüsüne göre (vatandaş, oturum, mülteci vb.)",
+        "documentRequirement": "Eş birleşimi evrak paketi — resmi bilgi notu 01F",
+        "appointmentSystem": "digital.diplo.de veya iDATA (eşin statüsüne göre)"
       },
       {
         "code": "nl",
@@ -197,7 +197,7 @@
     "ariaLabel": "Operasyon özeti",
     "items": [
       { "label": "2021'den beri", "desc": "Form ve randevu operasyon desteği" },
-      { "label": "ABD & Schengen", "desc": "Rehberli form ve belge akışı" },
+      { "label": "Kısa & uzun dönem", "desc": "Form, uygunluk testi ve belge akışı" },
       { "label": "WhatsApp", "desc": "Adım adım iletişim ve kontrol" },
       { "label": "TR · EN · RU", "desc": "Çok dilli destek" }
     ]
@@ -294,8 +294,8 @@
       },
       {
         "target": "tour-application-cards",
-        "title": "ABD ve Schengen",
-        "body": "Aşağı kaydırın — amacınızı seçin, doğru forma yönlendirilirsiniz."
+        "title": "Başvuru türleri",
+        "body": "Aşağı kaydırın — amacınızı seçin; kısa dönem formu veya uzun dönem uygunluk testine yönlendirilirsiniz."
       }
     ]
   },
@@ -316,7 +316,7 @@
     "lead": "Güçlü yönlerinizi görün, eksikleri kapatın, hazır gidin.",
     "ctaAnalysis": "Ücretsiz analiz başlat",
     "ctaAnalysisHref": "/degerlendirme",
-    "trustLine": "2021'den beri · ABD & Schengen · Sonuç garantisi verilmez",
+    "trustLine": "2021'den beri · Kısa & uzun dönem · Sonuç garantisi verilmez",
     "howItWorksLabel": "Nasıl çalışır?",
     "howItWorksHref": "#surec",
     "valueProp": "Yanlış belge, eksik bilgi veya tutarsız form nedeniyle oluşan gecikmeleri azaltmaya yardımcı olur.",
@@ -352,7 +352,8 @@
   },
   "applicationTypes": {
     "title": "Hangi başvurular için?",
-    "subtitle": "Önce amacınızı seçin — sizi doğru akışa yönlendiririz.",
+    "subtitle": "Önce amacınızı seçin. Kısa dönem (ABD, Schengen) başvuru formları aşağıda.",
+    "assessmentLink": "Uzun dönem uygunluk testleri →",
     "purposeLabel": "Seyahat / başvuru amacı",
     "purposePlaceholder": "— Lütfen seçiniz —",
     "purposeHint": "Açılır listeden seyahat amacınızı seçin",
