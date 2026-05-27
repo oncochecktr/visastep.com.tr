@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getPostLocale, type BlogPost } from "@/lib/blog";
 import { getSiteUrl } from "@/lib/site";
-import { pageTitle } from "@/lib/seo/page-title";
+import { pageTitle, pageTitleForTemplate } from "@/lib/seo/page-title";
 import { siteBrand, siteOgImage } from "@/lib/seo";
 import type { Locale } from "@/lib/locales/home";
 
@@ -48,7 +48,7 @@ export function buildBlogPostMetadata(post: BlogPost, primaryLocale: Locale = "t
   const url = new URL(`/blog/${post.slug}`, base);
 
   return {
-    title: pageTitle(content.title),
+    title: pageTitleForTemplate(content.title),
     description: content.description,
     keywords: content.keywords,
     robots: { index: true, follow: true },
