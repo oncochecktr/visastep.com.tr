@@ -7,7 +7,7 @@ type Copy = HomeCopy["tradeDiscoveryPreview"];
 
 function PreviewCard({ fair }: { fair: (typeof HOME_PREVIEW_FAIRS)[number] }) {
   return (
-    <article className="trade-discovery-card w-[148px] shrink-0 snap-start rounded-lg border border-slate-200/90 bg-white px-3 py-2.5 shadow-sm shadow-slate-900/[0.03] transition duration-300 will-change-transform hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md dark:border-slate-700 dark:bg-slate-900/80 dark:hover:border-slate-600">
+    <article className="trade-discovery-card shrink-0 snap-start rounded-lg border border-slate-200/90 bg-white px-3 py-2.5 shadow-sm shadow-slate-900/[0.03] transition duration-300 will-change-transform hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md dark:border-slate-700 dark:bg-slate-900/80 dark:hover:border-slate-600">
       <p className="truncate text-[0.7rem] font-bold uppercase tracking-wide text-navy-900 dark:text-slate-100">
         {fair.title}
       </p>
@@ -47,7 +47,7 @@ export function TradeDiscoveryPreview({ copy }: { copy: Copy }) {
           </div>
 
           <div className="min-w-0">
-            <ul className="mb-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-1">
+            <ul className="mb-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1">
               {copy.checklist.map((line) => (
                 <li key={line} className="flex gap-2 text-sm text-slate-700 dark:text-slate-300">
                   <span className="mt-0.5 shrink-0 font-semibold text-emerald-600" aria-hidden>

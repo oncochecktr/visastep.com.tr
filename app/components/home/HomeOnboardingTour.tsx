@@ -150,14 +150,14 @@ export function HomeOnboardingTour({ copy }: HomeOnboardingTourProps) {
   useEffect(() => {
     if (typeof window === "undefined") return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const narrow = window.matchMedia("(max-width: 1279px)").matches;
+    const narrow = window.matchMedia("(width < 80rem)").matches;
     if (reduced || narrow || readHomeOnboardingDone()) return;
 
     let timer: number | undefined;
 
     const startTour = () => {
       timer = window.setTimeout(() => {
-        if (!readHomeOnboardingDone() && !window.matchMedia("(max-width: 1279px)").matches) {
+        if (!readHomeOnboardingDone() && !window.matchMedia("(width < 80rem)").matches) {
           setActive(true);
         }
       }, 450);
