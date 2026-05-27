@@ -14,6 +14,7 @@ import { BlogPreviewSection } from "./BlogPreviewSection";
 import { CommonMistakes } from "./CommonMistakes";
 import { DilekcePromoStrip } from "./DilekcePromoStrip";
 import { TradeDiscoveryPreview } from "./TradeDiscoveryPreview";
+import { FamilyReunificationSection } from "./FamilyReunificationSection";
 import { DocumentChecklist } from "./DocumentChecklist";
 import { FaqSection } from "./FaqSection";
 import { HeroTicker } from "./HeroTicker";
@@ -90,6 +91,7 @@ export function HomePage({
 
       <HeroTicker copy={t.heroTicker} feeRecords={feeRecords} />
       <TradeDiscoveryPreview copy={t.tradeDiscoveryPreview} />
+      <FamilyReunificationSection copy={t.familyReunification} />
       <DilekcePromoStrip copy={t.dilekcePromo} />
       <HeroTrustStrip copy={t.trustStrip} />
       <TransparencyStrip copy={t.transparency} />

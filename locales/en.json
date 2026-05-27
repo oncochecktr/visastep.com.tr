@@ -91,6 +91,107 @@
     "body": "Tourism, business, family visits and more — build a consulate-style letter, view samples, download PDF.",
     "cta": "Petition Center →"
   },
+  "familyReunification": {
+    "eyebrow": "Step-by-step guide",
+    "title": "Family Reunification",
+    "subtitle": "Country-specific reunification processes, required documents, and appointment guidance.",
+    "countryDetailsTitle": "Country requirements (data coming soon)",
+    "miniChecklistTitle": "Mini checklist",
+    "flowTitle": "Process flow",
+    "suitabilityTitle": "Suitability Check",
+    "suitabilityBody": "Run a quick analysis to check your suitability for family reunification.",
+    "suitabilityButton": "Start suitability check →",
+    "formTitle": "Online form (placeholder)",
+    "formButton": "Start the quick check (coming soon)",
+    "formNote": "This section is a preview right now — it will become interactive once data is connected.",
+    "formFields": {
+      "spouseCountry": "Which country does your spouse live in?",
+      "citizenshipType": "Citizenship type",
+      "marriageStatus": "Marital status",
+      "hasChildren": "Do you have children?",
+      "languageCertificate": "Do you have a language certificate?"
+    },
+    "labels": {
+      "avgWaiting": "Average waiting time",
+      "language": "Language requirement",
+      "sponsor": "Sponsor requirement",
+      "documents": "Document requirements",
+      "appointment": "Appointment system"
+    },
+    "countries": [
+      {
+        "code": "de",
+        "label": "Germany",
+        "avgWaiting": "Average: data coming soon",
+        "languageRequirement": "Language: data coming soon",
+        "sponsorRequirement": "Sponsor: data coming soon",
+        "documentRequirement": "Documents: data coming soon",
+        "appointmentSystem": "Appointments: data coming soon"
+      },
+      {
+        "code": "nl",
+        "label": "Netherlands",
+        "avgWaiting": "Average: data coming soon",
+        "languageRequirement": "Language: data coming soon",
+        "sponsorRequirement": "Sponsor: data coming soon",
+        "documentRequirement": "Documents: data coming soon",
+        "appointmentSystem": "Appointments: data coming soon"
+      },
+      {
+        "code": "fr",
+        "label": "France",
+        "avgWaiting": "Average: data coming soon",
+        "languageRequirement": "Language: data coming soon",
+        "sponsorRequirement": "Sponsor: data coming soon",
+        "documentRequirement": "Documents: data coming soon",
+        "appointmentSystem": "Appointments: data coming soon"
+      },
+      {
+        "code": "be",
+        "label": "Belgium",
+        "avgWaiting": "Average: data coming soon",
+        "languageRequirement": "Language: data coming soon",
+        "sponsorRequirement": "Sponsor: data coming soon",
+        "documentRequirement": "Documents: data coming soon",
+        "appointmentSystem": "Appointments: data coming soon"
+      },
+      {
+        "code": "at",
+        "label": "Austria",
+        "avgWaiting": "Average: data coming soon",
+        "languageRequirement": "Language: data coming soon",
+        "sponsorRequirement": "Sponsor: data coming soon",
+        "documentRequirement": "Documents: data coming soon",
+        "appointmentSystem": "Appointments: data coming soon"
+      },
+      {
+        "code": "ch",
+        "label": "Switzerland",
+        "avgWaiting": "Average: data coming soon",
+        "languageRequirement": "Language: data coming soon",
+        "sponsorRequirement": "Sponsor: data coming soon",
+        "documentRequirement": "Documents: data coming soon",
+        "appointmentSystem": "Appointments: data coming soon"
+      }
+    ],
+    "miniChecklist": [
+      "Marriage documents",
+      "Language certificate",
+      "Sponsor documents",
+      "Accommodation requirements",
+      "Income requirements",
+      "Translation / apostille"
+    ],
+    "flowSteps": [
+      "Marriage",
+      "Document preparation",
+      "Translation / apostille",
+      "Appointment",
+      "Application",
+      "Visa result",
+      "Residence permit card"
+    ]
+  },
   "trustStrip": {
     "ariaLabel": "Operations summary",
     "items": [

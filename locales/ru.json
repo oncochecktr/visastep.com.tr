@@ -91,6 +91,107 @@
     "body": "Туризм, бизнес, семейный визит и др. — письмо в консульском формате, пример, PDF.",
     "cta": "Центр писем →"
   },
+  "familyReunification": {
+    "eyebrow": "Пошаговое руководство",
+    "title": "Воссоединение семьи",
+    "subtitle": "Процессы воссоединения семьи с учётом страны, необходимые документы и руководство по записи.",
+    "countryDetailsTitle": "Требования по стране (данные скоро)",
+    "miniChecklistTitle": "Мини-чеклист",
+    "flowTitle": "Схема процесса",
+    "suitabilityTitle": "Проверка подходящести",
+    "suitabilityBody": "Сделайте короткий анализ, чтобы проверить вашу пригодность для воссоединения семьи.",
+    "suitabilityButton": "Запустить проверку →",
+    "formTitle": "Онлайн-форма (заглушка)",
+    "formButton": "Запустить быстрый анализ (скоро)",
+    "formNote": "Сейчас это превью — форма станет активной, когда подключим данные.",
+    "formFields": {
+      "spouseCountry": "В какой стране проживает супруг(а)?",
+      "citizenshipType": "Тип гражданства",
+      "marriageStatus": "Семейное положение",
+      "hasChildren": "Есть ли дети?",
+      "languageCertificate": "Есть ли языковой сертификат?"
+    },
+    "labels": {
+      "avgWaiting": "Среднее время ожидания",
+      "language": "Требование к языку",
+      "sponsor": "Требование к спонсору",
+      "documents": "Требования к документам",
+      "appointment": "Система записи"
+    },
+    "countries": [
+      {
+        "code": "de",
+        "label": "Германия",
+        "avgWaiting": "Среднее: данные скоро",
+        "languageRequirement": "Язык: данные скоро",
+        "sponsorRequirement": "Спонсор: данные скоро",
+        "documentRequirement": "Документы: данные скоро",
+        "appointmentSystem": "Запись: данные скоро"
+      },
+      {
+        "code": "nl",
+        "label": "Нидерланды",
+        "avgWaiting": "Среднее: данные скоро",
+        "languageRequirement": "Язык: данные скоро",
+        "sponsorRequirement": "Спонсор: данные скоро",
+        "documentRequirement": "Документы: данные скоро",
+        "appointmentSystem": "Запись: данные скоро"
+      },
+      {
+        "code": "fr",
+        "label": "Франция",
+        "avgWaiting": "Среднее: данные скоро",
+        "languageRequirement": "Язык: данные скоро",
+        "sponsorRequirement": "Спонсор: данные скоро",
+        "documentRequirement": "Документы: данные скоро",
+        "appointmentSystem": "Запись: данные скоро"
+      },
+      {
+        "code": "be",
+        "label": "Бельгия",
+        "avgWaiting": "Среднее: данные скоро",
+        "languageRequirement": "Язык: данные скоро",
+        "sponsorRequirement": "Спонсор: данные скоро",
+        "documentRequirement": "Документы: данные скоро",
+        "appointmentSystem": "Запись: данные скоро"
+      },
+      {
+        "code": "at",
+        "label": "Австрия",
+        "avgWaiting": "Среднее: данные скоро",
+        "languageRequirement": "Язык: данные скоро",
+        "sponsorRequirement": "Спонсор: данные скоро",
+        "documentRequirement": "Документы: данные скоро",
+        "appointmentSystem": "Запись: данные скоро"
+      },
+      {
+        "code": "ch",
+        "label": "Швейцария",
+        "avgWaiting": "Среднее: данные скоро",
+        "languageRequirement": "Язык: данные скоро",
+        "sponsorRequirement": "Спонсор: данные скоро",
+        "documentRequirement": "Документы: данные скоро",
+        "appointmentSystem": "Запись: данные скоро"
+      }
+    ],
+    "miniChecklist": [
+      "Документы о браке",
+      "Сертификат языка",
+      "Документы спонсора",
+      "Требования к жилью",
+      "Требования к доходу",
+      "Перевод / апостиль"
+    ],
+    "flowSteps": [
+      "Брак",
+      "Подготовка документов",
+      "Перевод / апостиль",
+      "Запись",
+      "Подача",
+      "Результат визы",
+      "Карта ВНЖ"
+    ]
+  },
   "trustStrip": {
     "ariaLabel": "Кратко об операциях",
     "items": [

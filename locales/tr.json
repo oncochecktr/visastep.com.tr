@@ -91,6 +91,107 @@
     "body": "Turistik, ticari, aile ziyareti ve daha fazlası — konsolosluk standartlarına uygun dilekçenizi oluşturun, örneği görün, PDF indirin.",
     "cta": "Dilekçe Merkezi →"
   },
+  "familyReunification": {
+    "eyebrow": "Adım adım rehber",
+    "title": "Aile Birleşimi",
+    "subtitle": "Ülkeye özel aile birleşimi süreçleri, gerekli evraklar ve randevu rehberleri.",
+    "countryDetailsTitle": "Ülke gereksinimleri (veri yakında)",
+    "miniChecklistTitle": "Mini checklist",
+    "flowTitle": "Süreç akışı",
+    "suitabilityTitle": "Uygunluk Kontrolü",
+    "suitabilityBody": "Kısa analiz ile aile birleşimine uygunluğunuzu kontrol edin",
+    "suitabilityButton": "Uygunluk Kontrolü →",
+    "formTitle": "Online form (placeholder)",
+    "formButton": "Kısa analizi başlat (yakında)",
+    "formNote": "Bu alan şu an önizleme amaçlıdır — veri bağlanınca etkileşimli olacak.",
+    "formFields": {
+      "spouseCountry": "Eş hangi ülkede yaşıyor?",
+      "citizenshipType": "Vatandaşlık türü",
+      "marriageStatus": "Evlilik durumu",
+      "hasChildren": "Çocuk var mı?",
+      "languageCertificate": "Dil sertifikası mevcut mu?"
+    },
+    "labels": {
+      "avgWaiting": "Ortalama bekleme süresi",
+      "language": "Dil şartı",
+      "sponsor": "Sponsor şartı",
+      "documents": "Evrak gereksinimi",
+      "appointment": "Randevu sistemi"
+    },
+    "countries": [
+      {
+        "code": "de",
+        "label": "Almanya",
+        "avgWaiting": "Ortalama: veri eklenecek",
+        "languageRequirement": "Dil şartı: veri eklenecek",
+        "sponsorRequirement": "Sponsor şartı: veri eklenecek",
+        "documentRequirement": "Evrak gereksinimi: veri eklenecek",
+        "appointmentSystem": "Randevu: veri eklenecek"
+      },
+      {
+        "code": "nl",
+        "label": "Hollanda",
+        "avgWaiting": "Ortalama: veri eklenecek",
+        "languageRequirement": "Dil şartı: veri eklenecek",
+        "sponsorRequirement": "Sponsor şartı: veri eklenecek",
+        "documentRequirement": "Evrak gereksinimi: veri eklenecek",
+        "appointmentSystem": "Randevu: veri eklenecek"
+      },
+      {
+        "code": "fr",
+        "label": "Fransa",
+        "avgWaiting": "Ortalama: veri eklenecek",
+        "languageRequirement": "Dil şartı: veri eklenecek",
+        "sponsorRequirement": "Sponsor şartı: veri eklenecek",
+        "documentRequirement": "Evrak gereksinimi: veri eklenecek",
+        "appointmentSystem": "Randevu: veri eklenecek"
+      },
+      {
+        "code": "be",
+        "label": "Belçika",
+        "avgWaiting": "Ortalama: veri eklenecek",
+        "languageRequirement": "Dil şartı: veri eklenecek",
+        "sponsorRequirement": "Sponsor şartı: veri eklenecek",
+        "documentRequirement": "Evrak gereksinimi: veri eklenecek",
+        "appointmentSystem": "Randevu: veri eklenecek"
+      },
+      {
+        "code": "at",
+        "label": "Avusturya",
+        "avgWaiting": "Ortalama: veri eklenecek",
+        "languageRequirement": "Dil şartı: veri eklenecek",
+        "sponsorRequirement": "Sponsor şartı: veri eklenecek",
+        "documentRequirement": "Evrak gereksinimi: veri eklenecek",
+        "appointmentSystem": "Randevu: veri eklenecek"
+      },
+      {
+        "code": "ch",
+        "label": "İsviçre",
+        "avgWaiting": "Ortalama: veri eklenecek",
+        "languageRequirement": "Dil şartı: veri eklenecek",
+        "sponsorRequirement": "Sponsor şartı: veri eklenecek",
+        "documentRequirement": "Evrak gereksinimi: veri eklenecek",
+        "appointmentSystem": "Randevu: veri eklenecek"
+      }
+    ],
+    "miniChecklist": [
+      "Evlilik evrakları",
+      "Dil sertifikası",
+      "Sponsor evrakları",
+      "Konaklama şartı",
+      "Gelir şartı",
+      "Çeviri / apostil"
+    ],
+    "flowSteps": [
+      "Evlilik",
+      "Evrak hazırlığı",
+      "Çeviri / apostil",
+      "Randevu",
+      "Başvuru",
+      "Vize sonucu",
+      "Oturum kartı"
+    ]
+  },
   "trustStrip": {
     "ariaLabel": "Operasyon özeti",
     "items": [
