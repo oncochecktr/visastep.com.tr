@@ -2,6 +2,7 @@
 
 import { AssessmentComingSoon } from "@/app/components/assessment/AssessmentComingSoon";
 import { AssessmentShell } from "@/app/components/assessment/AssessmentShell";
+import { SpainWorkPermitAssessment } from "@/app/components/assessment/work-permit/SpainWorkPermitAssessment";
 import {
   DEGERLENDIRME_PATHS,
   uzunDonemCountryPath,
@@ -21,7 +22,9 @@ export function CalismaIzniAssessmentPage({ country }: { country: UzunDonemCount
       title={`${country.name} — çalışma izni uygunluk testi`}
       showDisclaimerBanner={false}
     >
-      {country.workTestAvailable ? (
+      {country.slug === "ispanya" ? (
+        <SpainWorkPermitAssessment />
+      ) : country.workTestAvailable ? (
         <p className="text-sm text-slate-600">Test yükleniyor…</p>
       ) : (
         <AssessmentComingSoon
