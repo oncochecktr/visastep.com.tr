@@ -19,6 +19,9 @@ type AssessmentShellProps = {
   subtitle?: string;
   children: React.ReactNode;
   showDisclaimerBanner?: boolean;
+  /** Yol haritası / üst sayfaya dönüş; taslak localStorage’da kalır */
+  backHref?: string;
+  backLabel?: string;
 };
 
 export function AssessmentShell({
@@ -27,6 +30,8 @@ export function AssessmentShell({
   subtitle,
   children,
   showDisclaimerBanner = true,
+  backHref,
+  backLabel = "← Yol haritasına dön",
 }: AssessmentShellProps) {
   const locale = useSyncExternalStore(subscribeLocale, readLocale, () => "tr" as Locale);
   const t = useMemo(() => assessmentCopy[locale], [locale]);
@@ -60,6 +65,20 @@ export function AssessmentShell({
           ))}
         </ol>
       </nav>
+
+      {backHref ? (
+        <p className="mb-4">
+          <Link
+            href={backHref}
+            className="inline-flex items-center gap-1 text-sm font-medium text-sky-700 underline decoration-sky-600/40 underline-offset-2 hover:text-sky-800 dark:text-sky-400 dark:hover:text-sky-300"
+          >
+            {backLabel}
+          </Link>
+          <span className="mt-1 block text-xs text-slate-500 dark:text-slate-400">
+            Cevapların kaydedilir; geri dönünce kaldığın adımdan devam edersin.
+          </span>
+        </p>
+      ) : null}
 
       <header className="mb-6">
         <h1 className="text-2xl font-semibold tracking-tight text-navy-900 sm:text-[1.65rem] dark:text-slate-50">

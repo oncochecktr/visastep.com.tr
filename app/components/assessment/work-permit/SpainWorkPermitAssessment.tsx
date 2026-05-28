@@ -232,14 +232,123 @@ function RouteCard({
 
 export function SpainWorkPermitAssessment() {
   const [answers, setAnswers] = useState<AnswerState>(defaultAnswers);
+  const [step, setStep] = useState(0);
 
   const ranking = useMemo(() => computeRoutes(answers), [answers]);
   const top = ranking[0];
   const alt1 = ranking[1];
   const alt2 = ranking[2];
 
+  const steps = useMemo(
+    () =>
+      [
+        {
+          key: "inSpain" as const,
+          render: (
+            <OptionGroup
+              label="Şu an İspanya’da mısın?"
+              value={answers.inSpain}
+              onChange={(v) => setAnswers((p) => ({ ...p, inSpain: v }))}
+              options={[
+                { id: "no", title: "Hayır", hint: "Türkiye’den başlayacağım." },
+                { id: "yesLegal", title: "Evet (legal statüm var)", hint: "Örn. öğrenci, oturum, geçerli vize." },
+                { id: "yesUnknown", title: "Evet ama emin değilim", hint: "Bu bilgi özellikle Arraigo için kritik." },
+              ]}
+            />
+          ),
+        },
+        {
+          key: "hasOfferSpain" as const,
+          render: (
+            <OptionGroup
+              label="İspanya’dan iş teklifi / sözleşme var mı?"
+              value={answers.hasOfferSpain}
+              onChange={(v) => setAnswers((p) => ({ ...p, hasOfferSpain: v }))}
+              options={[
+                { id: "yes", title: "Evet var", hint: "Sponsorlu rotalar güçlenir." },
+                { id: "no", title: "Hayır yok", hint: "Remote (Nomad) gibi rotalar öne çıkabilir." },
+                { id: "notSure", title: "Bilmiyorum / net değil", hint: "İşverenle netleştirmen gerekebilir." },
+              ]}
+            />
+          ),
+        },
+        {
+          key: "profile" as const,
+          render: (
+            <OptionGroup
+              label="Sen hangisine daha yakınsın?"
+              value={answers.profile}
+              onChange={(v) => setAnswers((p) => ({ ...p, profile: v }))}
+              options={[
+                { id: "specialist", title: "Uzman / yüksek nitelik", hint: "Mühendis, IT, teknik uzman, yönetici…" },
+                { id: "blueCollar", title: "Mavi yaka", hint: "Depo, lojistik, fabrika, restoran, otel…" },
+                { id: "seasonal", title: "Sezonluk iş", hint: "Tarım, hasat, turizm sezonu…" },
+                { id: "remote", title: "Remote çalışıyorum", hint: "İspanya’da yaşayıp dışarıya çalışmak istiyorum." },
+              ]}
+            />
+          ),
+        },
+        {
+          key: "hasDegreeOrStrongExp" as const,
+          render: (
+            <OptionGroup
+              label="Diploma veya güçlü deneyim var mı?"
+              value={answers.hasDegreeOrStrongExp}
+              onChange={(v) => setAnswers((p) => ({ ...p, hasDegreeOrStrongExp: v }))}
+              options={[
+                { id: "yes", title: "Evet", hint: "HQ / Blue Card için iyi sinyal." },
+                { id: "no", title: "Hayır", hint: "Standart / seasonal daha olası olabilir." },
+                { id: "notSure", title: "Bilmiyorum", hint: "Deneyim belgelendirilebiliyorsa ‘evet’e yaklaşır." },
+              ]}
+            />
+          ),
+        },
+        {
+          key: "salaryLevel" as const,
+          render: (
+            <OptionGroup
+              label="Maaş seviyesi nasıl?"
+              value={answers.salaryLevel}
+              onChange={(v) => setAnswers((p) => ({ ...p, salaryLevel: v }))}
+              options={[
+                {
+                  id: "high",
+                  title: "Yüksek (Blue Card gibi)",
+                  hint: "2026’da ~€45k+ gibi konuşuluyor (yakında resmileştirilecek).",
+                },
+                { id: "normal", title: "Normal", hint: "Standart/HQ daha olası olabilir." },
+                { id: "notSure", title: "Bilmiyorum", hint: "Sözleşmede netleşince karar değişebilir." },
+              ]}
+            />
+          ),
+        },
+        {
+          key: "hasRemoteIncomeProof" as const,
+          render: (
+            <OptionGroup
+              label="Remote gelir kanıtın var mı?"
+              value={answers.hasRemoteIncomeProof}
+              onChange={(v) => setAnswers((p) => ({ ...p, hasRemoteIncomeProof: v }))}
+              options={[
+                { id: "yes", title: "Evet", hint: "Nomad için güçlü sinyal." },
+                { id: "no", title: "Hayır", hint: "Nomad zayıflar." },
+                { id: "notSure", title: "Bilmiyorum", hint: "Banka dökümleri / sözleşme / fatura ile netleşir." },
+              ]}
+            />
+          ),
+        },
+      ] as const,
+    [answers],
+  );
+
+  const totalSteps = steps.length;
+  const isResult = step >= totalSteps;
+
+  const goNext = () => setStep((s) => Math.min(s + 1, totalSteps));
+  const goBack = () => setStep((s) => Math.max(s - 1, 0));
+
   return (
-    <div className="space-y-6">
+    <div className="mx-auto max-w-3xl space-y-6">
       <div className="rounded-2xl border border-violet-200/90 bg-violet-50/60 p-5 dark:border-violet-900/40 dark:bg-violet-950/15">
         <p className="text-xs font-semibold uppercase tracking-wide text-violet-900 dark:text-violet-200">Çok basit test</p>
         <h2 className="mt-2 text-lg font-semibold text-navy-900 dark:text-slate-50">
@@ -251,109 +360,97 @@ export function SpainWorkPermitAssessment() {
         </p>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <div className="space-y-6">
-          <OptionGroup
-            label="Şu an İspanya’da mısın?"
-            value={answers.inSpain}
-            onChange={(v) => setAnswers((p) => ({ ...p, inSpain: v }))}
-            options={[
-              { id: "no", title: "Hayır", hint: "Türkiye’den başlayacağım." },
-              { id: "yesLegal", title: "Evet (legal statüm var)", hint: "Örn. öğrenci, oturum, geçerli vize." },
-              { id: "yesUnknown", title: "Evet ama emin değilim", hint: "Bu bilgi özellikle Arraigo için kritik." },
-            ]}
-          />
+      {!isResult ? (
+        <div className="space-y-4">
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              Adım {step + 1} / {totalSteps}
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setAnswers(defaultAnswers);
+                setStep(0);
+              }}
+              className="text-xs font-semibold text-slate-600 underline underline-offset-2 hover:text-slate-800 dark:text-slate-300 dark:hover:text-slate-100"
+            >
+              Sıfırla
+            </button>
+          </div>
 
-          <OptionGroup
-            label="İspanya’dan iş teklifi / sözleşme var mı?"
-            value={answers.hasOfferSpain}
-            onChange={(v) => setAnswers((p) => ({ ...p, hasOfferSpain: v }))}
-            options={[
-              { id: "yes", title: "Evet var", hint: "Sponsorlu rotalar güçlenir." },
-              { id: "no", title: "Hayır yok", hint: "Remote (Nomad) gibi rotalar öne çıkabilir." },
-              { id: "notSure", title: "Bilmiyorum / net değil", hint: "İşverenle netleştirmen gerekebilir." },
-            ]}
-          />
+          <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200/80 dark:bg-slate-800">
+            <div
+              className="h-full rounded-full bg-violet-500/70 transition-all duration-300 dark:bg-violet-400/70"
+              style={{ width: `${Math.round(((step + 1) / totalSteps) * 100)}%` }}
+            />
+          </div>
 
-          <OptionGroup
-            label="Sen hangisine daha yakınsın?"
-            value={answers.profile}
-            onChange={(v) => setAnswers((p) => ({ ...p, profile: v }))}
-            options={[
-              { id: "specialist", title: "Uzman / yüksek nitelik", hint: "Mühendis, IT, teknik uzman, yönetici…" },
-              { id: "blueCollar", title: "Mavi yaka", hint: "Depo, lojistik, fabrika, restoran, otel…" },
-              { id: "seasonal", title: "Sezonluk iş", hint: "Tarım, hasat, turizm sezonu…" },
-              { id: "remote", title: "Remote çalışıyorum", hint: "İspanya’da yaşayıp dışarıya çalışmak istiyorum." },
-            ]}
-          />
+          {steps[step]?.render}
 
-          <OptionGroup
-            label="Diploma veya güçlü deneyim var mı?"
-            value={answers.hasDegreeOrStrongExp}
-            onChange={(v) => setAnswers((p) => ({ ...p, hasDegreeOrStrongExp: v }))}
-            options={[
-              { id: "yes", title: "Evet", hint: "HQ / Blue Card için iyi sinyal." },
-              { id: "no", title: "Hayır", hint: "Standart / seasonal daha olası olabilir." },
-              { id: "notSure", title: "Bilmiyorum", hint: "Deneyim belgelendirilebiliyorsa ‘evet’e yaklaşır." },
-            ]}
-          />
-
-          <OptionGroup
-            label="Maaş seviyesi nasıl?"
-            value={answers.salaryLevel}
-            onChange={(v) => setAnswers((p) => ({ ...p, salaryLevel: v }))}
-            options={[
-              { id: "high", title: "Yüksek (Blue Card gibi)", hint: "2026’da ~€45k+ gibi konuşuluyor (yakında resmileştirilecek)." },
-              { id: "normal", title: "Normal", hint: "Standart/HQ daha olası olabilir." },
-              { id: "notSure", title: "Bilmiyorum", hint: "Sözleşmede netleşince karar değişebilir." },
-            ]}
-          />
-
-          <OptionGroup
-            label="Remote gelir kanıtın var mı?"
-            value={answers.hasRemoteIncomeProof}
-            onChange={(v) => setAnswers((p) => ({ ...p, hasRemoteIncomeProof: v }))}
-            options={[
-              { id: "yes", title: "Evet", hint: "Nomad için güçlü sinyal." },
-              { id: "no", title: "Hayır", hint: "Nomad zayıflar." },
-              { id: "notSure", title: "Bilmiyorum", hint: "Banka dökümleri / sözleşme / fatura ile netleşir." },
-            ]}
-          />
+          <div className="flex items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={goBack}
+              disabled={step === 0}
+              className={[
+                "rounded-xl border px-4 py-2.5 text-sm font-semibold transition",
+                step === 0
+                  ? "cursor-not-allowed border-slate-200 bg-slate-50 text-slate-400 dark:border-slate-800 dark:bg-slate-900/20 dark:text-slate-600"
+                  : "border-slate-300 bg-white text-navy-900 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-950/10 dark:text-slate-100 dark:hover:bg-slate-900/30",
+              ].join(" ")}
+            >
+              ← Geri
+            </button>
+            <button
+              type="button"
+              onClick={goNext}
+              className="rounded-xl bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-navy-900/10 transition hover:bg-navy-800 dark:bg-sky-600 dark:hover:bg-sky-500"
+            >
+              İleri →
+            </button>
+          </div>
         </div>
-
+      ) : (
         <div className="space-y-6">
           <div className="rounded-2xl border border-slate-200/90 bg-white p-5 dark:border-slate-800 dark:bg-slate-950/10">
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-              Sonuç (öneri)
-            </p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Sonuç</p>
             <p className="mt-2 text-sm text-slate-700 dark:text-slate-200">
               Bu bir “resmi karar” değil. Sana en yakın yolu bulmak için hızlı bir filtre.
             </p>
-            {top ? (
-              <div className="mt-4 space-y-2">
-                {top.blocked ? (
-                  <div className="rounded-xl border border-amber-200 bg-amber-50/70 px-4 py-3 text-sm text-amber-900 dark:border-amber-900/40 dark:bg-amber-950/15 dark:text-amber-200">
-                    {top.blocked}
-                  </div>
-                ) : null}
-                <RouteCard id={top.id} badge="En uygun" />
-              </div>
-            ) : null}
           </div>
 
-          <div className="grid gap-6">
-            {alt1 ? <RouteCard id={alt1.id} badge="Alternatif" /> : null}
-            {alt2 ? <RouteCard id={alt2.id} badge="Alternatif" /> : null}
-          </div>
+          {top ? (
+            <div className="space-y-2">
+              {top.blocked ? (
+                <div className="rounded-xl border border-amber-200 bg-amber-50/70 px-4 py-3 text-sm text-amber-900 dark:border-amber-900/40 dark:bg-amber-950/15 dark:text-amber-200">
+                  {top.blocked}
+                </div>
+              ) : null}
+              <RouteCard id={top.id} badge="En uygun" />
+            </div>
+          ) : null}
+
+          <details className="rounded-2xl border border-slate-200/90 bg-white p-5 dark:border-slate-800 dark:bg-slate-950/10">
+            <summary className="cursor-pointer text-sm font-semibold text-navy-900 dark:text-slate-50">
+              Alternatif yolları göster
+            </summary>
+            <div className="mt-4 grid gap-6">
+              {alt1 ? <RouteCard id={alt1.id} badge="Alternatif" /> : null}
+              {alt2 ? <RouteCard id={alt2.id} badge="Alternatif" /> : null}
+            </div>
+          </details>
 
           <div className="rounded-2xl border border-slate-200/90 bg-white p-5 dark:border-slate-800 dark:bg-slate-950/10">
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-              Resmi kaynaklar
-            </p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Resmi kaynaklar</p>
             <ul className="mt-3 flex flex-col gap-1 text-sm">
               {SPAIN_WORK_PERMIT_OFFICIAL_SOURCES.map((s) => (
                 <li key={s.href}>
-                  <a href={s.href} target="_blank" rel="noopener noreferrer" className="text-sky-700 underline dark:text-sky-400">
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sky-700 underline dark:text-sky-400"
+                  >
                     {s.label_tr}
                   </a>
                 </li>
@@ -367,8 +464,28 @@ export function SpainWorkPermitAssessment() {
               “Arraigo” dışarıdan sıfırdan başvuru gibi düşünülmez. Genelde İspanya’da bulunma geçmişi ister.
             </p>
           </div>
+
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <button
+              type="button"
+              onClick={() => setStep(0)}
+              className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-navy-900 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-950/10 dark:text-slate-100 dark:hover:bg-slate-900/30"
+            >
+              ← Sorulara dön
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setAnswers(defaultAnswers);
+                setStep(0);
+              }}
+              className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-navy-900 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-950/10 dark:text-slate-100 dark:hover:bg-slate-900/30"
+            >
+              Testi sıfırla
+            </button>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

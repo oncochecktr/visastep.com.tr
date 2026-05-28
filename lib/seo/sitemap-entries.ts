@@ -86,6 +86,17 @@ export function buildPublicSitemapEntries(): MetadataRoute.Sitemap {
     }),
   );
 
+  // Çalışma izni yol haritaları: her ülke için /calisma-izni sayfası.
+  const workPermitRoadmaps: MetadataRoute.Sitemap = UZUN_DONEM_COUNTRIES.filter(
+    (c) => c.workTestAvailable,
+  ).map((c) =>
+    entry(`/basvuru/uzun-donem/${c.slug}/calisma-izni`, {
+      priority: 0.78,
+      changeFrequency: "weekly",
+      lastModified: now,
+    }),
+  );
+
   const blogEntries: MetadataRoute.Sitemap = getPublishedPosts().map((post) =>
     entry(getPostPath(post.slug), {
       priority: 0.72,
@@ -94,5 +105,11 @@ export function buildPublicSitemapEntries(): MetadataRoute.Sitemap {
     }),
   );
 
-  return [...staticPages, ...uzunDonemAssessment, ...roadmaps, ...blogEntries];
+  return [
+    ...staticPages,
+    ...uzunDonemAssessment,
+    ...roadmaps,
+    ...workPermitRoadmaps,
+    ...blogEntries,
+  ];
 }

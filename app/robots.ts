@@ -6,6 +6,7 @@ import { getSiteUrl } from "@/lib/site";
  * burada crawl bütçesini korumak için ek disallow.
  */
 const CRAWL_DISALLOW = [
+  "/dashboard",
   "/basvuru/abd",
   "/basvuru/schengen",
   "/basvuru/formlarim",

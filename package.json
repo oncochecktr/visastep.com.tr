@@ -13,7 +13,8 @@
     "scrape:eventseye-de": "node scripts/scrape-eventseye-country.mjs",
     "build:fairs": "node scripts/build-fair-bundles.mjs",
     "build:fairs:de": "node scripts/build-fair-bundles.mjs --de-only",
-    "sync:blocking-prefs": "node scripts/sync-blocking-prefs.mjs"
+    "sync:blocking-prefs": "node scripts/sync-blocking-prefs.mjs",
+    "check:sitemap": "node scripts/check-sitemap-urls.mjs"
   },
   "dependencies": {
     "next": "16.2.6",
