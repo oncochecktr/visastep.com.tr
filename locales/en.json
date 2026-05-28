@@ -295,6 +295,7 @@
     "stubSuitabilityButton": "{country} work permit →",
     "stubDisclaimer": "Data pack in progress — will be verified against official sources.",
     "testSoonNote": "Eligibility test coming soon — summary metrics for now.",
+    "roadmapButton": "Roadmap →",
     "stubFlowSteps": [
       "Job offer / contract",
       "Qualifications & documents",
@@ -319,6 +320,29 @@
       "channel": "Application channel"
     },
     "countries": [
+      {
+        "code": "es",
+        "label": "Spain",
+        "statusBadge": "Metrics preview",
+        "permitType": "HQ Worker / EU Blue Card / Sponsored work / Seasonal / Digital Nomad / Arraigo (route-dependent)",
+        "processingTime": "Varies by route — HQ / Blue Card can be faster (official timings coming soon)",
+        "employerRequirement": "Sponsored routes need a Spanish employer; Nomad needs foreign remote work + income proof",
+        "qualificationRequirement": "HQ/Blue Card: degree or strong experience (+ salary threshold for Blue Card)",
+        "languageRequirement": "No fixed exam in many routes; depends on profile and rules",
+        "applicationChannel": "Usually Spanish Consulate (TR) / BLS; some routes can be filed from inside Spain with legal status",
+        "suitabilityBody": "Spain work permit routes (HQ, Blue Card, sponsored, seasonal, nomad, arraigo) — eligibility engine coming soon.",
+        "suitabilityDisclaimer": "Avoid “Spain is easy” claims — the right route depends on profile and official rules.",
+        "suitabilityButton": "Spain work permit →",
+        "flowSteps": [
+          "Pick your profile (specialist / sponsored / nomad)",
+          "Job offer or income proof",
+          "Core documents",
+          "Appointment (Consulate / BLS)",
+          "Submission & biometrics",
+          "Decision",
+          "Entry & residence"
+        ]
+      },
       {
         "code": "de",
         "label": "Germany",

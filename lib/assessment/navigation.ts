@@ -1,4 +1,5 @@
 export type UzunDonemCountrySlug =
+  | "ispanya"
   | "almanya"
   | "hollanda"
   | "belcika"
@@ -18,6 +19,13 @@ export type UzunDonemCountry = {
 };
 
 export const UZUN_DONEM_COUNTRIES: UzunDonemCountry[] = [
+  {
+    slug: "ispanya",
+    name: "İspanya",
+    code: "es",
+    familyTestAvailable: false,
+    workTestAvailable: false,
+  },
   {
     slug: "almanya",
     name: "Almanya",

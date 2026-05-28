@@ -2,6 +2,7 @@ import type { FeeCountryCatalog } from "@/lib/fees/countries";
 
 /** Harç listesi ülke id → locales `workPermit.countries[].code` (önizleme verisi olanlar) */
 export const WORK_PERMIT_DETAILED_FEE_IDS: Record<string, string> = {
+  spain: "es",
   germany: "de",
   netherlands: "nl",
   france: "fr",

@@ -241,10 +241,10 @@ export function WorkPermitSection({ copy }: { copy: Copy }) {
                     {active.suitabilityButton}
                   </Link>
                   <Link
-                    href={copy.hubHref}
+                    href={active.secondaryHref ?? copy.hubHref}
                     className={`${homeBtnOutlineClass} w-full justify-center sm:min-w-[12rem] sm:flex-1 sm:w-auto`}
                   >
-                    {copy.hubButton}
+                    {active.secondaryButton ?? copy.hubButton}
                   </Link>
                 </div>
               </div>

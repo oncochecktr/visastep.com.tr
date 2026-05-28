@@ -295,6 +295,7 @@
     "stubSuitabilityButton": "{country} çalışma izni →",
     "stubDisclaimer": "Veri paketi hazırlanıyor — resmi kaynaklarla doğrulanacak.",
     "testSoonNote": "Uygunluk testi yakında — şimdilik özet metrikler.",
+    "roadmapButton": "Yol haritası →",
     "stubFlowSteps": [
       "İş teklifi / sözleşme",
       "Nitelik & evrak",
@@ -319,6 +320,29 @@
       "channel": "Başvuru kanalı"
     },
     "countries": [
+      {
+        "code": "es",
+        "label": "İspanya",
+        "statusBadge": "Metrik önizleme",
+        "permitType": "HQ Worker / EU Blue Card / Sponsorlu çalışma / Sezonluk / Digital Nomad / Arraigo (rotaya göre)",
+        "processingTime": "Rotaya göre değişir — HQ / Blue Card daha hızlı olabilir (resmi süreler yakında eklenecek)",
+        "employerRequirement": "Sponsorlu rotalarda İspanyol şirket sponsor olur; Digital Nomad’da yurtdışı iş/gelir kanıtı",
+        "qualificationRequirement": "HQ/Blue Card: diploma veya güçlü deneyim + (Blue Card’da) maaş eşiği; standart: iş sözleşmesi",
+        "languageRequirement": "Genelde sabit bir sınav şartı yok; entegrasyon/durumunuza göre değişebilir",
+        "applicationChannel": "Genelde İspanya Konsolosluğu (TR) / BLS; bazı rotalar İspanya içinden legal statüyle",
+        "suitabilityBody": "İspanya çalışma izni: hangi profil için hangi yol? (HQ, Blue Card, sponsorlu, sezonluk, nomad, arraigo) — test motoru yakında.",
+        "suitabilityDisclaimer": "“İspanya kolay” diye genellemeyin — doğru rota profiline göre seçilir ve resmi kaynaklarla doğrulanır.",
+        "suitabilityButton": "İspanya çalışma izni →",
+        "flowSteps": [
+          "Profilini seç (uzman / sponsorlu / nomad vb.)",
+          "İş teklifi veya gelir kanıtı",
+          "Çekirdek evraklar",
+          "Randevu (Konsolosluk / BLS)",
+          "Başvuru & biyometri",
+          "Sonuç",
+          "Giriş & oturum"
+        ]
+      },
       {
         "code": "de",
         "label": "Almanya",

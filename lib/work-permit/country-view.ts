@@ -6,6 +6,7 @@ import { WORK_PERMIT_DETAILED_FEE_IDS } from "@/lib/work-permit/registry";
 export type WorkPermitCopy = HomeCopy["workPermit"];
 
 const CODE_TO_SLUG = {
+  es: "ispanya",
   de: "almanya",
   nl: "hollanda",
   fr: "fransa",
@@ -38,7 +39,9 @@ export type WorkPermitCountryView = {
   suitabilityBody: string;
   suitabilityDisclaimer?: string;
   suitabilityButton: string;
+  secondaryButton?: string;
   testHref: string;
+  secondaryHref?: string;
   testComingSoon: boolean;
   flowSteps: readonly string[];
   miniChecklist: readonly string[];
@@ -118,6 +121,8 @@ function buildPreviewView(
     suitabilityDisclaimer: detailed.suitabilityDisclaimer,
     suitabilityButton: detailed.suitabilityButton,
     testHref: slug ? uzunDonemTestPath(slug, "calisma-izni") : copy.hubHref,
+    secondaryHref: slug ? `/basvuru/uzun-donem/${slug}` : copy.hubHref,
+    secondaryButton: copy.roadmapButton,
     testComingSoon: true,
     flowSteps: detailed.flowSteps ?? copy.flowSteps,
     miniChecklist: copy.miniChecklist,
@@ -137,6 +142,8 @@ function buildStubView(feeId: string, label: string, copy: WorkPermitCopy): Work
     suitabilityDisclaimer: copy.stubDisclaimer,
     suitabilityButton: interpolate(copy.stubSuitabilityButton, vars),
     testHref: copy.hubHref,
+    secondaryHref: copy.hubHref,
+    secondaryButton: copy.hubButton,
     testComingSoon: true,
     flowSteps: copy.stubFlowSteps,
     miniChecklist: copy.miniChecklist,

@@ -5,6 +5,11 @@ export const FAMILY_ASSESSMENT_SEO: Record<
   UzunDonemCountrySlug,
   { title: string; description: string }
 > = {
+  ispanya: {
+    title: "İspanya aile birleşimi uygunluk testi",
+    description:
+      "İspanya aile birleşimi uygunluk testi henüz hazırlanıyor. Resmi kaynaklarla doğrulanmış evrak listesi ve süreç özeti yakında eklenecek.",
+  },
   almanya: {
     title: "Almanya eş birleşimi uygunluk testi",
     description:
