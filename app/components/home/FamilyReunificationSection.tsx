@@ -1,8 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useSearchParams } from "next/navigation";
 import type { HomeCopy } from "@/lib/locales/home";
+import {
+  HOME_FAMILY_COUNTRY_PARAM,
+  persistHomeFamilyCountry,
+  readHomeFamilyCountry,
+  resolveInitialWpCountryId,
+  scrollToHomeSection,
+  subscribeHomeSectionNav,
+  syncHomeUrlParam,
+} from "@/lib/home-section-nav";
 import {
   homeBtnPrimaryClass,
   homeBtnOutlineClass,
@@ -51,8 +61,45 @@ function DetailRow({ label, value }: { label: string; value: string }) {
   );
 }
 
-export function FamilyReunificationSection({ copy }: { copy: Copy }) {
-  const [activeCode, setActiveCode] = useState(copy.countries[0]?.code ?? "de");
+function FamilyReunificationSectionInner({ copy }: { copy: Copy }) {
+  const searchParams = useSearchParams();
+  const validCodes = useMemo(() => copy.countries.map((c) => c.code), [copy.countries]);
+  const urlCountry = searchParams.get(HOME_FAMILY_COUNTRY_PARAM);
+  const storedCountry = useSyncExternalStore(subscribeHomeSectionNav, readHomeFamilyCountry, () => null);
+  const defaultCode = copy.countries[0]?.code ?? "de";
+
+  const [activeCode, setActiveCode] = useState(() =>
+    resolveInitialWpCountryId(urlCountry, storedCountry, validCodes, defaultCode),
+  );
+
+  useEffect(() => {
+    const next = resolveInitialWpCountryId(urlCountry, storedCountry, validCodes, defaultCode);
+    setActiveCode(next);
+  }, [urlCountry, storedCountry, validCodes, defaultCode]);
+
+  const selectCountry = useCallback(
+    (code: string) => {
+      if (!validCodes.includes(code)) return;
+      setActiveCode(code);
+      persistHomeFamilyCountry(code);
+      syncHomeUrlParam(HOME_FAMILY_COUNTRY_PARAM, code, "aile-birlesimi");
+    },
+    [validCodes],
+  );
+
+  useEffect(() => {
+    if (!validCodes.includes(activeCode)) return;
+    persistHomeFamilyCountry(activeCode);
+    syncHomeUrlParam(HOME_FAMILY_COUNTRY_PARAM, activeCode, "aile-birlesimi");
+  }, [activeCode, validCodes]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.location.hash === "#aile-birlesimi" || urlCountry) {
+      const t = window.setTimeout(() => scrollToHomeSection("aile-birlesimi"), 80);
+      return () => window.clearTimeout(t);
+    }
+  }, [urlCountry]);
 
   const active = useMemo(
     () => copy.countries.find((c) => c.code === activeCode) ?? copy.countries[0],
@@ -63,7 +110,8 @@ export function FamilyReunificationSection({ copy }: { copy: Copy }) {
 
   return (
     <section
-      className={`${homeSectionClass} bg-white dark:bg-slate-950`}
+      id="aile-birlesimi"
+      className={`${homeSectionClass} scroll-mt-24 bg-white dark:bg-slate-950`}
       aria-labelledby="family-reunification-title"
     >
       <div className={homeSectionInnerClass}>
@@ -95,7 +143,7 @@ export function FamilyReunificationSection({ copy }: { copy: Copy }) {
                   key={c.code}
                   label={c.label}
                   active={c.code === activeCode}
-                  onClick={() => setActiveCode(c.code)}
+                  onClick={() => selectCountry(c.code)}
                 />
               ))}
             </div>
@@ -185,6 +233,7 @@ export function FamilyReunificationSection({ copy }: { copy: Copy }) {
                 <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
                   <Link
                     href={active.suitabilityHref}
+                    onClick={() => persistHomeFamilyCountry(activeCode)}
                     className={`${homeBtnPrimaryClass} w-full sm:min-w-[12rem] sm:flex-1 sm:w-auto justify-center`}
                   >
                     {active.suitabilityButton}
@@ -195,6 +244,7 @@ export function FamilyReunificationSection({ copy }: { copy: Copy }) {
                   active.suitabilitySecondaryButton ? (
                     <Link
                       href={active.suitabilitySecondaryHref}
+                      onClick={() => persistHomeFamilyCountry(activeCode)}
                       className={`${homeBtnOutlineClass} w-full sm:min-w-[12rem] sm:flex-1 sm:w-auto justify-center`}
                     >
                       {active.suitabilitySecondaryButton}
@@ -207,6 +257,14 @@ export function FamilyReunificationSection({ copy }: { copy: Copy }) {
         </div>
       </div>
     </section>
+  );
+}
+
+export function FamilyReunificationSection({ copy }: { copy: Copy }) {
+  return (
+    <Suspense fallback={null}>
+      <FamilyReunificationSectionInner copy={copy} />
+    </Suspense>
   );
 }
 

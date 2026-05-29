@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { HomeSectionBackLink } from "@/app/components/navigation/HomeSectionBackLink";
 import { SiteLayout } from "@/app/components/site/SiteLayout";
 import { CountryRoadmapTimeline } from "@/app/components/application/roadmap/CountryRoadmapTimeline";
 import { GERMANY_SPOUSE_ROADMAP } from "@/lib/visa-data/family-reunification/roadmaps/germany";
@@ -25,9 +26,7 @@ export function GermanyLongTermHub() {
     <SiteLayout>
       <main className="mx-auto max-w-2xl px-4 py-10 sm:px-6 sm:py-14 lg:max-w-3xl">
         <nav className="mb-6 text-sm text-slate-500 dark:text-slate-400">
-          <Link href="/" className="hover:text-sky-700 dark:hover:text-sky-400">
-            Ana sayfa
-          </Link>
+          <HomeSectionBackLink />
           <span className="mx-2">/</span>
           <span className="text-slate-700 dark:text-slate-300">Almanya — yol haritası</span>
         </nav>

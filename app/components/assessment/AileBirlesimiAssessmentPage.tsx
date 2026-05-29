@@ -16,6 +16,7 @@ import {
   uzunDonemCountryPath,
   type UzunDonemCountry,
 } from "@/lib/assessment/navigation";
+import { buildHomeFamilyHref } from "@/lib/home-section-nav";
 import { frTerm } from "@/lib/locales/france-glossary-tr";
 import { nlTerm } from "@/lib/locales/netherlands-glossary-tr";
 
@@ -61,6 +62,8 @@ export function AileBirlesimiAssessmentPage({ country }: { country: UzunDonemCou
       ]}
       title={`${country.name} — eş birleşimi uygunluk testi`}
       subtitle={SUBTITLES[country.code]}
+      backHref={buildHomeFamilyHref(country.code)}
+      backLabel="← Ana sayfaya dön (aile birleşimi)"
     >
       {country.code === "nl" ? (
         <NetherlandsFamilyAssessment />

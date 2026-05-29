@@ -34,11 +34,11 @@ import {
   uzunDonemCountryPath,
   type UzunDonemCountry,
 } from "@/lib/assessment/navigation";
+import { buildHomeWorkPermitHrefFromSlug } from "@/lib/home-section-nav";
 
 export function CalismaIzniAssessmentPage({ country }: { country: UzunDonemCountry }) {
   const countryHref = uzunDonemCountryPath(country.slug);
-
-  const roadmapHref = `/basvuru/uzun-donem/${country.slug}/calisma-izni`;
+  const homeWorkPermitHref = buildHomeWorkPermitHrefFromSlug(country.slug);
 
   return (
     <AssessmentShell
@@ -49,8 +49,8 @@ export function CalismaIzniAssessmentPage({ country }: { country: UzunDonemCount
       ]}
       title={`${country.name} — çalışma izni uygunluk testi`}
       showDisclaimerBanner={false}
-      backHref={roadmapHref}
-      backLabel="← Yol haritasına dön"
+      backHref={homeWorkPermitHref}
+      backLabel="← Ana sayfaya dön (çalışma izni)"
     >
       {country.slug === "ispanya" ? (
         <SpainWorkPermitAssessment />

@@ -1,13 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useSearchParams } from "next/navigation";
 import { getFeeCountryCatalog } from "@/lib/fees/countries";
 import type { HomeCopy } from "@/lib/locales/home";
 import type { Locale } from "@/lib/locales/home";
 import { buildWorkPermitCountryView } from "@/lib/work-permit/country-view";
 import type { WorkPermitMetricId } from "@/lib/work-permit/country-view";
 import { buildWorkPermitCountryList } from "@/lib/work-permit/registry";
+import {
+  HOME_WP_COUNTRY_PARAM,
+  persistHomeWpCountry,
+  readHomeWpCountry,
+  resolveInitialWpCountryId,
+  scrollToHomeSection,
+  subscribeHomeSectionNav,
+  syncHomeUrlParam,
+} from "@/lib/home-section-nav";
 import { readLocale, subscribeLocale } from "@/lib/visastep-prefs";
 import {
   homeBtnPrimaryClass,
@@ -58,12 +68,49 @@ function DetailRow({
   );
 }
 
-export function WorkPermitSection({ copy }: { copy: Copy }) {
+function WorkPermitSectionInner({ copy }: { copy: Copy }) {
   const locale = useSyncExternalStore(subscribeLocale, readLocale, () => "tr" as Locale);
+  const searchParams = useSearchParams();
   const catalog = useMemo(() => getFeeCountryCatalog(locale), [locale]);
   const countryList = useMemo(() => buildWorkPermitCountryList(catalog), [catalog]);
+  const validIds = useMemo(() => countryList.map((c) => c.id), [countryList]);
 
-  const [activeId, setActiveId] = useState(() => countryList[0]?.id ?? "germany");
+  const urlCountry = searchParams.get(HOME_WP_COUNTRY_PARAM);
+  const storedCountry = useSyncExternalStore(subscribeHomeSectionNav, readHomeWpCountry, () => null);
+
+  const defaultId = countryList[0]?.id ?? "germany";
+  const [activeId, setActiveId] = useState(() =>
+    resolveInitialWpCountryId(urlCountry, storedCountry, validIds, defaultId),
+  );
+
+  useEffect(() => {
+    const next = resolveInitialWpCountryId(urlCountry, storedCountry, validIds, defaultId);
+    setActiveId(next);
+  }, [urlCountry, storedCountry, validIds, defaultId]);
+
+  const selectCountry = useCallback(
+    (id: string) => {
+      if (!validIds.includes(id)) return;
+      setActiveId(id);
+      persistHomeWpCountry(id);
+      syncHomeUrlParam(HOME_WP_COUNTRY_PARAM, id, "calisma-izni");
+    },
+    [validIds],
+  );
+
+  useEffect(() => {
+    if (!validIds.includes(activeId)) return;
+    persistHomeWpCountry(activeId);
+    syncHomeUrlParam(HOME_WP_COUNTRY_PARAM, activeId, "calisma-izni");
+  }, [activeId, validIds]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.location.hash === "#calisma-izni" || urlCountry) {
+      const t = window.setTimeout(() => scrollToHomeSection("calisma-izni"), 80);
+      return () => window.clearTimeout(t);
+    }
+  }, [urlCountry]);
 
   const active = useMemo(
     () => buildWorkPermitCountryView(activeId, copy, catalog),
@@ -73,7 +120,7 @@ export function WorkPermitSection({ copy }: { copy: Copy }) {
   return (
     <section
       id="calisma-izni"
-      className={`${homeSectionClass} border-t border-slate-100 bg-slate-50/80 dark:border-slate-800 dark:bg-slate-900/40`}
+      className={`${homeSectionClass} scroll-mt-24 border-t border-slate-100 bg-slate-50/80 dark:border-slate-800 dark:bg-slate-900/40`}
       aria-labelledby="work-permit-title"
     >
       <div className={homeSectionInnerClass}>
@@ -100,7 +147,7 @@ export function WorkPermitSection({ copy }: { copy: Copy }) {
                 <select
                   id="work-permit-country"
                   value={activeId}
-                  onChange={(e) => setActiveId(e.target.value)}
+                  onChange={(e) => selectCountry(e.target.value)}
                   className={workPermitSelectClass}
                 >
                   {countryList.map((c) => (
@@ -236,12 +283,14 @@ export function WorkPermitSection({ copy }: { copy: Copy }) {
                 <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
                   <Link
                     href={active.testHref}
+                    onClick={() => persistHomeWpCountry(activeId)}
                     className={`${homeBtnPrimaryClass} w-full justify-center sm:min-w-[12rem] sm:flex-1 sm:w-auto`}
                   >
                     {active.suitabilityButton}
                   </Link>
                   <Link
                     href={active.secondaryHref ?? copy.hubHref}
+                    onClick={() => persistHomeWpCountry(activeId)}
                     className={`${homeBtnOutlineClass} w-full justify-center sm:min-w-[12rem] sm:flex-1 sm:w-auto`}
                   >
                     {active.secondaryButton ?? copy.hubButton}
@@ -253,5 +302,32 @@ export function WorkPermitSection({ copy }: { copy: Copy }) {
         </div>
       </div>
     </section>
+  );
+}
+
+function WorkPermitSectionFallback({ copy }: { copy: Copy }) {
+  return (
+    <section
+      id="calisma-izni"
+      className={`${homeSectionClass} scroll-mt-24 border-t border-slate-100 bg-slate-50/80 dark:border-slate-800 dark:bg-slate-900/40`}
+      aria-labelledby="work-permit-title"
+    >
+      <div className={homeSectionInnerClass}>
+        <p className="text-xs font-semibold uppercase tracking-widest text-violet-800 dark:text-violet-400">
+          {copy.eyebrow}
+        </p>
+        <h2 id="work-permit-title" className={`${homeHeadingClass} mt-2`}>
+          {copy.title}
+        </h2>
+      </div>
+    </section>
+  );
+}
+
+export function WorkPermitSection({ copy }: { copy: Copy }) {
+  return (
+    <Suspense fallback={<WorkPermitSectionFallback copy={copy} />}>
+      <WorkPermitSectionInner copy={copy} />
+    </Suspense>
   );
 }
