@@ -171,7 +171,8 @@ export const schengenChecklistTr: SchengenChecklistData = {
     netherlands: {
       label: "Hollanda",
       center: "VFS Global",
-      centerUrl: "https://www.netherlandsworldwide.nl/consular-fees/turkiye",
+      centerUrl:
+        "https://www.netherlandsworldwide.nl/visa-the-netherlands/schengen-visa/apply-turkiye",
       note: "Başvuru merkezi genelde VFS Global üzerinden yürütülür.",
     },
     belgium: {
@@ -189,25 +190,26 @@ export const schengenChecklistTr: SchengenChecklistData = {
     sweden: {
       label: "İsveç",
       center: "VFS Global",
-      note: "Başvuru merkezi genelde VFS Global üzerinden yürütülür.",
+      centerUrl: "https://visa.vfsglobal.com/tur/tr/swe/visa-type/#turizm",
+      note: "Schengen formu (VAF) VFS one-pager'dan PDF indirilir; randevuda teslim.",
     },
     norway: {
       label: "Norveç",
-      center: "VFS Global",
-      centerUrl: "https://visa.vfsglobal.com/tur/tr/nor/visa-type#turistik",
-      note: "Başvuru merkezi genelde VFS Global üzerinden yürütülür.",
+      center: "UDI + VFS Global",
+      centerUrl: "https://www.udi.no/en/want-to-apply/visit-and-holiday/visitors-visa-to-norway/?c=tur",
+      note: "Önce UDI'de online kayıt ve harç; sonra VFS'te evrak teslimi.",
     },
     denmark: {
       label: "Danimarka",
-      center: "VFS Global",
-      centerUrl: "https://visa.vfsglobal.com/tur/tr/dnk/visa-type/#turistziyareti",
-      note: "Başvuru merkezi genelde VFS Global üzerinden yürütülür.",
+      center: "ApplyVisa + VFS Global",
+      centerUrl: "https://applyvisa.um.dk/NVP.App/frontpage",
+      note: "Önce ApplyVisa'da online form ve harç; sonra VFS'te teslim.",
     },
     finland: {
       label: "Finlandiya",
-      center: "VFS Global",
-      centerUrl: "https://visa.vfsglobal.com/tur/tr/fin/visa-type#schengenvizesi",
-      note: "Başvuru merkezi genelde VFS Global üzerinden yürütülür.",
+      center: "finlandvisa.fi + VFS",
+      centerUrl: "https://finlandvisa.fi/",
+      note: "Form finlandvisa.fi'de online; yazdırıp VFS'te teslim.",
     },
     austria: {
       label: "Avusturya",
@@ -217,9 +219,9 @@ export const schengenChecklistTr: SchengenChecklistData = {
     },
     poland: {
       label: "Polonya",
-      center: "VFS Global",
-      centerUrl: "https://visa.vfsglobal.com/tur/tr/pol/visa-type#turistik",
-      note: "Başvuru merkezi genelde VFS Global üzerinden yürütülür.",
+      center: "e-Konsulat + VFS",
+      centerUrl: "https://secure.e-konsulat.gov.pl/",
+      note: "Form online e-Konsulat; yazdır → imzala → VFS randevu ve teslim.",
     },
     czechia: {
       label: "Çekya",
@@ -230,8 +232,8 @@ export const schengenChecklistTr: SchengenChecklistData = {
     hungary: {
       label: "Macaristan",
       center: "AS Visa",
-      centerUrl: "https://www.as-visa.com/DynamicPage.aspx?ID=389",
-      note: "Kısa süreli Schengen başvuruları AS Visa üzerinden yürütülür.",
+      centerUrl: "https://www.as-visa.com/VisaType.aspx?ID=22",
+      note: "Form AS Visa'dan indirilir; randevu online-randevu.aspx üzerinden.",
     },
     slovakia: {
       label: "Slovakya",
@@ -241,9 +243,9 @@ export const schengenChecklistTr: SchengenChecklistData = {
     },
     estonia: {
       label: "Estonya",
-      center: "VFS Global",
-      centerUrl: "https://visa.vfsglobal.com/tur/en/est/visa-type#tourist",
-      note: "Başvuru merkezi genelde VFS Global üzerinden yürütülür.",
+      center: "eelviisataotlus + VFS",
+      centerUrl: "https://eelviisataotlus.vm.ee/",
+      note: "Form eelviisataotlus.vm.ee'de online; VFS'te teslim (Türkiye'de 13 merkez).",
     },
     latvia: {
       label: "Letonya",
@@ -253,14 +255,15 @@ export const schengenChecklistTr: SchengenChecklistData = {
     },
     lithuania: {
       label: "Litvanya",
-      center: "VFS Global",
-      centerUrl: "https://visa.vfsglobal.com/tur/en/ltu/visa-type/#tourism/otherprivatevisits",
-      note: "Başvuru merkezi genelde VFS Global üzerinden yürütülür.",
+      center: "MIGRIS + VFS",
+      centerUrl: "https://www.migracija.lt/home",
+      note: "Form ve randevu migracija.lt (MIGRIS); evrak VFS'te teslim.",
     },
     iceland: {
       label: "İzlanda",
-      center: "VFS Global",
-      note: "Başvuru merkezi genelde VFS Global üzerinden yürütülür.",
+      center: "ApplyVisa + VFS (DK)",
+      centerUrl: "https://applyvisa.um.dk/NVP.App/frontpage",
+      note: "TR'den Danimarka temsil eder: ApplyVisa → VFS Danimarka merkezi.",
     },
     malta: {
       label: "Malta",
@@ -276,27 +279,27 @@ export const schengenChecklistTr: SchengenChecklistData = {
     },
     croatia: {
       label: "Hırvatistan",
-      center: "VFS Global",
-      centerUrl: "https://visa.vfsglobal.com/tur/tr/hrv/visa-type/#turistik",
-      note: "Başvuru merkezi genelde VFS Global üzerinden yürütülür.",
+      center: "CroVisa + VFS Global",
+      centerUrl: "https://crovisa.mvep.hr/?lang=tr",
+      note: "Önce CroVisa online formu doldurulur; çıktı VFS Global ile randevuda teslim edilir.",
     },
     slovenia: {
       label: "Slovenya",
       center: "AS Visa",
-      centerUrl: "https://www.as-visa.com/DynamicPage.aspx?ID=389",
-      note: "Başvuru süreci AS Visa üzerinden yürütülebilir; güncel adımları operatörden doğrulayın.",
+      centerUrl: "https://www.as-visa.com/VisaType.aspx?ID=95",
+      note: "Form ve evrak listesi AS Visa'da; ortak PDF indirme ID=389.",
     },
     portugal: {
       label: "Portekiz",
       center: "AS Visa",
-      centerUrl: "https://www.as-visa.com/DynamicPage.aspx?ID=389",
-      note: "Başvuru süreci AS Visa üzerinden yürütülebilir; güncel evrak listesini kontrol edin.",
+      centerUrl: "https://www.as-visa.com/VisaType.aspx?ID=68",
+      note: "C tipi Portekiz başvuruları yalnızca AS Visa İstanbul ofisinden.",
     },
     northMacedonia: {
       label: "Kuzey Makedonya",
-      center: "AS Visa",
-      centerUrl: "https://www.as-visa.com/",
-      note: "Başvuru süreci AS Visa üzerinden yürütülebilir.",
+      center: "Vizesiz (≤90/180)",
+      centerUrl: "https://www.mfa.gov.tr/makedonya.tr.mfa",
+      note: "Turistik/ticari kısa ziyaret vizesiz; çalışma/eğitim/>90 gün → elçilik şahsen.",
     },
   },
 } as const;

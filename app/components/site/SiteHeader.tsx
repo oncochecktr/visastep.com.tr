@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useSyncExternalStore } from "r
 import { LanguageToggle } from "@/app/components/site/LanguageToggle";
 import { SiteLogo } from "@/app/components/SiteLogo";
 import { homeCopy, type Locale } from "@/lib/locales/home";
+import { clearHomeSectionUrl, markHomeForceTop } from "@/lib/home-section-nav";
 import { homeSectionHref } from "@/lib/nav";
 import { siteBrand } from "@/lib/seo";
 import {
@@ -40,8 +41,21 @@ export function SiteHeader() {
   const onBlog = pathname === "/blog" || pathname.startsWith("/blog/");
   const onTools = pathname === "/araclar";
   const onFairs = pathname === "/fuar-takvimi" || pathname.startsWith("/fuar-takvimi/");
+  const onDs160 = pathname === "/abd-ds160-formu";
   const onApply = pathname === "/basvuru" || pathname.startsWith("/basvuru/");
   const sectionHref = (id: string) => (pathname === "/" ? `#${id}` : homeSectionHref(id));
+
+  const handleLogoClick = useCallback(
+    (event: React.MouseEvent<HTMLAnchorElement>) => {
+      markHomeForceTop();
+      if (pathname === "/") {
+        event.preventDefault();
+        clearHomeSectionUrl();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    },
+    [pathname],
+  );
 
   const navLink = (href: string, label: string, active?: boolean) => {
     const className = active
@@ -66,6 +80,7 @@ export function SiteHeader() {
       <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 px-4 py-3 sm:px-6 md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-x-4 md:px-6 lg:px-8">
         <Link
           href="/"
+          onClick={handleLogoClick}
           className="z-10 col-span-1 flex min-w-0 shrink-0 items-center gap-2 text-navy-900 dark:text-slate-100 md:col-auto"
           aria-label={siteBrand}
         >
@@ -79,6 +94,17 @@ export function SiteHeader() {
           aria-label="Primary"
         >
           <div className="flex max-w-full flex-nowrap items-center justify-center gap-x-5 text-sm font-medium text-slate-700 dark:text-slate-200 xl:gap-x-8">
+            <Link
+              href="/abd-ds160-formu"
+              className={`rounded-md px-2.5 py-1.5 font-semibold transition ${
+                onDs160
+                  ? "bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300"
+                  : "bg-sky-50 text-sky-700 hover:bg-sky-100 hover:text-sky-900 dark:bg-sky-950/35 dark:text-sky-300 dark:hover:bg-sky-950/60"
+              }`}
+              aria-current={onDs160 ? "page" : undefined}
+            >
+              ABD DS-160
+            </Link>
             {navLink("/araclar", t.nav.tools, onTools)}
             {navLink("/fuar-takvimi", t.nav.tradeFairs, onFairs)}
             {navLink("/blog", t.nav.blog, onBlog)}
@@ -106,6 +132,9 @@ export function SiteHeader() {
         aria-label="Mobile"
       >
         <div className="mx-auto flex max-w-6xl flex-wrap justify-center gap-x-6 gap-y-2">
+          <Link href="/abd-ds160-formu" className={onDs160 ? "font-semibold text-navy-900 dark:text-sky-400" : "font-semibold text-sky-700 dark:text-sky-300"}>
+            ABD DS-160
+          </Link>
           <Link href="/araclar" className={onTools ? "font-semibold text-navy-900 dark:text-sky-400" : undefined}>
             {t.nav.tools}
           </Link>

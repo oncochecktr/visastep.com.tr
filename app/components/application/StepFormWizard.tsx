@@ -1,9 +1,9 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { SiteLayout } from "@/app/components/site/SiteLayout";
+import { SiteChrome } from "@/app/components/site/SiteChrome";
 import { emptyApplicationForm } from "@/lib/application-form/defaults";
 import { buildApplicationExport } from "@/lib/application-form/export";
 import type { FormFlow } from "@/lib/application-form/flow";
@@ -76,6 +76,8 @@ import { isMinorApplicant } from "@/lib/application-form/age";
 type StepFormWizardProps = {
   /** URL yolundan gelir: /basvuru/abd → us, /basvuru/schengen → schengen */
   formFlow: FormFlow;
+  /** Sunucu sayfasında FormWizardPageIntro kullanılıyorsa çift H1 önlenir */
+  hidePageHeading?: boolean;
 };
 
 const FORM_SHELL_CLASS =
@@ -86,7 +88,7 @@ const FORM_CARD_PADDING = "p-5 sm:p-8 lg:p-10";
 
 const SCHENGEN_HELP_NUDGE_STEPS: FormStepId[] = ["address", "profession", "travel", "education"];
 
-export function StepFormWizard({ formFlow }: StepFormWizardProps) {
+export function StepFormWizard({ formFlow, hidePageHeading = false }: StepFormWizardProps) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -839,25 +841,38 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
 
   if (!hydrated) {
     return (
-      <SiteLayout>
-        <div className={`${FORM_SHELL_CLASS} text-center text-slate-500`}>…</div>
-      </SiteLayout>
+      <SiteChrome>
+        <div className={FORM_SHELL_CLASS}>
+          {hidePageHeading ? null : (
+            <h1 className="text-2xl font-semibold tracking-tight text-navy-900 sm:text-[1.65rem] lg:text-3xl dark:text-slate-50">
+              {isSchengenFlow ? t.guided.title : formTitle}
+            </h1>
+          )}
+          <p className="mt-8 text-center text-slate-500" aria-live="polite">
+            …
+          </p>
+        </div>
+      </SiteChrome>
     );
   }
 
   const isLast = step === stepIds.length - 1;
 
   return (
-    <SiteLayout>
+    <SiteChrome>
       <div className={FORM_SHELL_CLASS}>
         <div className="flex flex-wrap items-start justify-between gap-4 lg:gap-6">
-          <div>
-            <h1 className="text-2xl font-semibold tracking-tight text-navy-900 sm:text-[1.65rem] lg:text-3xl dark:text-slate-50">
-              {isSchengenFlow ? t.guided.title : formTitle}
-            </h1>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-              {isSchengenFlow ? t.guided.subtitle : t.subtitle}
-            </p>
+          <div className={hidePageHeading ? "min-w-0 flex-1" : undefined}>
+            {hidePageHeading ? null : (
+              <>
+                <h1 className="text-2xl font-semibold tracking-tight text-navy-900 sm:text-[1.65rem] lg:text-3xl dark:text-slate-50">
+                  {isSchengenFlow ? t.guided.title : formTitle}
+                </h1>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                  {isSchengenFlow ? t.guided.subtitle : t.subtitle}
+                </p>
+              </>
+            )}
             {isUsFlow && displayUsVisaPurposeLabel ? (
               <p className="mt-2 inline-flex rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-800 dark:bg-sky-950 dark:text-sky-300">
                 {t.fields.usFlowBadge}: {displayUsVisaPurposeLabel}
@@ -2861,6 +2876,6 @@ export function StepFormWizard({ formFlow }: StepFormWizardProps) {
       </div>
 
       <FormSaveToast visible={savedFlash} label={t.savedHint} />
-    </SiteLayout>
+    </SiteChrome>
   );
 }

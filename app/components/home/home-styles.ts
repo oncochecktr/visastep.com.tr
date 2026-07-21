@@ -11,6 +11,10 @@ export const homeSubheadingClass = "mt-2 max-w-2xl text-sm leading-relaxed text-
 export const homeCardClass =
   "rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm shadow-slate-900/[0.04] transition duration-200 hover:border-slate-300/90 hover:shadow-md hover:shadow-slate-900/[0.06] dark:border-slate-700/80 dark:bg-slate-900/50 dark:hover:border-slate-600 dark:hover:shadow-none sm:p-8";
 
+/** Blog / öne çıkan kartlar — hover’da hafif kabarma */
+export const homeCardLiftClass =
+  "transition-all duration-300 ease-out will-change-transform hover:-translate-y-2 hover:scale-[1.02] hover:shadow-lg hover:shadow-slate-900/[0.08] hover:z-[1] dark:hover:shadow-slate-950/60";
+
 export const homeCardMutedClass =
   "rounded-2xl border border-slate-200/90 bg-gradient-to-b from-slate-50/90 to-white p-6 shadow-sm shadow-slate-900/[0.03] transition duration-200 hover:border-slate-300/90 hover:shadow-md dark:border-slate-700/80 dark:from-slate-900/80 dark:to-slate-950 dark:hover:border-slate-600 sm:p-8";
 

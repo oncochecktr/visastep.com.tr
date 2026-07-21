@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -17,7 +17,7 @@ import { FormGuidedProgress } from "@/app/components/application/FormGuidedProgr
 import { FormReassuranceBanner } from "@/app/components/application/FormReassuranceBanner";
 import { FormSaveToast } from "@/app/components/application/FormSaveToast";
 import { RadioYesNoField } from "@/app/components/application/RadioYesNoField";
-import { SiteLayout } from "@/app/components/site/SiteLayout";
+import { SiteChrome } from "@/app/components/site/SiteChrome";
 import { applicationCopy } from "@/lib/locales/application";
 import { getLongTermFormPack } from "@/lib/visa-data/long-term-forms";
 import {
@@ -394,15 +394,15 @@ export function LongTermFormWizard({
 
   if (!hydrated) {
     return (
-      <SiteLayout>
+      <SiteChrome>
         <div className={`${FORM_SHELL_CLASS} text-center text-slate-500`}>…</div>
-      </SiteLayout>
+      </SiteChrome>
     );
   }
 
   if (done) {
     return (
-      <SiteLayout>
+      <SiteChrome>
         <div className={FORM_SHELL_CLASS}>
           {breadcrumb ? (
             <nav className="mb-6 text-sm text-slate-500 dark:text-slate-400">
@@ -501,7 +501,7 @@ export function LongTermFormWizard({
             </div>
           </div>
         </div>
-      </SiteLayout>
+      </SiteChrome>
     );
   }
 
@@ -510,7 +510,7 @@ export function LongTermFormWizard({
   }
 
   return (
-    <SiteLayout>
+    <SiteChrome>
       <div className={`${FORM_SHELL_CLASS} application-guided-form long-term-guided-form`}>
         {breadcrumb ? (
           <nav className="mb-6 text-sm text-slate-500 dark:text-slate-400">
@@ -651,7 +651,7 @@ export function LongTermFormWizard({
       </div>
 
       <FormSaveToast visible={savedFlash} label={t.savedHint} />
-    </SiteLayout>
+    </SiteChrome>
   );
 }
 

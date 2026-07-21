@@ -33,7 +33,8 @@
     "largeTextHint": "Increases base text size across the site.",
     "whatsappFloatLink": "Chat on WhatsApp",
     "whatsappFloatHide": "Hide WhatsApp button",
-    "whatsappFloatShow": "Show WhatsApp button"
+    "whatsappFloatShow": "Show WhatsApp button",
+    "scrollToTop": "Scroll to top"
   },
   "ui": {
     "showDetails": "Show details",
@@ -813,8 +814,8 @@
         "qualificationRequirement": "Employee Card depends on role; Blue Card: degree + salary threshold + 1+ year contract",
         "languageRequirement": "Often no fixed exam; depends on role and rules",
         "applicationChannel": "Usually Czech consulate/embassy or official visa centre (TR)",
-        "suitabilityBody": "Czechia work permit: Employee Card vs Blue Card. Agency model is common — engine coming soon.",
-        "suitabilityDisclaimer": "Czechia is more sponsor-driven and systematic. Accommodation proof is often critical.",
+        "suitabilityBody": "Czechia Employee Card (mzv.gov.cz / ipc.gov.cz): official-source summary, appointments, and roadmap.",
+        "suitabilityDisclaimer": "VisaStep is not a government authority; verify current rules on Czech MFA and ipc.gov.cz.",
         "suitabilityButton": "Czechia work permit →",
         "flowSteps": [
           "Pick route (Employee Card / Blue Card)",
@@ -922,11 +923,16 @@
   },
   "trustStrip": {
     "ariaLabel": "Operations summary",
+    "eyebrow": "Operations standard",
     "items": [
       { "label": "Since 2021", "desc": "Form and appointment operations support" },
-      { "label": "Short & long stay", "desc": "Forms, eligibility tests, and documents" },
-      { "label": "WhatsApp", "desc": "Step-by-step communication" },
-      { "label": "TR · EN · RU", "desc": "Multilingual support" }
+      { "label": "Short & long stay", "desc": "Eligibility tests, forms, and documents" },
+      {
+        "label": "WhatsApp · Email",
+        "desc": "Live chat and written summaries — process tracking",
+        "emailLabel": "Email us"
+      },
+      { "label": "TR · EN · RU", "desc": "Multilingual operations support" }
     ]
   },
   "testimonials": {
@@ -1037,7 +1043,8 @@
     "title": "Could you be refused on a visa application?",
     "subtitleLines": [
       "We analyse your profile in about 2 minutes.",
-      "See strengths, close gaps, and apply prepared."
+      "See strengths, close gaps, and apply prepared.",
+      "Get support for US DS-160 and pre-appointment preparation."
     ],
     "promise": "We analyse your profile in about 2 minutes.",
     "lead": "See strengths, close gaps, and apply prepared.",
@@ -1260,14 +1267,40 @@
   },
   "whatsappCta": {
     "label": "Start the form process",
-    "message": "Hi, I'd like help with my visa form process."
+    "message": "Hi, I'd like support with US DS-160. Visa type: B1/B2 / F1 / J1 / other. Appointment booked: Yes/No."
+  },
+  "whatsappLead": {
+    "dialogTitle": "Before you open WhatsApp",
+    "dialogSubtitle": "A few quick details for US DS-160 support — visa type and appointment status.",
+    "visaTypeLabel": "Application type",
+    "visaTypePlaceholder": "Select",
+    "visaTypes": {
+      "schengen": "Schengen (short stay)",
+      "long": "Long stay / residence",
+      "us": "United States",
+      "other": "Not sure yet"
+    },
+    "routeLabel": "Visa type and appointment status",
+    "routePlaceholder": "e.g. B1/B2 — booked / not booked yet",
+    "stageLabel": "Where are you now?",
+    "stagePlaceholder": "Select",
+    "stages": {
+      "start": "Just starting — need guidance",
+      "form": "Filling out the form",
+      "docs": "Gathering documents",
+      "appointment": "Appointment / submission stage"
+    },
+    "submit": "Continue on WhatsApp",
+    "skip": "Open WhatsApp without questions",
+    "close": "Close",
+    "messageIntro": "Hello, I'm writing from VisaStep."
   },
   "landingDs160": {
     "title": "US DS-160 form",
     "lead": "We fill it in together — step by step, fewer mistakes.",
     "cta": "Get DS-160 help",
     "startForm": "Start the form",
-    "message": "Hi, I'd like help with my DS-160 form.",
+    "message": "Hi, I'd like support with US DS-160. Visa type: B1/B2 / F1 / J1 / other. Appointment booked: Yes/No.",
     "backHome": "Home"
   },
   "howItWorks": {

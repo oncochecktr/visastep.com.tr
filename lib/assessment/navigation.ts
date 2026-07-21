@@ -255,6 +255,15 @@ export function uzunDonemTestPath(
   return `${uzunDonemCountryPath(slug)}/${kind}`;
 }
 
+/** Başvuru süreci — çalışma izni yol haritası */
+export function uzunDonemWorkPermitRoadmapPath(slug: UzunDonemCountrySlug): string {
+  return `/basvuru/uzun-donem/${slug}/calisma-izni`;
+}
+
+export const UZUN_DONEM_WORK_PERMIT_ROADMAP_COUNTRIES = UZUN_DONEM_COUNTRIES.filter(
+  (c) => c.workTestAvailable,
+);
+
 export const DEGERLENDIRME_PATHS = {
   hub: "/degerlendirme",
   schengen: "/degerlendirme/schengen",

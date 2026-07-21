@@ -25,5 +25,6 @@ export function getSiteUrl(): URL {
     return new URL(`https://${vercel}`);
   }
 
-  return new URL("http://localhost:3000");
+  const port = process.env.PORT?.trim() || "4000";
+  return new URL(`http://localhost:${port}`);
 }

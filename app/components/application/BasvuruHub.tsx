@@ -1,8 +1,8 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useMemo, useSyncExternalStore } from "react";
-import { SiteLayout } from "@/app/components/site/SiteLayout";
+import { SiteChrome } from "@/app/components/site/SiteChrome";
 import { FormReassuranceBanner } from "./FormReassuranceBanner";
 import { applicationCopy } from "@/lib/locales/application";
 import type { Locale } from "@/lib/locales/home";
@@ -23,7 +23,7 @@ export function BasvuruHub() {
   const g = t.chooserGuide;
 
   return (
-    <SiteLayout>
+    <SiteChrome>
       <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <header>
           <h1 className="text-2xl font-semibold tracking-tight text-navy-900 sm:text-[1.65rem] dark:text-slate-50">
@@ -122,6 +122,6 @@ export function BasvuruHub() {
           </Link>
         </p>
       </div>
-    </SiteLayout>
+    </SiteChrome>
   );
 }

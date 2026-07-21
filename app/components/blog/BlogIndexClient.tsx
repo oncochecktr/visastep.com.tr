@@ -1,8 +1,8 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useMemo, useSyncExternalStore } from "react";
-import { SiteLayout } from "@/app/components/site/SiteLayout";
+import { SiteChrome } from "@/app/components/site/SiteChrome";
 import {
   estimateReadingMinutes,
   getPostLocale,
@@ -23,7 +23,7 @@ export function BlogIndexClient({ posts }: { posts: BlogPost[] }) {
   const t = useMemo(() => blogCopy[locale], [locale]);
 
   return (
-    <SiteLayout>
+    <SiteChrome>
       <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
         <h1 className="text-3xl font-semibold tracking-tight text-navy-900 dark:text-slate-50">{t.title}</h1>
         <p className="mt-4 text-lg leading-relaxed text-slate-600 dark:text-slate-400">{t.lead}</p>
@@ -74,6 +74,6 @@ export function BlogIndexClient({ posts }: { posts: BlogPost[] }) {
           </ul>
         )}
       </div>
-    </SiteLayout>
+    </SiteChrome>
   );
 }

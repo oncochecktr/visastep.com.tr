@@ -1,8 +1,8 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { HomeSectionBackLink } from "@/app/components/navigation/HomeSectionBackLink";
-import { SiteLayout } from "@/app/components/site/SiteLayout";
+import { SiteChrome } from "@/app/components/site/SiteChrome";
 import { CountryRoadmapTimeline } from "@/app/components/application/roadmap/CountryRoadmapTimeline";
 import {
   SWITZERLAND_LONG_TERM_CATEGORIES,
@@ -53,7 +53,7 @@ function CategoryCard({
 
 export function SwitzerlandLongTermHub() {
   return (
-    <SiteLayout>
+    <SiteChrome>
       <main className="mx-auto max-w-2xl px-4 py-10 sm:px-6 sm:py-14 lg:max-w-3xl">
         <nav className="mb-6 text-sm text-slate-500 dark:text-slate-400">
           <HomeSectionBackLink />
@@ -100,6 +100,6 @@ export function SwitzerlandLongTermHub() {
           </ul>
         </div>
       </main>
-    </SiteLayout>
+    </SiteChrome>
   );
 }

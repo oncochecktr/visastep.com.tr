@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useMemo, useSyncExternalStore } from "react";
@@ -7,7 +7,7 @@ import { DocumentChecklist } from "@/app/components/home/DocumentChecklist";
 import { ProcessFlow } from "@/app/components/home/ProcessFlow";
 import { Ds160BlogLinks } from "@/app/components/landing/Ds160BlogLinks";
 import type { BlogPost } from "@/lib/blog";
-import { SiteLayout } from "@/app/components/site/SiteLayout";
+import { SiteChrome } from "@/app/components/site/SiteChrome";
 import { homeCopy, type Locale } from "@/lib/locales/home";
 import { readLocale, subscribeLocale } from "@/lib/visastep-prefs";
 import { whatsappHref } from "@/lib/whatsapp";
@@ -18,7 +18,7 @@ export function Ds160LandingPage({ guidePosts = [] }: { guidePosts?: BlogPost[] 
   const waHref = whatsappHref(t.landingDs160.message);
 
   return (
-    <SiteLayout>
+    <SiteChrome>
       <section className="border-b border-slate-100 bg-gradient-to-b from-slate-50 to-white dark:border-slate-800 dark:from-slate-900 dark:to-slate-950">
         <div className="mx-auto max-w-2xl px-4 py-12 text-center sm:px-6 sm:py-16 lg:px-8">
           <p className="text-xs font-medium uppercase tracking-wide text-sky-600 dark:text-sky-400">DS-160</p>
@@ -71,6 +71,6 @@ export function Ds160LandingPage({ guidePosts = [] }: { guidePosts?: BlogPost[] 
           </a>
         </div>
       </section>
-    </SiteLayout>
+    </SiteChrome>
   );
 }

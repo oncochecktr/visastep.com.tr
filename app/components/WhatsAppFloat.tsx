@@ -2,8 +2,9 @@
 
 import { usePathname } from "next/navigation";
 import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
+import { WhatsAppLeadDialog } from "@/app/components/WhatsAppLeadDialog";
 import { homeCopy, type Locale } from "@/lib/locales/home";
-import { whatsappHref } from "@/lib/whatsapp";
+import { getWhatsappLeadCopy } from "@/lib/locales/whatsapp-lead";
 import { readLocale, subscribeLocale } from "@/lib/visastep-prefs";
 
 const WA_FLOAT_COLLAPSED_KEY = "visastep-wa-float-collapsed";
@@ -38,25 +39,22 @@ function WhatsAppGlyph({ className }: { className?: string }) {
   );
 }
 
+const roundBtnClass =
+  "touch-manipulation flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg ring-4 ring-white/50 transition hover:bg-[#20bd5a] hover:scale-[1.02] focus:outline-none focus-visible:ring-4 focus-visible:ring-navy-900 focus-visible:ring-offset-2 dark:ring-slate-900/60 dark:focus-visible:ring-sky-400";
+
 export function WhatsAppFloat() {
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(readCollapsed);
+  const [dialogOpen, setDialogOpen] = useState(false);
 
   const locale = useSyncExternalStore(subscribeLocale, readLocale, () => "tr" as Locale);
-  const t = useMemo(() => homeCopy[locale], [locale]);
+  const t = useMemo(() => homeCopy[locale] ?? homeCopy.tr, [locale]);
+  const leadCopy = useMemo(() => getWhatsappLeadCopy(locale), [locale]);
   const a11y = t.a11y;
 
   const onDs160 = pathname === DS160_PATH;
-  const onBasvuru =
-    pathname === BASVURU_PREFIX ||
-    pathname.startsWith(`${BASVURU_PREFIX}/`);
-  const label = onBasvuru
-    ? t.whatsappCta.label
-    : onDs160
-      ? t.landingDs160.cta
-      : t.whatsappCta.label;
   const message = onDs160 ? t.landingDs160.message : t.whatsappCta.message;
-  const waHref = whatsappHref(message);
+  const floatLabel = a11y.whatsappFloatLink;
 
   const expand = useCallback(() => {
     setCollapsed(false);
@@ -68,47 +66,64 @@ export function WhatsAppFloat() {
     writeCollapsed(true);
   }, []);
 
+  const openLead = useCallback(() => {
+    setDialogOpen(true);
+  }, []);
+
   if (collapsed) {
     return (
-      <button
-        type="button"
-        onClick={expand}
-        title={a11y.whatsappFloatShow}
-        aria-label={`${a11y.whatsappFloatShow}: ${label}`}
-        className="wa-float-chrome touch-manipulation fixed top-[38%] z-[60] -translate-y-1/2 rounded-l-xl border border-r-0 border-emerald-600/30 bg-[#25D366] py-3 pl-2.5 pr-1.5 text-white shadow-lg transition hover:bg-[#20bd5a] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#25D366] dark:border-emerald-500/40"
-        style={{ right: "max(0px, env(safe-area-inset-right, 0px))" }}
-      >
-        <WhatsAppGlyph className="h-7 w-7" />
-      </button>
+      <>
+        <button
+          type="button"
+          onClick={expand}
+          title={a11y.whatsappFloatShow}
+          aria-label={`${a11y.whatsappFloatShow}: ${floatLabel}`}
+          className="wa-float-chrome wa-float-safe touch-manipulation fixed z-[60] rounded-full bg-[#25D366] p-3.5 text-white shadow-lg transition hover:bg-[#20bd5a] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#25D366]"
+        >
+          <WhatsAppGlyph className="h-7 w-7" />
+        </button>
+        <WhatsAppLeadDialog
+          copy={leadCopy}
+          baseMessage={message}
+          open={dialogOpen}
+          onClose={() => setDialogOpen(false)}
+        />
+      </>
     );
   }
 
   return (
-    <div className="wa-float-chrome wa-float-safe pointer-events-none fixed z-[60] flex flex-col items-end gap-2">
-      <div className="pointer-events-auto flex flex-col items-end gap-2">
-        <button
-          type="button"
-          onClick={collapse}
-          title={a11y.whatsappFloatHide}
-          aria-label={a11y.whatsappFloatHide}
-          className="touch-manipulation flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-md transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-navy-900 focus-visible:ring-offset-2 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white dark:focus-visible:ring-sky-500"
-        >
-          <svg className="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-            <path d="M10 12L6 8l4-4" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </button>
-        <a
-          href={waHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          title={label}
-          aria-label={label}
-          className="touch-manipulation flex max-w-[min(100vw-2rem,18rem)] items-center gap-2.5 rounded-full bg-[#25D366] py-3 pl-4 pr-5 text-white shadow-lg ring-4 ring-white/40 transition hover:bg-[#20bd5a] hover:ring-white/60 focus:outline-none focus-visible:ring-4 focus-visible:ring-navy-900 focus-visible:ring-offset-2 dark:ring-slate-900/50 dark:focus-visible:ring-sky-400"
-        >
-          <WhatsAppGlyph className="h-7 w-7 shrink-0" />
-          <span className="text-sm font-semibold leading-tight">{label}</span>
-        </a>
+    <>
+      <div className="wa-float-chrome wa-float-safe pointer-events-none fixed z-[60] flex flex-col items-end gap-2">
+        <div className="pointer-events-auto flex flex-col items-end gap-2">
+          <button
+            type="button"
+            onClick={collapse}
+            title={a11y.whatsappFloatHide}
+            aria-label={a11y.whatsappFloatHide}
+            className="touch-manipulation flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-md transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-navy-900 focus-visible:ring-offset-2 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white dark:focus-visible:ring-sky-500"
+          >
+            <svg className="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+              <path d="M10 12L6 8l4-4" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            onClick={openLead}
+            title={floatLabel}
+            aria-label={floatLabel}
+            className={roundBtnClass}
+          >
+            <WhatsAppGlyph className="h-7 w-7" />
+          </button>
+        </div>
       </div>
-    </div>
+      <WhatsAppLeadDialog
+        copy={leadCopy}
+        baseMessage={message}
+        open={dialogOpen}
+        onClose={() => setDialogOpen(false)}
+      />
+    </>
   );
 }

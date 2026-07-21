@@ -75,7 +75,7 @@ export function DilekceGeneratorClient({ initialAmac, initialBelge, initialDil }
 
   const documents = useMemo(() => buildAllDocuments(ui, values), [ui, values]);
   const docLabel = useMemo(() => getDocumentLabel(ui, g.docTitles), [ui, g.docTitles]);
-  const subtitle = g.subtitles[ui.amac];
+  const subtitle = g.subtitles[ui.amac] ?? g.subtitles.turistik;
 
   const yakinlikOptions = formLang === "en" ? YAKINLIK_EN : YAKINLIK_TR;
 

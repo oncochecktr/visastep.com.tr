@@ -153,12 +153,12 @@ export function CountryRoadmapTimeline({ roadmap }: { roadmap: CountryRoadmap })
         <div className="flex gap-3">
           <RoadmapCountryBadge code={roadmap.countryCode} />
           <div>
-            <h2
+            <h1
               id={`roadmap-${roadmap.countryCode}-title`}
               className="text-xl font-semibold text-navy-900 dark:text-slate-50"
             >
               {roadmap.title}
-            </h2>
+            </h1>
             <p className="mt-1 max-w-xl text-sm text-slate-600 dark:text-slate-400">{roadmap.subtitle}</p>
           </div>
         </div>

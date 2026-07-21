@@ -246,6 +246,33 @@ export function CzechiaWorkPermitAssessment() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
+      <div className="rounded-2xl border border-sky-200/90 bg-sky-50/60 px-4 py-4 dark:border-sky-900/50 dark:bg-sky-950/20">
+        <p className="text-xs font-semibold uppercase tracking-wide text-sky-900 dark:text-sky-200">
+          Resmi kaynaklara göre
+        </p>
+        <p className="mt-2 text-sm text-slate-700 dark:text-slate-300">
+          Bu test resmi karar değildir. Employee Card ve diğer rotalar{" "}
+          <a
+            href="https://mzv.gov.cz/jnp/en/information_for_aliens/long_stay_visa/employment_card.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-sky-800 underline dark:text-sky-400"
+          >
+            Çek Dışişleri
+          </a>{" "}
+          ile{" "}
+          <a
+            href="https://ipc.gov.cz/en/visa-and-residence-permit-types/third-country-nationals/long-term-residence-permits/employee-card/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-sky-800 underline dark:text-sky-400"
+          >
+            ipc.gov.cz
+          </a>{" "}
+          üzerinden doğrulanmalıdır.
+        </p>
+      </div>
+
       <div className="rounded-2xl border border-violet-200/90 bg-violet-50/60 p-5 dark:border-violet-900/40 dark:bg-violet-950/15">
         <p className="text-xs font-semibold uppercase tracking-wide text-violet-900 dark:text-violet-200">Çok basit test</p>
         <h2 className="mt-2 text-lg font-semibold text-navy-900 dark:text-slate-50">Çekya’da hangi yol daha yakın?</h2>

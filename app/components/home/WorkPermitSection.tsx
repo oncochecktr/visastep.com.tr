@@ -15,6 +15,7 @@ import {
   readHomeWpCountry,
   resolveInitialWpCountryId,
   scrollToHomeSection,
+  shouldScrollToHomeSection,
   subscribeHomeSectionNav,
   syncHomeUrlParam,
 } from "@/lib/home-section-nav";
@@ -99,18 +100,11 @@ function WorkPermitSectionInner({ copy }: { copy: Copy }) {
   );
 
   useEffect(() => {
-    if (!validIds.includes(activeId)) return;
-    persistHomeWpCountry(activeId);
-    syncHomeUrlParam(HOME_WP_COUNTRY_PARAM, activeId, "calisma-izni");
-  }, [activeId, validIds]);
-
-  useEffect(() => {
     if (typeof window === "undefined") return;
-    if (window.location.hash === "#calisma-izni" || urlCountry) {
-      const t = window.setTimeout(() => scrollToHomeSection("calisma-izni"), 80);
-      return () => window.clearTimeout(t);
-    }
-  }, [urlCountry]);
+    if (!shouldScrollToHomeSection("calisma-izni")) return;
+    const t = window.setTimeout(() => scrollToHomeSection("calisma-izni"), 80);
+    return () => window.clearTimeout(t);
+  }, []);
 
   const active = useMemo(
     () => buildWorkPermitCountryView(activeId, copy, catalog),

@@ -134,7 +134,8 @@ export const schengenChecklistRu: SchengenChecklistData = {
     netherlands: {
       label: "Нидерланды",
       center: "VFS Global",
-      centerUrl: "https://www.netherlandsworldwide.nl/consular-fees/turkiye",
+      centerUrl:
+        "https://www.netherlandsworldwide.nl/visa-the-netherlands/schengen-visa/apply-turkiye",
       note: "Обычно через VFS Global.",
     },
     belgium: {
@@ -149,24 +150,29 @@ export const schengenChecklistRu: SchengenChecklistData = {
       centerUrl: "https://visa.vfsglobal.com/one-pager/switzerland/turkey/turkish/",
       note: "Обычно через VFS Global.",
     },
-    sweden: { label: "Швеция", center: "VFS Global", note: "Обычно через VFS Global." },
+    sweden: {
+      label: "Швеция",
+      center: "VFS Global",
+      centerUrl: "https://visa.vfsglobal.com/tur/en/swe/visa-type#tourism",
+      note: "Форма VAF — PDF с one-pager VFS; подача по записи.",
+    },
     norway: {
       label: "Норвегия",
-      center: "VFS Global",
-      centerUrl: "https://visa.vfsglobal.com/tur/tr/nor/visa-type#turistik",
-      note: "Обычно через VFS Global.",
+      center: "UDI + VFS Global",
+      centerUrl: "https://www.udi.no/en/want-to-apply/visit-and-holiday/visitors-visa-to-norway/?c=tur",
+      note: "Сначала регистрация и оплата на UDI; затем документы в VFS.",
     },
     denmark: {
       label: "Дания",
-      center: "VFS Global",
-      centerUrl: "https://visa.vfsglobal.com/tur/tr/dnk/visa-type/#turistziyareti",
-      note: "Обычно через VFS Global.",
+      center: "ApplyVisa + VFS Global",
+      centerUrl: "https://applyvisa.um.dk/NVP.App/frontpage",
+      note: "Сначала форма и оплата на ApplyVisa; затем VFS.",
     },
     finland: {
       label: "Финляндия",
-      center: "VFS Global",
-      centerUrl: "https://visa.vfsglobal.com/tur/tr/fin/visa-type#schengenvizesi",
-      note: "Обычно через VFS Global.",
+      center: "finlandvisa.fi + VFS",
+      centerUrl: "https://finlandvisa.fi/",
+      note: "Форма онлайн на finlandvisa.fi; распечатка и подача в VFS.",
     },
     austria: {
       label: "Австрия",
@@ -176,9 +182,9 @@ export const schengenChecklistRu: SchengenChecklistData = {
     },
     poland: {
       label: "Польша",
-      center: "VFS Global",
-      centerUrl: "https://visa.vfsglobal.com/tur/tr/pol/visa-type#turistik",
-      note: "Обычно через VFS Global.",
+      center: "e-Konsulat + VFS",
+      centerUrl: "https://secure.e-konsulat.gov.pl/",
+      note: "Форма онлайн в e-Konsulat; распечатать → подписать → запись и подача в VFS.",
     },
     czechia: {
       label: "Чехия",
@@ -189,8 +195,8 @@ export const schengenChecklistRu: SchengenChecklistData = {
     hungary: {
       label: "Венгрия",
       center: "AS Visa",
-      centerUrl: "https://www.as-visa.com/DynamicPage.aspx?ID=389",
-      note: "Краткосрочные Schengen-заявки через AS Visa.",
+      centerUrl: "https://www.as-visa.com/VisaType.aspx?ID=22",
+      note: "Форма на AS Visa; запись на online-randevu.aspx.",
     },
     slovakia: {
       label: "Словакия",
@@ -200,9 +206,9 @@ export const schengenChecklistRu: SchengenChecklistData = {
     },
     estonia: {
       label: "Эстония",
-      center: "VFS Global",
-      centerUrl: "https://visa.vfsglobal.com/tur/en/est/visa-type#tourist",
-      note: "Обычно через VFS Global.",
+      center: "eelviisataotlus + VFS",
+      centerUrl: "https://eelviisataotlus.vm.ee/",
+      note: "Форма онлайн на eelviisataotlus.vm.ee; подача в VFS (13 центров).",
     },
     latvia: {
       label: "Латвия",
@@ -212,11 +218,16 @@ export const schengenChecklistRu: SchengenChecklistData = {
     },
     lithuania: {
       label: "Литва",
-      center: "VFS Global",
-      centerUrl: "https://visa.vfsglobal.com/tur/en/ltu/visa-type/#tourism/otherprivatevisits",
-      note: "Обычно через VFS Global.",
+      center: "MIGRIS + VFS",
+      centerUrl: "https://www.migracija.lt/home?lang=ru",
+      note: "Форма и запись на migracija.lt; документы в VFS.",
     },
-    iceland: { label: "Исландия", center: "VFS Global", note: "Обычно через VFS Global." },
+    iceland: {
+      label: "Исландия",
+      center: "ApplyVisa + VFS (DK)",
+      centerUrl: "https://applyvisa.um.dk/NVP.App/frontpage",
+      note: "Из Турции через Данию: ApplyVisa, затем VFS.",
+    },
     malta: {
       label: "Мальта",
       center: "VFS Global",
@@ -231,27 +242,27 @@ export const schengenChecklistRu: SchengenChecklistData = {
     },
     croatia: {
       label: "Хорватия",
-      center: "VFS Global",
-      centerUrl: "https://visa.vfsglobal.com/tur/tr/hrv/visa-type/#turistik",
-      note: "Обычно через VFS Global.",
+      center: "CroVisa + VFS Global",
+      centerUrl: "https://crovisa.mvep.hr/?lang=ru",
+      note: "Сначала CroVisa онлайн; распечатка и подача в VFS с документами.",
     },
     slovenia: {
       label: "Словения",
       center: "AS Visa",
-      centerUrl: "https://www.as-visa.com/DynamicPage.aspx?ID=389",
-      note: "Возможно через AS Visa.",
+      centerUrl: "https://www.as-visa.com/VisaType.aspx?ID=95",
+      note: "Чек-лист на AS Visa; общий PDF — VisaType ID=389.",
     },
     portugal: {
       label: "Португалия",
       center: "AS Visa",
-      centerUrl: "https://www.as-visa.com/DynamicPage.aspx?ID=389",
-      note: "Возможно через AS Visa.",
+      centerUrl: "https://www.as-visa.com/VisaType.aspx?ID=68",
+      note: "Виза C только в офисе AS Visa в Стамбуле.",
     },
     northMacedonia: {
       label: "Северная Македония",
-      center: "AS Visa",
-      centerUrl: "https://www.as-visa.com/",
-      note: "Возможно через AS Visa.",
+      center: "Без визы (≤90/180)",
+      centerUrl: "https://www.mfa.gov.tr/makedonya.tr.mfa",
+      note: "Краткий туризм/бизнес без визы; работа/учёба/>90 дн. — посольство лично.",
     },
   },
 } as const;

@@ -37,6 +37,14 @@
       "href": "/#kontrol-listesi"
     },
     {
+      "icon": "file",
+      "title": "Официальные формы Шенген",
+      "description": "27 стран: онлайн или PDF? Ссылки на порталы и VFS с источниками.",
+      "badge": "free",
+      "cta": "Список стран",
+      "href": "/araclar/schengen-formlar"
+    },
+    {
       "icon": "wallet",
       "title": "Финансовая достаточность",
       "description": "Хватит ли баланса на поездку — быстрая оценка.",

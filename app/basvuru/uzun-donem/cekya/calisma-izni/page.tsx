@@ -3,9 +3,9 @@ import { CzechiaLongTermHub } from "@/app/components/application/CzechiaLongTerm
 import { getSiteUrl } from "@/lib/site";
 import { siteBrand, siteOgImage } from "@/lib/seo";
 
-const title = "Çekya çalışma izni — yol haritası";
+const title = "Çekya çalışma izni (Employee Card) — resmi kaynak rehberi";
 const description =
-  "Çekya çalışma izni: Employee Card, EU Blue Card ve kısa dönem çalışma rotaları için adım adım yol haritası.";
+  "Çekya Employee Card: Çek Dışişleri ve ipc.gov.cz resmi kaynaklarına dayalı özet, randevu, evrak, uzatma ve yol haritası.";
 
 export async function generateMetadata(): Promise<Metadata> {
   const base = getSiteUrl();

@@ -33,7 +33,8 @@
     "largeTextHint": "Tüm sitede yazıyı büyütür; okumayı kolaylaştırır.",
     "whatsappFloatLink": "WhatsApp üzerinden yazın",
     "whatsappFloatHide": "WhatsApp düğmesini gizle",
-    "whatsappFloatShow": "WhatsApp düğmesini göster"
+    "whatsappFloatShow": "WhatsApp düğmesini göster",
+    "scrollToTop": "Sayfanın en üstüne git"
   },
   "ui": {
     "showDetails": "Detayı göster",
@@ -813,8 +814,8 @@
         "qualificationRequirement": "Employee Card: işe göre; Blue Card: üniversite + maaş eşiği + 1+ yıl kontrat",
         "languageRequirement": "Genelde sabit bir sınav şartı yok; işe ve kurala göre değişebilir",
         "applicationChannel": "Genelde Çekya Konsolosluğu / Büyükelçilik veya resmi vize merkezi (TR)",
-        "suitabilityBody": "Çekya çalışma izni: Employee Card mı, Blue Card mı? Ajans modeli yaygın — test motoru yakında.",
-        "suitabilityDisclaimer": "Çekya daha sponsor odaklı ve sistematiktir. Konaklama kanıtı sık kritik olur.",
+        "suitabilityBody": "Çekya Employee Card (mzv.gov.cz / ipc.gov.cz): resmi kaynak özeti, randevu ve yol haritası.",
+        "suitabilityDisclaimer": "VisaStep resmi makam değildir; güncel şartlar Çek Dışişleri ve ipc.gov.cz üzerinden doğrulanır.",
         "suitabilityButton": "Çekya çalışma izni →",
         "flowSteps": [
           "Rota seç (Employee Card / Blue Card)",
@@ -985,11 +986,16 @@
   },
   "trustStrip": {
     "ariaLabel": "Operasyon özeti",
+    "eyebrow": "Operasyon standardı",
     "items": [
-      { "label": "2021'den beri", "desc": "Form ve randevu operasyon desteği" },
-      { "label": "Kısa & uzun dönem", "desc": "Form, uygunluk testi ve belge akışı" },
-      { "label": "WhatsApp", "desc": "Adım adım iletişim ve kontrol" },
-      { "label": "TR · EN · RU", "desc": "Çok dilli destek" }
+      { "label": "2021+", "desc": "Form ve randevu operasyon desteği" },
+      { "label": "Kısa & uzun dönem", "desc": "Uygunluk testi, form ve belge akışı" },
+      {
+        "label": "WhatsApp · E-posta",
+        "desc": "Anlık iletişim ve yazılı özet — süreç takibi",
+        "emailLabel": "E-posta ile yazın"
+      },
+      { "label": "TR · EN · RU", "desc": "Çok dilli operasyon desteği" }
     ]
   },
   "testimonials": {
@@ -1100,7 +1106,8 @@
     "title": "Vize başvurusunda ret alır mısınız?",
     "subtitleLines": [
       "Profilinizi 2 dakikada analiz ediyoruz.",
-      "Güçlü yönlerinizi görün, eksikleri kapatın, hazır gidin."
+      "Güçlü yönlerinizi görün, eksikleri kapatın, hazır gidin.",
+      "ABD DS-160 ve randevu öncesi hazırlık desteği alın."
     ],
     "promise": "Profilinizi 2 dakikada analiz ediyoruz.",
     "lead": "Güçlü yönlerinizi görün, eksikleri kapatın, hazır gidin.",
@@ -1397,14 +1404,40 @@
   },
   "whatsappCta": {
     "label": "Form sürecini başlat",
-    "message": "Merhaba, vize form süreci için yardım almak istiyorum."
+    "message": "Merhaba, ABD DS-160 desteği almak istiyorum. Vize türüm: B1/B2 / F1 / J1 / diğer. Randevu aldım mı: Evet/Hayır."
+  },
+  "whatsappLead": {
+    "dialogTitle": "WhatsApp'a geçmeden önce",
+    "dialogSubtitle": "ABD DS-160 desteği için birkaç kısa bilgi — vize türünüzü ve randevu durumunuzu görelim.",
+    "visaTypeLabel": "Başvuru türü",
+    "visaTypePlaceholder": "Seçin",
+    "visaTypes": {
+      "schengen": "Schengen (kısa dönem)",
+      "long": "Uzun dönem / oturum",
+      "us": "ABD",
+      "other": "Henüz emin değilim"
+    },
+    "routeLabel": "Vize türü ve randevu durumu",
+    "routePlaceholder": "Örn. B1/B2 — randevum var / henüz yok",
+    "stageLabel": "Şu an hangi aşamadasınız?",
+    "stagePlaceholder": "Seçin",
+    "stages": {
+      "start": "Henüz başlamadım — bilgi almak istiyorum",
+      "form": "Form dolduruyorum",
+      "docs": "Belgeleri topluyorum",
+      "appointment": "Randevu / başvuru aşamasındayım"
+    },
+    "submit": "WhatsApp'ta devam et",
+    "skip": "Sorusuz WhatsApp'a git",
+    "close": "Kapat",
+    "messageIntro": "Merhaba, VisaStep üzerinden yazıyorum."
   },
   "landingDs160": {
     "title": "ABD DS-160 formu",
     "lead": "Formu birlikte dolduruyoruz — hata yapmadan, adım adım.",
     "cta": "DS-160 yardımı al",
     "startForm": "Formu doldurmaya başla",
-    "message": "Merhaba, DS-160 formu için yardım almak istiyorum.",
+    "message": "Merhaba, ABD DS-160 desteği almak istiyorum. Vize türüm: B1/B2 / F1 / J1 / diğer. Randevu aldım mı: Evet/Hayır.",
     "backHome": "Ana sayfa"
   },
   "howItWorks": {

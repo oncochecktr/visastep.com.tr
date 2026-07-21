@@ -3,7 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -p 4000 --webpack",
+    "dev:audit": "next dev -p 4000 --webpack",
     "build": "next build",
     "start": "next start",
     "lint": "eslint app lib",
@@ -14,7 +15,8 @@
     "build:fairs": "node scripts/build-fair-bundles.mjs",
     "build:fairs:de": "node scripts/build-fair-bundles.mjs --de-only",
     "sync:blocking-prefs": "node scripts/sync-blocking-prefs.mjs",
-    "check:sitemap": "node scripts/check-sitemap-urls.mjs"
+    "check:sitemap": "node scripts/check-sitemap-urls.mjs",
+    "dashboard:check": "npm run build && npm run check:sitemap"
   },
   "dependencies": {
     "next": "16.2.6",

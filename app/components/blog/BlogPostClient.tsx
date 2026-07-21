@@ -1,11 +1,12 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useMemo, useSyncExternalStore } from "react";
 import { BlogRelatedPosts } from "@/app/components/blog/BlogRelatedPosts";
 import { BlogSections } from "@/app/components/blog/BlogSections";
-import { SiteLayout } from "@/app/components/site/SiteLayout";
+import { SiteChrome } from "@/app/components/site/SiteChrome";
 import { estimateReadingMinutes, getPostLocale, type BlogPost } from "@/lib/blog";
+import { displayHeading } from "@/lib/seo/display-heading";
 import { blogCopy } from "@/lib/locales/blog";
 import type { Locale } from "@/lib/locales/home";
 import { readLocale, subscribeLocale } from "@/lib/visastep-prefs";
@@ -27,7 +28,7 @@ export function BlogPostClient({ post, relatedPosts = [] }: { post: BlogPost; re
   const minutes = estimateReadingMinutes(post, locale);
 
   return (
-    <SiteLayout>
+    <SiteChrome>
       <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
         <p className="text-sm">
           <Link
@@ -46,7 +47,7 @@ export function BlogPostClient({ post, relatedPosts = [] }: { post: BlogPost; re
               {t.published}: {formatDate(post.publishedAt, locale)}
             </time>
             <h1 className="mt-3 text-3xl font-semibold tracking-tight text-navy-900 dark:text-slate-50">
-              {content.title}
+              {displayHeading(content.title)}
             </h1>
             <p className="mt-4 text-lg leading-relaxed text-slate-600 dark:text-slate-400">{content.description}</p>
             <p className="mt-4 text-xs text-slate-500 dark:text-slate-500">
@@ -65,6 +66,6 @@ export function BlogPostClient({ post, relatedPosts = [] }: { post: BlogPost; re
           <BlogRelatedPosts posts={relatedPosts} />
         </article>
       </div>
-    </SiteLayout>
+    </SiteChrome>
   );
 }

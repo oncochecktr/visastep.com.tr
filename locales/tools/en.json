@@ -37,6 +37,14 @@
       "href": "/#kontrol-listesi"
     },
     {
+      "icon": "file",
+      "title": "Schengen official forms",
+      "description": "27 countries: online required vs PDF? Official portal and VFS links with cited sources.",
+      "badge": "free",
+      "cta": "Country list",
+      "href": "/araclar/schengen-formlar"
+    },
+    {
       "icon": "wallet",
       "title": "Financial adequacy",
       "description": "Is your balance enough for the trip — quick estimate.",

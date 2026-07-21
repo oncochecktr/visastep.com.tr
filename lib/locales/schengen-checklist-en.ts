@@ -134,7 +134,8 @@ export const schengenChecklistEn: SchengenChecklistData = {
     netherlands: {
       label: "Netherlands",
       center: "VFS Global",
-      centerUrl: "https://www.netherlandsworldwide.nl/consular-fees/turkiye",
+      centerUrl:
+        "https://www.netherlandsworldwide.nl/visa-the-netherlands/schengen-visa/apply-turkiye",
       note: "Usually processed via VFS Global.",
     },
     belgium: {
@@ -149,24 +150,29 @@ export const schengenChecklistEn: SchengenChecklistData = {
       centerUrl: "https://visa.vfsglobal.com/one-pager/switzerland/turkey/turkish/",
       note: "Usually processed via VFS Global.",
     },
-    sweden: { label: "Sweden", center: "VFS Global", note: "Usually processed via VFS Global." },
+    sweden: {
+      label: "Sweden",
+      center: "VFS Global",
+      centerUrl: "https://visa.vfsglobal.com/tur/en/swe/visa-type#tourism",
+      note: "Download VAF PDF from VFS one-pager; submit at appointment.",
+    },
     norway: {
       label: "Norway",
-      center: "VFS Global",
-      centerUrl: "https://visa.vfsglobal.com/tur/tr/nor/visa-type#turistik",
-      note: "Usually processed via VFS Global.",
+      center: "UDI + VFS Global",
+      centerUrl: "https://www.udi.no/en/want-to-apply/visit-and-holiday/visitors-visa-to-norway/?c=tur",
+      note: "Register and pay on UDI first; submit documents at VFS.",
     },
     denmark: {
       label: "Denmark",
-      center: "VFS Global",
-      centerUrl: "https://visa.vfsglobal.com/tur/tr/dnk/visa-type/#turistziyareti",
-      note: "Usually processed via VFS Global.",
+      center: "ApplyVisa + VFS Global",
+      centerUrl: "https://applyvisa.um.dk/NVP.App/frontpage",
+      note: "Complete ApplyVisa online first; submit at VFS.",
     },
     finland: {
       label: "Finland",
-      center: "VFS Global",
-      centerUrl: "https://visa.vfsglobal.com/tur/tr/fin/visa-type#schengenvizesi",
-      note: "Usually processed via VFS Global.",
+      center: "finlandvisa.fi + VFS",
+      centerUrl: "https://finlandvisa.fi/",
+      note: "Form online at finlandvisa.fi; print and submit at VFS.",
     },
     austria: {
       label: "Austria",
@@ -176,9 +182,9 @@ export const schengenChecklistEn: SchengenChecklistData = {
     },
     poland: {
       label: "Poland",
-      center: "VFS Global",
-      centerUrl: "https://visa.vfsglobal.com/tur/tr/pol/visa-type#turistik",
-      note: "Usually processed via VFS Global.",
+      center: "e-Konsulat + VFS",
+      centerUrl: "https://secure.e-konsulat.gov.pl/",
+      note: "Form online on e-Konsulat; print → sign → VFS appointment and submission.",
     },
     czechia: {
       label: "Czechia",
@@ -189,8 +195,8 @@ export const schengenChecklistEn: SchengenChecklistData = {
     hungary: {
       label: "Hungary",
       center: "AS Visa",
-      centerUrl: "https://www.as-visa.com/DynamicPage.aspx?ID=389",
-      note: "Short-stay Schengen applications are handled via AS Visa.",
+      centerUrl: "https://www.as-visa.com/VisaType.aspx?ID=22",
+      note: "Download the form from AS Visa; book at online-randevu.aspx.",
     },
     slovakia: {
       label: "Slovakia",
@@ -200,9 +206,9 @@ export const schengenChecklistEn: SchengenChecklistData = {
     },
     estonia: {
       label: "Estonia",
-      center: "VFS Global",
-      centerUrl: "https://visa.vfsglobal.com/tur/en/est/visa-type#tourist",
-      note: "Usually processed via VFS Global.",
+      center: "eelviisataotlus + VFS",
+      centerUrl: "https://eelviisataotlus.vm.ee/",
+      note: "Form online at eelviisataotlus.vm.ee; submit at VFS (13 centres in Turkey).",
     },
     latvia: {
       label: "Latvia",
@@ -212,11 +218,16 @@ export const schengenChecklistEn: SchengenChecklistData = {
     },
     lithuania: {
       label: "Lithuania",
-      center: "VFS Global",
-      centerUrl: "https://visa.vfsglobal.com/tur/en/ltu/visa-type/#tourism/otherprivatevisits",
-      note: "Usually processed via VFS Global.",
+      center: "MIGRIS + VFS",
+      centerUrl: "https://www.migracija.lt/home?lang=en",
+      note: "Form and appointment via migracija.lt; documents at VFS.",
     },
-    iceland: { label: "Iceland", center: "VFS Global", note: "Usually processed via VFS Global." },
+    iceland: {
+      label: "Iceland",
+      center: "ApplyVisa + VFS (DK)",
+      centerUrl: "https://applyvisa.um.dk/NVP.App/frontpage",
+      note: "From Turkey via Denmark representation: ApplyVisa then VFS Denmark.",
+    },
     malta: {
       label: "Malta",
       center: "VFS Global",
@@ -231,27 +242,27 @@ export const schengenChecklistEn: SchengenChecklistData = {
     },
     croatia: {
       label: "Croatia",
-      center: "VFS Global",
-      centerUrl: "https://visa.vfsglobal.com/tur/tr/hrv/visa-type/#turistik",
-      note: "Usually processed via VFS Global.",
+      center: "CroVisa + VFS Global",
+      centerUrl: "https://crovisa.mvep.hr/?lang=en",
+      note: "Complete CroVisa online first; print and submit at VFS with documents.",
     },
     slovenia: {
       label: "Slovenia",
       center: "AS Visa",
-      centerUrl: "https://www.as-visa.com/DynamicPage.aspx?ID=389",
-      note: "May be processed via AS Visa — confirm current steps.",
+      centerUrl: "https://www.as-visa.com/VisaType.aspx?ID=95",
+      note: "Checklist on AS Visa; shared PDF download at VisaType ID=389.",
     },
     portugal: {
       label: "Portugal",
       center: "AS Visa",
-      centerUrl: "https://www.as-visa.com/DynamicPage.aspx?ID=389",
-      note: "May be processed via AS Visa — check the latest list.",
+      centerUrl: "https://www.as-visa.com/VisaType.aspx?ID=68",
+      note: "Type C Portugal applications only at AS Visa Istanbul.",
     },
     northMacedonia: {
       label: "North Macedonia",
-      center: "AS Visa",
-      centerUrl: "https://www.as-visa.com/",
-      note: "May be processed via AS Visa.",
+      center: "Visa-free (≤90/180)",
+      centerUrl: "https://www.mfa.gov.tr/makedonya.tr.mfa",
+      note: "Short tourist/business trips visa-free; work/study/>90 days → embassy in person.",
     },
   },
 } as const;

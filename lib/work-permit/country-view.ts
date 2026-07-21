@@ -1,4 +1,4 @@
-import { uzunDonemTestPath } from "@/lib/assessment/navigation";
+import { uzunDonemTestPath, uzunDonemWorkPermitRoadmapPath } from "@/lib/assessment/navigation";
 import type { FeeCountryCatalog } from "@/lib/fees/countries";
 import type { HomeCopy } from "@/lib/locales/home";
 import { WORK_PERMIT_DETAILED_FEE_IDS } from "@/lib/work-permit/registry";
@@ -142,7 +142,7 @@ function buildPreviewView(
     suitabilityDisclaimer: detailed.suitabilityDisclaimer,
     suitabilityButton: detailed.suitabilityButton,
     testHref: slug ? uzunDonemTestPath(slug, "calisma-izni") : copy.hubHref,
-    secondaryHref: slug ? `/basvuru/uzun-donem/${slug}/calisma-izni` : copy.hubHref,
+    secondaryHref: slug ? uzunDonemWorkPermitRoadmapPath(slug) : copy.hubHref,
     secondaryButton: copy.roadmapButton,
     testComingSoon: true,
     flowSteps: detailed.flowSteps ?? copy.flowSteps,

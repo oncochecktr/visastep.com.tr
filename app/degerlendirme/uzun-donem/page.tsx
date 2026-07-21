@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { UzunDonemHubPage } from "@/app/components/assessment/UzunDonemHubPage";
+import { WorkPermitRoadmapNav } from "@/app/components/home/WorkPermitRoadmapNav";
 import { getSiteUrl } from "@/lib/site";
 import { pageTitle } from "@/lib/seo/page-title";
 import { siteBrand, siteOgImage } from "@/lib/seo";
@@ -30,5 +31,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function UzunDonemDegerlendirmePage() {
-  return <UzunDonemHubPage />;
+  return (
+    <>
+      <UzunDonemHubPage />
+      <WorkPermitRoadmapNav />
+    </>
+  );
 }

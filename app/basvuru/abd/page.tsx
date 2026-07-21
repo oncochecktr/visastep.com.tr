@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { FormWizardPageIntro } from "@/app/components/application/FormWizardPageIntro";
 import { StepFormWizard } from "@/app/components/application/StepFormWizard";
 import { getSiteUrl } from "@/lib/site";
 import { siteBrand, siteOgImage } from "@/lib/seo";
-
 import { pageTitle } from "@/lib/seo/page-title";
 
-const title = pageTitle("ABD (DS-160) başvuru formu");
+const heading = "ABD (DS-160) başvuru formu";
+const title = pageTitle(heading);
 const description =
   "ABD vize başvurusu için adım adım form. Anadil adı, pasaport ve DS-160 alanları.";
 
@@ -33,12 +34,17 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function AbdBasvuruPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="mx-auto max-w-2xl px-4 py-16 text-center text-slate-500">…</div>
-      }
-    >
-      <StepFormWizard formFlow="us" />
-    </Suspense>
+    <>
+      <FormWizardPageIntro title={heading} description={description} />
+      <Suspense
+        fallback={
+          <p className="mx-auto max-w-2xl px-4 py-8 text-center text-sm text-slate-500" aria-live="polite">
+            Form yükleniyor…
+          </p>
+        }
+      >
+        <StepFormWizard formFlow="us" hidePageHeading />
+      </Suspense>
+    </>
   );
 }

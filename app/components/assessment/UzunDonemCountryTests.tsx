@@ -1,6 +1,8 @@
+import Link from "next/link";
 import { AssessmentNavCard } from "@/app/components/assessment/AssessmentNavCard";
 import {
   uzunDonemTestPath,
+  uzunDonemWorkPermitRoadmapPath,
   type UzunDonemCountry,
 } from "@/lib/assessment/navigation";
 
@@ -23,6 +25,16 @@ export function UzunDonemCountryTests({ country }: { country: UzunDonemCountry }
         disabled={!country.workTestAvailable}
         disabledNote="Yakında"
       />
+      {country.workTestAvailable ? (
+        <p className="sm:col-span-2">
+          <Link
+            href={uzunDonemWorkPermitRoadmapPath(country.slug)}
+            className="text-sm font-medium text-sky-700 underline decoration-sky-300 underline-offset-2 dark:text-sky-400"
+          >
+            {country.name} başvuru yol haritası →
+          </Link>
+        </p>
+      ) : null}
     </div>
   );
 }

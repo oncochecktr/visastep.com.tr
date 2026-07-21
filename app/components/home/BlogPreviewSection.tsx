@@ -13,6 +13,7 @@ import type { HomeCopy, Locale } from "@/lib/locales/home";
 import { readLocale, subscribeLocale } from "@/lib/visastep-prefs";
 import {
   homeCardClass,
+  homeCardLiftClass,
   homeHeadingClass,
   homeSectionClass,
   homeSectionInnerClass,
@@ -49,7 +50,7 @@ export function BlogPreviewSection({ posts, copy }: { posts: BlogPost[]; copy: B
             const minutes = estimateReadingMinutes(post, locale);
             return (
               <li key={post.slug}>
-                <article className={`${homeCardClass} flex h-full flex-col`}>
+                <article className={`${homeCardClass} ${homeCardLiftClass} group flex h-full flex-col`}>
                   <h3 className="text-base font-semibold leading-snug text-navy-900 dark:text-slate-50">
                     <Link
                       href={getPostPath(post.slug)}

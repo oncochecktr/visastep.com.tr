@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { HomeDisplayFont } from "./components/home/HomeDisplayFont";
 import { HomePage } from "./components/home/HomePage";
+import { WorkPermitRoadmapNav } from "./components/home/WorkPermitRoadmapNav";
 import { SiteLayout } from "./components/site/SiteLayout";
 import { getPublishedPosts } from "@/lib/blog";
 import { getSiteUrl } from "@/lib/site";
@@ -49,6 +50,7 @@ export default async function Home() {
     <HomeDisplayFont>
       <SiteLayout>
         <HomePage latestPosts={latestPosts} feeRecords={fees.records} />
+        <WorkPermitRoadmapNav />
       </SiteLayout>
     </HomeDisplayFont>
   );

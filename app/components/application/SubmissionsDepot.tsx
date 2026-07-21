@@ -1,9 +1,9 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
-import { SiteLayout } from "@/app/components/site/SiteLayout";
+import { SiteChrome } from "@/app/components/site/SiteChrome";
 import {
   formButtonPrimaryClassName,
   formButtonSecondaryClassName,
@@ -105,7 +105,7 @@ export function SubmissionsDepot() {
   }, [active, s.deleteConfirm]);
 
   return (
-    <SiteLayout>
+    <SiteChrome>
       <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-8 sm:py-14">
         <header>
           <h1 className="text-2xl font-semibold tracking-tight text-navy-900 sm:text-[1.65rem] dark:text-slate-50">
@@ -222,6 +222,6 @@ export function SubmissionsDepot() {
           </Link>
         </div>
       </div>
-    </SiteLayout>
+    </SiteChrome>
   );
 }

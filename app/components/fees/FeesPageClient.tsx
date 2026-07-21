@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import type { ExchangeRates, FeeRecord, FeesResult } from "@/visa-intelligence";
-import { formatAmount, formatTry } from "@/visa-intelligence";
+import type { FeeRecord, FeesResult } from "@/visa-intelligence/models/fee-record";
+import type { ExchangeRates } from "@/visa-intelligence/exchange/tcmb";
+import { formatAmount, formatTry } from "@/visa-intelligence/exchange/tcmb";
 import { FeesCountryMobileSelect } from "@/app/components/fees/FeesCountryMobileSelect";
 import { FeesCountrySidebar } from "@/app/components/fees/FeesCountrySidebar";
 import { FeesCurrencyConverter } from "@/app/components/fees/FeesCurrencyConverter";

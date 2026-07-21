@@ -6,7 +6,15 @@ export const HOME_FAMILY_COUNTRY_PARAM = "ab";
 
 export const HOME_WP_STORAGE_KEY = "visastep-home-wp-country";
 export const HOME_FAMILY_STORAGE_KEY = "visastep-home-family-country";
+export const HOME_SCROLL_Y_KEY = "visastep-home-scroll-y";
+export const HOME_FORCE_TOP_KEY = "visastep-home-force-top";
 export const HOME_SECTION_NAV_EVENT = "visastep-home-section-nav";
+
+/** Ana sayfada bölüme kasıtlı atlama — logo ile temiz ana sayfa ayrımı */
+export const HOME_SECTION_HASHES = new Set<HomeScrollSection>([
+  "calisma-izni",
+  "aile-birlesimi",
+]);
 
 export type HomeScrollSection = "calisma-izni" | "aile-birlesimi";
 
@@ -114,6 +122,65 @@ export function syncHomeUrlParam(
   if (`${window.location.pathname}${window.location.search}${window.location.hash}` !== next) {
     window.history.replaceState(null, "", next);
   }
+}
+
+/** Logo / ana sayfa üst — bölüm hash ve sorgu parametrelerini temizler */
+export function clearHomeSectionUrl(): void {
+  if (typeof window === "undefined") return;
+  const url = new URL(window.location.href);
+  url.searchParams.delete(HOME_WP_COUNTRY_PARAM);
+  url.searchParams.delete(HOME_FAMILY_COUNTRY_PARAM);
+  url.hash = "";
+  const next = url.pathname || "/";
+  if (`${window.location.pathname}${window.location.search}${window.location.hash}` !== next) {
+    window.history.replaceState(null, "", next);
+  }
+}
+
+export function markHomeForceTop(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.setItem(HOME_FORCE_TOP_KEY, "1");
+  } catch {
+    /* ignore */
+  }
+}
+
+export function consumeHomeForceTop(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    const v = window.sessionStorage.getItem(HOME_FORCE_TOP_KEY);
+    if (v) window.sessionStorage.removeItem(HOME_FORCE_TOP_KEY);
+    return v === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function persistHomeScrollY(y: number): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.setItem(HOME_SCROLL_Y_KEY, String(Math.round(y)));
+  } catch {
+    /* ignore */
+  }
+}
+
+export function readHomeScrollY(): number | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.sessionStorage.getItem(HOME_SCROLL_Y_KEY);
+    if (!raw) return null;
+    const n = Number.parseInt(raw, 10);
+    return Number.isFinite(n) && n >= 0 ? n : null;
+  } catch {
+    return null;
+  }
+}
+
+export function shouldScrollToHomeSection(section: HomeScrollSection): boolean {
+  if (typeof window === "undefined") return false;
+  return window.location.hash === `#${section}`;
 }
 
 export function scrollToHomeSection(hash: HomeScrollSection): void {

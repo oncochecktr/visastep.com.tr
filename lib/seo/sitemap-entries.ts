@@ -47,6 +47,12 @@ export function buildPublicSitemapEntries(): MetadataRoute.Sitemap {
     entry("/dilekce-merkezi", { priority: 0.88, changeFrequency: "weekly", lastModified: now }),
     entry("/dilekce-merkezi/olustur", { priority: 0.9, changeFrequency: "weekly", lastModified: now }),
     entry("/araclar", { priority: 0.78, changeFrequency: "monthly", lastModified: now }),
+    entry("/araclar/schengen-formlar", {
+      priority: 0.8,
+      changeFrequency: "weekly",
+      lastModified: now,
+    }),
+    entry("/basvuru/schengen", { priority: 0.82, changeFrequency: "weekly", lastModified: now }),
     entry("/fuar-takvimi", { priority: 0.75, changeFrequency: "weekly", lastModified: now }),
     entry("/degerlendirme", { priority: 0.85, changeFrequency: "weekly", lastModified: now }),
     entry("/degerlendirme/schengen", { priority: 0.82, changeFrequency: "weekly", lastModified: now }),

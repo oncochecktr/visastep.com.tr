@@ -15,19 +15,33 @@ export const CZECHIA_WORK_ROUTES_TR: Record<CzechiaWorkRouteId, CzechiaWorkRoute
   employeeCard: {
     id: "employeeCard",
     title: "Employee Card (Ana Sistem)",
-    oneLiner: "Çekya’da en yaygın model: oturum + çalışma izni birleşik gelir, sponsorlu sistemdir.",
+    oneLiner:
+      "Çek resmi kaynaklarına göre ana rota: oturum + çalışma izni tek kartta; sponsorlu ve merkezi iş pozisyonu kaydı ile ilerler.",
     who: [
-      "Depo / warehouse",
-      "Üretim / fabrika",
-      "Lojistik",
-      "Teknik operatör",
-      "Orta seviye çalışan",
-      "Bazı IT işleri",
+      "AB dışı vatandaşlar",
+      "İş teklifi / işveren desteği olanlar",
+      "Merkezi iş pozisyonu kaydındaki uygun pozisyonlara başvuranlar",
+      "Depo, üretim, lojistik, teknik ve orta seviye roller (pozisyona göre)",
     ],
-    core: ["Pasaport", "İş sözleşmesi", "Konaklama kanıtı", "Fotoğraf", "Başvuru formu", "İşe göre eğitim/deneyim"],
-    whereApply: "Genelde Çekya Konsolosluğu / Büyükelçilik / resmi vize merkezi üzerinden.",
-    whyGood: ["Çekya’nın ana ve sistematik çalışma yolu", "Oturum + çalışma iznini tek kartta birleştirir"],
-    watchOut: ["Sponsor/ajans süreci kritik", "Konaklama kanıtı genelde zorunlu parçadır"],
+    core: [
+      "Pasaport",
+      "Biyometrik fotoğraf",
+      "İş sözleşmesi / işveren taahhüdü",
+      "Konaklama kanıtı",
+      "Seyahat sağlık sigortası (gerektiğinde)",
+      "Mesleki yeterlilik belgeleri (pozisyona göre)",
+    ],
+    whereApply:
+      "Türkiye’den: Çekya İstanbul Başkonsolosluğu veya resmi vize merkezi — güncel randevu bağlantısı mzv.gov.cz’de.",
+    whyGood: [
+      "Çekya’nın resmi ana çalışma/oturum yolu",
+      "Oturum + çalışma iznini tek kartta birleştirir",
+    ],
+    watchOut: [
+      "Randevu ve kota nedeniyle bekleme süresi değişir",
+      "İş değişikliği ve uzatma ayrı resmi adım gerektirir",
+      "Konaklama kanıtı çoğu başvuruda zorunludur",
+    ],
   },
   blueCard: {
     id: "blueCard",

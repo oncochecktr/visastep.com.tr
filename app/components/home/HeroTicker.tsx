@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useMemo, useSyncExternalStore } from "react";
-import type { FeeRecord } from "@/visa-intelligence";
-import { formatAmount, formatTry } from "@/visa-intelligence";
+import type { FeeRecord } from "@/visa-intelligence/models/fee-record";
+import { formatAmount, formatTry } from "@/visa-intelligence/exchange/tcmb";
 import { getFeeCountryCatalog } from "@/lib/fees/countries";
 import { buildFeeTickerQuotes } from "@/lib/fees/ticker-quotes";
 import type { HomeCopy, Locale } from "@/lib/locales/home";

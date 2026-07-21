@@ -22,6 +22,7 @@ import {
   schengenPurposesRu,
   schengenPurposesTr,
 } from "./schengen-purposes";
+import { getWhatsappLeadCopy, type WhatsAppLeadCopy } from "./whatsapp-lead";
 
 export type Locale = "tr" | "ru" | "en";
 
@@ -44,8 +45,15 @@ function mergeHomeChecklist<T extends (typeof homeTrBase)["checklist"]>(
   };
 }
 
+function withWhatsappLead<T extends Record<string, unknown>>(base: T, locale: Locale) {
+  return {
+    ...base,
+    whatsappLead: (base as { whatsappLead?: WhatsAppLeadCopy }).whatsappLead ?? getWhatsappLeadCopy(locale),
+  };
+}
+
 const homeTr = {
-  ...homeTrBase,
+  ...withWhatsappLead(homeTrBase, "tr"),
   applicationTypes: {
     ...homeTrBase.applicationTypes,
     schengen: {
@@ -73,7 +81,7 @@ const homeTr = {
 };
 
 const homeEn = {
-  ...homeEnBase,
+  ...withWhatsappLead(homeEnBase, "en"),
   applicationTypes: {
     ...homeEnBase.applicationTypes,
     schengen: {
@@ -101,7 +109,7 @@ const homeEn = {
 };
 
 const homeRu = {
-  ...homeRuBase,
+  ...withWhatsappLead(homeRuBase, "ru"),
   applicationTypes: {
     ...homeRuBase.applicationTypes,
     schengen: {

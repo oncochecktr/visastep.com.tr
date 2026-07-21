@@ -8,13 +8,15 @@ import type { Locale } from "@/lib/locales/home";
 import { contactEmail, contactPhoneDisplay, contactWhatsappE164 } from "@/lib/seo";
 import { readLocale, subscribeLocale } from "@/lib/visastep-prefs";
 import type { BlogPost } from "@/lib/blog";
-import type { FeeRecord } from "@/visa-intelligence";
+import type { FeeRecord } from "@/visa-intelligence/models/fee-record";
 import { ApplicationTypeCards } from "./ApplicationTypeCards";
+import { HomeScrollManager } from "./HomeScrollManager";
 import { HeroSection } from "./HeroSection";
 import { BlogPreviewSection } from "./BlogPreviewSection";
 import { CommonMistakes } from "./CommonMistakes";
 import { DilekcePromoStrip } from "./DilekcePromoStrip";
 import { TradeDiscoveryPreview } from "./TradeDiscoveryPreview";
+import { UsDs160PrioritySection } from "./UsDs160PrioritySection";
 import { FamilyReunificationSection } from "./FamilyReunificationSection";
 import { WorkPermitSection } from "./WorkPermitSection";
 import { DocumentChecklist } from "./DocumentChecklist";
@@ -89,10 +91,12 @@ export function HomePage({
 
   return (
     <>
+      <HomeScrollManager />
       <HomeOnboardingTour copy={t.onboarding} />
 
       <HeroSection copy={t.hero} />
       <HeroTicker copy={t.heroTicker} feeRecords={feeRecords} />
+      <UsDs160PrioritySection copy={t.landingDs160} />
       <TradeDiscoveryPreview copy={t.tradeDiscoveryPreview} />
       <FamilyReunificationSection copy={t.familyReunification} />
       <WorkPermitSection copy={t.workPermit} />

@@ -37,6 +37,14 @@
       "href": "/#kontrol-listesi"
     },
     {
+      "icon": "file",
+      "title": "Schengen resmi formlar",
+      "description": "27 ülke: online zorunlu mu, PDF mi? Resmi portal ve VFS linkleri — delilli kaynak listesi.",
+      "badge": "free",
+      "cta": "Ülke listesi",
+      "href": "/araclar/schengen-formlar"
+    },
+    {
       "icon": "wallet",
       "title": "Finansal yeterlilik",
       "description": "Seyahat için bakiyeniz yeterli mi — hızlı hesap.",

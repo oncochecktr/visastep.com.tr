@@ -10,6 +10,7 @@ import {
   readHomeFamilyCountry,
   resolveInitialWpCountryId,
   scrollToHomeSection,
+  shouldScrollToHomeSection,
   subscribeHomeSectionNav,
   syncHomeUrlParam,
 } from "@/lib/home-section-nav";
@@ -88,18 +89,11 @@ function FamilyReunificationSectionInner({ copy }: { copy: Copy }) {
   );
 
   useEffect(() => {
-    if (!validCodes.includes(activeCode)) return;
-    persistHomeFamilyCountry(activeCode);
-    syncHomeUrlParam(HOME_FAMILY_COUNTRY_PARAM, activeCode, "aile-birlesimi");
-  }, [activeCode, validCodes]);
-
-  useEffect(() => {
     if (typeof window === "undefined") return;
-    if (window.location.hash === "#aile-birlesimi" || urlCountry) {
-      const t = window.setTimeout(() => scrollToHomeSection("aile-birlesimi"), 80);
-      return () => window.clearTimeout(t);
-    }
-  }, [urlCountry]);
+    if (!shouldScrollToHomeSection("aile-birlesimi")) return;
+    const t = window.setTimeout(() => scrollToHomeSection("aile-birlesimi"), 80);
+    return () => window.clearTimeout(t);
+  }, []);
 
   const active = useMemo(
     () => copy.countries.find((c) => c.code === activeCode) ?? copy.countries[0],

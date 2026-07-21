@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -7,7 +7,7 @@ import {
   LongTermFormWizard,
   getLongTermPackForCategory,
 } from "@/app/components/application/LongTermFormWizard";
-import { SiteLayout } from "@/app/components/site/SiteLayout";
+import { SiteChrome } from "@/app/components/site/SiteChrome";
 import { getBelgiumLongTermCategory } from "@/lib/visa-data/long-term-forms/belgium/categories";
 
 export function BelgiumLongTermCategoryClient({ kategori }: { kategori: string }) {
@@ -18,7 +18,7 @@ export function BelgiumLongTermCategoryClient({ kategori }: { kategori: string }
 
   if (!category.form_available || !category.route_type) {
     return (
-      <SiteLayout>
+      <SiteChrome>
         <main className="mx-auto max-w-2xl px-4 py-10 sm:px-6 sm:py-14">
           <AssessmentComingSoon
             title={`${category.label_tr} — hazırlanıyor`}
@@ -27,7 +27,7 @@ export function BelgiumLongTermCategoryClient({ kategori }: { kategori: string }
             backLabel="← Belçika yol haritası"
           />
         </main>
-      </SiteLayout>
+      </SiteChrome>
     );
   }
 

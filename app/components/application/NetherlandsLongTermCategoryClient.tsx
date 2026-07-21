@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { notFound } from "next/navigation";
 import { AssessmentComingSoon } from "@/app/components/assessment/AssessmentComingSoon";
@@ -6,7 +6,7 @@ import {
   LongTermFormWizard,
   getLongTermPackForCategory,
 } from "@/app/components/application/LongTermFormWizard";
-import { SiteLayout } from "@/app/components/site/SiteLayout";
+import { SiteChrome } from "@/app/components/site/SiteChrome";
 import { getNetherlandsLongTermCategory } from "@/lib/visa-data/long-term-forms/netherlands/categories";
 import Link from "next/link";
 
@@ -21,7 +21,7 @@ export function NetherlandsLongTermCategoryClient({ kategori }: { kategori: stri
 
   if (!category.form_available || !category.route_type) {
     return (
-      <SiteLayout>
+      <SiteChrome>
         <main className="mx-auto max-w-2xl px-4 py-10 sm:px-6 sm:py-14">
           <nav className="mb-6 text-sm text-slate-500">
             <Link href={hubHref} className="hover:text-sky-700">
@@ -43,7 +43,7 @@ export function NetherlandsLongTermCategoryClient({ kategori }: { kategori: stri
             </Link>
           </p>
         </main>
-      </SiteLayout>
+      </SiteChrome>
     );
   }
 

@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { ExchangeRates } from "@/visa-intelligence";
-import { formatAmount, formatTry, fromTry, toTry } from "@/visa-intelligence";
+import type { ExchangeRates } from "@/visa-intelligence/exchange/tcmb";
+import { formatAmount, formatTry, fromTry, toTry } from "@/visa-intelligence/exchange/tcmb";
 import type { FeesPageCopy } from "@/lib/locales/fees";
 
 type FxCurrency = "TRY" | "USD" | "EUR" | "GBP";

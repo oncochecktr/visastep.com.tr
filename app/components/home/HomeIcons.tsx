@@ -121,3 +121,12 @@ export function IconCode({ className = base }: IconProps) {
     </svg>
   );
 }
+
+export function IconGlobe({ className = base }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c2.5 2.8 4 6 4 9s-1.5 6.2-4 9M12 3c-2.5 2.8-4 6-4 9s1.5 6.2 4 9" strokeLinecap="round" />
+    </svg>
+  );
+}
