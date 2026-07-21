@@ -53,7 +53,7 @@ function DetailRow({
   soonLabel: string;
 }) {
   return (
-    <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-900/40">
+    <div className="rounded-xl border border-violet-100 bg-violet-50/45 p-3 transition duration-300 hover:-translate-y-0.5 hover:border-violet-200 hover:bg-white hover:shadow-sm dark:border-slate-800 dark:bg-slate-900/40 dark:hover:border-violet-900/50">
       <div className="flex items-start justify-between gap-2">
         <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
           {label}
@@ -114,7 +114,7 @@ function WorkPermitSectionInner({ copy }: { copy: Copy }) {
   return (
     <section
       id="calisma-izni"
-      className={`${homeSectionClass} scroll-mt-24 border-t border-slate-100 bg-slate-50/80 dark:border-slate-800 dark:bg-slate-900/40`}
+      className={`${homeSectionClass} home-soft-motion scroll-mt-24 border-t border-violet-200/60 bg-[linear-gradient(180deg,#f8f7ff_0%,#ffffff_54%,#f5f3ff_100%)] dark:border-slate-800 dark:bg-[linear-gradient(180deg,#020617_0%,#100b1f_100%)]`}
       aria-labelledby="work-permit-title"
     >
       <div className={homeSectionInnerClass}>
@@ -130,7 +130,7 @@ function WorkPermitSectionInner({ copy }: { copy: Copy }) {
               <p className={homeSubheadingClass}>{copy.subtitle}</p>
             </header>
 
-            <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm shadow-slate-900/[0.03] dark:border-slate-800/90 dark:bg-slate-950/30 dark:shadow-none sm:p-5">
+            <div className="rounded-2xl border border-violet-200/65 bg-white/82 p-4 shadow-sm shadow-violet-950/[0.04] dark:border-violet-900/30 dark:bg-slate-950/30 dark:shadow-none sm:p-5">
               <div className="flex max-w-xl flex-col gap-3">
                 <label
                   htmlFor="work-permit-country"
@@ -175,7 +175,7 @@ function WorkPermitSectionInner({ copy }: { copy: Copy }) {
             </div>
 
             {active ? (
-              <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm shadow-slate-900/[0.03] dark:border-slate-800/90 dark:bg-slate-950/30 dark:shadow-none sm:p-5">
+              <div className="rounded-2xl border border-violet-200/65 bg-white/82 p-4 shadow-sm shadow-violet-950/[0.04] dark:border-violet-900/30 dark:bg-slate-950/30 dark:shadow-none sm:p-5">
                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                   {copy.countryDetailsTitle}
                 </p>
@@ -194,7 +194,7 @@ function WorkPermitSectionInner({ copy }: { copy: Copy }) {
             ) : null}
 
             {active ? (
-              <div className="rounded-2xl border border-slate-200/90 bg-white p-4 dark:border-slate-800/90 dark:bg-slate-950/10 sm:p-5">
+              <div className="rounded-2xl border border-violet-200/65 bg-white/82 p-4 shadow-sm shadow-violet-950/[0.04] dark:border-violet-900/30 dark:bg-slate-950/10 sm:p-5">
                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                   {copy.miniChecklistTitle}
                 </p>
@@ -220,7 +220,7 @@ function WorkPermitSectionInner({ copy }: { copy: Copy }) {
 
           <div className="flex w-full min-w-0 flex-col gap-5 sm:gap-6">
             {active ? (
-              <div className="rounded-2xl border border-slate-200/90 bg-white p-4 dark:border-slate-800/90 dark:bg-slate-950/10 sm:p-5">
+              <div className="rounded-2xl border border-violet-200/65 bg-white/82 p-4 shadow-sm shadow-violet-950/[0.04] dark:border-violet-900/30 dark:bg-slate-950/10 sm:p-5">
                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                   {copy.flowTitle}
                 </p>
@@ -256,7 +256,7 @@ function WorkPermitSectionInner({ copy }: { copy: Copy }) {
             ) : null}
 
             {active ? (
-              <div className="w-full rounded-2xl border border-violet-200/90 bg-violet-50/50 p-4 dark:border-violet-900/40 dark:bg-violet-950/20 sm:p-5">
+              <div className="w-full rounded-2xl border border-violet-200/90 bg-violet-50/70 p-4 shadow-sm shadow-violet-950/[0.04] dark:border-violet-900/40 dark:bg-violet-950/20 sm:p-5">
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="text-sm font-semibold text-navy-900 dark:text-slate-50">{copy.suitabilityTitle}</p>
                   <span className="inline-flex rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-900 dark:bg-amber-950/50 dark:text-amber-200">
@@ -303,7 +303,7 @@ function WorkPermitSectionFallback({ copy }: { copy: Copy }) {
   return (
     <section
       id="calisma-izni"
-      className={`${homeSectionClass} scroll-mt-24 border-t border-slate-100 bg-slate-50/80 dark:border-slate-800 dark:bg-slate-900/40`}
+      className={`${homeSectionClass} home-soft-motion scroll-mt-24 border-t border-violet-200/60 bg-[linear-gradient(180deg,#f8f7ff_0%,#ffffff_54%,#f5f3ff_100%)] dark:border-slate-800 dark:bg-[linear-gradient(180deg,#020617_0%,#100b1f_100%)]`}
       aria-labelledby="work-permit-title"
     >
       <div className={homeSectionInnerClass}>

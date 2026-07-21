@@ -9,7 +9,7 @@ export function CommonMistakes({ copy }: { copy: MistakesCopy }) {
     "introDisclosureTitle" in copy && copy.introDisclosureTitle ? copy.introDisclosureTitle : "Note";
 
   return (
-    <section id="hatalar" className={`${homeSectionClass} bg-white py-12 sm:py-14 dark:bg-slate-950`}>
+    <section id="hatalar" className={`${homeSectionClass} bg-[linear-gradient(180deg,#fffafa_0%,#ffffff_58%,#f8fafc_100%)] py-12 dark:bg-slate-950 sm:py-14`}>
       <div className={homeSectionInnerClass}>
         <h2 className={homeHeadingClass}>{copy.title}</h2>
         <p className={homeSubheadingClass}>{copy.subtitle}</p>

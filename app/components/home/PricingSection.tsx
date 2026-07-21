@@ -24,13 +24,13 @@ export function PricingSection({ copy }: { copy: PricingCopy }) {
   ];
 
   return (
-    <section id="fiyatlar" className={`${homeSectionClass} bg-white dark:bg-slate-950`}>
+    <section id="fiyatlar" className={`${homeSectionClass} bg-[linear-gradient(180deg,#f8fbff_0%,#ffffff_55%,#f6f8fb_100%)] dark:bg-slate-950`}>
       <div className={homeSectionInnerClass}>
         <h2 className={homeHeadingClass}>{copy.title}</h2>
         <p className={homeSubheadingClass}>{copy.note}</p>
 
         {"currentFeesCta" in copy && copy.currentFeesCta ? (
-          <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-sky-200/80 bg-sky-50/60 p-5 sm:flex-row sm:items-center sm:justify-between dark:border-sky-900/40 dark:bg-sky-950/20">
+          <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-sky-200/80 bg-sky-50/75 p-5 shadow-sm shadow-sky-950/[0.03] sm:flex-row sm:items-center sm:justify-between dark:border-sky-900/40 dark:bg-sky-950/20">
             <p className="text-sm text-slate-700 dark:text-slate-300">
               {"currentFeesNote" in copy && copy.currentFeesNote ? copy.currentFeesNote : copy.feeNote}
             </p>
@@ -63,7 +63,7 @@ export function PricingSection({ copy }: { copy: PricingCopy }) {
                   href={whatsappHref(`Merhaba, ${plan.name} hakkında bilgi almak istiyorum.`)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 inline-flex w-full items-center justify-center rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                  className="mt-4 inline-flex w-full items-center justify-center rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition duration-300 hover:-translate-y-0.5 hover:border-sky-300 hover:bg-sky-50/60 hover:shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                 >
                   {plan.cta} →
                 </a>

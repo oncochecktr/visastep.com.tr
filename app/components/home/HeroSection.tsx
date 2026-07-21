@@ -27,7 +27,7 @@ export function HeroSection({ copy }: HeroSectionProps) {
     "howItWorksHref" in copy && copy.howItWorksHref ? copy.howItWorksHref : "#surec";
 
   return (
-    <section className="relative w-full max-w-full overflow-x-clip border-b border-slate-100 bg-gradient-to-b from-slate-50 via-white to-white dark:border-slate-800 dark:from-slate-900 dark:via-slate-950 dark:to-slate-950">
+    <section className="home-soft-motion relative w-full max-w-full overflow-x-clip border-b border-sky-100 bg-[radial-gradient(circle_at_50%_0%,rgba(186,230,253,0.42),transparent_34%),linear-gradient(180deg,#f8fbff_0%,#ffffff_62%,#f6f9fd_100%)] dark:border-slate-800 dark:bg-[radial-gradient(circle_at_50%_0%,rgba(14,165,233,0.16),transparent_36%),linear-gradient(180deg,#0f172a_0%,#020617_72%,#020617_100%)]">
       <DividerBeam />
       <div className="mx-auto w-full max-w-xl px-4 py-12 text-center sm:px-6 sm:py-16 lg:py-20">
         <h1 className="text-[1.75rem] font-semibold leading-[1.2] tracking-tight text-balance text-navy-900 sm:text-4xl lg:text-[2.65rem] dark:text-slate-50">

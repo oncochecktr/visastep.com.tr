@@ -7,7 +7,7 @@ type Copy = HomeCopy["tradeDiscoveryPreview"];
 
 function PreviewCard({ fair }: { fair: (typeof HOME_PREVIEW_FAIRS)[number] }) {
   return (
-    <article className="trade-discovery-card shrink-0 snap-start rounded-lg border border-slate-200/90 bg-white px-3 py-2.5 shadow-sm shadow-slate-900/[0.03] transition duration-300 will-change-transform hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md dark:border-slate-700 dark:bg-slate-900/80 dark:hover:border-slate-600">
+    <article className="trade-discovery-card shrink-0 snap-start rounded-lg border border-emerald-200/80 bg-white px-3 py-2.5 shadow-sm shadow-emerald-950/[0.03] transition duration-300 will-change-transform hover:-translate-y-1 hover:border-emerald-300 hover:shadow-md dark:border-emerald-900/35 dark:bg-slate-900/80 dark:hover:border-emerald-800">
       <p className="truncate text-[0.7rem] font-bold uppercase tracking-wide text-navy-900 dark:text-slate-100">
         {fair.title}
       </p>
@@ -23,7 +23,7 @@ export function TradeDiscoveryPreview({ copy }: { copy: Copy }) {
 
   return (
     <section
-      className="trade-discovery-section border-b border-slate-200/80 bg-white dark:border-slate-800 dark:bg-slate-950"
+      className="trade-discovery-section home-soft-motion border-b border-emerald-200/70 bg-[linear-gradient(180deg,#ffffff_0%,#f4fbf8_100%)] dark:border-slate-800 dark:bg-[linear-gradient(180deg,#020617_0%,#07130f_100%)]"
       aria-labelledby="trade-discovery-title"
     >
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
@@ -59,7 +59,7 @@ export function TradeDiscoveryPreview({ copy }: { copy: Copy }) {
             </ul>
 
             <div
-              className="trade-discovery-strip relative overflow-hidden rounded-xl border border-slate-200/90 bg-slate-50/80 py-3 dark:border-slate-700 dark:bg-slate-900/50"
+              className="trade-discovery-strip relative overflow-hidden rounded-xl border border-emerald-200/80 bg-emerald-50/70 py-3 shadow-sm shadow-emerald-950/[0.03] dark:border-emerald-900/35 dark:bg-emerald-950/15"
               aria-hidden
             >
               <div className="trade-discovery-viewport overflow-hidden">

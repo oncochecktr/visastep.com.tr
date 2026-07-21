@@ -41,8 +41,8 @@ function CountryCard({
       className={[
         "text-left rounded-2xl border px-4 py-3 transition sm:p-5",
         active
-          ? "border-sky-400 bg-sky-50/60 shadow-sm dark:border-sky-500/60 dark:bg-sky-950/20"
-          : "border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-950/20 dark:hover:border-slate-700",
+          ? "border-amber-400 bg-amber-50/75 shadow-sm shadow-amber-950/[0.04] dark:border-amber-500/60 dark:bg-amber-950/20"
+          : "border-amber-200/70 bg-white/80 hover:-translate-y-0.5 hover:border-amber-300 hover:bg-amber-50/45 hover:shadow-sm dark:border-slate-800 dark:bg-slate-950/20 dark:hover:border-amber-800",
       ].join(" ")}
       aria-pressed={active}
     >
@@ -105,7 +105,7 @@ function FamilyReunificationSectionInner({ copy }: { copy: Copy }) {
   return (
     <section
       id="aile-birlesimi"
-      className={`${homeSectionClass} scroll-mt-24 bg-white dark:bg-slate-950`}
+      className={`${homeSectionClass} home-soft-motion scroll-mt-24 bg-[linear-gradient(180deg,#fffdf7_0%,#ffffff_54%,#fff8eb_100%)] dark:bg-[linear-gradient(180deg,#020617_0%,#120f08_100%)]`}
       aria-labelledby="family-reunification-title"
     >
       <div className={homeSectionInnerClass}>
@@ -143,7 +143,7 @@ function FamilyReunificationSectionInner({ copy }: { copy: Copy }) {
             </div>
 
             {active ? (
-              <div className="rounded-2xl border border-slate-200/90 bg-slate-50/60 p-4 dark:border-slate-800/90 dark:bg-slate-900/30">
+              <div className="rounded-2xl border border-amber-200/70 bg-white/75 p-4 shadow-sm shadow-amber-950/[0.03] dark:border-amber-900/25 dark:bg-slate-900/30">
                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                   {copy.countryDetailsTitle}
                 </p>
@@ -158,7 +158,7 @@ function FamilyReunificationSectionInner({ copy }: { copy: Copy }) {
               </div>
             ) : null}
 
-            <div className="rounded-2xl border border-slate-200/90 bg-white p-4 dark:border-slate-800/90 dark:bg-slate-950/10">
+            <div className="rounded-2xl border border-amber-200/70 bg-white/80 p-4 shadow-sm shadow-amber-950/[0.03] dark:border-amber-900/25 dark:bg-slate-950/10">
               <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                 {copy.miniChecklistTitle}
               </p>
@@ -179,7 +179,7 @@ function FamilyReunificationSectionInner({ copy }: { copy: Copy }) {
           </div>
 
           <div className="flex w-full min-w-0 flex-col gap-6">
-            <div className="rounded-2xl border border-slate-200/90 bg-white p-4 dark:border-slate-800/90 dark:bg-slate-950/10">
+            <div className="rounded-2xl border border-amber-200/70 bg-white/80 p-4 shadow-sm shadow-amber-950/[0.03] dark:border-amber-900/25 dark:bg-slate-950/10">
               <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                 {copy.flowTitle}
               </p>
@@ -216,7 +216,7 @@ function FamilyReunificationSectionInner({ copy }: { copy: Copy }) {
             </div>
 
             {active ? (
-              <div className="w-full rounded-2xl border border-emerald-200/90 bg-emerald-50/50 p-4 dark:border-emerald-900/40">
+              <div className="w-full rounded-2xl border border-emerald-200/90 bg-emerald-50/65 p-4 shadow-sm shadow-emerald-950/[0.03] dark:border-emerald-900/40">
                 <p className="text-sm font-semibold text-navy-900 dark:text-slate-50">{copy.suitabilityTitle}</p>
                 <p className="mt-1 text-sm text-slate-700 dark:text-slate-200">{active.suitabilityBody}</p>
                 {active.suitabilityDisclaimer ? (
@@ -261,4 +261,3 @@ export function FamilyReunificationSection({ copy }: { copy: Copy }) {
     </Suspense>
   );
 }
-

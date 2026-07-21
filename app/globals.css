@@ -79,6 +79,27 @@ button {
   font-family: inherit;
 }
 
+@keyframes home-soft-gradient {
+  0%,
+  100% {
+    background-position: 50% 0%;
+  }
+  50% {
+    background-position: 50% 100%;
+  }
+}
+
+.home-soft-motion {
+  background-size: 100% 140%;
+  animation: home-soft-gradient 16s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-soft-motion {
+    animation: none;
+  }
+}
+
 /* Application guided form — soften section labels */
 .application-guided-form .form-section-label {
   font-size: 0.875rem;

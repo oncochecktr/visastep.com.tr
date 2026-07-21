@@ -8,7 +8,7 @@ type Step = ProcessFlowCopy["steps"][number];
 
 function ProcessStepCard({ step, index }: { step: Step; index: number }) {
   return (
-    <div className="flex w-full min-w-0 flex-col rounded-xl border border-slate-200/90 bg-white p-3 shadow-sm shadow-slate-900/[0.03] transition duration-200 hover:border-slate-300/90 hover:shadow-md dark:border-slate-700/80 dark:bg-slate-900/60 dark:hover:border-slate-600 sm:p-4 md:flex-1">
+    <div className="flex w-full min-w-0 flex-col rounded-xl border border-sky-200/70 bg-white p-3 shadow-sm shadow-slate-900/[0.03] transition duration-300 hover:-translate-y-1 hover:border-sky-300/90 hover:shadow-md dark:border-slate-700/80 dark:bg-slate-900/60 dark:hover:border-sky-700 sm:p-4 md:flex-1">
       <span
         className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy-900 text-[0.65rem] font-bold text-white dark:bg-sky-600"
         aria-hidden
@@ -33,7 +33,7 @@ export function ProcessFlow({ copy }: { copy: ProcessFlowCopy }) {
   const cta = "cta" in copy ? copy.cta : null;
 
   return (
-    <section id="surec" className={`${homeSectionClass} bg-white py-12 sm:py-14 dark:bg-slate-950`}>
+    <section id="surec" className={`${homeSectionClass} bg-[linear-gradient(180deg,#ffffff_0%,#f5f9ff_100%)] py-12 dark:bg-slate-950 sm:py-14`}>
       <div className={homeSectionInnerClass}>
         <h2 className={homeHeadingClass}>{copy.title}</h2>
         <p className={homeSubheadingClass}>{copy.subtitle}</p>
