@@ -24,6 +24,7 @@ import { FaqSection } from "./FaqSection";
 import { HeroTicker } from "./HeroTicker";
 import { HeroTrustStrip } from "./HeroTrustStrip";
 import { OperationalHelpers } from "./OperationalHelpers";
+import { OtherVisaSupportsIntro } from "./OtherVisaSupportsIntro";
 import { PreEvaluationCta } from "./PreEvaluationCta";
 import { PricingSection } from "./PricingSection";
 import { ProcessFlow } from "./ProcessFlow";
@@ -97,6 +98,7 @@ export function HomePage({
       <HeroSection copy={t.hero} />
       <HeroTicker copy={t.heroTicker} feeRecords={feeRecords} />
       <UsDs160PrioritySection copy={t.landingDs160} />
+      <OtherVisaSupportsIntro />
       <TradeDiscoveryPreview copy={t.tradeDiscoveryPreview} />
       <FamilyReunificationSection copy={t.familyReunification} />
       <WorkPermitSection copy={t.workPermit} />

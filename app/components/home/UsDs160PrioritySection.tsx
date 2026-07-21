@@ -9,6 +9,12 @@ type Copy = HomeCopy["landingDs160"];
 
 export function UsDs160PrioritySection({ copy }: { copy: Copy }) {
   const waHref = whatsappHref(copy.message);
+  const supportPoints = [
+    "2021'den beri operasyon deneyimi",
+    "DS-160 kontrol listesi",
+    "Randevu öncesi belge kontrolü",
+    "Sonuç garantisi verilmez",
+  ];
 
   return (
     <section
@@ -34,6 +40,9 @@ export function UsDs160PrioritySection({ copy }: { copy: Copy }) {
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
               DS-160 formunu adım adım hazırlayın; randevu, belge ve mülakat öncesi bilgilerinizi aynı çizgide tutun.
             </p>
+            <p className="mt-3 max-w-2xl rounded-lg border border-slate-200/80 bg-white/65 px-3 py-2 text-xs leading-relaxed text-slate-500 dark:border-slate-800 dark:bg-slate-950/35 dark:text-slate-400">
+              VisaStep resmi kurum değildir; DS-160 hazırlık ve kontrol desteği sunar. Başvuru kararı ilgili konsolosluğa aittir.
+            </p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <a href={waHref} target="_blank" rel="noopener noreferrer" className={homeBtnPrimaryClass}>
                 {copy.cta} →
@@ -42,13 +51,23 @@ export function UsDs160PrioritySection({ copy }: { copy: Copy }) {
                 DS-160 sayfası →
               </Link>
             </div>
+            <div className="mt-6 grid gap-2 sm:grid-cols-2">
+              {supportPoints.map((item) => (
+                <div
+                  key={item}
+                  className="rounded-lg border border-white/85 bg-white/70 px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm shadow-sky-900/[0.03] dark:border-slate-800 dark:bg-slate-950/30 dark:text-slate-300"
+                >
+                  {item}
+                </div>
+              ))}
+            </div>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
             {[
               "DS-160 form alanları",
-              "Randevu öncesi kontrol",
-              "Mülakat tutarlılığı",
+              "Randevu öncesi hata kontrolü",
+              "Mülakat bilgisi tutarlılığı",
             ].map((item) => (
               <div
                 key={item}
