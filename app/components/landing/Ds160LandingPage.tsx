@@ -12,6 +12,43 @@ import { homeCopy, type Locale } from "@/lib/locales/home";
 import { readLocale, subscribeLocale } from "@/lib/visastep-prefs";
 import { whatsappHref } from "@/lib/whatsapp";
 
+const searchTopics = [
+  {
+    title: "DS-160 formu doldurma",
+    body: "DS-160 nasıl doldurulur, application ID nerede bulunur, confirmation page ve barcode neden önemlidir gibi temel adımları başvuru akışında sadeleştiriyoruz.",
+  },
+  {
+    title: "ABD vize randevu hazırlığı",
+    body: "ABD vize randevu alma, Ankara veya İstanbul randevu hazırlığı, randevu tarihi değiştirme ve sistem bilgilerini form verileriyle uyumlu tutmaya odaklanıyoruz.",
+  },
+  {
+    title: "Hata ve güncelleme kontrolü",
+    body: "DS-160 hatası, DS-160 numarası yanlış girilmesi, retrieve application, fotoğraf boyutu ve formu yeniden doldurma gibi riskli noktaları kontrol listesine alıyoruz.",
+  },
+  {
+    title: "Vize türüne göre tutarlılık",
+    body: "B1/B2 turist vizesi, öğrenci vizesi ve iş vizesi ABD randevu süreçlerinde DS-160 cevaplarının belge ve mülakat bilgileriyle aynı çizgide kalmasına yardım ediyoruz.",
+  },
+];
+
+const ds160Faq = [
+  {
+    question: "DS-160 formu doldurduktan sonra randevu alınır mı?",
+    answer:
+      "Genellikle DS-160 confirmation number ve onay sayfası randevu sürecinde kullanılır. Bu yüzden formdaki pasaport, seyahat amacı ve iletişim bilgileri randevu hesabıyla tutarlı olmalıdır.",
+  },
+  {
+    question: "DS-160 numarası yanlışsa ne olur?",
+    answer:
+      "Randevu hesabındaki DS-160 numarası ile gerçek confirmation page bilgisi uyuşmuyorsa sorun yaşanabilir. Duruma göre randevu hesabı, yeni DS-160 veya güncelleme adımı birlikte kontrol edilmelidir.",
+  },
+  {
+    question: "VisaStep resmi ABD vize sitesi mi?",
+    answer:
+      "Hayır. VisaStep resmi kurum değildir; DS-160 hazırlık, kontrol ve randevu öncesi düzen desteği sunar. Başvuru kararı ilgili konsolosluk görevlisine aittir.",
+  },
+];
+
 export function Ds160LandingPage({ guidePosts = [] }: { guidePosts?: BlogPost[] }) {
   const locale = useSyncExternalStore(subscribeLocale, readLocale, () => "tr" as Locale);
   const t = useMemo(() => homeCopy[locale], [locale]);
@@ -54,6 +91,44 @@ export function Ds160LandingPage({ guidePosts = [] }: { guidePosts?: BlogPost[] 
       </section>
 
       <ProcessFlow copy={t.processFlow} />
+      <section className="border-y border-sky-100 bg-[linear-gradient(135deg,#ffffff_0%,#f4f9ff_54%,#fff7f7_100%)] py-14 dark:border-slate-800 dark:bg-[linear-gradient(135deg,#020617_0%,#07111f_58%,#160b10_100%)]">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-widest text-sky-700 dark:text-sky-300">
+              Türkiye odaklı DS-160 rehberi
+            </p>
+            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-navy-900 dark:text-slate-50">
+              ABD vize randevu ve DS-160 aramalarında en kritik konular
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+              Google'da en çok aranan konuları tek sayfada anlaşılır hale getiriyoruz: CEAC DS-160, confirmation
+              number, ustraveldocs / usvisa-info randevu bilgileri, onay sayfası ve mülakat öncesi tutarlılık.
+            </p>
+          </div>
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
+            {searchTopics.map((topic) => (
+              <article
+                key={topic.title}
+                className="rounded-lg border border-sky-200/80 bg-white/78 p-5 shadow-sm shadow-sky-950/[0.04] transition duration-300 hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-950/35"
+              >
+                <h3 className="text-base font-semibold text-navy-900 dark:text-slate-50">{topic.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{topic.body}</p>
+              </article>
+            ))}
+          </div>
+          <div className="mt-8 rounded-lg border border-slate-200 bg-white/75 p-5 dark:border-slate-800 dark:bg-slate-950/35">
+            <h2 className="text-lg font-semibold text-navy-900 dark:text-slate-50">DS-160 sık sorulan sorular</h2>
+            <div className="mt-4 divide-y divide-slate-200 dark:divide-slate-800">
+              {ds160Faq.map((item) => (
+                <div key={item.question} className="py-4 first:pt-0 last:pb-0">
+                  <h3 className="text-sm font-semibold text-navy-900 dark:text-slate-100">{item.question}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{item.answer}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
       <DocumentChecklist copy={t.checklist} />
       <CommonMistakes copy={t.commonMistakes} />
       <Ds160BlogLinks posts={guidePosts} />

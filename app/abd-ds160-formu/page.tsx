@@ -6,9 +6,26 @@ import { siteBrand, siteOgImage } from "@/lib/seo";
 
 import { pageTitle } from "@/lib/seo/page-title";
 
-const title = pageTitle("ABD DS-160 formu");
+const title = pageTitle("ABD DS-160 formu ve vize randevu desteği");
 const description =
-  "DS-160 formunu birlikte dolduruyoruz. Belge listesi, sık hatalar ve WhatsApp ile hemen başlayın.";
+  "DS-160 formu doldurma, ABD vize randevu hazırlığı, CEAC confirmation page ve mülakat öncesi kontrol desteği.";
+const keywords = [
+  "ds-160 nasıl doldurulur",
+  "ds 160 formu doldurma",
+  "abd vize randevu",
+  "amerika vizesi ds-160",
+  "ds 160 onay sayfası",
+  "ceac ds-160",
+  "ustraveldocs randevu",
+  "usvisa-info randevu",
+  "abd vize randevu nasıl alınır",
+  "ds-160 confirmation page",
+  "ds160 retrieve application",
+  "ds-160 formu güncelleme",
+  "b1 b2 ds-160",
+  "turist vizesi ds160",
+  "abd vize başvurusu adımları",
+];
 
 export async function generateMetadata(): Promise<Metadata> {
   const base = getSiteUrl();
@@ -17,6 +34,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title,
     description,
+    keywords,
     alternates: { canonical: url },
     openGraph: {
       type: "website",
