@@ -24,13 +24,16 @@ export function PricingSection({ copy }: { copy: PricingCopy }) {
   ];
 
   return (
-    <section id="fiyatlar" className={`${homeSectionClass} bg-[linear-gradient(180deg,#f8fbff_0%,#ffffff_55%,#f6f8fb_100%)] dark:bg-slate-950`}>
+    <section
+      id="fiyatlar"
+      className={`${homeSectionClass} bg-[linear-gradient(180deg,#f8fbff_0%,#ffffff_55%,#f6f8fb_100%)] dark:bg-[linear-gradient(180deg,#020617_0%,#07111f_54%,#020617_100%)]`}
+    >
       <div className={homeSectionInnerClass}>
         <h2 className={homeHeadingClass}>{copy.title}</h2>
         <p className={homeSubheadingClass}>{copy.note}</p>
 
         {"currentFeesCta" in copy && copy.currentFeesCta ? (
-          <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-sky-200/80 bg-sky-50/75 p-5 shadow-sm shadow-sky-950/[0.03] sm:flex-row sm:items-center sm:justify-between dark:border-sky-900/40 dark:bg-sky-950/20">
+          <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-sky-200/80 bg-sky-50/75 p-5 shadow-sm shadow-sky-950/[0.03] sm:flex-row sm:items-center sm:justify-between dark:border-sky-800/50 dark:bg-sky-950/25 dark:shadow-none">
             <p className="text-sm text-slate-700 dark:text-slate-300">
               {"currentFeesNote" in copy && copy.currentFeesNote ? copy.currentFeesNote : copy.feeNote}
             </p>

@@ -136,7 +136,10 @@ export function ApplicationTypeCards({ copy }: Props) {
   const purposeHint = "purposeHint" in copy && copy.purposeHint ? copy.purposeHint : "Listeden seçin";
 
   return (
-    <section id="basvurular" className={`${homeSectionClass} bg-[linear-gradient(180deg,#f7fbff_0%,#ffffff_56%,#f8fafc_100%)] dark:bg-slate-950`}>
+    <section
+      id="basvurular"
+      className={`${homeSectionClass} bg-[linear-gradient(180deg,#f7fbff_0%,#ffffff_56%,#f8fafc_100%)] dark:bg-[linear-gradient(180deg,#020617_0%,#07111f_54%,#020617_100%)]`}
+    >
       <div className={homeSectionInnerClass}>
         <h2 className={homeHeadingClass}>{copy.title}</h2>
         <p className={homeSubheadingClass}>{copy.subtitle}</p>

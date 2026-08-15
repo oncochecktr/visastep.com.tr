@@ -33,7 +33,10 @@ export function ProcessFlow({ copy }: { copy: ProcessFlowCopy }) {
   const cta = "cta" in copy ? copy.cta : null;
 
   return (
-    <section id="surec" className={`${homeSectionClass} bg-[linear-gradient(180deg,#ffffff_0%,#f5f9ff_100%)] py-12 dark:bg-slate-950 sm:py-14`}>
+    <section
+      id="surec"
+      className={`${homeSectionClass} bg-[linear-gradient(180deg,#ffffff_0%,#f5f9ff_100%)] py-12 dark:bg-[linear-gradient(180deg,#020617_0%,#07111f_58%,#020617_100%)] sm:py-14`}
+    >
       <div className={homeSectionInnerClass}>
         <h2 className={homeHeadingClass}>{copy.title}</h2>
         <p className={homeSubheadingClass}>{copy.subtitle}</p>

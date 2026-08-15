@@ -95,10 +95,10 @@ export function HomePage({
       <HomeScrollManager />
       <HomeOnboardingTour copy={t.onboarding} />
 
-      <HeroSection copy={t.hero} />
+      <UsDs160PrioritySection copy={t.landingDs160} locale={locale} />
       <HeroTicker copy={t.heroTicker} feeRecords={feeRecords} />
-      <UsDs160PrioritySection copy={t.landingDs160} />
       <OtherVisaSupportsIntro />
+      <HeroSection copy={t.hero} />
       <TradeDiscoveryPreview copy={t.tradeDiscoveryPreview} />
       <FamilyReunificationSection copy={t.familyReunification} />
       <WorkPermitSection copy={t.workPermit} />
