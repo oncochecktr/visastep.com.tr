@@ -16,7 +16,8 @@
     "build:fairs:de": "node scripts/build-fair-bundles.mjs --de-only",
     "sync:blocking-prefs": "node scripts/sync-blocking-prefs.mjs",
     "check:sitemap": "node scripts/check-sitemap-urls.mjs",
-    "dashboard:check": "npm run build && npm run check:sitemap"
+    "check:seo": "node scripts/check-sitemap-urls.mjs",
+    "dashboard:check": "npm run build && npm run check:seo"
   },
   "dependencies": {
     "next": "16.2.6",

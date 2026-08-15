@@ -52,7 +52,6 @@ export function buildPublicSitemapEntries(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       lastModified: now,
     }),
-    entry("/basvuru/schengen", { priority: 0.82, changeFrequency: "weekly", lastModified: now }),
     entry("/fuar-takvimi", { priority: 0.75, changeFrequency: "weekly", lastModified: now }),
     entry("/degerlendirme", { priority: 0.85, changeFrequency: "weekly", lastModified: now }),
     entry("/degerlendirme/schengen", { priority: 0.82, changeFrequency: "weekly", lastModified: now }),
