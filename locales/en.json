@@ -1301,7 +1301,89 @@
     "cta": "Get DS-160 help",
     "startForm": "Start the form",
     "message": "Hi, I'd like support with US DS-160. Visa type: B1/B2 / F1 / J1 / other. Appointment booked: Yes/No.",
-    "backHome": "Home"
+    "backHome": "Home",
+    "page": {
+      "badge": "US DS-160 support center",
+      "heroTitle": "US DS-160 form, appointment and interview preparation",
+      "heroLead": "We do more than fill in the form; we keep your appointment account, document flow and interview story aligned.",
+      "highlights": [
+        "DS-160 field review",
+        "Confirmation page and appointment match",
+        "B1/B2, F1, J1 guidance",
+        "No outcome guarantee"
+      ],
+      "form": {
+        "eyebrow": "Quick DS-160 review request",
+        "subtitle": "Tell us your situation; your WhatsApp message opens ready to send.",
+        "nameLabel": "Full name",
+        "phoneLabel": "Phone",
+        "visaTypeLabel": "Visa type",
+        "visaTypeOptions": ["B1/B2 tourist or business", "F1 student", "J1 exchange", "C1/D crew", "Not sure"],
+        "stageLabel": "What stage are you at now?",
+        "stagePlaceholder": "E.g. form not started / appointment booked / interview soon",
+        "submit": "Start on WhatsApp"
+      },
+      "legalNote": "VisaStep is not an official authority; we provide preparation and review support.",
+      "serviceCards": [
+        {
+          "title": "DS-160 form preparation",
+          "body": "Personal details, travel purpose, work/education history and security questions are prepared with one consistent logic."
+        },
+        {
+          "title": "Pre-appointment review",
+          "body": "The CEAC confirmation page, appointment account and document notes are checked together."
+        },
+        {
+          "title": "Document and interview alignment",
+          "body": "Form answers, travel plans and interview explanations are organized so they do not conflict."
+        }
+      ],
+      "useCasesTitle": "When is this page useful?",
+      "useCases": [
+        "B1/B2 tourist or business application",
+        "F1 student and SEVIS details",
+        "J1 exchange program",
+        "DS-160 review after booking an appointment",
+        "Wrong DS-160 number / new confirmation",
+        "Final consistency check before the interview"
+      ],
+      "searchEyebrow": "Turkey-focused DS-160 guide",
+      "searchTitle": "Key topics in US visa appointment and DS-160 searches",
+      "searchBody": "We make the most searched topics easier to understand in one place: CEAC DS-160, confirmation number, ustraveldocs / usvisa-info appointment details, confirmation page and pre-interview consistency.",
+      "searchTopics": [
+        {
+          "title": "Filling in the DS-160 form",
+          "body": "We simplify core steps such as how to complete DS-160, where to find the application ID, and why the confirmation page and barcode matter."
+        },
+        {
+          "title": "US visa appointment preparation",
+          "body": "We focus on US visa appointment booking, Ankara or Istanbul appointment preparation, rescheduling and keeping system details consistent with the form."
+        },
+        {
+          "title": "Error and update review",
+          "body": "We put risky points such as DS-160 errors, wrong DS-160 numbers, retrieve application, photo size and refilling the form into a checklist."
+        },
+        {
+          "title": "Consistency by visa type",
+          "body": "For B1/B2 tourist, student and work visa appointment flows, we help keep DS-160 answers aligned with documents and interview details."
+        }
+      ],
+      "faqTitle": "DS-160 frequently asked questions",
+      "faq": [
+        {
+          "question": "Can I book an appointment after completing DS-160?",
+          "answer": "In general, the DS-160 confirmation number and confirmation page are used in the appointment process. Passport, travel purpose and contact details should therefore match the appointment account."
+        },
+        {
+          "question": "What happens if the DS-160 number is wrong?",
+          "answer": "If the DS-160 number in the appointment account does not match the real confirmation page, problems may occur. Depending on the case, the appointment account, a new DS-160 or an update step should be reviewed together."
+        },
+        {
+          "question": "Is VisaStep an official US visa website?",
+          "answer": "No. VisaStep is not an official authority; it provides DS-160 preparation, review and pre-appointment organization support. The decision belongs to the relevant consular officer."
+        }
+      ]
+    }
   },
   "howItWorks": {
     "title": "How it works",

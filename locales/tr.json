@@ -1438,7 +1438,89 @@
     "cta": "DS-160 yardımı al",
     "startForm": "Formu doldurmaya başla",
     "message": "Merhaba, ABD DS-160 desteği almak istiyorum. Vize türüm: B1/B2 / F1 / J1 / diğer. Randevu aldım mı: Evet/Hayır.",
-    "backHome": "Ana sayfa"
+    "backHome": "Ana sayfa",
+    "page": {
+      "badge": "ABD DS-160 destek merkezi",
+      "heroTitle": "ABD DS-160 formu, randevu ve mülakat öncesi hazırlık",
+      "heroLead": "Formu sadece doldurmak değil; randevu hesabı, belge akışı ve mülakat anlatımıyla aynı çizgide tutmak için çalışıyoruz.",
+      "highlights": [
+        "DS-160 alan kontrolü",
+        "Confirmation page ve randevu uyumu",
+        "B1/B2, F1, J1 yönlendirme",
+        "Sonuç garantisi verilmez"
+      ],
+      "form": {
+        "eyebrow": "Hızlı DS-160 kontrol talebi",
+        "subtitle": "Durumunuzu yazın; WhatsApp mesajı hazır açılsın.",
+        "nameLabel": "Ad Soyad",
+        "phoneLabel": "Telefon",
+        "visaTypeLabel": "Vize türü",
+        "visaTypeOptions": ["B1/B2 turist veya ticari", "F1 öğrenci", "J1 değişim", "C1/D mürettebat", "Emin değilim"],
+        "stageLabel": "Şu an hangi aşamadasınız?",
+        "stagePlaceholder": "Örn. formu doldurmadım / randevum var / mülakat yaklaştı",
+        "submit": "WhatsApp'ta başlat"
+      },
+      "legalNote": "VisaStep resmi kurum değildir; hazırlık ve kontrol desteği sunar.",
+      "serviceCards": [
+        {
+          "title": "DS-160 form hazırlığı",
+          "body": "Kişisel bilgiler, seyahat amacı, iş/eğitim geçmişi ve güvenlik soruları aynı mantıkla hazırlanır."
+        },
+        {
+          "title": "Randevu öncesi kontrol",
+          "body": "CEAC onay sayfası, randevu hesabı ve belge notları birlikte kontrol edilir."
+        },
+        {
+          "title": "Belge ve mülakat uyumu",
+          "body": "Formdaki cevaplar, seyahat planı ve mülakatta anlatılacak bilgiler çelişmeyecek şekilde toparlanır."
+        }
+      ],
+      "useCasesTitle": "Bu sayfa hangi durumlar için?",
+      "useCases": [
+        "B1/B2 turist veya ticari başvuru",
+        "F1 öğrenci ve SEVIS bilgileri",
+        "J1 değişim programı",
+        "Randevu aldıktan sonra DS-160 kontrolü",
+        "Yanlış DS-160 numarası / yeni confirmation",
+        "Mülakat öncesi son tutarlılık kontrolü"
+      ],
+      "searchEyebrow": "Türkiye odaklı DS-160 rehberi",
+      "searchTitle": "ABD vize randevu ve DS-160 aramalarında en kritik konular",
+      "searchBody": "Google'da en çok aranan konuları tek sayfada anlaşılır hale getiriyoruz: CEAC DS-160, confirmation number, ustraveldocs / usvisa-info randevu bilgileri, onay sayfası ve mülakat öncesi tutarlılık.",
+      "searchTopics": [
+        {
+          "title": "DS-160 formu doldurma",
+          "body": "DS-160 nasıl doldurulur, application ID nerede bulunur, confirmation page ve barcode neden önemlidir gibi temel adımları başvuru akışında sadeleştiriyoruz."
+        },
+        {
+          "title": "ABD vize randevu hazırlığı",
+          "body": "ABD vize randevu alma, Ankara veya İstanbul randevu hazırlığı, randevu tarihi değiştirme ve sistem bilgilerini form verileriyle uyumlu tutmaya odaklanıyoruz."
+        },
+        {
+          "title": "Hata ve güncelleme kontrolü",
+          "body": "DS-160 hatası, DS-160 numarası yanlış girilmesi, retrieve application, fotoğraf boyutu ve formu yeniden doldurma gibi riskli noktaları kontrol listesine alıyoruz."
+        },
+        {
+          "title": "Vize türüne göre tutarlılık",
+          "body": "B1/B2 turist vizesi, öğrenci vizesi ve iş vizesi ABD randevu süreçlerinde DS-160 cevaplarının belge ve mülakat bilgileriyle aynı çizgide kalmasına yardım ediyoruz."
+        }
+      ],
+      "faqTitle": "DS-160 sık sorulan sorular",
+      "faq": [
+        {
+          "question": "DS-160 formu doldurduktan sonra randevu alınır mı?",
+          "answer": "Genellikle DS-160 confirmation number ve onay sayfası randevu sürecinde kullanılır. Bu yüzden formdaki pasaport, seyahat amacı ve iletişim bilgileri randevu hesabıyla tutarlı olmalıdır."
+        },
+        {
+          "question": "DS-160 numarası yanlışsa ne olur?",
+          "answer": "Randevu hesabındaki DS-160 numarası ile gerçek confirmation page bilgisi uyuşmuyorsa sorun yaşanabilir. Duruma göre randevu hesabı, yeni DS-160 veya güncelleme adımı birlikte kontrol edilmelidir."
+        },
+        {
+          "question": "VisaStep resmi ABD vize sitesi mi?",
+          "answer": "Hayır. VisaStep resmi kurum değildir; DS-160 hazırlık, kontrol ve randevu öncesi düzen desteği sunar. Başvuru kararı ilgili konsolosluk görevlisine aittir."
+        }
+      ]
+    }
   },
   "howItWorks": {
     "title": "Nasıl çalışır",
