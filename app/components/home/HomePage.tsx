@@ -23,6 +23,7 @@ import { DocumentChecklist } from "./DocumentChecklist";
 import { FaqSection } from "./FaqSection";
 import { HeroTicker } from "./HeroTicker";
 import { HeroTrustStrip } from "./HeroTrustStrip";
+import { IndiaTouristSection } from "./IndiaTouristSection";
 import { OperationalHelpers } from "./OperationalHelpers";
 import { OtherVisaSupportsIntro } from "./OtherVisaSupportsIntro";
 import { PreEvaluationCta } from "./PreEvaluationCta";
@@ -101,6 +102,7 @@ export function HomePage({
       <OtherVisaSupportsIntro />
       <HeroSection copy={t.hero} />
       <TouristSchengenSection copy={t.checklist} locale={locale} />
+      <IndiaTouristSection locale={locale} />
       <TradeDiscoveryPreview copy={t.tradeDiscoveryPreview} />
       <FamilyReunificationSection copy={t.familyReunification} />
       <WorkPermitSection copy={t.workPermit} />
