@@ -102,6 +102,13 @@ export function StepFormWizard({ formFlow, hidePageHeading = false }: StepFormWi
     () => (isSchengenFlow ? normalizeSchengenPurpose(visaPurpose) : null),
     [isSchengenFlow, visaPurpose],
   );
+  const urlSchengenCountryKey = useMemo(() => {
+    if (!isSchengenFlow) return null;
+    const country = searchParams.get("ulke");
+    if (!country) return null;
+    const options = getSchengenMemberStateOptions(locale);
+    return options.some((option) => option.value === country) ? country : null;
+  }, [isSchengenFlow, locale, searchParams]);
   const urlUsVisaPurposeKey = useMemo(
     () => (isUsFlow ? normalizeUsVisaPurpose(visaPurpose) : null),
     [isUsFlow, visaPurpose],
@@ -326,6 +333,13 @@ export function StepFormWizard({ formFlow, hidePageHeading = false }: StepFormWi
     return getSchengenPurposeLabel(activeSchengenPurposeKey, locale);
   }, [activeSchengenPurposeKey, data.travel.schengenPurposeOther, locale]);
 
+  const displaySchengenCountryLabel = useMemo(() => {
+    if (!isSchengenFlow) return "";
+    const fromForm = data.travel.destinationCountry.trim();
+    if (fromForm) return fromForm;
+    return urlSchengenCountryKey ? getSchengenMemberStateLabel(urlSchengenCountryKey, locale) : "";
+  }, [isSchengenFlow, data.travel.destinationCountry, urlSchengenCountryKey, locale]);
+
   // Load draft once per storage key. Do NOT depend on stepIds: changing visa purpose
   // updates stepIds and would reload a stale draft before debounced save — wiping the selection.
   useEffect(() => {
@@ -371,6 +385,24 @@ export function StepFormWizard({ formFlow, hidePageHeading = false }: StepFormWi
     });
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [hydrated, isSchengenFlow, urlSchengenPurposeKey, locale]);
+
+  useEffect(() => {
+    if (!hydrated || !isSchengenFlow || !urlSchengenCountryKey) return;
+    /* eslint-disable react-hooks/set-state-in-effect */
+    setData((prev) => {
+      if (prev.travel.mainDestinationMemberState.trim() || prev.travel.destinationCountry.trim()) return prev;
+      const label = getSchengenMemberStateLabel(urlSchengenCountryKey, locale);
+      return {
+        ...prev,
+        travel: {
+          ...prev.travel,
+          mainDestinationMemberState: urlSchengenCountryKey,
+          destinationCountry: label,
+        },
+      };
+    });
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, [hydrated, isSchengenFlow, urlSchengenCountryKey, locale]);
 
   useEffect(() => {
     if (!hydrated || !isUsFlow || !urlUsVisaPurposeKey) return;
@@ -879,9 +911,16 @@ export function StepFormWizard({ formFlow, hidePageHeading = false }: StepFormWi
               </p>
             ) : null}
             {isSchengenFlow && hydrated && displaySchengenPurposeLabel ? (
-              <p className="mt-2 inline-flex rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300">
-                {t.fields.schengenFlowBadge}: {displaySchengenPurposeLabel}
-              </p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <p className="inline-flex rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300">
+                  {t.fields.schengenFlowBadge}: {displaySchengenPurposeLabel}
+                </p>
+                {displaySchengenCountryLabel ? (
+                  <p className="inline-flex rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-800 dark:bg-sky-950 dark:text-sky-300">
+                    {t.fields.destinationCountry}: {displaySchengenCountryLabel}
+                  </p>
+                ) : null}
+              </div>
             ) : null}
           </div>
           <div className="flex flex-col items-end gap-2">

@@ -30,6 +30,7 @@ import { PricingSection } from "./PricingSection";
 import { ProcessFlow } from "./ProcessFlow";
 import { TestimonialsStrip } from "./TestimonialsStrip";
 import { TransparencyStrip } from "./TransparencyStrip";
+import { TouristSchengenSection } from "./TouristSchengenSection";
 
 const HomeOnboardingTour = dynamic(
   () => import("./HomeOnboardingTour").then((m) => ({ default: m.HomeOnboardingTour })),
@@ -99,6 +100,7 @@ export function HomePage({
       <HeroTicker copy={t.heroTicker} feeRecords={feeRecords} />
       <OtherVisaSupportsIntro />
       <HeroSection copy={t.hero} />
+      <TouristSchengenSection copy={t.checklist} locale={locale} />
       <TradeDiscoveryPreview copy={t.tradeDiscoveryPreview} />
       <FamilyReunificationSection copy={t.familyReunification} />
       <WorkPermitSection copy={t.workPermit} />
