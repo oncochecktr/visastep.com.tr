@@ -1,6 +1,625 @@
 {
   "posts": [
     {
+      "slug": "turistik-schengen-vizesi-ulkeye-gore-basvuru-merkezi",
+      "published": true,
+      "publishedAt": "2026-08-18",
+      "updatedAt": "2026-08-18",
+      "readingTimeMinutes": 5,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "Turistik Schengen Vizesi İçin Ülkeye Göre Başvuru Merkezi ve Evrak Hazırlığı",
+          "description": "Turistik Schengen vizesinde ülkeye göre başvuru merkezi, evrak hazırlığı, seyahat planı ve sık yapılan hatalar. İspanya, Almanya, Fransa, İtalya ve Yunanistan için pratik rehber.",
+          "excerpt": "Turistik Schengen başvurusu her ülkede aynı ilerlemez. Başvuru merkezi, form akışı ve evrak odağı ülkeye göre değişebilir.",
+          "keywords": [
+            "turistik Schengen vizesi",
+            "Schengen turistik vize evrakları",
+            "ülkeye göre Schengen başvurusu",
+            "İspanya turistik vize",
+            "Almanya Schengen başvuru merkezi",
+            "Fransa turistik vize",
+            "Schengen vize başvuru merkezi",
+            "Schengen vizesi evrak hazırlığı"
+          ],
+          "sections": [
+            {
+              "type": "paragraph",
+              "text": "Turistik Schengen vizesi başvurularında çoğu kişi sürecin her ülke için aynı ilerlediğini düşünür. Temel mantık benzerdir: seyahat amacınızı, konaklama planınızı, finansal durumunuzu ve Türkiye'ye dönüş bağlarınızı anlaşılır şekilde göstermeniz gerekir. Ancak başvuru merkezi, randevu sistemi, form akışı ve istenen evrak detayları ülkeye göre değişebilir."
+            },
+            {
+              "type": "paragraph",
+              "text": "Bu yüzden turistik Schengen başvurusu yaparken sadece “hangi belgeler lazım?” sorusuna değil, “hangi ülkeye, hangi merkez üzerinden, hangi mantıkla başvuruyorum?” sorusuna da cevap vermek gerekir."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Turistik Schengen başvurusunda ortak hazırlıklar"
+            },
+            {
+              "type": "paragraph",
+              "text": "Çoğu Schengen ülkesinde turistik başvuru için bazı temel hazırlıklar beklenir. Belgelerin tek tek var olması yeterli değildir; önemli olan bilgilerin birbiriyle tutarlı olmasıdır."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Geçerli pasaport",
+                "Biyometrik fotoğraf",
+                "Seyahat sağlık sigortası",
+                "Uçuş ve konaklama planı",
+                "Banka hesap dökümleri",
+                "Çalışan, şirket sahibi, öğrenci veya emekli durumuna göre destekleyici belgeler",
+                "Vize başvuru formu",
+                "Randevu ve başvuru merkezi belgeleri"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Seyahat tarihleri, otel rezervasyonu, uçuş planı, iş veya okul izinleri ve finansal belgeler aynı hikâyeyi anlatmalıdır. Küçük tarih farkları veya açıklanmayan finansal hareketler başvuru dosyasını zayıflatabilir."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Ülkeye göre başvuru merkezi değişebilir"
+            },
+            {
+              "type": "paragraph",
+              "text": "Schengen başvurularında her ülke aynı başvuru merkezini kullanmaz. Bazı ülkeler VFS Global ile çalışırken, bazıları iDATA, BLS International, Kosmos veya farklı resmi başvuru sistemleri üzerinden işlem alabilir."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Randevu sistemi değişebilir",
+                "Form doldurma yöntemi ülkeye göre farklı olabilir",
+                "Evrak listesi ve belge sırası değişebilir",
+                "Başvuru ücreti ve hizmet bedeli farklı olabilir",
+                "Randevu bulunabilirliği ülkeden ülkeye değişebilir"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Bu nedenle turistik vize başvurusu yapmadan önce hedef ülkenin güncel başvuru merkezini ve resmi yönlendirmelerini kontrol etmek gerekir."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "En sık tercih edilen ülkelerde dikkat edilecek noktalar"
+            },
+            {
+              "type": "paragraph",
+              "text": "İspanya başvurularında genellikle BLS International süreci öne çıkar. Seyahat planı, otel rezervasyonu ve banka hareketlerinin tutarlı hazırlanması önemlidir."
+            },
+            {
+              "type": "paragraph",
+              "text": "Almanya başvurularında iDATA sistemi kullanılır. Başvuru formu, randevu ve belge sırası dikkatli takip edilmelidir."
+            },
+            {
+              "type": "paragraph",
+              "text": "Fransa başvurularında France-Visas ve başvuru merkezi akışı birlikte ilerleyebilir. Online form ile randevu sürecinin uyumlu olması gerekir."
+            },
+            {
+              "type": "paragraph",
+              "text": "İtalya başvurularında çalışan veya şirket sahibi belgelerinde imza, kaşe ve güncel evrak düzeni önem kazanabilir."
+            },
+            {
+              "type": "paragraph",
+              "text": "Yunanistan başvurularında seyahat tarihleri, konaklama ve ulaşım planı özellikle kısa turistik seyahatlerde net görünmelidir. Her ülke için temel evrak mantığı benzer olsa da küçük detaylar başvurunun kalitesini etkileyebilir."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Hangi ülkeye başvurmalıyım?"
+            },
+            {
+              "type": "paragraph",
+              "text": "Schengen vizesinde başvuru yapılacak ülke genellikle seyahatin ana varış ülkesi veya en uzun kalınacak ülke üzerinden belirlenir. Eğer birden fazla ülkeye gidilecekse, seyahat planı bu kararı netleştirmelidir."
+            },
+            {
+              "type": "paragraph",
+              "text": "Örneğin 10 günlük bir seyahatte 6 gün İtalya, 4 gün Fransa kalınacaksa ana ülke İtalya olabilir. Kalış süreleri eşitse ilk giriş yapılacak ülke dikkate alınabilir. Yanlış ülkeye başvuru yapmak, randevu günü sorun yaşanmasına veya başvurunun kabul edilmemesine yol açabilir."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Turistik başvuruda en çok yapılan hatalar"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Seyahat amacı ile belgelerin birbirini desteklememesi",
+                "Otel ve uçuş bilgilerinin tarih olarak uyuşmaması",
+                "Banka hesabında ani ve açıklamasız para hareketleri olması",
+                "İş veya okul izin belgesinin seyahat tarihleriyle örtüşmemesi",
+                "Başvuru formunda eksik veya tutarsız bilgi verilmesi",
+                "Eski vize geçmişi veya ret durumunun doğru açıklanmaması",
+                "Yanlış başvuru merkezi veya yanlış ülke üzerinden işlem başlatılması"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Bu hataların çoğu başvuru yapılmadan önce kontrol edilirse önlenebilir. Turistik Schengen başvurusunda amaç, sadece belge toplamak değil; seyahat planı, finansal durum ve kişisel profil arasında anlaşılır bir bütünlük kurmaktır."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "VisaStep turistik Schengen hazırlığında ne sunar?"
+            },
+            {
+              "type": "paragraph",
+              "text": "VisaStep, turistik Schengen başvurularında ülkeye ve seyahat amacına göre hazırlık sürecini düzenlemeye yardımcı olur. Hedef ülkeyi seçerek başvuru merkezi, temel evrak odağı ve ülkeye özel notları görebilir; ardından başvuru formu ve belge hazırlığına daha kontrollü şekilde geçebilirsiniz."
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/#turistik-schengen",
+                  "label": "Turistik Schengen ülke seçimi",
+                  "description": "Hedef ülkeyi seçerek başvuru merkezi ve evrak odağını görüntüleyin."
+                },
+                {
+                  "href": "/basvuru/schengen?amac=turistik",
+                  "label": "Turistik Schengen başvuru formu",
+                  "description": "Seyahat amacınıza göre Schengen başvuru formuna başlayın."
+                },
+                {
+                  "href": "/araclar/schengen-formlar",
+                  "label": "Schengen form ve belge rehberi",
+                  "description": "Ülke ve başvuru merkezine göre form bağlantılarını kontrol edin."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "VisaStep resmi kurum değildir ve vize sonucu garanti etmez. Form, evrak ve randevu öncesi hazırlıkta bilgilerin daha tutarlı ve anlaşılır hale gelmesi için destek sunar."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "fransa-turistik-vize-basvurusu-france-visas-vfs-global",
+      "published": true,
+      "publishedAt": "2026-08-18",
+      "updatedAt": "2026-08-18",
+      "readingTimeMinutes": 5,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "Fransa Turistik Vize Başvurusu: France-Visas, VFS Global ve Evrak Hazırlığı",
+          "description": "Fransa turistik Schengen vizesi için France-Visas formu, VFS Global randevu süreci, temel evraklar, seyahat planı ve sık yapılan hatalar.",
+          "excerpt": "Fransa turistik vize başvurusunda France-Visas formu, VFS Global randevusu ve evrakların aynı seyahat planını desteklemesi gerekir.",
+          "keywords": [
+            "Fransa turistik vize",
+            "Fransa Schengen vizesi",
+            "France-Visas",
+            "VFS Global Fransa",
+            "Fransa vize evrakları",
+            "Fransa vize başvuru formu",
+            "Fransa turistik Schengen",
+            "Fransa vize randevusu"
+          ],
+          "sections": [
+            {
+              "type": "paragraph",
+              "text": "Fransa turistik vize başvurusu yaparken süreç sadece evrak toplamakla sınırlı değildir. Başvurunun doğru ilerlemesi için France-Visas üzerinden form akışını, VFS Global randevu ve dosya teslim sürecini, seyahat planınızı ve finansal belgelerinizi aynı çizgide hazırlamanız gerekir."
+            },
+            {
+              "type": "paragraph",
+              "text": "Fransa kısa süreli turistik Schengen başvurularında karar yetkisi Fransa'nın yetkili diplomatik temsilciliklerindedir. Başvuru dosyasının teslimi ise Türkiye'de VFS Global merkezleri üzerinden yürütülür. Bu yüzden başvuruya başlamadan önce hem France-Visas adımlarını hem de VFS Global randevu sürecini doğru anlamak önemlidir."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Fransa turistik vize başvurusu nasıl ilerler?"
+            },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                "Seyahat amacınızı ve tarihlerinizi netleştirin.",
+                "France-Visas üzerinden uygun vize türünü ve başvuru formunu hazırlayın.",
+                "Gerekli evrak listesini başvuru profilinize göre kontrol edin.",
+                "VFS Global üzerinden randevu alın.",
+                "Randevu günü dosyanızı teslim edin ve biyometri işlemini tamamlayın.",
+                "Pasaport sonucunu başvuru merkezi üzerinden takip edin."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Bu adımların her biri birbirine bağlıdır. Formdaki seyahat tarihleri, otel rezervasyonu, uçuş planı, izin belgeleri ve banka hesap hareketleri aynı seyahat hikayesini desteklemelidir."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "France-Visas nedir?"
+            },
+            {
+              "type": "paragraph",
+              "text": "France-Visas, Fransa vize başvuruları için kullanılan resmi bilgilendirme ve form hazırlık platformudur. Başvuru sahibi burada seyahat amacına göre yönlendirilir, form akışını tamamlar ve gerekli evraklara dair temel yönlendirmeleri görür."
+            },
+            {
+              "type": "paragraph",
+              "text": "Turistik başvurularda formu sadece doldurmak yeterli değildir. Formdaki bilgiler; pasaport, seyahat planı, meslek durumu, finansal durum ve konaklama belgeleriyle uyumlu olmalıdır. Özellikle seyahat amacı, kalış süresi ve masrafların nasıl karşılanacağı bölümleri dikkatli hazırlanmalıdır."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Fransa başvurularında VFS Global rolü"
+            },
+            {
+              "type": "paragraph",
+              "text": "Türkiye'den yapılan Fransa vize başvurularında dosya teslimi ve randevu süreci VFS Global merkezleri üzerinden ilerler. France-Visas form süreci tamamlandıktan sonra başvuru sahibi VFS Global üzerinden randevu adımına geçer."
+            },
+            {
+              "type": "paragraph",
+              "text": "VFS Global karar veren kurum değildir. Dosyayı teslim alan, biyometri işlemini yapan ve pasaport teslim sürecini yöneten hizmet sağlayıcıdır. Vize kararını Fransa'nın yetkili makamları verir. Bu ayrımı bilmek önemlidir çünkü başvuru merkezinin dosyayı teslim alması vizenin onaylanacağı anlamına gelmez."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Fransa turistik vizesi için temel evraklar"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Geçerli pasaport",
+                "Biyometrik fotoğraf",
+                "France-Visas başvuru formu",
+                "VFS Global randevu belgesi",
+                "Seyahat sağlık sigortası",
+                "Uçuş rezervasyonu veya seyahat planı",
+                "Otel rezervasyonu veya konaklama bilgisi",
+                "Banka hesap dökümleri",
+                "Çalışanlar için işyeri belgeleri ve izin yazısı",
+                "Şirket sahipleri için şirket evrakları",
+                "Öğrenciler için öğrenci belgesi ve sponsor evrakları",
+                "Emekliler için emeklilik belgeleri",
+                "Nüfus kayıt örneği ve kimlik/pasaport fotokopileri"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Evrak listesi başvuru sahibinin mesleğine, finansal durumuna ve seyahat planına göre değişebilir. Bu nedenle güncel liste mutlaka resmi sistemlerden kontrol edilmelidir."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Fransa turistik başvurusunda en çok yapılan hatalar"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "France-Visas formundaki bilgilerle evrakların uyuşmaması",
+                "Otel ve uçuş tarihlerinin farklı görünmesi",
+                "Banka hesabında ani ve açıklamasız para girişleri olması",
+                "İş veya okul izin yazısının seyahat tarihlerini kapsamaması",
+                "Seyahat amacının turistik olarak net anlatılmaması",
+                "Başvuru formunun eksik veya dikkatsiz doldurulması",
+                "Randevuya eksik dosya ile gidilmesi",
+                "Eski ret veya vize geçmişinin doğru değerlendirilmemesi"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Bu hatalar başvuru yapılmadan önce kontrol edilirse dosya daha anlaşılır hale gelir. Fransa başvurusunda önemli olan yalnızca belge sunmak değil; form, seyahat planı ve kişisel durum arasında tutarlı bir bütünlük kurmaktır."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Fransa için seyahat planı nasıl hazırlanmalı?"
+            },
+            {
+              "type": "paragraph",
+              "text": "Turistik Fransa başvurusunda seyahat planı gerçekçi ve sade olmalıdır. Paris, Nice, Lyon, Strasbourg veya farklı şehirleri içeren bir rota varsa tarihler birbiriyle uyumlu görünmelidir."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Fransa'ya hangi tarihte gidilecek?",
+                "Kaç gün kalınacak?",
+                "Hangi şehirlerde konaklanacak?",
+                "Masraflar kim tarafından karşılanacak?",
+                "Türkiye'ye dönüş bağları nasıl gösterilecek?"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Plan karmaşıklaştıkça belge tutarlılığı daha önemli hale gelir. Birden fazla ülke gezisi yapılacaksa Fransa'nın ana varış ülkesi olup olmadığı ayrıca değerlendirilmelidir."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Fransa mı, başka Schengen ülkesi mi?"
+            },
+            {
+              "type": "paragraph",
+              "text": "Schengen başvurularında başvurulacak ülke genellikle en uzun kalınacak ülkeye göre belirlenir. Eğer seyahatin ana bölümü Fransa'da geçiyorsa Fransa üzerinden başvuru yapmak mantıklıdır. Ancak Fransa sadece kısa bir geçiş noktasıysa, ana kalış ülkesinin farklı olması başvuru ülkesini değiştirebilir."
+            },
+            {
+              "type": "paragraph",
+              "text": "Yanlış ülke üzerinden başvuru yapmak randevu günü sorun yaşanmasına veya dosyanın kabul edilmemesine neden olabilir. Bu yüzden rota baştan doğru kurulmalıdır."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "VisaStep Fransa turistik vize hazırlığında ne sunar?"
+            },
+            {
+              "type": "paragraph",
+              "text": "VisaStep, Fransa turistik vize başvurularında form, evrak ve randevu öncesi hazırlık sürecinin daha düzenli ilerlemesine yardımcı olur. Başvuru sahibinin seyahat amacı, meslek durumu, finansal belgeleri ve konaklama planı birlikte kontrol edilerek dosyanın daha tutarlı görünmesi hedeflenir."
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/#turistik-schengen",
+                  "label": "Turistik Schengen ülke seçimi",
+                  "description": "Fransa'yı seçerek başvuru merkezi ve evrak odağını görüntüleyin."
+                },
+                {
+                  "href": "/basvuru/schengen?amac=turistik&ulke=france",
+                  "label": "Fransa turistik başvuru formu",
+                  "description": "Turistik Fransa başvurusu için Schengen form akışına başlayın."
+                },
+                {
+                  "href": "/araclar/schengen-formlar",
+                  "label": "Schengen form ve belge rehberi",
+                  "description": "Fransa ve diğer Schengen ülkeleri için form bağlantılarını kontrol edin."
+                },
+                {
+                  "href": "https://france-visas.gouv.fr/en/turquie",
+                  "label": "France-Visas Türkiye sayfası",
+                  "description": "Fransa vize başvuruları için resmi bilgilendirme ve yönlendirme sayfası."
+                },
+                {
+                  "href": "https://visa.vfsglobal.com/tur/fr/fra/",
+                  "label": "VFS Global Fransa Türkiye sayfası",
+                  "description": "Türkiye'deki Fransa başvuru merkezi ve randevu süreci için VFS Global sayfası."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "VisaStep resmi kurum değildir ve vize sonucu garanti etmez. Ancak France-Visas formu, VFS Global randevu hazırlığı ve turistik seyahat evraklarının aynı çizgide hazırlanması için destek sunar."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "isvicre-turistik-vize-vfs-bekleme-listesi-randevu",
+      "published": true,
+      "publishedAt": "2026-08-18",
+      "updatedAt": "2026-08-18",
+      "readingTimeMinutes": 5,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "İsviçre Turistik Vize Başvurusu: VFS Global Bekleme Listesi, Randevu ve Evrak Hazırlığı",
+          "description": "İsviçre turistik Schengen vizesi için VFS Global randevusu, bekleme listesi, erken başvuru planı, temel evraklar ve sık yapılan hatalar.",
+          "excerpt": "İsviçre turistik vize başvurusunda randevu planı kritik olabilir. VFS Global bekleme listesi otomatik işler; dosyayı beklerken hazırlamak gerekir.",
+          "keywords": [
+            "İsviçre turistik vize",
+            "İsviçre Schengen vizesi",
+            "VFS Global İsviçre",
+            "İsviçre VFS bekleme listesi",
+            "İsviçre vize randevusu",
+            "İsviçre vize evrakları",
+            "İsviçre turistik Schengen",
+            "İsviçre vize başvurusu"
+          ],
+          "sections": [
+            {
+              "type": "paragraph",
+              "text": "İsviçre turistik Schengen vizesi başvurularında en kritik konu çoğu zaman evraklardan önce randevu planlamasıdır. Türkiye'den yapılan kısa süreli İsviçre başvuruları VFS Global üzerinden yürütülür ve yoğun dönemlerde randevu bulmak zorlaşabilir."
+            },
+            {
+              "type": "paragraph",
+              "text": "İsviçre resmi makamları, yüksek talep nedeniyle başvuru sahiplerine seyahat tarihinden önce erken hareket etmelerini önerir. Bu nedenle İsviçre turistik vizesi için hazırlık yaparken sadece “hangi evraklar gerekiyor?” sorusuna değil, “randevuyu ne zaman ve nasıl planlamalıyım?” sorusuna da cevap vermek gerekir."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "İsviçre turistik vize başvurusu nereden yapılır?"
+            },
+            {
+              "type": "paragraph",
+              "text": "Türkiye'de ikamet eden başvuru sahipleri İsviçre kısa süreli Schengen başvurularını VFS Global İstanbul veya Ankara vize başvuru merkezlerinden yapar."
+            },
+            {
+              "type": "paragraph",
+              "text": "VFS Global burada başvuru dosyasını teslim alan, biyometri işlemini yöneten ve pasaport teslim sürecini takip eden hizmet sağlayıcıdır. Vize kararını VFS Global vermez. Karar yetkisi İsviçre'nin yetkili makamlarındadır."
+            },
+            {
+              "type": "paragraph",
+              "text": "Bu ayrımı bilmek önemlidir. VFS Global'den randevu almak veya dosyayı teslim etmek vizenin onaylanacağı anlamına gelmez."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "İsviçre VFS bekleme listesi nedir?"
+            },
+            {
+              "type": "paragraph",
+              "text": "İsviçre başvurularında VFS Global tarafında bekleme listesi uygulaması bulunabilir. VFS Global'in duyurusuna göre bu bekleme listesi tamamen otomatik çalışır. Ne VFS Global'in ne de konsolosluğun bekleme listesindeki sıraya manuel müdahale etmesi beklenir."
+            },
+            {
+              "type": "paragraph",
+              "text": "Randevu tarihleri düzenli olarak açıldıkça başvuru sahipleri sistem tarafından bilgilendirilebilir. Ancak bekleme süresinin kesin olarak tahmin edilmesi mümkün değildir. Bu yüzden “birkaç gün içinde randevu bulurum” varsayımıyla uçak, otel veya izin planı yapmak riskli olabilir."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "İsviçre randevusu için ne zaman başlamak gerekir?"
+            },
+            {
+              "type": "paragraph",
+              "text": "İsviçre resmi kaynakları, yüksek talep nedeniyle başvuru sahiplerine seyahatten mümkün olduğunca erken randevu almalarını önerir. Schengen başvuruları seyahatten en fazla 6 ay önce yapılabildiği için, İsviçre gibi yoğun talep gören ülkelerde erken planlama ciddi avantaj sağlar."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Yaz tatili dönemi",
+                "Bayram ve resmi tatil öncesi",
+                "Sömestr ve okul tatilleri",
+                "Noel ve yılbaşı dönemi",
+                "Fuar, konferans ve iş seyahati yoğunluğu olan tarihler"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Eğer seyahat tarihiniz netse, pasaport ve temel evrak kontrolünü beklemeden randevu stratejisini planlamak daha sağlıklı olur."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "İsviçre turistik vizesi için temel evraklar"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Geçerli pasaport",
+                "Biyometrik fotoğraf",
+                "Schengen vize başvuru formu",
+                "VFS Global randevu belgesi",
+                "Seyahat sağlık sigortası",
+                "Uçuş rezervasyonu veya seyahat planı",
+                "Otel rezervasyonu veya konaklama bilgisi",
+                "Banka hesap dökümleri",
+                "Çalışanlar için işyeri evrakları ve izin yazısı",
+                "Şirket sahipleri için şirket belgeleri",
+                "Öğrenciler için öğrenci belgesi ve sponsor belgeleri",
+                "Emekliler için emeklilik belgeleri",
+                "Nüfus kayıt örneği ve kimlik/pasaport fotokopileri"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Evrak listesi başvuru sahibinin mesleğine, finansal durumuna, seyahat süresine ve konaklama planına göre değişebilir. Güncel liste her zaman VFS Global ve İsviçre resmi kaynaklarından kontrol edilmelidir."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "İsviçre başvurusunda en çok yapılan hatalar"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Randevu sürecine geç başlanması",
+                "Bekleme listesinin kesin tarih vereceğinin sanılması",
+                "Seyahat tarihleri ile otel/uçuş planının uyuşmaması",
+                "Banka hesap hareketlerinin seyahat masrafını açıklamakta zayıf kalması",
+                "İş veya okul izin yazısının seyahat tarihlerini kapsamaması",
+                "Konaklama planının net gösterilmemesi",
+                "Ana seyahat ülkesinin İsviçre olup olmadığının doğru değerlendirilmemesi",
+                "Randevu gününe eksik veya tutarsız dosya ile gidilmesi"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Bu hataların çoğu başvuru yapılmadan önce kontrol edilirse dosya daha anlaşılır hale gelir. İsviçre başvurusunda önemli olan yalnızca randevu bulmak değil; randevu açıldığında dosyayı tutarlı şekilde teslim edebilmektir."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "İsviçre mi, başka Schengen ülkesi mi?"
+            },
+            {
+              "type": "paragraph",
+              "text": "Schengen başvurularında başvuru yapılacak ülke genellikle seyahatin ana varış ülkesi veya en uzun kalınacak ülkesidir. Eğer seyahatin ana kısmı İsviçre'de geçiyorsa İsviçre üzerinden başvuru yapmak mantıklıdır."
+            },
+            {
+              "type": "paragraph",
+              "text": "Ancak İsviçre sadece kısa bir geçiş noktasıysa ve seyahatin büyük kısmı başka bir Schengen ülkesinde geçiyorsa, başvuru ülkesinin yeniden değerlendirilmesi gerekir. Yanlış ülke üzerinden başvuru yapmak randevu günü sorun yaşanmasına veya dosyanın kabul edilmemesine neden olabilir."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Bekleme listesindeyken evrak hazırlanır mı?"
+            },
+            {
+              "type": "paragraph",
+              "text": "Evet, hazırlanabilir. Hatta İsviçre gibi randevu yoğunluğu olan ülkelerde bekleme süresini evrak düzeni için kullanmak mantıklıdır."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Pasaport süresi",
+                "Seyahat tarihleri",
+                "Otel ve rota planı",
+                "Banka hesap hareketleri",
+                "İş veya okul izin belgeleri",
+                "Sponsor varsa sponsor evrakları",
+                "Önceki Schengen vizeleri ve ret geçmişi",
+                "Seyahat sağlık sigortası"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Randevu açıldığında dosyanın hazır olması başvuru sürecini daha kontrollü hale getirir."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "VisaStep İsviçre turistik vize hazırlığında ne sunar?"
+            },
+            {
+              "type": "paragraph",
+              "text": "VisaStep, İsviçre turistik vize başvurularında randevu öncesi form, evrak ve seyahat planı hazırlığını düzenlemeye yardımcı olur. Başvuru sahibinin seyahat amacı, finansal durumu, meslek bilgileri ve konaklama planı birlikte değerlendirilerek dosyanın daha tutarlı görünmesi hedeflenir."
+            },
+            {
+              "type": "paragraph",
+              "text": "VisaStep resmi kurum değildir ve vize sonucu garanti etmez. VFS Global bekleme listesine müdahale etmez, randevu sırasını değiştirmez ve konsolosluk kararını etkileyemez."
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/#turistik-schengen",
+                  "label": "Turistik Schengen ülke seçimi",
+                  "description": "İsviçre'yi seçerek başvuru merkezi ve evrak odağını görüntüleyin."
+                },
+                {
+                  "href": "/basvuru/schengen?amac=turistik&ulke=switzerland",
+                  "label": "İsviçre turistik başvuru formu",
+                  "description": "Turistik İsviçre başvurusu için Schengen form akışına başlayın."
+                },
+                {
+                  "href": "/araclar/schengen-formlar",
+                  "label": "Schengen form ve belge rehberi",
+                  "description": "İsviçre ve diğer Schengen ülkeleri için form bağlantılarını kontrol edin."
+                },
+                {
+                  "href": "https://www.fdfa.admin.ch/countries/turkey/en/home/visa/entry-ch.html",
+                  "label": "İsviçre FDFA Türkiye vize sayfası",
+                  "description": "İsviçre kısa süreli vize ve VFS Global yönlendirmesi için resmi kaynak."
+                },
+                {
+                  "href": "https://visa.vfsglobal.com/tur/tr/che/news/waitlist-is-fully-automated",
+                  "label": "VFS Global İsviçre bekleme listesi duyurusu",
+                  "description": "Bekleme listesinin otomatik çalıştığını açıklayan VFS Global duyurusu."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Ancak randevu açıldığında eksik veya çelişkili dosyayla gitmemek için başvuru öncesi hazırlık sürecini daha düzenli hale getirir."
+            }
+          ]
+        }
+      }
+    },
+    {
       "slug": "cascade-kurali-schengen-vizesi-2026",
       "published": true,
       "publishedAt": "2026-05-27",

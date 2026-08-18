@@ -165,8 +165,9 @@ export const schengenChecklistTr: SchengenChecklistData = {
     },
     france: {
       label: "Fransa",
-      center: "TLScontact / VFS",
-      note: "Konaklama ve seyahat planının birbiriyle tutarlı olması önemlidir. TLScontact veya VFS üzerinden güncel bilgi alın.",
+      center: "France-Visas + VFS Global",
+      centerUrl: "https://visa.vfsglobal.com/tur/fr/fra/",
+      note: "Konaklama ve seyahat planının birbiriyle tutarlı olması önemlidir. France-Visas formu ve VFS Global randevu akışını birlikte kontrol edin.",
     },
     netherlands: {
       label: "Hollanda",

@@ -128,8 +128,9 @@ export const schengenChecklistEn: SchengenChecklistData = {
     },
     france: {
       label: "France",
-      center: "TLScontact / VFS",
-      note: "Accommodation and travel plan should align. Check TLScontact or VFS.",
+      center: "France-Visas + VFS Global",
+      centerUrl: "https://visa.vfsglobal.com/tur/fr/fra/",
+      note: "Accommodation and travel plan should align. Check the France-Visas form flow and VFS Global appointment steps together.",
     },
     netherlands: {
       label: "Netherlands",

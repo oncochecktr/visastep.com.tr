@@ -158,11 +158,11 @@ export const SCHENGEN_OFFICIAL_FORM_COUNTRIES: SchengenOfficialFormCountry[] = [
     channel: "online_required",
     verification: "verified",
     summary_tr:
-      "Fransa kısa süreli Schengen başvurusu France-Visas üzerinden online oluşturulur; biyometri ve belgeler TLScontact/VFS aşamasında.",
+      "Fransa kısa süreli Schengen başvurusu France-Visas üzerinden online oluşturulur; biyometri ve belgeler VFS Global aşamasında teslim edilir.",
     applicationCenter: {
-      label_tr: "France-Visas / TLScontact (Türkiye)",
-      href: "https://france-visas.gouv.fr/",
-      proves_tr: "Fransa resmi vize başvuru platformu",
+      label_tr: "France-Visas / VFS Global (Türkiye)",
+      href: "https://visa.vfsglobal.com/tur/fr/fra/",
+      proves_tr: "Fransa Türkiye başvuru merkezi ve randevu akışı",
     },
     online: [
       {
@@ -171,9 +171,9 @@ export const SCHENGEN_OFFICIAL_FORM_COUNTRIES: SchengenOfficialFormCountry[] = [
         proves_tr: "Fransa İçişleri — kısa süreli vize ön başvurusu zorunlu online süreç",
       },
       {
-        label_tr: "TLScontact — Fransa Türkiye",
-        href: "https://france-visas.gouv.fr/en/web/france-visas/visa-application-to-france",
-        proves_tr: "France-Visas — başvuru adımları ve merkez yönlendirmesi",
+        label_tr: "VFS Global — Fransa Türkiye",
+        href: "https://visa.vfsglobal.com/tur/fr/fra/",
+        proves_tr: "Türkiye'deki Fransa başvuru merkezi ve randevu süreci",
       },
     ],
     offline: [EU_HARMONISED_PDF],
@@ -185,7 +185,7 @@ export const SCHENGEN_OFFICIAL_FORM_COUNTRIES: SchengenOfficialFormCountry[] = [
       },
     ],
     lastVerified: "2026-03",
-    notes_tr: "TLScontact şehir sayfası France-Visas sonrası randevu için verilir.",
+    notes_tr: "France-Visas formundan sonra randevu ve dosya teslim akışı VFS Global üzerinden kontrol edilir.",
   },
   {
     id: "italy",
