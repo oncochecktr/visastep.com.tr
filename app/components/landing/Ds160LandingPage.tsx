@@ -86,6 +86,11 @@ export function Ds160LandingPage({ guidePosts = [] }: { guidePosts?: BlogPost[] 
                 {t.landingDs160.cta} →
               </a>
             </div>
+            <p className="mt-4 text-sm text-slate-200">
+              <Link href="/abd-vize-randevu" className="font-semibold text-white underline decoration-white/40 underline-offset-2">
+                İstanbul ve Ankara randevu notu
+              </Link>
+            </p>
           </div>
 
           <form

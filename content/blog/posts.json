@@ -1124,15 +1124,15 @@
     {
       "slug": "ds-160-formu-nasil-doldurulur",
       "published": true,
-      "publishedAt": "2026-05-20",
-      "updatedAt": "2026-05-20",
-      "readingTimeMinutes": 12,
+      "publishedAt": "2026-09-28T13:00:00.000Z",
+      "updatedAt": "2026-09-28T13:00:00.000Z",
+      "readingTimeMinutes": 9,
       "cover": null,
       "locales": {
         "tr": {
-          "title": "DS-160 Formu Nasıl Doldurulur? Her Soru Ne Anlama Geliyor (2026 Güncel)",
-          "description": "ABD vize başvurularında en kritik adım olan DS-160 formunu adım adım, soru soru nasıl doldurmanız gerektiğini anlatıyoruz. Sık yapılan hatalar ve önemli ipuçları.",
-          "excerpt": "DS-160 formu, ABD vize başvurusunun temelidir. Her bölümde nelere dikkat etmeniz gerektiğini, hangi soruların ne anlama geldiğini ve en sık yapılan hataları bu yazıda bulacaksınız.",
+          "title": "DS-160 formu nasıl doldurulur",
+          "description": "DS-160 formu CEAC üzerinde, İngilizce karakterle doldurulur. Konsolosluk seçimi, Application ID, barkod ve randevu eşleşmesi.",
+          "excerpt": "DS-160, ABD vize mülakatının dayandığı formdur. Göndermeden önce pasaport, iş ve seyahat cümlesi tek hikâyede durmalıdır.",
           "keywords": [
             "DS-160",
             "DS160 formu",
@@ -1142,83 +1142,124 @@
           ],
           "sections": [
             {
-              "type": "heading",
-              "level": 2,
-              "text": "DS-160 formu nedir ve neden bu kadar önemli?"
-            },
-            {
               "type": "paragraph",
-              "text": "DS-160, Amerika Birleşik Devletleri vize başvurularında kullanılan resmi online başvuru formudur. Konsolosluk görevlileri mülakat sırasında formda yazdığınız her şeyi referans alır. Formda çelişki veya eksik bilgi olması, vize reddi riskini ciddi oranda artırır."
+              "text": "DS-160, ABD’ye geçici vize başvurusunun resmi online formudur. Turist, kısa iş, öğrenci ve mürettebat dahil göçmen olmayan başvurular bu formu CEAC üzerinde doldurur. Konsolosluk memuru mülakatta bu kaydı açar. Form ücretsizdir; ödenen para randevu sistemindeki vize harcıdır."
             },
             {
               "type": "heading",
               "level": 2,
-              "text": "Formu doldurmaya başlamadan önce yapmanız gerekenler"
+              "text": "Başlamadan önce masada durması gerekenler"
             },
             {
               "type": "list",
               "ordered": false,
               "items": [
-                "Güncel pasaportunuzu yanınıza alın",
-                "Son 5 yıldaki iş/öğrenim bilgilerinizi hazır tutun",
-                "Seyahat planınızı netleştirin",
-                "Sosyal medya hesaplarınızı (son 5 yıl) listeleyin",
-                "Fotoğrafınızı yüklemek için uygun formatta hazır edin (5x5 cm, beyaz arka plan)"
+                "Güncel pasaport: numara, veriliş ve bitiş tarihi Latin harflerle",
+                "Eski pasaportlar ve üzerindeki ABD vizeleri",
+                "Son beş yılın iş veya okul tarihleri, adresler ve telefonlar",
+                "ABD’de kalınacak şehir ve varsa davet eden kişinin adı",
+                "Son beş yılda kullandığınız sosyal medya kullanıcı adları",
+                "Beyaz fonda, yakın tarihli dijital fotoğraf. Basılı mülakat fotoğrafı ayrıca 5×5 cm istenir"
               ]
             },
             {
               "type": "heading",
               "level": 2,
-              "text": "Formdaki ana bölümler ve kritik sorular"
+              "text": "İlk ekran: şehir ve Application ID"
+            },
+            {
+              "type": "paragraph",
+              "text": "Form ceac.state.gov/genniv adresinde açılır. Türkiye için İstanbul veya Ankara seçilir. Bu seçim, randevu alacağınız merkezdir. Sistem bir Application ID verir ve bir güvenlik sorusu sorar. İkisi de yarım kalan formu açmak içindir. Oturum hareketsiz kalınca kapanır; her sayfadan sonra kaydedin. Yarım form sınırlı süre tutulur, sonra silinir."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Nasıl yazılır"
             },
             {
               "type": "list",
               "ordered": false,
               "items": [
-                "Personal Information: Ad, soyad, doğum tarihi, uyruk. Kızlık soyadı değiştiyse mutlaka güncel bilgiyi girin.",
-                "Address and Phone: Türkiye'deki ikamet adresiniz ve iletişim bilgileriniz. Gerçekçi ve güncel olmalı.",
-                "Travel Information: Seyahat amacı (Tourism, Business vb.), varış ve ayrılış tarihleri.",
-                "Previous U.S. Travel: Daha önce ABD'ye gittiniz mi? Ne kadar kaldınız?",
-                "U.S. Contact: ABD'de kalacağınız kişi/kurum (otel, arkadaş, şirket).",
-                "Family Information: Eş, çocuklar, anne-baba bilgileri.",
-                "Work/Education/Training: Son 5 yıldaki tüm iş ve eğitim geçmişiniz.",
-                "Security and Background: Güvenlik soruları (suç, sağlık vb.).",
-                "Social Media: Son 5 yıldaki tüm sosyal medya hesaplarınızı (Instagram, Facebook, Twitter/X, LinkedIn vb.) eksiksiz girmeniz zorunludur."
+                "Ad ve soyad pasaporttaki Latin yazımla aynıdır. İstanbul adresinde Istanbul, Çanakkale yerinde Canakkale kullanılır.",
+                "Adınızın Türkçe harflerle sorulduğu ayrı kutu bunun istisnasıdır.",
+                "Tarihler pasaportla aynı gün, ay ve yıldır. Gün ile ayı yer değiştirmek ret nedeni olmasa da tutarsızlık yaratır.",
+                "Bilmiyorsanız uydurmayın. Does Not Apply seçeneği varsa onu kullanın.",
+                "Her başvuran, bebek dahil, kendi formunu doldurur. Ebeveyn çocuğun formunu onun adına imzalar."
               ]
             },
             {
               "type": "heading",
               "level": 2,
-              "text": "Sık yapılan hatalar ve kaçınma yöntemleri"
+              "text": "Bölümler ve takılınan yerler"
             },
             {
               "type": "list",
               "ordered": false,
               "items": [
-                "Farklı dillerde isim yazmak (Türkçe karakter sorunu)",
-                "Eski pasaport bilgilerini atlamak",
-                "Seyahat amacını net yazmamak",
-                "Sosyal medya hesaplarını gizlemek veya eksik girmek",
-                "Formu aceleyle, tutarsız doldurmak"
+                "Kişisel bilgi: başka soyadı, evlilik ve doğum yeri. Nüfus kaydı ile pasaport çelişiyorsa mülakatta anlatacağınız cümleyi şimdiden seçin.",
+                "Adres ve telefon: bugün yaşadığınız yer. Eski ev, iş yazısındaki adresle karışmasın.",
+                "Seyahat: amaç B1/B2 ise turizm ve iş aynı sınıfta seçilebilir. Tarih kabaca olmalıdır; vize çıkmadan kesin bilet almayın.",
+                "ABD’de kalınacak yer: otel bölgesi, akraba veya şirket. “Bilmiyorum” ile dolu bir plan, dönüş niyetini zayıf gösterir.",
+                "Önceki ABD seyahati: gitmediyseniz hayır. Gittiyseniz eski pasaporttaki giriş-çıkışla uyumlu süre yazın.",
+                "İş ve eğitim: son beş yıl, boşluksuz. İşsiz dönem varsa o dönem de yazılır, atlanmaz.",
+                "Aile: eş ve ebeveyn. ABD’de yaşayan akraba sorusu gizlenmez.",
+                "Güvenlik soruları: evet ise açıklama kısa ve doğru olur. Hayır olan bir olayı evet yapmak da tersi de sorun yaratır.",
+                "Sosyal medya: son beş yılın hesapları. Hesabınız yoksa None. Boş bırakmak ile None aynı şey değildir."
               ]
             },
             {
               "type": "heading",
               "level": 2,
-              "text": "VisaStep olarak nasıl destek veriyoruz?"
+              "text": "Gönderince çıkan barkod"
             },
             {
               "type": "paragraph",
-              "text": "Biz resmi bir kurum değiliz ve vize garantisi veremeyiz. Ancak DS-160 formunuzu sizinle birlikte adım adım doldurarak, tutarlı ve eksiksiz olmasını sağlıyoruz. Formu birlikte gözden geçiriyor, olası riskleri minimize ediyoruz."
+              "text": "Sign and Submit sonrasında form değişmez. Hata varsa yeni bir DS-160 doldurulur. Yeni onay numarası, randevu profilindeki numarayla aynı olmalıdır. Mülakat günü kâğıttaki barkod ile sistemdeki kayıt farklıysa görüşmeye alınmayabilirsiniz. Application ID ile barkodu karıştırmayın."
             },
             {
               "type": "heading",
               "level": 2,
-              "text": "Önemli uyarı"
+              "text": "Sık hatalar"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Türkçe karakter yüzünden ismin pasaportla ayrışması",
+                "Eski pasaporttaki vizenin atlanması",
+                "İş yazısındaki unvan ile formdaki unvanın farklı olması",
+                "Sosyal medya hesabının eksik yazılması",
+                "Yanlış konsolosluk seçip randevuyu diğer şehirden almak"
+              ]
             },
             {
               "type": "paragraph",
-              "text": "Vize onayı tamamen ABD Konsolosluklarının takdirindedir. Formu doğru doldurmak onay şansınızı artırır, ancak kesin garanti vermez."
+              "text": "VisaStep bu formu sizinle doldurur ve randevu kaydıyla barkodu karşılaştırır. Resmi kurum değiliz. Vize kararını İstanbul Başkonsolosluğu veya Ankara Büyükelçiliği verir."
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "https://ceac.state.gov/genniv/",
+                  "label": "CEAC DS-160",
+                  "description": "Formun tek resmi adresi."
+                },
+                {
+                  "href": "/blog/ds-160-barkod-randevu-eslesmesi",
+                  "label": "Barkod ve randevu",
+                  "description": "Numaralar aynı değilse görüşme açılmayabilir."
+                },
+                {
+                  "href": "/blog/abd-vize-basvurusu-nasil-yapilir",
+                  "label": "Başvurunun tamamı",
+                  "description": "Formdan sonra harç ve mülakat."
+                },
+                {
+                  "href": "/abd-ds160-formu",
+                  "label": "Birlikte dolduralım",
+                  "description": "Hazırlık desteği."
+                }
+              ]
             }
           ]
         },

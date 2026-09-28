@@ -2,6 +2,7 @@ import Link from "next/link";
 
 const LINKS = [
   { href: "/dashboard", label: "Özet" },
+  { href: "/dashboard/randevu", label: "Randevu notu" },
   { href: "/dashboard/seo", label: "SEO & sitemap" },
   { href: "/dashboard/perf", label: "Performans" },
 ] as const;

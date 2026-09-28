@@ -6,12 +6,13 @@ export function ThemeToggle({
   mode,
   persist,
   labels,
+  modes = ["light", "dark", "system"],
 }: {
   mode: ThemeMode;
   persist: (next: ThemeMode) => void;
   labels: { light: string; dark: string; system: string; group: string };
+  modes?: ThemeMode[];
 }) {
-  const modes: ThemeMode[] = ["light", "dark", "system"];
   return (
     <div
       className="flex rounded-md border border-slate-200 bg-slate-50 p-0.5 text-xs font-medium shadow-sm dark:border-slate-600 dark:bg-slate-800/80"

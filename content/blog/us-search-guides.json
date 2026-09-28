@@ -1,0 +1,671 @@
+{
+  "posts": [
+    {
+      "slug": "abd-vize-basvurusu-nasil-yapilir",
+      "published": true,
+      "publishedAt": "2026-09-28T12:00:00.000Z",
+      "updatedAt": "2026-09-28T12:00:00.000Z",
+      "readingTimeMinutes": 8,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "ABD vize başvurusu nasıl yapılır",
+          "description": "Türkiye’den ABD vize başvurusunun sırası: DS-160, harç, İstanbul veya Ankara randevusu ve mülakat. Resmi siteler ve sık karışan adımlar.",
+          "excerpt": "ABD vize başvurusu Türkiye’de dört resmi adımdan oluşur: DS-160, harç, randevu, mülakat. Kararı konsolosluk verir.",
+          "keywords": ["abd vize başvurusu", "abd vize başvurusu nasıl yapılır", "amerika vize başvurusu", "DS-160"],
+          "sections": [
+            { "type": "paragraph", "text": "Türkiye Cumhuriyeti vatandaşları ABD’ye turistik, iş, öğrenci veya transit amaçla giderken vizeye ihtiyaç duyar. Bordo, yeşil ve gri pasaport bu kuralın dışına çıkmaz. Başvuru bir ajans formundan değil, ABD’nin kendi sistemlerinden ilerler." },
+            { "type": "heading", "level": 2, "text": "Sıra bozulursa randevu açılmaz" },
+            { "type": "list", "ordered": true, "items": ["Seyahat amacına göre vize sınıfını seçin. Kısa turistik veya iş ziyareti çoğu kişide B1/B2’dir.", "DS-160 formunu CEAC üzerinde doldurup gönderin. Onay sayfasındaki numarayı saklayın.", "Resmi randevu hesabını açın, harcı o hesabın gösterdiği kanaldan ödeyin.", "İstanbul veya Ankara için mülakat günü seçin.", "Mülakata pasaport, DS-160 onay sayfası ve anlatacağınız işle uyumlu belgelerle gidin."] },
+            { "type": "heading", "level": 2, "text": "Form ile mülakat aynı hikâyeyi anlatmalı" },
+            { "type": "paragraph", "text": "Konsolosluk memuru önündeki kaydın büyük kısmı DS-160’tır. İş unvanı, adres, seyahat amacı ve ABD’de kalacağınız yer formda başka, sözlü anlatımda başka olursa dosya zayıflar. Belge kalınlığı bunu düzeltmez." },
+            { "type": "heading", "level": 2, "text": "Bilet ve oteli vize çıkmadan bağlamayın" },
+            { "type": "paragraph", "text": "ABD temsilcilikleri, vize sonucu belli olmadan kesin uçak bileti veya bağlayıcı otel ödemesi yapılmamasını söyler. Mülakatta gidiş-dönüş niyetini ve kabaca konaklama bölgesini anlatmak yeterlidir. Kesin bilet, onay anlamına gelmez." },
+            { "type": "heading", "level": 2, "text": "VisaStep bu sıranın neresinde durur" },
+            { "type": "paragraph", "text": "Formu sizinle birlikte doldurur, çelişen alanları randevudan önce işaretler ve resmi takvimdeki günleri sizin hesabınızla takip ederiz. Vizeyi biz basmayız. Onay veya ret kararı Ankara Büyükelçiliği ya da İstanbul Başkonsolosluğu’na aittir." },
+            { "type": "links", "items": [
+              { "href": "https://ceac.state.gov/genniv/", "label": "DS-160 resmi form", "description": "CEAC. Form yalnızca bu adreste doldurulur." },
+              { "href": "https://tr.usembassy.gov/tr/niv-how-do-i-apply/", "label": "ABD Ankara: nasıl başvurulur", "description": "Türkiye için elçilik adımları." },
+              { "href": "/abd-vize-randevu", "label": "Güncel randevu notu", "description": "İstanbul ve Ankara için o gün görülen en erken tarih." },
+              { "href": "/blog/ds-160-formu-nasil-doldurulur", "label": "DS-160 alanı alan", "description": "Formdaki bölümler ve sık hatalar." }
+            ] }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "amerika-vize-randevusu-nasil-alinir",
+      "published": true,
+      "publishedAt": "2026-09-28T11:00:00.000Z",
+      "updatedAt": "2026-09-28T11:00:00.000Z",
+      "readingTimeMinutes": 7,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "Amerika vize randevusu nasıl alınır",
+          "description": "DS-160 sonrası ABD vize randevusu: hesap, harç, İstanbul veya Ankara günü ve erteleme hakkı. Erken tarih takibi resmi takvimden yapılır.",
+          "excerpt": "Randevu, DS-160 onay numarası ve ödenmiş harç aynı profilde eşleşince seçilir. Erteleme hakkı sınırlıdır.",
+          "keywords": ["amerika vize randevusu nasıl alınır", "abd vize randevu alma", "ustraveldocs"],
+          "sections": [
+            { "type": "paragraph", "text": "Amerika vize randevusu, mülakat günüdür. DS-160 gönderilmeden ve harç o başvuru profiline işlenmeden takvim açılmaz. Türkiye’de bu işlem resmi vize randevu sistemi üzerinden yürür. Üçüncü parti bir siteden “yer satın almak” resmi randevu değildir." },
+            { "type": "heading", "level": 2, "text": "Alma sırası" },
+            { "type": "list", "ordered": true, "items": ["DS-160 onay sayfasını indirin. Numara AA ile başlar ve randevu profiline aynen yazılır.", "Başvuru sahibi başına profil açın. Çocuklar dahil her kişinin kendi formu ve çoğu zaman kendi randevusu olur.", "Harcı, profilin gösterdiği yöntemle ödeyin. Türkiye’de çevrimiçi ödemede kart tipi kısıtı ve nakit için anlaşmalı banka şubesi çıkabilir. Ödeme ekranındaki tutar geçerlidir.", "Şehri seçin: İstanbul Başkonsolosluğu veya Ankara Büyükelçiliği. Formda seçtiğiniz konsolosluk ile randevu şehri aynı olmalıdır.", "Açık günden birini seçin ve onay mektubunu saklayın."] },
+            { "type": "heading", "level": 2, "text": "Erken tarih kovalamak" },
+            { "type": "paragraph", "text": "Takvimde daha erken gün sonradan açılabilir. Erteleme, aynı resmi hesapta yapılır. Hesabınızdaki erteleme hakkı dolunca o harçla yeni gün seçmek kapanabilir ve süreç yeni ödemeye dönebilir. Hakkı bitirmeden önce ekrandaki kalan sayıyı okuyun." },
+            { "type": "paragraph", "text": "VisaStep bu takvime sizinle birlikte bakar. Otomatik programla yer kapmayız, başkasının randevusunu tutmayız ve daha erken gün çıkacağına söz vermeyiz." },
+            { "type": "links", "items": [
+              { "href": "https://www.ustraveldocs.com/", "label": "Resmi randevu sistemi", "description": "Hesap, ödeme ve gün seçimi." },
+              { "href": "/abd-vize-randevu", "label": "Bugün görülen tarihler", "description": "İstanbul ve Ankara B1/B2 notu." },
+              { "href": "/blog/ds-160-barkod-randevu-eslesmesi", "label": "Barkod eşleşmesi", "description": "Onay numarası randevu kaydıyla aynı olmalıdır." }
+            ] }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "amerika-vize-randevu-istanbul",
+      "published": true,
+      "publishedAt": "2026-09-28T10:00:00.000Z",
+      "updatedAt": "2026-09-28T10:00:00.000Z",
+      "readingTimeMinutes": 6,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "Amerika vize randevu İstanbul",
+          "description": "İstanbul ABD vize randevusu Başkonsolosluk mülakatıdır. DS-160’taki konsolosluk seçimi, harç ve gün aynı profilde olmalıdır.",
+          "excerpt": "İstanbul randevusu, Ankara’nın yerine geçmez. Formda seçilen konsolosluk ile mülakat şehri aynı olmalıdır.",
+          "keywords": ["amerika vize randevu istanbul", "istanbul abd vize randevusu", "abd başkonsolosluğu istanbul"],
+          "sections": [
+            { "type": "paragraph", "text": "İstanbul’da ABD vize mülakatı ABD Başkonsolosluğu’nda yapılır. Randevu günü bir VFS danışma bankosunda bitmez. Biyometri ve görüşme, randevu mektubundaki saatte ve adreste olur." },
+            { "type": "heading", "level": 2, "text": "İstanbul’u seçmeden önce" },
+            { "type": "list", "items": ["DS-160’a başlarken konsolosluk olarak İstanbul’u seçtiyseniz randevu da İstanbul’dan alınır.", "Ankara seçildiyse günü İstanbul’a taşımak yeni form ve yeni eşleşme gerektirebilir. Yarım kalmış bir formu yanlış şehirde tamamlamayın.", "İkamet ettiğiniz şehir tek başına randevu şehrini belirlemez. Belirleyen, formdaki konsolosluk ve açık takvimdir.", "Pasaport teslim ve iade adresi randevu sisteminde ayrıca seçilir. Mülakat yeri ile kargo adresi karışmasın."] },
+            { "type": "heading", "level": 2, "text": "Gün ne kadar açık" },
+            { "type": "paragraph", "text": "İstanbul B1/B2 takvimi haftalar içinde dolup açılabilir. VisaStep’in o gün gördüğü en erken tarihi randevu sayfasında tutarız. Bu tarih sizin adınıza ayrılmış bir kontenjan değildir." },
+            { "type": "links", "items": [
+              { "href": "/abd-vize-randevu", "label": "İstanbul ve Ankara tarih notu", "description": "Kontrol yazılmamışsa satır boş kalır." },
+              { "href": "/blog/istanbul-ankara-abd-konsoloslugu", "label": "İstanbul mu Ankara mı", "description": "İki merkezin farkı." },
+              { "href": "/blog/amerika-vize-randevusu-nasil-alinir", "label": "Randevu alma adımları", "description": "Hesap, harç ve gün seçimi." }
+            ] }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "istanbul-ankara-abd-konsoloslugu",
+      "published": true,
+      "publishedAt": "2026-09-28T09:30:00.000Z",
+      "updatedAt": "2026-09-28T09:30:00.000Z",
+      "readingTimeMinutes": 5,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "İstanbul mu Ankara mı ABD vize randevusu",
+          "description": "ABD vize başvurusunda İstanbul Başkonsolosluğu ve Ankara Büyükelçiliği aynı vizeyi verir. Fark, formda seçilen yer ve o takvimin açıklığıdır.",
+          "excerpt": "İki merkez de aynı ABD vize kurallarına bakar. Yanlış olan, formdaki şehir ile randevu şehrinin ayrışmasıdır.",
+          "keywords": ["abd vize istanbul ankara", "amerika vize randevu ankara", "abd başkonsolosluğu"],
+          "sections": [
+            { "type": "paragraph", "text": "Türkiye’de göçmen olmayan ABD vizeleri iki yerde mülakata girer: Ankara’daki ABD Büyükelçiliği ve İstanbul’daki ABD Başkonsolosluğu. Vize sınıfı, DS-160 ve harç mantığı aynıdır. Değişen, hangi takvimde gün bulunduğudur." },
+            { "type": "heading", "level": 2, "text": "Hangisini seçmeli" },
+            { "type": "list", "items": ["DS-160’ın ilk ekranındaki konsolosluk, mülakat şehrinizdir.", "Daha erken gün arıyorsanız iki takvimi de “istediğim şehir” diye karıştırmayın. Önce formdaki şehri netleştirin.", "Şehri sonradan değiştirmek, gönderilmiş formu ve alınmış randevuyu bozabilir. Yeni onay numarası, randevu profiline işlenmeden mülakata gidilmez.", "Aile aynı gün görüşecekse her kişinin formu ve randevusu kendi adınadır; şehirleri bilerek ayırmayın."] },
+            { "type": "paragraph", "text": "Gördüğümüz İstanbul ve Ankara tarihlerini tek tabloda yayınlıyoruz. Tablo boşsa o günün kontrolü henüz yazılmamıştır." },
+            { "type": "links", "items": [
+              { "href": "/abd-vize-randevu", "label": "Güncel tarih tablosu", "description": "B1/B2 için İstanbul ve Ankara." },
+              { "href": "/blog/amerika-vize-randevu-istanbul", "label": "İstanbul randevusu", "description": "Başkonsolosluk mülakatı." }
+            ] }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "amerika-vize-randevu-sorgulama",
+      "published": true,
+      "publishedAt": "2026-09-28T09:00:00.000Z",
+      "updatedAt": "2026-09-28T09:00:00.000Z",
+      "readingTimeMinutes": 6,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "Amerika vize randevu sorgulama",
+          "description": "ABD vize randevu sorgulama, kendi randevu hesabınızdaki mülakat günüdür. CEAC durum ekranı ve VisaStep tarih notu ayrı şeylerdir.",
+          "excerpt": "Üç sorgu karışır: sizin gününüz, mülakat sonrası dosya durumu ve takvimde görülen en erken tarih.",
+          "keywords": ["amerika vize randevu sorgulama", "abd vize randevu sorgulama", "randevu tarihi"],
+          "sections": [
+            { "type": "paragraph", "text": "“Randevu sorgulama” araması üç farklı ekrana gider. Yanlış ekranda boş sonuç görmek, randevunuzun silindiği anlamına gelmez." },
+            { "type": "heading", "level": 2, "text": "1. Kendi mülakat gününüz" },
+            { "type": "paragraph", "text": "Günü, randevuyu aldığınız resmi hesapta görürsünüz. Kullanıcı adı sizde kalır. VisaStep bu hesaba siz yokken girmez. Onay mektubundaki tarih, saat ve yer ile hesabı karşılaştırın." },
+            { "type": "heading", "level": 2, "text": "2. Mülakat sonrası dosya durumu" },
+            { "type": "paragraph", "text": "Görüşme bittikten sonra pasaportun basım veya iade durumu CEAC durum sorgusundadır. Bu sayfa size yeni bir mülakat günü vermez. Ayrıntı için durum sorgulama rehberine bakın." },
+            { "type": "heading", "level": 2, "text": "3. Takvimde görülen en erken gün" },
+            { "type": "paragraph", "text": "Herkese açık bir “sıradaki boş gün” devlet servisi yoktur. VisaStep, İstanbul ve Ankara B1/B2 takvimine baktığı gün gördüğü tarihi kendi notuna yazar. Bu, sizin adınıza tutulmuş yer değildir." },
+            { "type": "links", "items": [
+              { "href": "/abd-vize-randevu", "label": "Tarih notu", "description": "Boş satır, kontrolün yazılmadığını gösterir." },
+              { "href": "/blog/abd-vize-durumu-sorgulama", "label": "Vize durumu sorgulama", "description": "CEAC durum ekranı." },
+              { "href": "https://www.ustraveldocs.com/", "label": "Resmi randevu hesabı", "description": "Kendi gününüzü burada görürsünüz." }
+            ] }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "abd-vize-durumu-sorgulama",
+      "published": true,
+      "publishedAt": "2026-09-28T08:00:00.000Z",
+      "updatedAt": "2026-09-28T08:00:00.000Z",
+      "readingTimeMinutes": 5,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "ABD vize durumu sorgulama",
+          "description": "ABD vize durumu CEAC durum ekranından, pasaport numarası ve DS-160 onay bilgisiyle sorgulanır. Randevu takvimi ayrıdır.",
+          "excerpt": "Mülakattan sonra dosyanın nerede olduğu CEAC üzerinden izlenir. Onay, bu ekranda satın alınmaz.",
+          "keywords": ["abd vize durumu sorgulama", "ceac status", "amerika vize sonucu"],
+          "sections": [
+            { "type": "paragraph", "text": "ABD vize durumu sorgulama, mülakat yapılmış bir başvurunun işlenme halini gösterir. Randevu alma sayfası değildir. Gün arıyorsanız randevu hesabına, sonuç arıyorsanız CEAC durum sayfasına gidin." },
+            { "type": "heading", "level": 2, "text": "Neye ihtiyacınız var" },
+            { "type": "list", "items": ["Pasaport numarası", "DS-160 onay / barkod numarası veya durum sayfasının istediği başvuru bilgisi", "Başvurunun yapıldığı yer: İstanbul veya Ankara"] },
+            { "type": "paragraph", "text": "Ekrandaki ibareler “işleniyor”, “idari işlem” veya pasaportun iadeye hazır olduğu şeklinde değişebilir. İdari işlem normal bir mülakattan uzun sürebilir ve ek belge istenebilir. Bu ibareyi bir ajans paneli değiştirmez." },
+            { "type": "heading", "level": 2, "text": "Pasaport nereden alınır" },
+            { "type": "paragraph", "text": "Onaydan sonra pasaport, randevu sırasında seçtiğiniz teslim yöntemine göre iade edilir. Ücretsiz teslim noktası ile ücretli kurye koşulları elçilik duyurusuna göre değişir. Güncel ücreti ve süreyi randevu hesabınızdaki teslimat sayfasından okuyun; eski blog yazılarındaki kurye fiyatını esas almayın." },
+            { "type": "links", "items": [
+              { "href": "https://ceac.state.gov/CEACStatTracker/Status.aspx", "label": "CEAC durum sorgusu", "description": "Resmi başvuru durumu." },
+              { "href": "/blog/amerika-vize-randevu-sorgulama", "label": "Randevu sorgusu ile farkı", "description": "Gün ile sonuç aynı sayfa değildir." }
+            ] }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "amerika-turistik-vize-basvurusu",
+      "published": true,
+      "publishedAt": "2026-09-28T07:00:00.000Z",
+      "updatedAt": "2026-09-28T07:00:00.000Z",
+      "readingTimeMinutes": 7,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "Amerika turistik vize başvurusu",
+          "description": "Amerika turistik vizesi B1/B2 ziyaretçi vizesidir. DS-160, dönüş bağları, mülakat ve İstanbul veya Ankara randevusu.",
+          "excerpt": "Turistik ABD vizesi ayrı bir “turist formu” değildir. Kısa ziyaret B1/B2 sınıfında, mülakatla değerlendirilir.",
+          "keywords": ["amerika turistik vize başvurusu", "b1 b2", "abd turist vizesi"],
+          "sections": [
+            { "type": "paragraph", "text": "Amerika turistik vize başvurusu, pratikte B1/B2 ziyaretçi vizesidir. Tatil, aile ziyareti ve kısa iş görüşmesi bu sınıfta toplanır. Süre genelde 90 günün altında planlanır. Öğrenci kaydı F1, mürettebat C1/D’dir; turist formuyla karıştırmayın." },
+            { "type": "heading", "level": 2, "text": "Mülakatta beklenen" },
+            { "type": "list", "items": ["Nereye, kabaca ne zaman ve ne için gittiğiniz", "Masrafı kimin karşıladığı", "Türkiye’deki iş, okul veya aile bağınız", "Daha önceki yurt dışı seyahatler ve eski ABD vizeleri", "Formda yazdığınız işle aynı unvan ve adres"] },
+            { "type": "paragraph", "text": "Yanınızda sık duranlar: geçerli pasaport, eski pasaportlar, 5×5 cm fotoğraf, DS-160 onay sayfası, randevu mektubu, iş veya öğrenci yazısı ve gelirinize dair belge. Liste kişiye göre uzar. Eksik evrak her zaman ret nedeni değildir; çelişen evrak daha sık sorun olur." },
+            { "type": "heading", "level": 2, "text": "Onay garanti değildir" },
+            { "type": "paragraph", "text": "B1/B2 çok yıllık ve çok girişli basılabilir. Süre, konsolosluk memurunun o görüşmedeki kararıdır. VisaStep formu ve belgeleri bu karara hazırlar; sonucu yazmayız." },
+            { "type": "links", "items": [
+              { "href": "/blog/abd-vize-basvurusu-nasil-yapilir", "label": "Başvuru sırası", "description": "Form, harç, randevu, mülakat." },
+              { "href": "/blog/ds-160-formu-nasil-doldurulur", "label": "DS-160", "description": "Turist başvurusunun formu." },
+              { "href": "/abd-ds160-formu", "label": "DS-160 hazırlık desteği", "description": "Formu birlikte doldurma." }
+            ] }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "amerika-vize-basvurusu-resmi-sitesi",
+      "published": true,
+      "publishedAt": "2026-09-28T06:00:00.000Z",
+      "updatedAt": "2026-09-28T06:00:00.000Z",
+      "readingTimeMinutes": 5,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "Amerika vize başvurusu resmi sitesi",
+          "description": "ABD vize başvurusunun resmi siteleri: CEAC DS-160, Türkiye randevu sistemi ve ABD Ankara elçilik sayfası. Harcı başka siteye ödemeyin.",
+          "excerpt": "Tek bir site tüm işi görmez. Form, randevu ve duyuru üç ayrı resmi adrestedir.",
+          "keywords": ["amerika vize başvurusu resmi sitesi", "ds-160 resmi site", "abd vize resmi"],
+          "sections": [
+            { "type": "paragraph", "text": "Amerika vize başvurusu resmi sitesi diye aratınca ajans sayfaları da çıkar. Formu dolduran, harcı alan ve mülakatı yapan yerler ayrıdır. Aşağıdakiler devlet adresidir. VisaStep bu sitelerin yerine geçmez; hazırlık sırasında sizi bu adreslere götürür." },
+            { "type": "heading", "level": 2, "text": "Üç adres" },
+            { "type": "list", "ordered": true, "items": ["DS-160: ceac.state.gov. Onay sayfası burada oluşur.", "Randevu ve harç: Türkiye için resmi vize randevu sistemi (USTravelDocs). Hesap, ödeme ve mülakat günü buradadır.", "Kural ve duyuru: tr.usembassy.gov. Barkod eşleşmesi, teslimat ve mülakat kuralları burada güncellenir."] },
+            { "type": "heading", "level": 2, "text": "Para nereye gider" },
+            { "type": "paragraph", "text": "Konsolosluk harcı, randevu hesabınızın açtığı ödeme adımına gider. B1/B2 başvuru harcı uzun süredir 185 ABD doları olarak duyurulur; TL tutarı konsolosluk kuruyla değişir. Ödeme ekranı başka bir rakam gösteriyorsa ekrandaki geçerlidir. Ekran dışı bir IBAN’a “harç” yatırmayın. VisaStep hizmet bedeli bu harcın içinde değildir ve ayrıca konuşulur." },
+            { "type": "links", "items": [
+              { "href": "https://ceac.state.gov/genniv/", "label": "CEAC DS-160", "description": "Resmi form." },
+              { "href": "https://www.ustraveldocs.com/", "label": "USTravelDocs", "description": "Türkiye randevu ve ödeme hesabı." },
+              { "href": "https://tr.usembassy.gov/tr/niv-how-do-i-apply/", "label": "Elçilik başvuru adımları", "description": "ABD’nin Türkiye sayfası." },
+              { "href": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html", "label": "Harç tablosu", "description": "ABD Dışişleri ücret listesi." }
+            ] }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "abd-vize-randevu-alma",
+      "published": true,
+      "publishedAt": "2026-09-28T05:00:00.000Z",
+      "updatedAt": "2026-09-28T05:00:00.000Z",
+      "readingTimeMinutes": 6,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "ABD vize randevu alma",
+          "description": "ABD vize randevu alma: DS-160 barkodu, harç ve İstanbul veya Ankara takvimi. Erken gün resmi hesapta, sınırlı erteleme hakkıyla alınır.",
+          "excerpt": "Randevu almak için onay numarası, ödenmiş harç ve doğru konsolosluk aynı profilde durmalıdır.",
+          "keywords": ["abd vize randevu alma", "abd vize randevu", "erken randevu"],
+          "sections": [
+            { "type": "paragraph", "text": "ABD vize randevu alma, boş bir günü sepete eklemek değildir. Profilde üç şey aynı kişide birleşir: gönderilmiş DS-160’ın onay numarası, o profile işlenmiş harç ve seçilen konsolosluk." },
+            { "type": "heading", "level": 2, "text": "Gün seçerken" },
+            { "type": "list", "items": ["Onay numarası bir karakter bile farklıysa mülakata alınmayabilirsiniz. Yeni form doldurduysanız randevu kaydını yeni numarayla güncellemeniz gerekir; bu da çoğu zaman mevcut günü iptal edip yeniden seçmek demektir.", "Açık gün size uzaksa hesabı kapatıp başka siteden yer aramayın. Erken gün aynı takvimde açılır.", "Erteleme hakkınız bitmişse yeni gün için harcı yeniden ödemeniz gerekebilir. Kalan hakkı, tıklamadan önce okuyun.", "Aile bireylerinin günlerini tek kişinin formuna yazmayın."] },
+            { "type": "paragraph", "text": "VisaStep, geç randevusu olan yolcular için resmi takvimi birlikte izler. Uygun günü sizin girişinizle resmi siteden seçeriz. Yazılımla slot kapmayız ve tarihi garanti etmeyiz." },
+            { "type": "links", "items": [
+              { "href": "/abd-vize-randevu", "label": "Takip hizmeti ve tarih notu", "description": "Ne yaptığımız ve ne yapmadığımız." },
+              { "href": "/blog/amerika-vize-randevusu-nasil-alinir", "label": "Adım adım randevu", "description": "Hesaptan güne kadar." },
+              { "href": "/abd-ds160-formu", "label": "Form desteği", "description": "Randevudan önce DS-160." }
+            ] }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "ds-160-barkod-randevu-eslesmesi",
+      "published": true,
+      "publishedAt": "2026-09-28T04:00:00.000Z",
+      "updatedAt": "2026-09-28T04:00:00.000Z",
+      "readingTimeMinutes": 5,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "DS-160 barkod numarası randevu ile aynı olmalı",
+          "description": "DS-160 onay barkodu ile ABD vize randevusundaki numara birebir aynı olmalıdır. Farklı numarayla mülakata alınmama riski vardır.",
+          "excerpt": "Yeni form doldurmak randevuyu kendiliğinden güncellemez. Mülakat günündeki kâğıt ile sistemdeki numara aynı olmalıdır.",
+          "keywords": ["ds-160 barkod", "ds-160 confirmation number", "randevu eşleşmesi"],
+          "sections": [
+            { "type": "paragraph", "text": "DS-160 gönderilince AA ile başlayan bir onay numarası oluşur. Randevu profiline yazdığınız numara, mülakata götürdüğünüz onay sayfasındaki barkotla aynı olmalıdır. ABD’nin Türkiye duyurusu bu eşleşmeyi zorunlu tutar: numaralar farklıysa görüşmeye devam etmenize izin verilmeyebilir." },
+            { "type": "heading", "level": 2, "text": "Numara neden sapar" },
+            { "type": "list", "items": ["Formda hata görünce ikinci bir DS-160 açıp onu gönderdiniz, randevu eski numarada kaldı.", "Aileden birinin numarası diğerinin profiline yazıldı.", "Onay sayfası kayboldu ve Application ID ile karıştırıldı. Application ID yarım kalan formu açar; barkod, gönderilmiş formun numarasıdır."] },
+            { "type": "heading", "level": 2, "text": "Ne yapılır" },
+            { "type": "paragraph", "text": "Doğru numara, elinizdeki onay sayfasıdır. Randevu sisteminde bu numarayı güncellemek için mevcut günü iptal edip yeni numarayla yeniden gün seçmeniz gerekebilir. Bunu randevu saatine bırakmayın. Elçilik sayfasındaki güncel yönerge, eski bir blogdaki menü adından daha geçerlidir." },
+            { "type": "links", "items": [
+              { "href": "https://tr.usembassy.gov/tr/new-ds-160-barcode-policy/", "label": "Elçilik barkod duyurusu", "description": "Numara eşleşmezse görüşme açılmayabilir." },
+              { "href": "/blog/ds-160-formu-nasil-doldurulur", "label": "DS-160 rehberi", "description": "Göndermeden önce kontrol." },
+              { "href": "/abd-ds160-formu", "label": "Birlikte kontrol", "description": "Onay sayfası ve randevu kaydı." }
+            ] }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "abd-vize-randevu-nasil-alinir",
+      "published": true,
+      "publishedAt": "2026-09-28T12:50:00.000Z",
+      "updatedAt": "2026-09-28T12:50:00.000Z",
+      "readingTimeMinutes": 7,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "ABD vize randevu nasıl alınır",
+          "description": "ABD vize randevusu İstanbul veya Ankara’dan, DS-160 onay numarası ve harç aynı profildeyken alınır. Ücret ekrandaki tutardır.",
+          "excerpt": "Takvim, formu gönderip harcı işlemeden açılmaz. Şehir, DS-160’ta seçtiğiniz konsolosluktur.",
+          "keywords": ["abd vize randevu nasıl alınır", "abd vize randevu", "istanbul ankara randevu"],
+          "sections": [
+            { "type": "paragraph", "text": "ABD vize randevusu, mülakat günüdür. Türkiye’de bu gün İstanbul Başkonsolosluğu ya da Ankara Büyükelçiliği takviminden seçilir. Üçüncü bir siteden satın alınan yer, resmi randevu değildir." },
+            { "type": "heading", "level": 2, "text": "Takvim açılmadan önce" },
+            { "type": "list", "ordered": true, "items": ["DS-160’ı gönderin ve AA ile başlayan onay sayfasını saklayın.", "Randevu profiline bu numarayı aynen yazın. Application ID ile karıştırmayın.", "Harcı, profilin gösterdiği adımda ödeyin. B1/B2 başvuru harcı uzun süredir 185 ABD doları olarak geçer; TL karşılığı kurla değişir. Ekrandaki tutar geçerlidir.", "Konsolosluğu seçin. Formda İstanbul yazıyorsa gün de İstanbul’dandır."] },
+            { "type": "heading", "level": 2, "text": "Erken gün" },
+            { "type": "paragraph", "text": "Açık gün uzaksa aynı resmi hesapta daha erken gün bakılır. Erteleme hakkı sınırlıdır; hak bitince yeni gün yeni harç anlamına gelebilir. VisaStep bu bakışı sizin girişinizle yapar. Otomatik yer kapmayız ve tarihi garanti etmeyiz." },
+            { "type": "links", "items": [
+              { "href": "/abd-vize-randevu", "label": "Bugün görülen tarihler", "description": "İstanbul ve Ankara notu." },
+              { "href": "/blog/abd-vize-harci-ve-odeme", "label": "Harç nereye ödenir", "description": "Ekran dışı hesaba para yatırmayın." },
+              { "href": "/blog/istanbul-ankara-abd-konsoloslugu", "label": "İstanbul mu Ankara mı", "description": "Şehir seçimi." },
+              { "href": "/abd-ds160-formu", "label": "WhatsApp ile hazırlık", "description": "Form ve randevu kaydı birlikte." }
+            ] }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "b1-b2-belge-listesi",
+      "published": true,
+      "publishedAt": "2026-09-28T12:40:00.000Z",
+      "updatedAt": "2026-09-28T12:40:00.000Z",
+      "readingTimeMinutes": 6,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "B1/B2 belge listesi",
+          "description": "ABD turistik ve kısa iş vizesinde mülakata sık götürülen belgeler. Liste kişiye göre değişir; çelişen evrak, eksik evraktan daha sık sorun olur.",
+          "excerpt": "B1/B2 dosyası kalın evrak klasörü değildir. Pasaport, DS-160 onayı ve anlattığınız işle uyumlu birkaç belge yeterince konuşulur.",
+          "keywords": ["b1 b2 belge listesi", "amerika turistik vize evrak", "abd vize belgeleri"],
+          "sections": [
+            { "type": "paragraph", "text": "B1/B2, kısa turistik gezi, aile ziyareti ve kısa iş görüşmesi için kullanılan ziyaretçi vizesidir. Konsolosluk sabit bir evrak paketi yayınlamaz. Mülakat, formdaki cümle ile getirdiğiniz belgenin aynı şeyi söylemesine bakar." },
+            { "type": "heading", "level": 2, "text": "Çoğu görüşmede masada duranlar" },
+            { "type": "list", "items": ["Geçerli pasaport ve üzerindeki eski vizeler", "Eski pasaportlar", "DS-160 onay sayfası", "Randevu mektubu", "5×5 cm fotoğraf", "İş yazısı, öğrenci belgesi veya emeklilik kaydı", "Gelirinize dair kısa bir belge: maaş, hesap hareketi veya vergi", "Varsa önceki ABD giriş-çıkışınızı gösteren sayfalar"] },
+            { "type": "heading", "level": 2, "text": "Götürmemeniz daha iyi olanlar" },
+            { "type": "paragraph", "text": "Vize çıkmadan satın alınmış uçak bileti ve bağlayıcı otel ödemesi, onay sayılmaz. Davet mektubu, sizin Türkiye’deki işinizi ve dönüş tarihinizi anlatmıyorsa dosyayı güçlendirmez. Başkasının hesap dökümünü kendi geliriniz gibi sunmayın." },
+            { "type": "paragraph", "text": "VisaStep bu listeyi sizin işinize göre daraltır. Eksik bir kâğıt her zaman ret değildir. Formda yazan unvan ile iş yazısındaki unvan ayrıysa, o fark görüşmede sorulur." },
+            { "type": "links", "items": [
+              { "href": "/blog/abd-vize-mulakat-sorulari", "label": "Mülakatta ne sorulur", "description": "Belgelerin konuşulduğu yer." },
+              { "href": "/blog/ds-160-formu-nasil-doldurulur", "label": "DS-160", "description": "Belgeyle aynı cümle formda da durmalı." },
+              { "href": "/abd-ds160-formu", "label": "Dosyayı birlikte sadeleştirelim", "description": "Hazırlık desteği." }
+            ] }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "abd-vize-mulakat-sorulari",
+      "published": true,
+      "publishedAt": "2026-09-28T12:30:00.000Z",
+      "updatedAt": "2026-09-28T12:30:00.000Z",
+      "readingTimeMinutes": 6,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "ABD vize mülakat soruları",
+          "description": "ABD vize mülakatında sık gelen sorular: nereye, ne için, masrafı kim karşılıyor, işiniz ve Türkiye’ye dönüşünüz. Ezber cevap değil, formla aynı anlatım işe yarar.",
+          "excerpt": "Görüşme çoğu zaman birkaç dakikadır. Memur, DS-160’ta yazdığınız işi ve seyahati sözlü olarak duymak ister.",
+          "keywords": ["abd vize mülakat soruları", "amerika vize mülakatı", "b1 b2 mülakat"],
+          "sections": [
+            { "type": "paragraph", "text": "ABD vize mülakatı İstanbul veya Ankara’da, randevu saatinizde yapılır. Soru listesi kişiden kişiye değişir. Aşağıdakiler turistik ve kısa iş başvurularında sık duyulanlardır." },
+            { "type": "heading", "level": 2, "text": "Sık gelenler" },
+            { "type": "list", "items": ["ABD’ye neden gidiyorsunuz?", "Ne zaman ve kabaca nereye?", "Masrafı kim karşılıyor?", "Ne iş yapıyorsunuz, ne kadar süredir?", "Daha önce ABD’ye gittiniz mi?", "Türkiye’de sizi bağlayan ne var: iş, okul, aile?", "Yanınızdakiler kim, onların formu ayrı mı?"] },
+            { "type": "heading", "level": 2, "text": "Nasıl cevaplanır" },
+            { "type": "paragraph", "text": "Kısa ve formdaki gibi. İş unvanını mülakatta değiştirmek, yeni bir hikâye açar. Bilmediğiniz bir otel adı uydurmayın. Daha önce ret aldıysanız bunu gizlemek, formdaki soruyla çelişir. Ezberlenmiş uzun paragraf, birkaç dakikalık görüşmede okunmaz." },
+            { "type": "paragraph", "text": "VisaStep formdaki cümle ile söyleyeceğiniz cümleyi randevudan önce yan yana koyar. Görüşmede sizin yerinize konuşmayız. Kararı konsolosluk memuru verir." },
+            { "type": "links", "items": [
+              { "href": "/blog/b1-b2-belge-listesi", "label": "Yanınıza alacaklarınız", "description": "Konuştuğunuz işle uyumlu belgeler." },
+              { "href": "/blog/abd-vize-basvurusu-tutarlilik-form-ve-mulakat", "label": "Form ve mülakat aynı olsun", "description": "Çelişki nerede çıkar." },
+              { "href": "/abd-ds160-formu", "label": "Mülakat öncesi kontrol", "description": "WhatsApp ile hazırlık." }
+            ] }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "abd-vize-harci-ve-odeme",
+      "published": true,
+      "publishedAt": "2026-09-28T12:20:00.000Z",
+      "updatedAt": "2026-09-28T12:20:00.000Z",
+      "readingTimeMinutes": 5,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "ABD vize harcı ve ödeme",
+          "description": "ABD vize harcı randevu profilinin açtığı adımda ödenir. B1/B2 için duyurulan tutar 185 ABD dolarıdır. TL karşılığı değişir. Ekran dışı IBAN’a harç yatmayın.",
+          "excerpt": "DS-160 ücretsizdir. Ödenen para, mülakat randevusundan önceki vize harcıdır ve işlem sonucu ne olursa olsun geri gelmez.",
+          "keywords": ["abd vize harcı", "mrv ücreti", "amerika vize ücreti"],
+          "sections": [
+            { "type": "paragraph", "text": "DS-160 formunun kendisi ücretli değildir. Randevu almadan önce ödenen miktar, göçmen olmayan vize başvuru harcıdır. B1/B2, F ve J sınıflarında bu harç uzun süredir 185 ABD doları olarak duyurulur. Ekranda başka bir rakam varsa ekrandaki geçerlidir. Ödemeden önce ABD Dışişleri ücret tablosuna bakın." },
+            { "type": "heading", "level": 2, "text": "Nereye ödenir" },
+            { "type": "list", "items": ["Yalnızca resmi randevu hesabınızın gösterdiği adıma.", "Türkiye’de çevrimiçi ödemede kart tipi kısıtı çıkabilir. Nakit için anlaşmalı banka şubesi de gösterilebilir.", "TL tutarı konsolosluk kuruyla hesaplanır, sizin bankanızın kuruyla aynı olmayabilir.", "Dekontu saklayın. Ödeme profilinize işlenmeden takvim açılmaz."] },
+            { "type": "heading", "level": 2, "text": "Ne değildir" },
+            { "type": "paragraph", "text": "WhatsApp’tan veya bir ajans IBAN’ına yatırılan para konsolosluk harcı olmaz. VisaStep’in hazırlık bedeli ayrıca konuşulur ve harcın yerine geçmez. Harç, vize onaylansa da reddedilse de iade edilmez. Öğrenci ve değişim başvurularında SEVIS ücreti bu harca dahil değildir; o ücret okul belgesindeki numarayla ayrı ödenir." },
+            { "type": "links", "items": [
+              { "href": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html", "label": "Resmi harç tablosu", "description": "ABD Dışişleri." },
+              { "href": "/blog/abd-vize-randevu-nasil-alinir", "label": "Harçtan sonra randevu", "description": "Gün seçimi." },
+              { "href": "/blog/f1-ds-160-ogrenci-vizesi", "label": "Öğrenci harcı ve SEVIS", "description": "B1/B2 ile karışmasın." },
+              { "href": "/abd-ds160-formu", "label": "Ödemeden önce formu kontrol edelim", "description": "Yanlış profil, yanlış harç olur." }
+            ] }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "f1-ds-160-ogrenci-vizesi",
+      "published": true,
+      "publishedAt": "2026-09-28T12:10:00.000Z",
+      "updatedAt": "2026-09-28T12:10:00.000Z",
+      "readingTimeMinutes": 6,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "F1 öğrenci vizesi ve DS-160",
+          "description": "ABD öğrenci vizesi F1’dir. DS-160’a okulun I-20 bilgisi yazılır. SEVIS ücreti konsolosluk harcından ayrıdır. Kısa dil kursu ile tam zamanlı okul aynı dosya değildir.",
+          "excerpt": "F1 başvurusunda form, I-20 ve SEVIS numarası aynı okulu göstermelidir. B1/B2 ile ABD’de okula başlanmaz.",
+          "keywords": ["f1 ds-160", "abd öğrenci vizesi", "sevis i-20"],
+          "sections": [
+            { "type": "paragraph", "text": "ABD’de tam zamanlı okumak için başvurulan vize F1’dir. Kısa turistik gezi B1/B2’dir. Dil okuluna veya üniversiteye kayıtlıysanız DS-160’ta amaç olarak öğrenciliği seçersiniz. Turist formuyla gidip orada okula başlamak, vize sınıfını bozar." },
+            { "type": "heading", "level": 2, "text": "Forma yazılan okul bilgisi" },
+            { "type": "list", "items": ["I-20 üzerindeki okul adı, okul kodu ve program başlangıcı", "SEVIS numarası", "Okulun verdiği mali belge: öğrenim ve yaşam masrafını kim karşılıyor", "Türkiye’de bitirdiğiniz okul ve varsa boş yılın nedeni"] },
+            { "type": "heading", "level": 2, "text": "İki ayrı ücret" },
+            { "type": "paragraph", "text": "Konsolosluk harcı randevu profilinden ödenir. SEVIS ücreti I-20’deki numarayla ayrıca ödenir. Birini ödemek diğerinin yerine geçmez. Ödeme ekranı dışında bir hesaba SEVIS ücreti yatırmayın." },
+            { "type": "paragraph", "text": "Elçilik, F, M ve J başvuranlardan sosyal medya hesaplarının gizlilik ayarını herkese açık yapmalarını ister. Hesabı gizlemek ile kullanıcı adını forma yazmamak aynı şey değildir. Kullanıcı adını DS-160’a yazın; ayarı elçilik duyurusundaki gibi bırakın." },
+            { "type": "paragraph", "text": "Mülakatta okul, bölüm ve dönüş planınız I-20 ile aynı olmalıdır. VisaStep bu alanları formda yan yana kontrol eder. Kabul mektubunu biz yazmayız. Vize kararını konsolosluk verir." },
+            { "type": "links", "items": [
+              { "href": "/blog/ds-160-formu-nasil-doldurulur", "label": "DS-160’ın tamamı", "description": "Öğrenci bölümü bu formun içindedir." },
+              { "href": "/blog/abd-vize-harci-ve-odeme", "label": "Harç ve SEVIS farkı", "description": "İki ödemeyi karıştırmayın." },
+              { "href": "/abd-ds160-formu", "label": "I-20 ile formu birlikte okuyalım", "description": "Öğrenci hazırlığı." },
+              { "href": "/blog/ogrenci-vizesi-sosyal-medya", "label": "Sosyal medyayı herkese açmak", "description": "F, M ve J duyurusu." }
+            ] }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "abd-elcilik-basvuru-adimlari",
+      "published": true,
+      "publishedAt": "2026-09-28T17:40:00.000Z",
+      "updatedAt": "2026-09-28T17:40:00.000Z",
+      "readingTimeMinutes": 8,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "ABD vize başvurusu: elçilik adımları",
+          "description": "ABD Ankara’nın başvuru sırası sade Türkçe: DS-160, randevu hesabı, harç, teslim seçeneği ve görüşme. VisaStep hazırlar; kararı konsolosluk verir.",
+          "excerpt": "Elçilik sayfası İngilizce menülerle ilerler. Sıra aynıdır: form, hesap, ücret, gün, görüşme.",
+          "keywords": ["abd vize başvuru adımları", "nasıl başvuru yapılır", "ustraveldocs hesap"],
+          "sections": [
+            { "type": "paragraph", "text": "Bu yazı, ABD’nin Türkiye’deki elçilik sayfasındaki göçmen olmayan vize sırasını takip eder. VisaStep o sıranın yerine geçmez. Formu ve belgeleri sizinle düzeltiriz. Ücreti resmi hesaba siz ödersiniz. Vizeyi konsolosluk görevlisi verir; kimse onay vaat edemez." },
+            { "type": "heading", "level": 2, "text": "Elçiliğin sırası" },
+            { "type": "list", "ordered": true, "items": ["DS-160’ı CEAC üzerinde doldurun. Yalnızca onay sayfasını saklayın; formun tamamını yazdırmanız istenmez.", "ustraveldocs üzerinde hesap açın. İstenenler pasaport numarası, doğum tarihi ve uyruğunuzdur.", "Harç daha önce ödendiyse sistem kaydı istemenizi söyleyebilir. 19 Mayıs 2025’ten önceki ödemelerde pasaport ve doğum tarihiyle eşleştirme çıkar. Yeni ödemede makbuz numarasını yazınca durum Ödendi görünür.", "Vize türünü seçin. Turistik gezi ile öğrenci kaydı aynı sınıf değildir.", "Gruptaki her yolcunun kendi bilgisi girilir. Eşin veya çocuğun formu sizin formunuzun içinde kaybolmaz.", "Pasaport teslimini seçin: belirlenmiş noktadan ücretsiz teslim ya da ücretli eve kurye. Tutarı ekrandan okuyun.", "Günü seçin, Confirm deyin, randevu mektubunu saklayın."] },
+            { "type": "heading", "level": 2, "text": "İnternet yoksa" },
+            { "type": "paragraph", "text": "Elçilik, DS-160 bittikten sonra randevunun telefondan da alınabildiğini yazar. Türkiye hattı +90 850 390 1950. Bu numara VisaStep hattı değildir. Hesap arızasında yine ustraveldocs iletişim sayfasına bakın." },
+            { "type": "paragraph", "text": "Vize pasaporta işlenmeden uçak bileti bağlamayın. Elçilik de aynı uyarıyı yapar." },
+            { "type": "links", "items": [
+              { "href": "https://tr.usembassy.gov/tr/niv-how-do-i-apply/", "label": "Elçilik: nasıl başvurulur", "description": "Bu yazının dayandığı resmi sayfa." },
+              { "href": "https://www.ustraveldocs.com/tr/tr/", "label": "Randevu hesabı", "description": "Hesap, harç ve gün." },
+              { "href": "/blog/ds-160-formu-nasil-doldurulur", "label": "DS-160", "description": "İlk adımın ayrı rehberi." },
+              { "href": "/abd-ds160-formu", "label": "Formu birlikte dolduralım", "description": "Resmi siteye siz girersiniz." }
+            ] }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "abd-vize-gorusme-gunu",
+      "published": true,
+      "publishedAt": "2026-09-28T17:30:00.000Z",
+      "updatedAt": "2026-09-28T17:30:00.000Z",
+      "readingTimeMinutes": 6,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "ABD vize görüşme günü ne götürülür",
+          "description": "Elçilik listesi: pasaport, 5×5 cm gözlüksüz fotoğraf, DS-160 onay sayfası ve destekleyici belgeler. Formun tamamı ve posta paketi bu listenin yerine geçmez.",
+          "excerpt": "Görüşmeye her evrakı götürmek zorunda değilsiniz. Elçiliğin herkes için saydığı dört parça nettir.",
+          "keywords": ["abd vize görüşme günü", "mülakata ne götürülür", "ds-160 onay sayfası"],
+          "sections": [
+            { "type": "paragraph", "text": "ABD Ankara, yüz yüze görüşmeye gelen herkesten aynı çekirdek listeyi ister. Vize türüne göre ek kâğıt eklenir. Postayla başvuran biri bu destekleri zarfa koymaz; elçilik bunu ayrıca yazar." },
+            { "type": "heading", "level": 2, "text": "Herkesin yanında" },
+            { "type": "list", "items": ["Pasaport", "Son altı ayda, beyaz fonda, 5×5 cm bir adet renkli fotoğraf. Gözlüklü fotoğraf kabul edilmez.", "DS-160’ın yalnızca onay sayfası", "Seyahatinizi ve Türkiye’deki bağınızı anlatan destekler"] },
+            { "type": "heading", "level": 2, "text": "Türe göre eklenenler" },
+            { "type": "list", "items": ["Öğrenci: SEVIS dekontu ve okulun verdiği I-20. Masrafı karşıladığınızı gösteren belge.", "Değişim: SEVIS dekontu, DS-2019 ve varsa DS-7002.", "Gemi veya uçak mürettebatı: işveren yazısı, sözleşme, gemi adamı cüzdanı.", "Dilekçeli çalışma vizeleri: I-129 dilekçesinin aslı.", "Tedavi: ABD’deki doktorun raporu, süre ve ücret, ön ödeme makbuzu, Türkiye’deki teşhis."] },
+            { "type": "paragraph", "text": "Kredi kartı, elçiliğe göre mali varlık sayılmaz. Maaş, vergi ve hesap hareketi daha çok sorulur. VisaStep bu desteleri formdaki cümleyle çelişmeyecek şekilde ayırır. Görüşmede sizin yerinize cevap vermeyiz." },
+            { "type": "links", "items": [
+              { "href": "https://tr.usembassy.gov/tr/niv-how-do-i-apply/", "label": "Resmi belge listesi", "description": "Elçilik sayfasının belge bölümü." },
+              { "href": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos.html", "label": "Fotoğraf kuralı", "description": "ABD Dışişleri ölçü sayfası." },
+              { "href": "/blog/b1-b2-belge-listesi", "label": "B1/B2 için sade liste", "description": "Turistik dosya." },
+              { "href": "/abd-ds160-formu", "label": "Onay sayfanızı kontrol edelim", "description": "Görüşmeden önce." }
+            ] }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "abd-vize-pasaport-teslimi",
+      "published": true,
+      "publishedAt": "2026-09-28T17:20:00.000Z",
+      "updatedAt": "2026-09-28T17:20:00.000Z",
+      "readingTimeMinutes": 5,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "ABD vize pasaport teslimi",
+          "description": "Randevu alırken pasaport dönüşü seçilir: belirlenmiş noktadan ücretsiz teslim veya ücretli eve kurye. Fiyatı randevu ekranı gösterir.",
+          "excerpt": "Teslim şekli mülakattan sonra değişen bir sürpriz değildir. Gün seçerken işaretlenir.",
+          "keywords": ["abd vize pasaport teslimi", "pasaport kurye", "vize sonrası pasaport"],
+          "sections": [
+            { "type": "paragraph", "text": "Elçilik, randevu hesabında iki teslim yolu sayar. Biri belirlenmiş bir noktadan ücretsiz kurye teslimidir. Diğeri ücretli ev teslimidir. Eski bir yazıdaki dolar veya lira tutarını kullanmayın. O gün hesabınızda yazan ücret geçerlidir." },
+            { "type": "heading", "level": 2, "text": "Ne zaman seçilir" },
+            { "type": "list", "items": ["Hesabı kurup harcı işledikten sonra, günü kilitlemeden önce.", "Adres veya teslim noktası yanlışsa pasaport size ulaşmaz. Telefon numarasını da o adrese göre yazın.", "Onaydan sonra pasaport basılmak üzere kalır. Teslim bildirimi, randevu sistemindeki e-postaya gelir."] },
+            { "type": "paragraph", "text": "Mülakatsız yenilemede pasaport ofise gidince, işlem bitene kadar elçilik pasaportu aradığınızda bulamayabilir. Bunu elçilik kendi sayfasında yazar. Yenileme uygunluğunuz hesap sorularıyla belli olur; her eski vize muafiyet getirmez." },
+            { "type": "links", "items": [
+              { "href": "https://tr.usembassy.gov/tr/niv-how-do-i-apply/", "label": "Elçilik teslim seçenekleri", "description": "Ücretsiz nokta ve ücretli ev teslimi." },
+              { "href": "/blog/abd-vize-yenileme-mulakatsiz-2026", "label": "Mülakatsız yenileme", "description": "Kimler yüz yüze gitmeyebilir." },
+              { "href": "/abd-vize-randevu", "label": "Randevu notu", "description": "Günü seçmeden önce." }
+            ] }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "abd-vize-acil-randevu",
+      "published": true,
+      "publishedAt": "2026-09-28T17:10:00.000Z",
+      "updatedAt": "2026-09-28T17:10:00.000Z",
+      "readingTimeMinutes": 5,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "ABD acil vize randevusu",
+          "description": "Acil ABD vize randevusu resmi hesaptan istenir ve dosya dosya bakılır. Bilet almak talebi kendiliğinden haklı çıkarmaz. Onay garanti değildir.",
+          "excerpt": "Erken gün ile acil talep aynı düğme değildir. Acil talep, seyahatin neden bekleyemeyeceğini resmi kanala yazmaktır.",
+          "keywords": ["abd acil vize randevusu", "acil randevu amerika", "erken randevu"],
+          "sections": [
+            { "type": "paragraph", "text": "Elçilik, acil seyahati olanların acil randevu isteyebileceğini yazar. Her talep ayrı değerlendirilir. Uygun gün vaadi yoktur. VisaStep de bir günü ayıramaz." },
+            { "type": "heading", "level": 2, "text": "Ne işe yarar, ne yaramaz" },
+            { "type": "list", "items": ["İstek, randevu hesabınızdaki acil talep yolundan gider. Rastgele bir numaraya yazılan mesaj randevu açmaz.", "DS-160 ve harç bitmeden acil gün de açılmaz.", "Uçak bileti veya otel ödemesi, elçiliğe göre talebi haklı çıkarmaz. Vize pasaportta yokken bileti bağlamayın.", "Cenaze, tedavi veya süre dolmuş iş başlangıcı gibi gerekçeler belgesiyle anlatılır. Belge uydurulmaz."] },
+            { "type": "paragraph", "text": "Talep reddedilirse normal takvim durur. Daha erken gün, hesabınızdaki erteleme hakkıyla ve resmi takvimden bakılır. Hakkı bitirmeden tıklamayın." },
+            { "type": "links", "items": [
+              { "href": "https://tr.usembassy.gov/tr/visas/", "label": "Elçilik vize sayfası", "description": "Acil talep duyurusunun yeri." },
+              { "href": "/blog/abd-vize-randevu-nasil-alinir", "label": "Normal randevu sırası", "description": "Önce form ve harç." },
+              { "href": "/abd-vize-randevu", "label": "Takvimde görülen gün", "description": "Acil talep değildir." },
+              { "href": "/abd-ds160-formu", "label": "Gerekçeyi formla aynı yazalım", "description": "Çelişen acil hikâye işe yaramaz." }
+            ] }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "abd-vize-idari-islem",
+      "published": true,
+      "publishedAt": "2026-09-28T17:00:00.000Z",
+      "updatedAt": "2026-09-28T17:00:00.000Z",
+      "readingTimeMinutes": 5,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "ABD vizesinde idari işlem",
+          "description": "İdari işlem, görüşme sonunda söylenen ek incelemedir. Süre birkaç haftayı geçebilir. Durum CEAC’ten izlenir. Ajans bu ibareyi değiştiremez.",
+          "excerpt": "Mülakat bitince pasaport kalabilir ve sonuç o gün çıkmayabilir. Elçilik buna idari işlem der.",
+          "keywords": ["abd vize idari işlem", "administrative processing", "vize sonucu bekleniyor"],
+          "sections": [
+            { "type": "paragraph", "text": "Göçmen olmayan başvuruda ek inceleme gerekirse, elçilik bunu görüşmenin sonunda söyler. Süre birkaç hafta veya daha uzun olabilir. Bu, ret kararı değildir. Onay da değildir." },
+            { "type": "heading", "level": 2, "text": "Ne yapılır" },
+            { "type": "list", "items": ["Durumu CEAC ekranından izleyin.", "Elçilik, ek talimat gelene kadar başvuru hakkında e-posta yağmuru istemez. Sizi onlar arar.", "Pasaport ofisteyse, işlem bitene kadar size geri verilmeyebilir.", "Bilim, teknoloji, konferans veya cihaz alımı gibi amaçlarda özgeçmiş ve davet mektubu daha baştan görüşmededir. Sonradan istenirse onu gönderirsiniz."] },
+            { "type": "paragraph", "text": "VisaStep bu süreyi kısaltmaz ve ekrandaki ibareyi değiştirmez. İstenen ek belgenin formdaki işle aynı olup olmadığına birlikte bakarız." },
+            { "type": "links", "items": [
+              { "href": "https://tr.usembassy.gov/tr/visas/", "label": "Elçilik: idari işlem", "description": "Resmi açıklama." },
+              { "href": "/blog/abd-vize-durumu-sorgulama", "label": "Durumu nereden okursunuz", "description": "CEAC ile randevu günü ayrıdır." },
+              { "href": "/abd-ds160-formu", "label": "Ek belgeyi formla karşılaştırın", "description": "Hazırlık desteği." }
+            ] }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "ogrenci-vizesi-sosyal-medya",
+      "published": true,
+      "publishedAt": "2026-09-28T16:50:00.000Z",
+      "updatedAt": "2026-09-28T16:50:00.000Z",
+      "readingTimeMinutes": 4,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "Öğrenci vizesinde sosyal medya",
+          "description": "Elçilik, F, M ve J vizesi başvuranlardan sosyal medya hesaplarının herkese açık olmasını ister. DS-160’taki kullanıcı adıyla aynı hesap olmalıdır.",
+          "excerpt": "Gizlilik ayarını kapatmak, hesabı yok saymak değildir. Forma yazdığınız ad, açık olan hesapla eşleşir.",
+          "keywords": ["f1 sosyal medya", "öğrenci vizesi instagram", "j1 sosyal medya herkese açık"],
+          "sections": [
+            { "type": "paragraph", "text": "ABD’nin Türkiye vize sayfası, F, M veya J başvuranlardan sosyal medya gizliliğini herkese açık yapmalarını ister. Duyuru derhal geçerlidir. B1/B2 turistik başvuru bu cümlenin muhatabı olarak yazılmamıştır; yine de DS-160 son beş yılın kullanıcı adlarını sorar." },
+            { "type": "heading", "level": 2, "text": "Ne yaparsınız" },
+            { "type": "list", "items": ["Kullandığınız platformların kullanıcı adını forma eksiksiz yazın. Hesap yoksa None.", "F, M veya J ise elçilik duyurusundaki gibi ayarı herkese açık bırakın.", "Başkasının hesabını kendi adınız gibi yazmayın.", "Eski bir hesabı sildiyseniz bunu mülakatta, formda yazdığınızla aynı cümleyle anlatın."] },
+            { "type": "paragraph", "text": "VisaStep hangi adların forma gireceğini sizinle listeler. Hesabınızın içeriğini biz yönetmeyiz. Kararı konsolosluk verir." },
+            { "type": "links", "items": [
+              { "href": "https://tr.usembassy.gov/tr/visas/", "label": "Elçilik duyurusu", "description": "F, M ve J için herkese açık hesap." },
+              { "href": "/blog/abd-vize-basvurusu-sosyal-medya-hesaplari", "label": "DS-160 sosyal medya alanı", "description": "Hangi hesaplar yazılır." },
+              { "href": "/blog/f1-ds-160-ogrenci-vizesi", "label": "F1 formu", "description": "I-20 ve SEVIS." }
+            ] }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "abd-randevu-ankara-istanbul",
+      "published": true,
+      "publishedAt": "2026-09-28T18:10:00.000Z",
+      "updatedAt": "2026-09-28T18:10:00.000Z",
+      "readingTimeMinutes": 7,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "ABD randevusu Ankara’dan İstanbul’a",
+          "description": "Ankara ABD randevusunu İstanbul’a taşımak, aynı hesapta yeniden planlamaktır. İstanbul günü seçilmeden Ankara iptal edilmez. Onay şansı şehre göre artmaz.",
+          "excerpt": "Şehir değişimi yeni bir başvuru değildir. Eski günü, yeni gün ekranda kesinleşmeden bırakmayın.",
+          "keywords": ["ankara istanbul abd randevu", "randevu taşıma", "istanbul konsolosluk"],
+          "sections": [
+            { "type": "paragraph", "text": "Ankara’daki mülakat gününü İstanbul’a almak, çoğu dosyada aynı randevu hesabının içinden yeniden planlamaktır. Yeni bir üyelik açmak, pasaportu ikinci profile yazmak veya Ankara’yı önce iptal etmek bu işin yolu değildir. İstanbul’da yer görünmezse eski gününüz geri gelmeyebilir." },
+            { "type": "heading", "level": 2, "text": "Taşımadan önce" },
+            { "type": "list", "items": ["Ankara onayını indirin: tarih, saat, isim, barkod.", "Aynı hesaba girin. Şifre yoksa resmi kurtarmayı kullanın.", "Her kişinin DS-160 barkodu kendi pasaportunda kalsın.", "Harç bu profilde ödendi görünsün.", "Aile varsa İstanbul’daki saat hepsini alsın. Tek kişilik boşluk grubu taşımaz.", "Erteleme hakkınız ekranda duruyorsa onu okuyun. Hak bitince yeni gün yeni harç olabilir."] },
+            { "type": "heading", "level": 2, "text": "Sıra" },
+            { "type": "list", "ordered": true, "items": ["Mevcut randevuyu yeniden planla. Menü adı Reschedule veya Randevuyu değiştir olabilir.", "İstanbul’u seçin. Şehir görünmüyorsa kontenjan, vize sınıfı veya grup sığmıyor olabilir. Ankara’yı iptal edip tekrar denemeyin.", "Günü ve saati seçin. Özeti okuyun: yer İstanbul, eski Ankara kalkıyor, isimler tam.", "Yeni onay belgesini indirin. E-posta gelmemesi, işlemin olmadığı anlamına gelmez. Hesaptaki aktif randevu esastır.", "Teslim noktası eski şehirde kalmış olabilir. Yeni belgede adresi kontrol edin."] },
+            { "type": "heading", "level": 2, "text": "DS-160’ta Ankara yazıyorsa" },
+            { "type": "paragraph", "text": "Formda Ankara seçilmiş olması, tek başına İstanbul görüşmesini düşürmez. Görüşeceğiniz yer, barkodla formu açabilmelidir. Randevu kaydındaki numara ile onay sayfası aynı kalsın. Ekran yeni form istiyorsa onu seçmeden önce yazın; mülakat sabahına bırakmayın. Gönderilmiş formun içini sonradan düzeltmek, yeni bir DS-160 demektir." },
+            { "type": "paragraph", "text": "Şehir değişince ücret her zaman yeniden kesilmez. Aynı Türkiye hesabında, süresi dolmamış harçla yeniden planlama çoğu zaman yeter. Yeni profil, süre dolmuş ödeme veya iptal edilmiş dosya yeni harç isteyebilir. Sistem ikinci ücreti soruyorsa, eskisini göstermeden bir daha ödemeyin." },
+            { "type": "paragraph", "text": "İstanbul’un daha erken olması garanti değildir. İki takvim ayrı dolar. Şehir, vize onayını da artırmaz. VisaStep taşımayı sizin girişinizle resmi siteden yapar. Günü ayırmayız ve Ankara’yı, İstanbul kesinleşmeden kapattırmayız." },
+            { "type": "links", "items": [
+              { "href": "https://www.ustraveldocs.com/tr/tr/", "label": "Resmi randevu hesabı", "description": "Taşıma bu hesabın içindedir." },
+              { "href": "/blog/ds-160-barkod-randevu-eslesmesi", "label": "Barkod aynı kalsın", "description": "Şehir değişse de numara sapmasın." },
+              { "href": "/blog/istanbul-ankara-abd-konsoloslugu", "label": "Hangi şehir", "description": "Formdaki konsolosluk." },
+              { "href": "/abd-vize-randevu", "label": "Bugünkü günü sorun", "description": "Sabit ay yayınlamıyoruz." }
+            ] }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "abd-vize-randevu-bekleme-suresi",
+      "published": true,
+      "publishedAt": "2026-09-28T18:00:00.000Z",
+      "updatedAt": "2026-09-28T18:00:00.000Z",
+      "readingTimeMinutes": 6,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "ABD randevu bekleme süresi",
+          "description": "İstanbul ve Ankara ABD randevu bekleme süresi sabit bir ay değildir. Yazılan 4 ay ile 12 ay aynı günü anlatmaz. Güncel tarih, o anki resmi takvimdedir.",
+          "excerpt": "Google’ın özetlediği ay, bir blogun eski cümlesidir. Takvim iptal ve yeni kontenjanla aynı gün değişir.",
+          "keywords": ["abd randevu bekleme süresi", "istanbul ankara randevu tarihi", "güncel abd randevu"],
+          "sections": [
+            { "type": "paragraph", "text": "“Güncel ABD randevu tarihi Ankara İstanbul” aramasında çıkan aylar birbirine uymaz. Biri 4 ay der, biri 6 ile 12 ay. İkisi de konsolosluğun o sabahki takvimi değildir. Yayınlanınca eskir. Bu yüzden VisaStep siteye bir ay yazıp bırakmaz. Sorunca, o gün baktığımız günü söyleriz." },
+            { "type": "heading", "level": 2, "text": "Süre neden dağılır" },
+            { "type": "list", "items": ["İstanbul ve Ankara ayrı takvimdir. Biri doluyken diğeri açılabilir.", "B1/B2 ile F, M, J aynı sırada değildir. Öğrenci ve değişim günü, turist gününden önce açılabilir. Kaç hafta olduğunu ekran söyler.", "İptal edilen gün ve yeni açılan kontenjan aynı gün takvime düşer.", "İlk açılan gün, sizin bekleyeceğiniz gün olmak zorunda değildir. Erteleme hakkınız varsa daha erken güne geçilebilir. Hak bitince yeni harç gerekebilir."] },
+            { "type": "heading", "level": 2, "text": "Ne işe yaramaz" },
+            { "type": "list", "items": ["Eski bir yazıdaki ayı seyahat planı sanmak.", "Eski randevu sitesine (AIS) girip Türkiye hesabını aramak. Türkiye kaydı ustraveldocs üzerindedir.", "Bilet aldım diye acil gün istemek. Elçilik, vize pasaportta yokken seyahat bağlamayın der.", "Hesabı gün boyu yenilemek. Ekran uyarı verirse durun; kilit, erken gün getirmez."] },
+            { "type": "paragraph", "text": "Acil talep ayrı bir yoldur: tedavi, cenaze veya beklenmeyen iş gibi belgesi olan durumlar, önce normal bir gün alındıktan sonra resmi hesaptan istenir. Her talep kabul edilmez." },
+            { "type": "paragraph", "text": "VisaStep geç bir günü, sizin hesabınızla resmi takvimde birlikte izler. Daha erken gün çıkacağına söz vermeyiz. Otomatik yer kapmayız." },
+            { "type": "links", "items": [
+              { "href": "/abd-vize-randevu", "label": "Bugünkü günü sorun", "description": "Ay tablosu yok." },
+              { "href": "/blog/abd-randevu-ankara-istanbul", "label": "Şehir değiştirmek", "description": "İptal etmeden yeniden planlama." },
+              { "href": "/blog/abd-vize-acil-randevu", "label": "Acil talep", "description": "Bilet, gerekçe değildir." },
+              { "href": "https://www.ustraveldocs.com/tr/tr/", "label": "Resmi takvim", "description": "Tek güncel kaynak hesabınızdır." }
+            ] }
+          ]
+        }
+      }
+    }
+  ]
+}

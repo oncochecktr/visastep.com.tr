@@ -14,7 +14,7 @@
     "petitionCenter": "Dilekçe Merkezi",
     "contact": "İletişim",
     "feedback": "Öneri",
-    "apply": "Başvur"
+    "apply": "DS-160 desteği"
   },
   "cookieConsent": {
     "title": "Çerez ve yerel depolama",
@@ -1103,7 +1103,7 @@
     "fallbackItems": ["Güncel harç verisi yükleniyor…"]
   },
   "hero": {
-    "title": "Vize başvurusunda ret alır mısınız?",
+    "title": "Başvurudan önce profilinizi görün",
     "subtitleLines": [
       "Profilinizi 2 dakikada analiz ediyoruz.",
       "Güçlü yönlerinizi görün, eksikleri kapatın, hazır gidin.",

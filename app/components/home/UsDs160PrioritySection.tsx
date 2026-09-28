@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import type { HomeCopy, Locale } from "@/lib/locales/home";
 import { whatsappHref } from "@/lib/whatsapp";
-import { homeBtnOutlineClass, homeBtnPrimaryClass, homeBtnWhatsAppClass } from "./home-styles";
-import { IconCalendar, IconCheck, IconClipboard, IconFile, IconForm, IconMic, IconShield } from "./HomeIcons";
+import { UsAppointmentBoard } from "@/app/components/us/UsAppointmentBoard";
+import { homeBtnPrimaryClass, homeBtnWhatsAppClass } from "./home-styles";
+import { IconCalendar, IconCheck, IconClipboard, IconFile, IconForm, IconMic } from "./HomeIcons";
 
 type Copy = HomeCopy["landingDs160"];
 
@@ -33,6 +33,7 @@ const text = {
       ["Randevu öncesi kontrol", "Profil, belge, seyahat planı ve mülakat notlarını aynı çizgide toparlarız."],
       ["B1/B2, F1, J1 yönlendirme", "Turistik, öğrenci ve değişim başvurularında rota ve belge dilini netleştiririz."],
       ["Mülakat tutarlılığı", "Formda yazılan bilgi ile mülakatta anlatılacak hikayenin çelişmemesine odaklanırız."],
+      ["Resmi takvimde randevu takibi", "Geç gününüz varsa daha erken tarih, sizin hesabınızla resmi siteden bakılır. Otomatik yer kapma ve tarih garantisi yoktur."],
     ],
     select: ["B1/B2 - Turist/Ticari", "F1 - Öğrenci", "J1 - Değişim", "C1/D - Mürettebat", "Diğer / emin değilim"],
   },
@@ -60,6 +61,7 @@ const text = {
       ["Pre-appointment review", "We align profile, documents, travel plan and interview notes."],
       ["B1/B2, F1, J1 guidance", "We clarify route and document language for tourist, student and exchange cases."],
       ["Interview consistency", "We focus on keeping the form and interview story consistent."],
+      ["Official calendar watch", "If your date is late, an earlier day is checked with you on the official site. No bots and no date guarantee."],
     ],
     select: ["B1/B2 - Tourist/Business", "F1 - Student", "J1 - Exchange", "C1/D - Crew", "Other / not sure"],
   },
@@ -87,6 +89,7 @@ const text = {
       ["Проверка перед записью", "Сверяем профиль, документы, план поездки и заметки к интервью."],
       ["B1/B2, F1, J1", "Уточняем маршрут и документы для туризма, учёбы и обмена."],
       ["Согласованность интервью", "Следим, чтобы анкета и рассказ на интервью не противоречили друг другу."],
+      ["Следим за официальным календарём", "Если дата поздняя, более ранний день смотрим вместе с вами на официальном сайте. Без ботов и без гарантии даты."],
     ],
     select: ["B1/B2 - Туризм/бизнес", "F1 - Студент", "J1 - Обмен", "C1/D - Экипаж", "Другое / не уверен(а)"],
   },
@@ -124,7 +127,6 @@ function buildMessage(copy: Copy, values: FormData) {
 
 export function UsDs160PrioritySection({ copy, locale }: { copy: Copy; locale: Locale }) {
   const t = text[locale];
-  const waHref = whatsappHref(copy.message);
 
   return (
     <section
@@ -145,12 +147,12 @@ export function UsDs160PrioritySection({ copy, locale }: { copy: Copy; locale: L
             <p className="inline-flex rounded-full border border-sky-300/35 bg-sky-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-sky-100">
               {t.eyebrow}
             </p>
-            <h2
+            <h1
               id="us-ds160-priority-title"
               className="mt-3 max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-white sm:text-[2.15rem]"
             >
               {t.title}
-            </h2>
+            </h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-200">
               {t.lead}
             </p>
@@ -160,24 +162,18 @@ export function UsDs160PrioritySection({ copy, locale }: { copy: Copy; locale: L
                   key={item}
                   className="flex items-center gap-2 rounded-lg border border-white/15 bg-white/10 px-3 py-2 text-sm font-medium text-slate-100"
                 >
-                  <IconCheck className="text-emerald-600" />
+                  <IconCheck className="text-emerald-300" />
                   <span>{item}</span>
                 </div>
               ))}
             </div>
-            <p className="mt-5 max-w-2xl rounded-lg border border-white/15 bg-white/10 px-3 py-2 text-xs leading-relaxed text-slate-300">
-              {t.disclaimer}
+            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-slate-200">
+              Resmi kurum değiliz. Kararı konsolosluk verir.
             </p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <a href={waHref} target="_blank" rel="noopener noreferrer" className={homeBtnPrimaryClass}>
-                {copy.cta} →
-              </a>
+            <div className="mt-6">
               <a href="tel:+905335677303" className={homeBtnWhatsAppClass}>
                 {t.call}
               </a>
-              <Link href="/abd-ds160-formu" className={homeBtnOutlineClass}>
-                {t.page} →
-              </Link>
             </div>
           </div>
 
@@ -192,7 +188,7 @@ export function UsDs160PrioritySection({ copy, locale }: { copy: Copy; locale: L
             <p className="text-xs font-semibold uppercase tracking-widest text-red-600">{t.formTitle}</p>
             <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{t.formBody}</p>
             <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-              <label className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <label className="text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300">
                 {t.name}
                 <input
                   name="name"
@@ -201,7 +197,7 @@ export function UsDs160PrioritySection({ copy, locale }: { copy: Copy; locale: L
                   className="mt-1.5 min-h-[2.75rem] w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium normal-case tracking-normal text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                 />
               </label>
-              <label className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <label className="text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300">
                 {t.phone}
                 <input
                   name="phone"
@@ -211,7 +207,7 @@ export function UsDs160PrioritySection({ copy, locale }: { copy: Copy; locale: L
                 />
               </label>
             </div>
-            <label className="mt-3 block text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <label className="mt-3 block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300">
               {t.route}
               <input
                 name="route"
@@ -229,11 +225,11 @@ export function UsDs160PrioritySection({ copy, locale }: { copy: Copy; locale: L
             <button type="submit" className={`${homeBtnPrimaryClass} mt-5 w-full`}>
               {t.send} →
             </button>
-            <p className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-              <IconShield className="mt-0.5 h-4 w-4 text-emerald-600" />
-              <span>{t.disclaimer}</span>
-            </p>
           </form>
+        </div>
+
+        <div className="mt-8">
+          <UsAppointmentBoard compact onDark />
         </div>
 
         <div className="mt-8">
@@ -248,7 +244,7 @@ export function UsDs160PrioritySection({ copy, locale }: { copy: Copy; locale: L
             </div>
             <p className="max-w-xl text-sm leading-relaxed text-slate-200">{t.servicesLead}</p>
           </div>
-          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {t.cards.map(([title, body], index) => {
               const Icon = serviceIcons[index] ?? IconFile;
               return (

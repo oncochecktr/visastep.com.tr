@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import { LanguageToggle } from "@/app/components/site/LanguageToggle";
+import { ThemeToggle } from "@/app/components/site/ThemeToggle";
 import { SiteLogo } from "@/app/components/SiteLogo";
 import { homeCopy, type Locale } from "@/lib/locales/home";
 import { clearHomeSectionUrl, markHomeForceTop } from "@/lib/home-section-nav";
@@ -12,8 +13,12 @@ import { siteBrand } from "@/lib/seo";
 import {
   LOCALE_CHANGE_EVENT,
   persistLocale,
+  persistTheme,
   readLocale,
+  readTheme,
   subscribeLocale,
+  subscribeTheme,
+  type ThemeMode,
 } from "@/lib/visastep-prefs";
 
 export function SiteHeader() {
@@ -25,6 +30,17 @@ export function SiteHeader() {
     () => (hydrated.current ? readLocale() : "tr"),
     () => "tr",
   );
+  const themeMode = useSyncExternalStore<ThemeMode>(subscribeTheme, readTheme, () => "system");
+  const prefersDark = useSyncExternalStore(
+    (onChange) => {
+      const media = window.matchMedia("(prefers-color-scheme: dark)");
+      media.addEventListener("change", onChange);
+      return () => media.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia("(prefers-color-scheme: dark)").matches,
+    () => false,
+  );
+  const appearance: ThemeMode = themeMode === "system" ? (prefersDark ? "dark" : "light") : themeMode;
 
   useEffect(() => {
     hydrated.current = true;
@@ -36,13 +52,15 @@ export function SiteHeader() {
   const persistLocaleCb = useCallback((next: Locale) => {
     persistLocale(next);
   }, []);
+  const persistThemeCb = useCallback((next: ThemeMode) => {
+    persistTheme(next);
+  }, []);
 
   const t = useMemo(() => homeCopy[locale], [locale]);
   const onBlog = pathname === "/blog" || pathname.startsWith("/blog/");
   const onTools = pathname === "/araclar";
   const onFairs = pathname === "/fuar-takvimi" || pathname.startsWith("/fuar-takvimi/");
-  const onDs160 = pathname === "/abd-ds160-formu";
-  const onApply = pathname === "/basvuru" || pathname.startsWith("/basvuru/");
+  const onDs160 = pathname === "/abd-ds160-formu" || pathname === "/abd-vize-randevu";
   const sectionHref = (id: string) => (pathname === "/" ? `#${id}` : homeSectionHref(id));
 
   const handleLogoClick = useCallback(
@@ -113,11 +131,22 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-3">
+          <ThemeToggle
+            mode={appearance}
+            persist={persistThemeCb}
+            modes={["light", "dark"]}
+            labels={{
+              group: t.a11y.themeLabel,
+              light: t.a11y.themeLight,
+              dark: t.a11y.themeDark,
+              system: t.a11y.themeSystem,
+            }}
+          />
           <LanguageToggle locale={locale} persist={persistLocaleCb} buttonClassName="px-2.5 py-2 sm:px-3" />
           <Link
-            href="/basvuru"
+            href="/abd-ds160-formu"
             className={`hidden rounded-md px-3 py-2 text-sm font-semibold text-white transition sm:inline-flex ${
-              onApply
+              onDs160
                 ? "bg-sky-700 dark:bg-sky-500"
                 : "bg-navy-900 hover:bg-navy-800 dark:bg-sky-600 dark:hover:bg-sky-500"
             }`}
@@ -146,8 +175,8 @@ export function SiteHeader() {
           </Link>
           <a href={sectionHref("iletisim")}>{t.nav.contact}</a>
           <Link
-            href="/basvuru"
-            className={onApply ? "font-semibold text-navy-900 dark:text-sky-400" : "font-semibold"}
+            href="/abd-ds160-formu"
+            className={onDs160 ? "font-semibold text-navy-900 dark:text-sky-400" : "font-semibold"}
           >
             {t.nav.apply}
           </Link>

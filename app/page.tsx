@@ -9,9 +9,9 @@ import { pageTitleAbsolute } from "@/lib/seo/page-title";
 import { siteBrand, siteOgImage } from "@/lib/seo";
 import { getFees } from "@/visa-intelligence";
 
-const homeTitle = "VisaStep — online vize başvuru ve randevu süreci desteği";
+const homeTitle = "ABD vize başvurusu: DS-160 ve randevu hazırlığı";
 const homeDescription =
-  "Online vize operasyon platformu: ABD, Schengen, öğrenci ve daha fazlası. Rehberli form, belge listesi, WhatsApp ve adım adım süreç.";
+  "Türkiye’den ABD vize başvurusu için DS-160, İstanbul ve Ankara randevusu, belge kontrolü. Kararı konsolosluk verir; VisaStep hazırlık yapar.";
 
 export async function generateMetadata(): Promise<Metadata> {
   const base = getSiteUrl();

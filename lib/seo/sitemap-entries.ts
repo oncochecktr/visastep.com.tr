@@ -43,6 +43,7 @@ export function buildPublicSitemapEntries(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     entry("/", { priority: 1, changeFrequency: "weekly", lastModified: now }),
     entry("/abd-ds160-formu", { priority: 0.92, changeFrequency: "weekly", lastModified: now }),
+    entry("/abd-vize-randevu", { priority: 0.93, changeFrequency: "daily", lastModified: now }),
     entry("/guncel-harclar", { priority: 0.88, changeFrequency: "daily", lastModified: now }),
     entry("/dilekce-merkezi", { priority: 0.88, changeFrequency: "weekly", lastModified: now }),
     entry("/dilekce-merkezi/olustur", { priority: 0.9, changeFrequency: "weekly", lastModified: now }),

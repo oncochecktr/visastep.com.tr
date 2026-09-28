@@ -1,4 +1,5 @@
 import postsData from "@/content/blog/posts.json";
+import usGuides from "@/content/blog/us-search-guides.json";
 import type { Locale } from "@/lib/locales/home";
 
 export type BlogLinkItem = {
@@ -33,7 +34,10 @@ export type BlogPost = {
 
 type PostsFile = { posts: BlogPost[] };
 
-const allPosts = (postsData as PostsFile).posts;
+const allPosts = [
+  ...(usGuides as PostsFile).posts,
+  ...(postsData as PostsFile).posts,
+];
 
 export function getAllPosts(): BlogPost[] {
   return allPosts;

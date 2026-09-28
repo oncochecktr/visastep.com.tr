@@ -14,7 +14,7 @@
     "petitionCenter": "Petition Center",
     "contact": "Contact",
     "feedback": "Feedback",
-    "apply": "Apply"
+    "apply": "DS-160 help"
   },
   "cookieConsent": {
     "title": "Cookies & local storage",
@@ -1040,7 +1040,7 @@
     "fallbackItems": ["Loading current fee data…"]
   },
   "hero": {
-    "title": "Could you be refused on a visa application?",
+    "title": "See your profile before you apply",
     "subtitleLines": [
       "We analyse your profile in about 2 minutes.",
       "See strengths, close gaps, and apply prepared.",

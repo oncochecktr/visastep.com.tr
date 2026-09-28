@@ -1,0 +1,18 @@
+{
+  "rows": [
+    {
+      "city": "İstanbul",
+      "post": "ABD Başkonsolosluğu",
+      "visaClass": "B1/B2",
+      "earliestSeen": "",
+      "checkedOn": ""
+    },
+    {
+      "city": "Ankara",
+      "post": "ABD Büyükelçiliği",
+      "visaClass": "B1/B2",
+      "earliestSeen": "",
+      "checkedOn": ""
+    }
+  ]
+}
