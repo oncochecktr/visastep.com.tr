@@ -1,4 +1,5 @@
 import postsData from "@/content/blog/posts.json";
+import situationGuides from "@/content/blog/us-situation-guides.json";
 import usGuides from "@/content/blog/us-search-guides.json";
 import type { Locale } from "@/lib/locales/home";
 
@@ -35,6 +36,7 @@ export type BlogPost = {
 type PostsFile = { posts: BlogPost[] };
 
 const allPosts = [
+  ...(situationGuides as PostsFile).posts,
   ...(usGuides as PostsFile).posts,
   ...(postsData as PostsFile).posts,
 ];
