@@ -1,6 +1,327 @@
 {
   "posts": [
     {
+      "slug": "macaristan-vizesi-budapeste-basvuru-evrak-rehberi",
+      "published": true,
+      "publishedAt": "2026-09-29",
+      "updatedAt": "2026-09-29",
+      "readingTimeMinutes": 8,
+      "cover": null,
+      "locales": {
+        "tr": {
+          "title": "Macaristan Vizesi Nasıl Alınır? Budapeşte Rehberi",
+          "description": "Bordo pasaportla Budapeşte ve Macaristan seyahati için Schengen vizesi: hangi ülkeye başvurulur, AS Visa randevusu, evrak bütünlüğü, ücret ve sık hatalar.",
+          "excerpt": "Budapeşte bileti tek başına vize değildir. Macaristan başvurusu, ana varış kuralı, AS Visa randevusu ve dosyanın anlattığı hikâye birlikte kurulur.",
+          "keywords": [
+            "Macaristan vizesi",
+            "Macaristan Schengen vizesi",
+            "Budapeşte vizesi",
+            "Macaristan vize evrakları",
+            "Macaristan vize başvurusu",
+            "AS Visa Macaristan",
+            "Macaristan turistik vize",
+            "Macaristan vize ücreti",
+            "Macaristan vize randevusu"
+          ],
+          "sections": [
+            {
+              "type": "paragraph",
+              "text": "Budapeşte hafta sonu, termal bir kaçamak ya da Viyana–Bratislava ile birleşen Orta Avrupa turu planlayan bordo pasaport sahipleri için Macaristan vizesi, kısa süreli Schengen (C tipi) vizesidir. Macaristan 21 Aralık 2007’den beri Schengen üyesidir. 180 gün içinde 90 günü aşmayan turistik, ticari, aile ziyareti veya kısa eğitim seyahatleri bu vizeyle değerlendirilir."
+            },
+            {
+              "type": "paragraph",
+              "text": "Uçak araması yapan yolcunun asıl sorusu genellikle “evrak listesi ne?” olur. Liste işin yarısıdır. Diğer yarısı, seyahatin gerçekten Macaristan’a ait olup olmadığı, randevunun doğru merkezden alınıp alınmadığı ve formdaki tarihlerin otel, ulaşım ve izin belgeleriyle aynı hikâyeyi anlatıp anlatmadığıdır. Bu rehber, Türkiye’den Budapeşte’ye gidecek yolcu için o hazırlığı baştan sona kurar."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Macaristan vizesi kimden istenir?"
+            },
+            {
+              "type": "paragraph",
+              "text": "Umuma mahsus (bordo) pasaportla Macaristan’a gidecek Türkiye Cumhuriyeti vatandaşları kısa konaklama için vizeye tabidir. Hususi (yeşil), hizmet (gri) ve diplomatik (siyah) pasaportlarda 180 gün içinde 90 günü aşmayan seyahatler için muafiyet uygulanır. Muafiyet pasaport türüne ve seyahatin amacına bağlıdır; çalışma, 90 günü aşan kalış veya öğrenim bu muafiyetin dışındadır. Güncel kapsamı seyahatten önce Macaristan’ın Türkiye’deki temsilciliği ve Dışişleri duyurularından doğrulayın."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Bordo pasaport: kısa süreli seyahatte C tipi Schengen vizesi gerekir.",
+                "Yeşil, gri ve siyah pasaport: kısa turistik ve benzeri konaklamalarda muafiyet vardır; çalışma ve uzun kalış ayrı rejimdir.",
+                "Pasaport son 10 yıl içinde düzenlenmiş olmalı, Schengen’den planlanan çıkıştan sonra en az 3 ay geçerli kalmalı ve en az 2 boş sayfa bulunmalıdır."
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Budapeşte bileti aldınız; başvuru Macaristan’a mı yapılır?"
+            },
+            {
+              "type": "paragraph",
+              "text": "Schengen kuralı ülkeyi bilete göre seçmez. Başvuru, seyahatin ana amacı hangi ülkedeyse o ülkeye yapılır. Amaç tek bir ülkeye bağlanmıyorsa en uzun kalınan ülke esas alınır. Kalış süreleri eşitse ilk giriş yapılan ülke devreye girer. Budapeşte’ye inip asıl günleri Viyana veya Prag’da geçiren bir dosya, Macaristan başvurusu gibi görünse de ana ülke testini geçemeyebilir."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "5 gün Budapeşte, dönüş İstanbul: başvuru Macaristan’a yapılır.",
+                "2 gün Budapeşte, 5 gün Viyana: ana kalış Avusturya’dır; Macaristan formu bu rotayı taşımaz.",
+                "3 gün Budapeşte, 3 gün Prag, ilk iniş Budapeşte: süreler eşitse ilk giriş ülkesi Macaristan olabilir. Tarihleri otel belgeleriyle aynı satırda yazın.",
+                "Tuna turu veya çok şehirli paket: her geceyi şehir şehir dökün. “Orta Avrupa gezisi” ifadesi tek başına ana ülkeyi göstermez."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Yanlış ülkeye verilen dosya randevu günü kabul edilmeyebilir. Rotayı kilitlemeden formu doldurmayın. Birden fazla ülkeyi tek seyahatte birleştirenler için ana ülke mantığını ayrıca okuyun."
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/blog/cascade-kurali-schengen-vizesi-2026",
+                  "label": "Schengen’de başvuru ülkesi nasıl seçilir?",
+                  "description": "Ana varış, en uzun kalış ve ilk giriş kuralının kısa özeti."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Türkiye’den Macaristan başvurusu nasıl ilerler?"
+            },
+            {
+              "type": "paragraph",
+              "text": "Türkiye’den yapılan kısa süreli Macaristan başvurularında dosya teslimi AS Visa üzerinden yürür. Fransa veya Almanya’daki gibi VFS ya da iDATA kuyruğu bu ülke için geçerli değildir. Kararı Macaristan’ın yetkili temsilciliği verir. AS Visa randevuyu, evrak teslimini ve biyometriyi yürüten başvuru merkezidir."
+            },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                "Rotayı ve amacı netleştirin: turistik gezi, iş görüşmesi, fuar, aile ziyareti veya kısa kurs.",
+                "AS Visa Macaristan sayfasından güncel evrak listesini ve başvuru formunu indirin. Form Türkçe, İngilizce veya Macarca doldurulabilir.",
+                "Formdaki ad-soyadı pasaportun makine okuma satırındaki Latin karşılığıyla aynı yazın. Tarihleri gün/ay/yıl düzeninde, uçuş ve otelle aynı aralıkta tutun.",
+                "Barkodlu formu yazdırın ve imza alanını pasaporttaki imzayla eşleşecek şekilde ıslak imzalayın.",
+                "Online randevu alın. Başvurular İstanbul ve Ankara merkezlerinde şahsen teslim edilir.",
+                "Randevuda evrakı, harcı ve biyometriyi tamamlayın. Pasaport sonucunu merkezin takip numarasıyla izleyin."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Merkezin dosyayı teslim alması onay anlamına gelmez. Eksik sayfa, okunmayan imza veya tarihi düşmüş rezervasyon o gün iade sebebi olabilir. Güncel merkez, form ve randevu adresi AS Visa’nın Macaristan turistik vize sayfasındadır."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Ne zaman başvurmalı?"
+            },
+            {
+              "type": "paragraph",
+              "text": "Schengen vize koduna göre başvuru, seyahatten en erken 6 ay, en geç 15 takvim günü önce yapılabilir. Olağan inceleme süresi 15 takvim günüdür. Ek belge veya daha ayrıntılı incelemede süre 45 güne, istisnai durumlarda 60 güne çıkabilir. Yılbaşı pazarları, bahar tatili ve yaz dönemindeki Budapeşte uçuşları randevu takvimini öne çeker; bileti kilitlemeden önce bu pencereyi sayın."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "İdeal aralık, uçuştan 4–8 hafta önce randevu günüdür. 15 gün sınırına yaslanan dosyada gecikme payı kalmaz.",
+                "Sigorta, izin yazısı ve banka dökümü randevu tarihine yakın ve seyahat aralığını kapsar şekilde alınır.",
+                "90 günü aşan çalışma, oturum veya tam zamanlı öğrenim C tipi vizeyle yapılmaz. Bu planlar uzun dönem başvurusuna aittir."
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Dosyanın anlatması gereken üç şey"
+            },
+            {
+              "type": "paragraph",
+              "text": "Macaristan temsilciliği belge yığınına değil, birbirini tutan bir seyahate bakar. Kısa bir şehir kaçamığı da uzun bir Avrupa turu da aynı üç soruya cevap verir."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Amaç: Neden Budapeşte, hangi tarihler, nerede kalınacak, tek başına mı yoksa aileyle mi. Niyet mektubu bu cümleleri uzatmadan yazar.",
+                "Karşılama: Ulaşım ve konaklama dışında günlük masrafı karşılayan bakiye ve bunun düzenli kaynağı. Son üç aylık hesap hareketi, maaş, kira veya şirket cirosuyla okunabilir olmalıdır.",
+                "Dönüş: İş, okul, aile veya emekli maaşı gibi Türkiye’de süren bir bağ. İzin yazısı seyahat günlerini açıkça kapsamalıdır."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Üçü ayrı ayrı “var” olabilir ve dosya yine zayıf kalabilir. Otel 12–16 Nisan, uçuş 11–17 Nisan, izin yazısı 12–15 Nisan ise memur hangi tarihi esas alacağını bilemez. Tek tablo çıkarın: gidiş, dönüş, her gece konaklama, kim ödüyor."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Evraklar profile göre nasıl ayrılır?"
+            },
+            {
+              "type": "paragraph",
+              "text": "Aşağıdaki başlıklar hazırlık iskeletidir. AS Visa listesi dönemsel olarak sıkılaşır; randevu öncesi o listeyi satır satır esas alın. e-Devlet çıktılarında QR kod okunur olmalı, belgeler A4 düzeninde ve güncel tarihli hazırlanmalıdır."
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Her başvuru sahibinde arananlar"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Geçerli pasaport ve eski pasaportlardaki vize sayfalarının kopyası",
+                "Islak imzalı, barkodlu Schengen başvuru formu",
+                "Son aylarda çekilmiş 35×45 mm biyometrik fotoğraf",
+                "Tüm Schengen’i kapsayan, en az 30.000 Euro teminatlı seyahat sağlık sigortası. Poliçe gidişten bir gün önce başlayıp dönüşten bir gün sonra bitecek şekilde seyahati örtmelidir.",
+                "Gidiş-dönüş ulaşım planı. PNR veya rezervasyon kodu sorgulanabilir olmalıdır. Karar gününde düşmüş bir rezervasyon, hiç sunulmamış sayılır.",
+                "Ad, adres ve tarih içeren konaklama teyidi veya davetiye",
+                "Tam vukuatlı nüfus kayıt örneği, yerleşim yeri belgesi ve kimlik fotokopisi",
+                "Kısa, imzalı seyahat niyet yazısı"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Çalışma durumuna göre ekler"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Çalışan: SGK işe giriş ve hizmet dökümü, son bordrolar, antetli ve kaşeli izin yazısı. Yazıda görev, maaş ve izin tarihleri yer alır.",
+                "Şirket sahibi: güncel vergi levhası, faaliyet belgesi, imza sirküleri ve ticaret sicil. Ticari seyahatte karşı taraftan davet ve görüşmenin konusunu ekleyin.",
+                "Emekli: emeklilik belgesi ve maaşın yattığı hesabın dökümü.",
+                "Öğrenci veya çalışmayan: öğrenci belgesi ve masrafı üstlenen birinci derece yakının sponsor yazısı, yakınlık belgesi ve o kişinin kendi mali evrakı.",
+                "Aile veya arkadaş ziyareti: davet, davet edenin Macaristan’daki ikamet veya kimlik belgesi ve yakınlığı gösteren kayıt."
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Formda Budapeşte yolcusunun takıldığı yerler"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Kalınacak gün sayısı ile otel gecelemesi bir gün şaşıyor. Schengen formunda kalış, giriş ve çıkış günlerini birlikte sayar; otel ise genelde gece sayar. İkisini dipnotla eşitleyin.",
+                "Masrafı “sponsor karşılayacak” işaretlenip sponsor evrakı konmuyor veya tersi, hesap dolu ama formda sponsor kutusu boş.",
+                "Daha önce alınan Schengen vizeleri forma işlenmiyor. Eski pasaporttaki giriş-çıkışlar, yeni dosyanın seyahat geçmişidir.",
+                "Birlikte seyahat eden eş veya çocuk formda yok, otel rezervasyonunda var.",
+                "İlk giriş ülkesi Budapeşte yazılmış, uçuş ise Viyana’ya iniyor."
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Ücret ve randevu günü"
+            },
+            {
+              "type": "paragraph",
+              "text": "Yetişkin kısa süreli Schengen harcı 90 Euro’dur. Buna ek olarak AS Visa hizmet bedeli alınır; VisaStep kayıtlarında bu bedel 25 Euro ve nakit Euro olarak görünür. Altı yaş altı konsolosluk harcından muaftır. Altı ile on iki yaş ve yan hizmetler (fotoğraf, fotokopi, kurye) merkezin güncel tarifesine bağlıdır. Ret halinde ödenen harç iade edilmez. Randevuya gitmeden tutarı AS Visa Macaristan sayfasından okuyun."
+            },
+            {
+              "type": "paragraph",
+              "text": "Randevu günü pasaport, imzalı form, destekleyici belgelerin asılları ve okunur kopyaları, sigorta poliçesi ve Euro nakit yanınızda olsun. Parmak izi son 59 ay içinde başka bir Schengen başvurusunda alınmış olsa bile merkez sizi şahsen çağırabilir. Vekâletle üçüncü kişi dosya bırakamaz. Pasaport teslim koşullarını da merkezin kendi duyurusundan okuyun."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Vize yapışınca uçuştan önce kontrol"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Geçerlilik başlangıcı ve bitişi, gidiş ve dönüş uçuşunu kapsıyor mu?",
+                "İzin verilen kalış günü, plandaki gece sayısına yetiyor mu?",
+                "Vize tek giriş mi, çift giriş mi, çok giriş mi? Hafta sonu Budapeşte artı aynı dönem içinde ikinci bir Schengen çıkışı planlıyorsanız giriş hakkını bilete göre değil etikete göre kullanın.",
+                "Ad, soyad ve pasaport numarası makine okuma satırıyla aynı mı? Fark görürseniz havalimanına bırakmadan merkeze yazın."
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Ret gelirse"
+            },
+            {
+              "type": "paragraph",
+              "text": "Olumsuz karar, gerekçesi işaretlenmiş resmi bir formla bildirilir. İtiraz süresi ve nereye yapılacağı o yazının üzerindedir; süre kısadır ve Macaristan uygulaması başka Schengen ülkesinden farklı olabilir. Seyahat tarihi yakınsa, gerekçede yazan eksiği kapatan yeni belgelerle yeniden başvurmak çoğu yolcu için daha okunaklı yoldur. Aynı zayıf dosyayı olduğu gibi ikinci kez vermek sonucu değiştirmez."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Macaristan başvurularında sık görülen hatalar"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Uçuştan birkaç gün önce hesaba kaynağı yazılmayan toplu para yatırmak",
+                "Sigortanın dönüş gününü açıkta bırakması",
+                "Sorgulanamayan veya karar beklerken iptal olan otel ve uçak rezervasyonu",
+                "İzin yazısında tarih aralığının formu tutmaması",
+                "Asıl kalış başka ülkedeyken Macaristan’a başvurmak",
+                "Form imzasının pasaport imzasıyla uyuşmaması",
+                "90 günü aşan çalışma niyetini turistik dosyayla anlatmak"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "VisaStep Macaristan hazırlığında ne sunar?"
+            },
+            {
+              "type": "paragraph",
+              "text": "VisaStep, Budapeşte ve Macaristan seyahati için formu, evrak odağını ve randevu öncesi tutarlılığı aynı yerde toplar. Ülke olarak Macaristan’ı, amaç olarak turistik, ticari veya aile ziyaretini seçtiğinizde başvuru merkezi notu ve Schengen form akışı buna göre açılır. Resmi kurum değildir, vize sonucu garanti etmez. Karar ve güncel evrak listesi Macaristan temsilciliği ile AS Visa’dadır."
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/basvuru/schengen?amac=turistik&ulke=hungary",
+                  "label": "Macaristan turistik başvuru formu",
+                  "description": "Budapeşte ve turistik Macaristan seyahati için Schengen formuna başlayın."
+                },
+                {
+                  "href": "/basvuru/schengen?amac=aile&ulke=hungary",
+                  "label": "Aile veya arkadaş ziyareti",
+                  "description": "Macaristan’da yaşayan yakın ziyareti için amaç seçili başvuru akışı."
+                },
+                {
+                  "href": "/basvuru/schengen?amac=ticari&ulke=hungary",
+                  "label": "Ticari Macaristan başvurusu",
+                  "description": "Fuar, toplantı veya iş görüşmesi için ticari amaçlı form."
+                },
+                {
+                  "href": "/#turistik-schengen",
+                  "label": "Ülke seçimi ve başvuru merkezi",
+                  "description": "Macaristan’ı seçerek AS Visa notunu ve ortak evrak odağını görün."
+                },
+                {
+                  "href": "/araclar/schengen-formlar",
+                  "label": "Schengen form rehberi",
+                  "description": "Macaristan formu ve resmi merkez bağlantıları."
+                },
+                {
+                  "href": "/blog/turistik-schengen-vizesi-ulkeye-gore-basvuru-merkezi",
+                  "label": "Ülkeye göre Schengen başvuru merkezi",
+                  "description": "Macaristan dışındaki rotalarda merkezin neden değiştiği."
+                },
+                {
+                  "href": "https://www.as-visa.com/VisaType.aspx?ID=22",
+                  "label": "AS Visa — Macaristan vize türü",
+                  "description": "Güncel evrak listesi, form ve randevu için başvuru merkezi sayfası."
+                },
+                {
+                  "href": "/basvuru/uzun-donem/macaristan/calisma-izni",
+                  "label": "90 günü aşan çalışma planı",
+                  "description": "Macaristan’da çalışacaksanız C tipi turistik vize bu işi görmez. Uzun dönem çalışma izni akışı."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
       "slug": "turistik-schengen-vizesi-ulkeye-gore-basvuru-merkezi",
       "published": true,
       "publishedAt": "2026-08-18",
