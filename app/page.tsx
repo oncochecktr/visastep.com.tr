@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
 import { HomeDisplayFont } from "./components/home/HomeDisplayFont";
 import { HomePage } from "./components/home/HomePage";
+import { FamilyRoadmapNav } from "./components/home/FamilyRoadmapNav";
 import { WorkPermitRoadmapNav } from "./components/home/WorkPermitRoadmapNav";
+import { FaqJsonLd } from "./components/seo/FaqJsonLd";
 import { SiteLayout } from "./components/site/SiteLayout";
 import { getPublishedPosts } from "@/lib/blog";
+import { homeCopy } from "@/lib/locales/home";
 import { getSiteUrl } from "@/lib/site";
 import { pageTitleAbsolute } from "@/lib/seo/page-title";
 import { siteBrand, siteOgImage } from "@/lib/seo";
-import { getFees } from "@/visa-intelligence";
+import { getSnapshotFees } from "@/visa-intelligence";
+
+export const revalidate = 21600;
 
 const homeTitle = "ABD vize başvurusu: DS-160 ve randevu hazırlığı";
 const homeDescription =
@@ -43,13 +48,20 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Home() {
   const [latestPosts, fees] = await Promise.all([
     Promise.resolve(getPublishedPosts().slice(0, 4)),
-    getFees(),
+    getSnapshotFees(),
   ]);
 
   return (
     <HomeDisplayFont>
+      <FaqJsonLd
+        items={homeCopy.tr.faq.items.map((item) => ({
+          question: item.q,
+          answer: item.a,
+        }))}
+      />
       <SiteLayout>
         <HomePage latestPosts={latestPosts} feeRecords={fees.records} />
+        <FamilyRoadmapNav />
         <WorkPermitRoadmapNav />
       </SiteLayout>
     </HomeDisplayFont>

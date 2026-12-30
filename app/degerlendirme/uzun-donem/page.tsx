@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { UzunDonemHubPage } from "@/app/components/assessment/UzunDonemHubPage";
+import { FamilyRoadmapNav } from "@/app/components/home/FamilyRoadmapNav";
 import { WorkPermitRoadmapNav } from "@/app/components/home/WorkPermitRoadmapNav";
 import { getSiteUrl } from "@/lib/site";
 import { pageTitle } from "@/lib/seo/page-title";
@@ -34,6 +35,7 @@ export default function UzunDonemDegerlendirmePage() {
   return (
     <>
       <UzunDonemHubPage />
+      <FamilyRoadmapNav />
       <WorkPermitRoadmapNav />
     </>
   );

@@ -1635,6 +1635,7 @@
       { "label": "Ход процесса", "href": "/#surec" },
       { "label": "Цены", "href": "/#fiyatlar" },
       { "label": "Анализ профиля", "href": "/degerlendirme" },
+      { "label": "Инструменты", "href": "/araclar" },
       { "label": "Календарь выставок", "href": "/fuar-takvimi" },
       { "label": "Вопросы", "href": "/#sss" },
       { "label": "Обратная связь", "href": "/#oneri" }

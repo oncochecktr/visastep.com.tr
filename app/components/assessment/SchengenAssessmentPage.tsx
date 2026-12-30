@@ -7,6 +7,7 @@ export function SchengenAssessmentPage() {
     <AssessmentShell
       crumbs={[{ label: "Schengen — kısa dönem" }]}
       title="Schengen kısa dönem uygunluk testi"
+      currentPath="/degerlendirme/schengen"
       subtitle="Turistik, ticari veya kısa süreli Schengen başvuruları için profil ve hazırlık özeti. Olasılık modeline dayalıdır; resmi vize kararı değildir."
     >
       <RiskAnaliz />

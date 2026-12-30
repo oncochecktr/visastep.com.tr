@@ -14,6 +14,7 @@ import { beTerm } from "@/lib/locales/belgium-glossary-tr";
 import {
   DEGERLENDIRME_PATHS,
   uzunDonemCountryPath,
+  uzunDonemTestPath,
   type UzunDonemCountry,
 } from "@/lib/assessment/navigation";
 import { buildHomeFamilyHref } from "@/lib/home-section-nav";
@@ -42,6 +43,7 @@ export function AileBirlesimiAssessmentPage({ country }: { country: UzunDonemCou
         ]}
         title={`${country.name} — aile birleşimi`}
         showDisclaimerBanner={false}
+        currentPath={uzunDonemTestPath(country.slug, "aile-birlesimi")}
       >
         <AssessmentComingSoon
           title="Bu ülke için test hazırlanıyor"
@@ -64,6 +66,7 @@ export function AileBirlesimiAssessmentPage({ country }: { country: UzunDonemCou
       subtitle={SUBTITLES[country.code]}
       backHref={buildHomeFamilyHref(country.code)}
       backLabel="← Ana sayfaya dön (aile birleşimi)"
+      currentPath={uzunDonemTestPath(country.slug, "aile-birlesimi")}
     >
       {country.code === "nl" ? (
         <NetherlandsFamilyAssessment />

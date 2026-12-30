@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Ds160LandingPage } from "@/app/components/landing/Ds160LandingPage";
-import { getPublishedPosts } from "@/lib/blog";
+import { FaqJsonLd } from "@/app/components/seo/FaqJsonLd";
+import { BreadcrumbJsonLd } from "@/app/components/seo/BreadcrumbJsonLd";
+import { getPostsMatching } from "@/lib/blog";
+import { homeCopy } from "@/lib/locales/home";
 import { getSiteUrl } from "@/lib/site";
 import { siteBrand, siteOgImage } from "@/lib/seo";
 
@@ -55,6 +58,20 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function AbdDs160FormPage() {
-  const guidePosts = getPublishedPosts().slice(0, 5);
-  return <Ds160LandingPage guidePosts={guidePosts} />;
+  const guidePosts = getPostsMatching(
+    ["ds-160", "ds160", "abd-vize", "amerika-vize", "b1-b2"],
+    8,
+  );
+  return (
+    <>
+      <BreadcrumbJsonLd items={[{ name: "ABD DS-160", path: "/abd-ds160-formu" }]} />
+      <FaqJsonLd
+        items={homeCopy.tr.landingDs160.page.faq.map((item) => ({
+          question: item.question,
+          answer: item.answer,
+        }))}
+      />
+      <Ds160LandingPage guidePosts={guidePosts} />
+    </>
+  );
 }

@@ -8,6 +8,7 @@ import { assessmentCopy } from "@/lib/locales/assessment";
 import type { Locale } from "@/lib/locales/home";
 import { DEGERLENDIRME_PATHS } from "@/lib/assessment/navigation";
 import { readLocale, subscribeLocale } from "@/lib/visastep-prefs";
+import { BreadcrumbJsonLd } from "@/app/components/seo/BreadcrumbJsonLd";
 
 export type AssessmentCrumb = {
   label: string;
@@ -23,6 +24,8 @@ type AssessmentShellProps = {
   /** Yol haritası / üst sayfaya dönüş; taslak localStorage’da kalır */
   backHref?: string;
   backLabel?: string;
+  /** Canonical path of the current page, used for the last breadcrumb JSON-LD item. */
+  currentPath?: string;
 };
 
 export function AssessmentShell({
@@ -33,12 +36,22 @@ export function AssessmentShell({
   showDisclaimerBanner = true,
   backHref,
   backLabel = "← Yol haritasına dön",
+  currentPath,
 }: AssessmentShellProps) {
   const locale = useSyncExternalStore(subscribeLocale, readLocale, () => "tr" as Locale);
   const t = useMemo(() => assessmentCopy[locale], [locale]);
 
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Uygunluk testleri", path: DEGERLENDIRME_PATHS.hub },
+          ...crumbs.map((crumb) => ({
+            name: crumb.label,
+            path: crumb.href ?? currentPath ?? DEGERLENDIRME_PATHS.hub,
+          })),
+        ]}
+      />
       <nav aria-label="Breadcrumb" className="mb-5 text-xs text-slate-500 dark:text-slate-400">
         <ol className="flex flex-wrap items-center gap-1">
           <li>

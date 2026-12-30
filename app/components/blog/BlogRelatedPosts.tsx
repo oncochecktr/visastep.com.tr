@@ -42,6 +42,32 @@ export function BlogRelatedPosts({ posts }: { posts: BlogPost[] }) {
           {t.ds160ServiceLink} →
         </Link>
       </p>
+      <ul className="mt-3 space-y-2" role="list">
+        <li>
+          <Link
+            href="/abd-vize-randevu"
+            className="text-sm font-medium text-sky-700 underline decoration-sky-700/30 underline-offset-2 hover:text-sky-600 dark:text-sky-400"
+          >
+            {t.appointmentServiceLink} →
+          </Link>
+        </li>
+        <li>
+          <Link
+            href="/guncel-harclar"
+            className="text-sm font-medium text-sky-700 underline decoration-sky-700/30 underline-offset-2 hover:text-sky-600 dark:text-sky-400"
+          >
+            {t.feesServiceLink} →
+          </Link>
+        </li>
+        <li>
+          <Link
+            href="/araclar"
+            className="text-sm font-medium text-sky-700 underline decoration-sky-700/30 underline-offset-2 hover:text-sky-600 dark:text-sky-400"
+          >
+            {t.toolsServiceLink} →
+          </Link>
+        </li>
+      </ul>
     </aside>
   );
 }

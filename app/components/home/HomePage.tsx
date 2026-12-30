@@ -5,7 +5,8 @@ import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
 import { SiteLogo } from "@/app/components/SiteLogo";
 import { homeCopy } from "@/lib/locales/home";
 import type { Locale } from "@/lib/locales/home";
-import { contactEmail, contactPhoneDisplay, contactWhatsappE164 } from "@/lib/seo";
+import { contactPhoneDisplay, contactWhatsappE164 } from "@/lib/seo";
+import { ProtectedEmail } from "@/app/components/site/ProtectedEmail";
 import { readLocale, subscribeLocale } from "@/lib/visastep-prefs";
 import type { BlogPost } from "@/lib/blog";
 import type { FeeRecord } from "@/visa-intelligence/models/fee-record";
@@ -137,12 +138,7 @@ export function HomePage({
               <p className="mt-4 text-sm text-slate-300">{t.contact.body}</p>
               <p className="mt-6 text-sm text-slate-300">
                 <span className="font-medium text-white">{t.contact.emailLabel}:</span>{" "}
-                <a
-                  href={`mailto:${contactEmail}`}
-                  className="underline decoration-slate-400 underline-offset-2 hover:text-white"
-                >
-                  {contactEmail}
-                </a>
+                <ProtectedEmail className="underline decoration-slate-400 underline-offset-2 hover:text-white" />
               </p>
               <p className="mt-3 text-sm text-slate-300">
                 <span className="font-medium text-white">{t.contact.whatsappLabel}:</span>{" "}

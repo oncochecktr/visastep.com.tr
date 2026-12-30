@@ -1772,6 +1772,7 @@
       { "label": "Süreç akışı", "href": "/#surec" },
       { "label": "Fiyatlar", "href": "/#fiyatlar" },
       { "label": "Profil analizi", "href": "/degerlendirme" },
+      { "label": "Araçlar", "href": "/araclar" },
       { "label": "Fuar takvimi", "href": "/fuar-takvimi" },
       { "label": "SSS", "href": "/#sss" },
       { "label": "Öneri ve geri bildirim", "href": "/#oneri" }

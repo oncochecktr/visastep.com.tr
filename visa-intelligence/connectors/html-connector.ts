@@ -66,7 +66,7 @@ export async function fetchHtml(url: string, timeoutMs = 15_000): Promise<Connec
     const res = await fetch(url, {
       signal: controller.signal,
       headers: DEFAULT_HEADERS,
-      next: { revalidate: 0 },
+      next: { revalidate: 3600 },
     });
 
     if (!res.ok) {
@@ -110,7 +110,7 @@ export async function fetchJson<T>(url: string, timeoutMs = 15_000): Promise<{ d
     const res = await fetch(url, {
       signal: controller.signal,
       headers: DEFAULT_HEADERS,
-      next: { revalidate: 0 },
+      next: { revalidate: 3600 },
     });
 
     if (!res.ok) {
