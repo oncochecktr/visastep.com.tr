@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DegerlendirmeHub } from "@/app/components/assessment/DegerlendirmeHub";
+import { BreadcrumbJsonLd } from "@/app/components/seo/BreadcrumbJsonLd";
 import { getSiteUrl } from "@/lib/site";
 import { pageTitle } from "@/lib/seo/page-title";
 import { siteBrand, siteOgImage } from "@/lib/seo";
@@ -30,5 +31,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function DegerlendirmePage() {
-  return <DegerlendirmeHub />;
+  return (
+    <>
+      <BreadcrumbJsonLd items={[{ name: "Uygunluk testleri", path: "/degerlendirme" }]} />
+      <DegerlendirmeHub />
+    </>
+  );
 }

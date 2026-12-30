@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { homeBtnOutlineClass, homeBtnPrimaryClass, homeHeadingClass, homeSubheadingClass } from "@/app/components/home/home-styles";
+import { ProtectedEmail } from "@/app/components/site/ProtectedEmail";
 import { fetchManifest, loadFairDetail, syncCountryList } from "@/lib/fuar-takvimi/client/sync";
 import { buildFilterOptions, filterFairs, monthLabel } from "@/lib/fuar-takvimi/filter";
 import { canRefreshList } from "@/lib/fuar-takvimi/storage/cache-policy";
@@ -229,9 +230,7 @@ function LockedContactBlock({
           {detail.adres ? <li className="text-slate-600">{detail.adres}</li> : null}
           {detail.email ? (
             <li>
-              <a href={`mailto:${detail.email}`} className="font-medium text-navy-900 underline">
-                {detail.email}
-              </a>
+              <ProtectedEmail email={detail.email} className="font-medium text-navy-900 underline" />
             </li>
           ) : null}
           {detail.tel ? (

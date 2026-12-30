@@ -1,6 +1,6 @@
 export type { FeeRecord, FeesMeta, FeesResult, FetchStatus, SourceHealth, FeeCurrency } from "./models/fee-record";
 export type { SourceDefinition } from "./models/source-definition";
-export { getFees, refreshFeesIfStale, forceRefreshFees } from "./services/fee-service";
+export { getFees, getSnapshotFees, refreshFeesIfStale, forceRefreshFees } from "./services/fee-service";
 export { feeSources, getEnabledFeeSources, getFeeSourceById } from "./registry";
 export { registerParser, getParser, genericHtmlTableParser } from "./parsers/registry";
 export { blsSpainTouristFeesParser } from "./parsers/bls-spain-tourist";

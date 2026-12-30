@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { SiteLayout } from "@/app/components/site/SiteLayout";
 import { getSiteUrl } from "@/lib/site";
-import { contactEmail, siteBrand, siteOgImage } from "@/lib/seo";
+import { siteBrand, siteOgImage } from "@/lib/seo";
+import { ProtectedEmail } from "@/app/components/site/ProtectedEmail";
+import { BreadcrumbJsonLd } from "@/app/components/seo/BreadcrumbJsonLd";
 
 const kvkkTitle = "KVKK Aydınlatma Metni";
 
@@ -56,6 +58,7 @@ function Body({ children }: { children: ReactNode }) {
 export default function KvkkPage() {
   return (
     <SiteLayout>
+      <BreadcrumbJsonLd items={[{ name: "KVKK", path: "/kvkk" }]} />
       <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
         <h1 className="text-2xl font-semibold text-navy-900 dark:text-slate-50">
           Kişisel verilerin işlenmesine ilişkin aydınlatma metni
@@ -72,9 +75,7 @@ export default function KvkkPage() {
           <Body>
             Veri sorumlusu: <strong className="font-semibold text-navy-900 dark:text-slate-100">{siteBrand}</strong>.
             İletişim:{" "}
-            <a className="font-medium text-sky-700 underline underline-offset-2 hover:text-sky-600 dark:text-sky-400" href={`mailto:${contactEmail}`}>
-              {contactEmail}
-            </a>
+            <ProtectedEmail className="font-medium text-sky-700 underline underline-offset-2 hover:text-sky-600 dark:text-sky-400" />
             .
           </Body>
 
@@ -114,9 +115,7 @@ export default function KvkkPage() {
             aktarılan üçüncü kişilere bildirilmesini isteme, münhasıran otomatik sistemler ile analiz edilmesi suretiyle
             aleyhinize bir sonucun ortaya çıkmasına itiraz etme ve kanuna aykırı işlenmesi sebebiyle zararın
             giderilmesini talep etme haklarına sahipsiniz. Başvurularınız için:{" "}
-            <a className="font-medium text-sky-700 underline underline-offset-2 hover:text-sky-600 dark:text-sky-400" href={`mailto:${contactEmail}`}>
-              {contactEmail}
-            </a>
+            <ProtectedEmail className="font-medium text-sky-700 underline underline-offset-2 hover:text-sky-600 dark:text-sky-400" />
             .
           </Body>
 
@@ -151,9 +150,7 @@ export default function KvkkPage() {
           <Body>
             Data controller: <strong className="font-semibold text-navy-900 dark:text-slate-100">{siteBrand}</strong>.
             Contact:{" "}
-            <a className="font-medium text-sky-700 underline underline-offset-2 hover:text-sky-600 dark:text-sky-400" href={`mailto:${contactEmail}`}>
-              {contactEmail}
-            </a>
+            <ProtectedEmail className="font-medium text-sky-700 underline underline-offset-2 hover:text-sky-600 dark:text-sky-400" />
             .
           </Body>
 
@@ -187,9 +184,7 @@ export default function KvkkPage() {
             data are incomplete or inaccurate, restriction or objection where applicable, and communication of
             rectification/erasure to recipients, as well as remedies for unlawful processing. To exercise these rights,
             contact:{" "}
-            <a className="font-medium text-sky-700 underline underline-offset-2 hover:text-sky-600 dark:text-sky-400" href={`mailto:${contactEmail}`}>
-              {contactEmail}
-            </a>
+            <ProtectedEmail className="font-medium text-sky-700 underline underline-offset-2 hover:text-sky-600 dark:text-sky-400" />
             .
           </Body>
         </article>
@@ -203,9 +198,7 @@ export default function KvkkPage() {
           <SectionTitle>1. Оператор персональных данных</SectionTitle>
           <Body>
             Оператор: <strong className="font-semibold text-navy-900 dark:text-slate-100">{siteBrand}</strong>. Связь:{" "}
-            <a className="font-medium text-sky-700 underline underline-offset-2 hover:text-sky-600 dark:text-sky-400" href={`mailto:${contactEmail}`}>
-              {contactEmail}
-            </a>
+            <ProtectedEmail className="font-medium text-sky-700 underline underline-offset-2 hover:text-sky-600 dark:text-sky-400" />
             .
           </Body>
 
@@ -239,9 +232,7 @@ export default function KvkkPage() {
             исправления или удаления при неточности или неполноте, ограничивать обработку или возражать против неё, а
             также требовать уведомления получателей об исправлении/удалении и возмещения убытков при незаконной
             обработке. Обращения:{" "}
-            <a className="font-medium text-sky-700 underline underline-offset-2 hover:text-sky-600 dark:text-sky-400" href={`mailto:${contactEmail}`}>
-              {contactEmail}
-            </a>
+            <ProtectedEmail className="font-medium text-sky-700 underline underline-offset-2 hover:text-sky-600 dark:text-sky-400" />
             .
           </Body>
         </article>

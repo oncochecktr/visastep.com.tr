@@ -183,6 +183,34 @@ export async function getFees(options: GetFeesOptions = {}): Promise<FeesResult>
   };
 }
 
+/**
+ * Ana sayfa ticker için ağ çağrısı yapmadan snapshot harçları.
+ * Canlı kaynak çekimi `/guncel-harclar` ve `/api/fees` üzerinde kalır.
+ */
+export async function getSnapshotFees(): Promise<FeesResult> {
+  const sources = getEnabledFeeSources();
+  const fetchedAt = isoNow();
+  const records: FeeRecord[] = [];
+
+  for (const source of sources) {
+    if (!source.snapshot?.length) continue;
+    const parsed = {
+      rows: source.snapshot,
+      parser_version: "snapshot",
+      confidence: 0.75,
+    };
+    records.push(
+      ...normalizeFeeRows(parsed.rows, source, parsed, "stale", "degraded", fetchedAt),
+    );
+  }
+
+  const enriched = await enrichWithTry(records);
+  return {
+    records: enriched,
+    meta: buildMeta(enriched, sources.length),
+  };
+}
+
 /** Arka plan yenileme — cache varsa hemen döner, stale ise fetch dener. */
 export async function refreshFeesIfStale(): Promise<FeesResult> {
   return getFees({ forceRefresh: false });

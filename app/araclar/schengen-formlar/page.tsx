@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SchengenOfficialFormsClient } from "@/app/components/tools/SchengenOfficialFormsClient";
 import { SiteLayout } from "@/app/components/site/SiteLayout";
+import { BreadcrumbJsonLd } from "@/app/components/seo/BreadcrumbJsonLd";
 import { getSiteUrl } from "@/lib/site";
 import { pageTitle } from "@/lib/seo/page-title";
 import { siteBrand, siteOgImage } from "@/lib/seo";
@@ -32,6 +33,12 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function SchengenFormlarPage() {
   return (
     <SiteLayout>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Araçlar", path: "/araclar" },
+          { name: "Schengen resmi formlar", path: "/araclar/schengen-formlar" },
+        ]}
+      />
       <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <SchengenOfficialFormsClient />
       </div>

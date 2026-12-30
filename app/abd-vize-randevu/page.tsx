@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { UsAppointmentBoard } from "@/app/components/us/UsAppointmentBoard";
 import { SiteLayout } from "@/app/components/site/SiteLayout";
+import { BreadcrumbJsonLd } from "@/app/components/seo/BreadcrumbJsonLd";
 import { getSiteUrl } from "@/lib/site";
 import { pageTitle } from "@/lib/seo/page-title";
 import { contactWhatsappE164, siteBrand, siteOgImage } from "@/lib/seo";
@@ -53,6 +54,7 @@ export default function AbdVizeRandevuPage() {
 
   return (
     <SiteLayout>
+      <BreadcrumbJsonLd items={[{ name: "ABD vize randevu", path: "/abd-vize-randevu" }]} />
       <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
         <p className="text-xs font-semibold uppercase tracking-widest text-sky-700 dark:text-sky-300">
           ABD vize randevusu

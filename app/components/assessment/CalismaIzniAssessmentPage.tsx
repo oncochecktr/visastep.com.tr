@@ -32,6 +32,7 @@ import { SwitzerlandWorkPermitAssessment } from "@/app/components/assessment/wor
 import {
   DEGERLENDIRME_PATHS,
   uzunDonemCountryPath,
+  uzunDonemTestPath,
   type UzunDonemCountry,
 } from "@/lib/assessment/navigation";
 import { buildHomeWorkPermitHrefFromSlug } from "@/lib/home-section-nav";
@@ -51,6 +52,7 @@ export function CalismaIzniAssessmentPage({ country }: { country: UzunDonemCount
       showDisclaimerBanner={false}
       backHref={homeWorkPermitHref}
       backLabel="← Ana sayfaya dön (çalışma izni)"
+      currentPath={uzunDonemTestPath(country.slug, "calisma-izni")}
     >
       {country.slug === "ispanya" ? (
         <SpainWorkPermitAssessment />

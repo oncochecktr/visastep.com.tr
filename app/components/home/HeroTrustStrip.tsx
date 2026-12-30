@@ -1,6 +1,5 @@
-import Link from "next/link";
 import type { HomeCopy } from "@/lib/locales/home";
-import { contactEmail } from "@/lib/seo";
+import { ProtectedEmail } from "@/app/components/site/ProtectedEmail";
 import { IconChat, IconForm, IconGlobe, IconShield } from "./HomeIcons";
 
 type TrustStripCopy = HomeCopy["trustStrip"];
@@ -23,12 +22,12 @@ function TrustStripCell({ item, index }: { item: TrustStripItem; index: number }
       <p className="text-sm font-semibold tracking-tight text-navy-900 dark:text-slate-50">{item.label}</p>
       <p className="mt-1 max-w-[14rem] text-xs leading-snug text-slate-500 dark:text-slate-400">{item.desc}</p>
       {emailLabel ? (
-        <Link
-          href={`mailto:${contactEmail}`}
-          className="mt-2 text-xs font-semibold text-sky-700 underline decoration-sky-600/40 underline-offset-2 hover:text-sky-800 dark:text-sky-400 dark:hover:text-sky-300"
-        >
-          {emailLabel} →
-        </Link>
+        <span className="mt-2 inline-block">
+          <ProtectedEmail
+            className="text-xs font-semibold text-sky-700 underline decoration-sky-600/40 underline-offset-2 hover:text-sky-800 dark:text-sky-400 dark:hover:text-sky-300"
+            label={`${emailLabel} →`}
+          />
+        </span>
       ) : null}
     </div>
   );

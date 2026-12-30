@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { FullDisclaimer } from "@/app/components/assessment/AssessmentDisclaimers";
 import { SiteLayout } from "@/app/components/site/SiteLayout";
+import { BreadcrumbJsonLd } from "@/app/components/seo/BreadcrumbJsonLd";
 import { getSiteUrl } from "@/lib/site";
 import { siteBrand, siteOgImage } from "@/lib/seo";
 
@@ -32,6 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function SorumlulukReddiPage() {
   return (
     <SiteLayout>
+      <BreadcrumbJsonLd items={[{ name: "Sorumluluk reddi", path: "/sorumluluk-reddi" }]} />
       <FullDisclaimer />
     </SiteLayout>
   );

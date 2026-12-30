@@ -68,9 +68,59 @@ export function getPostPath(slug: string): string {
   return `/blog/${slug}`;
 }
 
-/** Other published posts for internal linking (newest first, excludes current). */
+const RELATED_STOPWORDS = new Set([
+  "icin",
+  "ile",
+  "veya",
+  "nasil",
+  "nedir",
+  "olan",
+  "gibi",
+  "daha",
+  "sonra",
+  "once",
+]);
+
+function slugTokens(slug: string): Set<string> {
+  return new Set(
+    slug
+      .split("-")
+      .map((token) => token.trim())
+      .filter((token) => token.length > 2 && !RELATED_STOPWORDS.has(token)),
+  );
+}
+
+/** Other published posts for internal linking (topic overlap first, then newest). */
 export function getRelatedPosts(slug: string, limit = 3): BlogPost[] {
-  return getPublishedPosts().filter((p) => p.slug !== slug).slice(0, limit);
+  const tokens = slugTokens(slug);
+  const scored = getPublishedPosts()
+    .filter((post) => post.slug !== slug)
+    .map((post) => {
+      const other = slugTokens(post.slug);
+      let score = 0;
+      for (const token of tokens) {
+        if (other.has(token)) score += 1;
+      }
+      return { post, score };
+    })
+    .sort((a, b) => b.score - a.score || Date.parse(b.post.publishedAt) - Date.parse(a.post.publishedAt));
+
+  const related = scored.filter((row) => row.score > 0).slice(0, limit).map((row) => row.post);
+  if (related.length >= limit) return related;
+
+  for (const row of scored) {
+    if (related.length >= limit) break;
+    if (!related.includes(row.post)) related.push(row.post);
+  }
+  return related;
+}
+
+/** Topic posts for hub pages (e.g. DS-160 landing), newest first. */
+export function getPostsMatching(needles: string[], limit = 8): BlogPost[] {
+  const lowered = needles.map((needle) => needle.toLowerCase());
+  return getPublishedPosts()
+    .filter((post) => lowered.some((needle) => post.slug.includes(needle)))
+    .slice(0, limit);
 }
 
 export function estimateReadingMinutes(post: BlogPost, locale: Locale): number {
